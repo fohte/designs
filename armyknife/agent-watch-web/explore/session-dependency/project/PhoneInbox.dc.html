@@ -62,10 +62,32 @@ body{margin:0}
 <dc-import name="SessionRow" s="{{ waitRow }}" density="phone" hint-size="100%,88px"></dc-import>
 <dc-import name="SessionRow" s="{{ sib }}" density="phone" hint-size="100%,88px"></dc-import>
 </sc-if>
-<div style="height: 48px; display: flex; align-items: center; gap: 8px; padding: 0 16px; border-bottom: 1px solid #1f1f1f; font-size: 13px"><span>◷ Later</span><span style="font-family: 'JetBrains Mono', monospace; color: #8b8b94">{{laterCount}}</span><sc-if value="{{laterOpen}}" hint-placeholder-val="{{ false }}"><span style="color: #a1a1aa">· 2 until tq #2048</span></sc-if><span style="margin-left: auto; color: #8b8b94">{{laterNext}}</span></div>
+<div style="height: 48px; display: flex; align-items: center; gap: 8px; padding: 0 16px; border-bottom: 1px solid #1f1f1f; font-size: 13px"><span>◷ Later</span><span style="font-family: 'JetBrains Mono', monospace; color: #8b8b94">{{laterCount}}</span><sc-if value="{{laterOpen}}" hint-placeholder-val="{{ false }}"><span style="color: #a1a1aa">· {{laterUntilText}}</span></sc-if><span style="margin-left: auto; color: #8b8b94">{{laterNext}}</span></div>
 <sc-if value="{{laterOpen}}" hint-placeholder-val="{{ false }}">
 <sc-for list="{{laterRows}}" as="r" hint-placeholder-count="2">
-<dc-import name="SessionRow" s="{{ r }}" density="phone" hint-size="100%,88px"></dc-import>
+<sc-if value="{{r.isHead}}" hint-placeholder-val="{{ false }}">
+<button type="button" aria-expanded="{{r.expanded}}" style="width: 100%; min-height: 56px; box-sizing: border-box; display: grid; grid-template-columns: 16px 1fr auto; align-items: center; column-gap: 10px; padding: 6px 16px; border: 0; border-bottom: 1px solid #1f1f1f; background: transparent; color: #fafafa; font-family: inherit; text-align: left">
+<span aria-hidden="true" style="display: grid; place-items: center; color: #a1a1aa"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><path d="M13 6h3a2 2 0 0 1 2 2v7"></path><line x1="6" x2="6" y1="9" y2="21"></line></svg></span>
+<span style="min-width: 0; display: flex; flex-direction: column"><span style="min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 14px; font-weight: 700">{{r.what}}</span><span style="min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 12.5px; color: #a1a1aa">{{r.detail}}</span></span>
+<span style="font-size: 12.5px; color: #8b8b94; white-space: nowrap">{{r.count}}</span>
+</button>
+</sc-if>
+<sc-if value="{{r.isTree}}" hint-placeholder-val="{{ false }}">
+<button type="button" aria-expanded="true" style="width: 100%; box-sizing: border-box; display: flex; gap: 8px; padding: 10px 16px; border: 0; border-bottom: 1px solid #1a1a1a; background: transparent; color: #fafafa; font-family: inherit; text-align: left">
+<span aria-hidden="true" style="width: 10px; flex: none; margin-top: 4px; color: #71717a; font-size: 10px">▾</span>
+<span aria-hidden="true" style="flex: none; margin-top: 3px; color: #4ade80"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><path d="M13 6h3a2 2 0 0 1 2 2v7"></path><line x1="6" x2="6" y1="9" y2="21"></line></svg></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<span style="display: flex; gap: 8px"><span style="min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 15px; font-weight: 700"><span style="font-family: 'JetBrains Mono', monospace; color: #d4d4d8">{{r.ref}}</span> {{r.what}}</span><span style="margin-left: auto; flex: none; font-size: 12.5px; color: #8b8b94">{{r.count}}</span></span>
+<span style="min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13.5px; color: #d4d4d8">{{r.detail}}</span>
+</span>
+</button>
+</sc-if>
+<sc-if value="{{r.isCap}}" hint-placeholder-val="{{ false }}">
+<div style="margin: 8px 8px 0; padding: 5px 10px 4px; border: 1px solid #3f3f46; border-bottom: 0; background: #141414; display: flex; gap: 6px; font-size: 12.5px; color: #a1a1aa; white-space: nowrap"><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis"><span style="color: #d4d4d8">{{r.what}}</span> · {{r.detail}}</span><span style="margin-left: auto; flex: none; font-family: 'JetBrains Mono', monospace">{{r.left}}</span></div>
+</sc-if>
+<sc-if value="{{r.isRow}}" hint-placeholder-val="{{ true }}">
+<div style="margin: {{r.margin}}; margin-left: {{r.indent}}; border-left: {{r.guide}}; border-right: {{r.guideR}}; border-bottom: {{r.guideB}}"><dc-import name="SessionRow" s="{{ r }}" density="phone" hint-size="100%,88px"></dc-import></div>
+</sc-if>
 </sc-for>
 </sc-if>
 <sc-if value="{{showEntry}}" hint-placeholder-val="{{ true }}">
@@ -94,7 +116,7 @@ body{margin:0}
 </sc-if>
 </main>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"update":{"editor":"boolean","default":false},"close":{"editor":"enum","options":["none","closing","failed","closed"],"default":"none"},"activity":{"editor":null},"todoLater":{"editor":"boolean","default":false},"filtered":{"editor":"boolean","default":false},"swipe":{"editor":"boolean","default":false},"sheet":{"editor":"enum","options":["none","rowMenu","later","close","saveView"],"default":"none"},"laterUntil":{"editor":"boolean","default":false},"wait":{"editor":"enum","options":["none","later","laterMany","section","sectionMany","back","backFailed","resumed"],"default":"none"},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"update":{"editor":"boolean","default":false},"close":{"editor":"enum","options":["none","closing","failed","closed"],"default":"none"},"activity":{"editor":null},"todoLater":{"editor":"boolean","default":false},"filtered":{"editor":"boolean","default":false},"swipe":{"editor":"boolean","default":false},"sheet":{"editor":"enum","options":["none","rowMenu","later","close","saveView"],"default":"none"},"laterUntil":{"editor":"boolean","default":false},"wait":{"editor":"enum","options":["none","later","laterMany","section","sectionMany","back","backFailed","resumed","group"],"default":"none"},"laterGroup":{"editor":"enum","options":["heading","tree","frame","folded"],"default":"heading"},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
   renderVals() {
     // close: a confirmed close of the Proposal row running in the background. 'closed' takes the row out.
@@ -125,10 +147,27 @@ class Component extends DCLogic {
     const sib = { ...waitRow, status: 'Plan', title: '再送のテストを足す', age: '40m', role: 'development', engine: 'codex' };
     if (wait === 'back' || wait === 'resumed') rows.splice(wait === 'back' ? 1 : 0, 0, { ...sib, unread: true, age: 'now', preview: '✓ PR #2051 was merged · 計画を確認してください。' });
     if (wait === 'backFailed') rows.splice(1, 0, { ...sib, unread: true, age: 'now', preview: '! PR #2051 was closed without merging', previewColor: '#f87171' });
-    if (inLater || inBlocked || wait === 'resumed') rows.shift();
+    if (inLater || inBlocked || wait === 'resumed' || wait === 'group') rows.shift();
     if (wait === 'back') Object.assign(waiter, { age: 'now', preview: '✓ PR #2051 was merged · 再試行は 3 回で止めてよいですか?' });
     if (wait === 'backFailed') Object.assign(waiter, { age: 'now', preview: '! PR #2051 was closed without merging', previewColor: '#f87171' });
-    const laterRows = [waitRow, sib, { status: 'Plan', title: '配信ログの保存期間を決める', age: '1h', preview: '◷ Back at 19:00', role: 'PM', engine: 'claude', taskRef: 'P3 #2050', taskTitle: 'キャッシュを見直す', repo: 'service' }];
+    const timeRow = { status: 'Plan', title: '配信ログの保存期間を決める', age: '1h', preview: '◷ Back at 19:00', role: 'PM', engine: 'claude', taskRef: 'P3 #2050', taskTitle: 'キャッシュを見直す', repo: 'service' };
+    const flat = (r) => ({ ...r, isRow: true, isHead: false, indent: '0', guide: '0', margin: '0', guideR: '0', guideB: '0' });
+    // group: as in InboxList, the sessions waiting for PR #2051 gather inside Later; laterGroup picks the same forms as InboxList.
+    const grouped = wait === 'group';
+    const form = this.props.laterGroup ?? 'heading';
+    const frameEdge = '1px solid #3f3f46';
+    const child = (r) => form === 'tree' ? { ...flat(r), pad: '10px 16px 10px 34px' }
+      : form === 'frame' ? { ...flat(r), margin: '0 8px', indent: '8px', guide: frameEdge, guideR: frameEdge }
+      : { ...flat(r), indent: '16px', guide: '1px solid #2a2a2a' };
+    const c1 = child({ ...waitRow, preview: '再試行は 3 回で止めてよいですか?', previewColor: '#a1a1aa' });
+    const c2 = child({ ...sib, preview: '計画を確認してください。', previewColor: '#a1a1aa' });
+    const g1 = {
+      heading: [{ isHead: true, isRow: false, expanded: 'true', what: 'Until PR #2051 merges', detail: '再送キューの上限を設定に出す · CI running', count: '2 ▾' }, c1, c2],
+      tree: [{ isTree: true, isRow: false, ref: 'PR #2051', what: '再送キューの上限を設定に出す', detail: '◷ CI running · 2 of 3 checks passed', count: '2 waiting' }, c1, c2],
+      frame: [{ isCap: true, isRow: false, what: 'Until PR #2051 merges', detail: 'CI running', left: '2' }, c1, { ...c2, guideB: frameEdge, margin: '0 8px 6px' }],
+      folded: [{ isHead: true, isRow: false, expanded: 'false', what: 'Until PR #2051 merges · CI running', detail: '通知の再送処理を見直す, 再送のテストを足す', count: '2 ▸' }]
+    }[form];
+    const laterRows = grouped ? [...g1, flat(timeRow)] : [waitRow, sib, timeRow].map(flat);
     rows = rows.map((r, i) => ({
       ...r,
       swiped: swipe && i === target,
@@ -141,8 +180,8 @@ class Component extends DCLogic {
       update: this.props.update ?? false,
       rows, needCount: filtered ? 2 : rows.length + 2,
       showEntry: !filtered, filtered,
-      blockedSection: inBlocked, waitRow, sib, laterOpen: inLater, laterRows, laterUntil, resumed: wait === 'resumed',
-      laterCount: filtered ? 0 : inLater ? 4 : 2, laterNext: filtered ? '' : inLater ? 'in 2h ▾' : 'in 2h ›',
+      blockedSection: inBlocked, waitRow, sib, laterOpen: inLater || grouped, laterRows, laterUntilText: grouped ? '2 wait for PR #2051' : '2 until tq #2048', laterUntil, resumed: wait === 'resumed',
+      laterCount: filtered ? 0 : inLater || grouped ? 4 : 2, laterNext: filtered ? '' : inLater || grouped ? 'in 2h ▾' : 'in 2h ›',
       doneCount: filtered ? 0 : 3, closeAllOpacity: filtered ? 0.5 : 1,
       sheetRowMenu: sheet === 'rowMenu', sheetLater: sheet === 'later', sheetClose: sheet === 'close', sheetSaveView: sheet === 'saveView',
       target: laterUntil ? { state: 'Question', dot: '#fbbf24', round: false, color: '#fbbf24', title: '通知の再送処理を見直す' } : { state: 'Review', dot: '#fbbf24', round: false, color: '#fbbf24', title: '配信チェックの PR を確認する' },

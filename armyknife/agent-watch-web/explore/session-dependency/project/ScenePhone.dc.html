@@ -14,8 +14,8 @@ body{margin:0}
 </style>
 </helmet>
 <div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 15px; line-height: 1.55">
-<sc-if value="{{isInbox}}" hint-placeholder-val="{{ false }}"><dc-import name="PhoneInbox" wait="{{i.wait}}" sheet="{{i.sheet}}" later-until="{{ i.laterUntil }}" swipe="{{ i.swipe }}" activity="{{ activity }}" hint-size="390px,844px"></dc-import></sc-if>
-<sc-if value="{{isChat}}" hint-placeholder-val="{{ true }}"><dc-import name="PhoneChat" state="{{c.state}}" menu-open="{{ c.menuOpen }}" menu-wait="{{ c.menuWait }}" wait="{{ c.wait }}" toasts="{{ toasts }}" timeline="{{ c.timeline }}" resumed="{{ c.resumed }}" activity="{{ activity }}" hint-size="390px,844px"></dc-import></sc-if>
+<sc-if value="{{isInbox}}" hint-placeholder-val="{{ false }}"><dc-import name="PhoneInbox" wait="{{i.wait}}" later-group="{{i.laterGroup}}" sheet="{{i.sheet}}" later-until="{{ i.laterUntil }}" swipe="{{ i.swipe }}" activity="{{ activity }}" hint-size="390px,844px"></dc-import></sc-if>
+<sc-if value="{{isChat}}" hint-placeholder-val="{{ true }}"><dc-import name="PhoneChat" state="{{c.state}}" menu-open="{{ c.menuOpen }}" menu-wait="{{ c.menuWait }}" wait="{{ c.wait }}" toasts="{{ toasts }}" timeline="{{ c.timeline }}" resumed="{{ c.resumed }}" paused="{{ c.paused }}" activity="{{ activity }}" hint-size="390px,844px"></dc-import></sc-if>
 <sc-if value="{{isDrawer}}" hint-placeholder-val="{{ false }}"><dc-import name="PhoneDrawer" activity="{{ activity }}" activity-open="{{ true }}" activity-items="{{ activityItems }}" hint-size="390px,844px"></dc-import></sc-if>
 
 <sc-if value="{{isPaletteCmd}}" hint-placeholder-val="{{ false }}">
@@ -34,6 +34,16 @@ body{margin:0}
 <div style="position: absolute; inset: 0; background: #161616"><dc-import name="WaitPicker" form="phone" frame="palette" mode="{{p.mode}}" step="{{p.step}}" on-clear="{{ p.onClear }}" action="{{p.action}}" h="844px" hint-size="390px,844px"></dc-import></div>
 </sc-if>
 
+<sc-if value="{{isWaitPalette}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0"><dc-import name="WaitPalette" form="phone" pick="{{wp.pick}}" step="{{wp.step}}" hint-size="390px,844px"></dc-import></div>
+</sc-if>
+
+<sc-if value="{{isLaterSheet}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 30; display: flex; flex-direction: column; justify-content: flex-end; background: rgba(0, 0, 0, 0.55)">
+<dc-import name="LaterMenu" form="sheet" until="{{ true }}" pressed="{{ true }}" hint-size="100%,480px"></dc-import>
+</div>
+</sc-if>
+
 <sc-if value="{{isSheetPicker}}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; inset: 0; z-index: 30; display: flex; flex-direction: column; justify-content: flex-end; background: rgba(0, 0, 0, 0.55)">
 <dc-import name="WaitPicker" form="phone" frame="dialog" mode="{{p.mode}}" step="{{p.step}}" on-clear="{{ p.onClear }}" head="{{p.head}}" action="{{p.action}}" h="792px" hint-size="390px,792px"></dc-import>
@@ -41,17 +51,21 @@ body{margin:0}
 </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"screen":{"editor":"enum","options":["inbox","chat","drawer","paletteCmd","palettePicker"],"default":"chat"},"inbox":{"editor":null},"chat":{"editor":null},"picker":{"editor":null},"sheetPicker":{"editor":"boolean","default":false},"toasts":{"editor":null},"activity":{"editor":null},"activityItems":{"editor":null},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"screen":{"editor":"enum","options":["inbox","chat","drawer","paletteCmd","palettePicker","waitPalette"],"default":"chat"},"inbox":{"editor":null},"chat":{"editor":null},"picker":{"editor":null},"sheetPicker":{"editor":"boolean","default":false},"waitPalette":{"editor":null},"laterSheet":{"editor":"boolean","default":false},"toasts":{"editor":null},"activity":{"editor":null},"activityItems":{"editor":null},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
   renderVals() {
     const sc = this.props.screen ?? 'chat';
     return {
       isInbox: sc === 'inbox', isChat: sc === 'chat', isDrawer: sc === 'drawer',
       isPaletteCmd: sc === 'paletteCmd', isPalettePicker: sc === 'palettePicker',
+      // waitPalette: the ⌘K palette picking what to wait for, full screen as on PC it is a dialog; wp: { pick, step }.
+      isWaitPalette: sc === 'waitPalette', wp: { pick: 'multi', step: 'open', ...(this.props.waitPalette ?? {}) },
+      // laterSheet: the Later sheet over the conversation, opened from Later in the ⋯ menu.
+      isLaterSheet: this.props.laterSheet ?? false,
       // sheetPicker: the picker as a sheet over the screen (from the Later sheet or the ⋯ menu).
       isSheetPicker: this.props.sheetPicker ?? false,
-      i: { wait: 'none', sheet: 'none', laterUntil: false, swipe: false, ...(this.props.inbox ?? {}) },
-      c: { state: 'question', menuOpen: false, menuWait: false, wait: null, timeline: [], resumed: false, ...(this.props.chat ?? {}) },
+      i: { wait: 'none', laterGroup: 'heading', sheet: 'none', laterUntil: false, swipe: false, ...(this.props.inbox ?? {}) },
+      c: { state: 'question', menuOpen: false, menuWait: false, wait: null, timeline: [], resumed: false, paused: false, ...(this.props.chat ?? {}) },
       p: { mode: 'suggest', step: 'open', onClear: false, head: 'Wait for…', action: 'Wait', ...(this.props.picker ?? {}) },
       toasts: this.props.toasts ?? [],
       activity: this.props.activity ?? { count: 3, tone: 'idle' },

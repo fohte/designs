@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>決定 · PC · 済んで送った文で再開した</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1440px; height: 900px; overflow: hidden; background: #0a0a0a">
+<dc-import name="ScenePc" inbox="{{ inbox }}" conv="{{ conv }}" toasts="{{ toasts }}" hint-size="1440px,900px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      "inbox": {
+        "wait": "resumed",
+        "waitCurrent": true
+      },
+      "conv": {
+        "resumed": true,
+        "timeline": [
+          {
+            "you": "Later until PR #2051 merges. Stop here and wait for the next message.",
+            "by": "Sent by agent watch",
+            "time": "12:10"
+          },
+          {
+            "text": "PR #2051 が merge されるまで止まります。再試行の上限は、merge のあとに設定の値を見て決めます。"
+          },
+          {
+            "you": "PR #2051 was merged. Continue.",
+            "by": "Sent by agent watch",
+            "time": "12:40"
+          }
+        ]
+      },
+      "toasts": [
+        {
+          "result": "waitResumed",
+          "what": "PR #2051 was merged",
+          "session": "通知の再送処理を見直す",
+          "reason": "Sent \"PR #2051 was merged. Continue.\" · 再送のテストを足す is in Needs action",
+          "time": "12:40"
+        }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Command palette: Later until done</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<section role="dialog" aria-label="Later until done: 通知の再送処理を見直す" style="width: 100%; height: {{h}}; box-sizing: border-box; display: flex; flex-direction: column; background: {{bg}}; border: {{border}}; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: {{fs}}; line-height: 1.55">
+
+<sc-if value="{{phone}}" hint-placeholder-val="{{ false }}">
+<header style="flex: none; min-height: 50px; display: flex; align-items: center; gap: 8px; padding: 8px 8px 6px 16px; border-bottom: 1px solid #2a2a2a"><span aria-hidden="true" style="color: #8b8b94">⌕</span><input aria-label="Search tq tasks, issues, PRs and sessions" value="{{query}}" placeholder="Search tasks, issues, PRs" style="flex: 1; min-width: 0; border: 0; outline: none; background: transparent; color: #fafafa; font-family: inherit; font-size: 16px"><button type="button" style="height: 44px; padding: 0 8px; border: 0; background: transparent; color: #d4d4d8; font-family: inherit; font-size: 16px">Cancel</button></header>
+</sc-if>
+
+<div style="flex: none; min-height: {{chipRowH}}; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 16px; border-bottom: 1px solid #2a2a2a">
+<span style="flex: none; height: {{chipH}}; display: inline-flex; align-items: center; padding: 0 8px; background: #2a2a2e; font-size: 12px">› Later until done…</span>
+<span style="flex: none; max-width: 100%; height: {{chipH}}; display: inline-flex; align-items: center; gap: 6px; padding: 0 8px; background: #2a2a2e; font-size: 12px; white-space: nowrap; overflow: hidden"><span aria-hidden="true" style="flex: none; width: 7px; height: 7px; background: #fbbf24"></span>通知の再送処理を見直す</span>
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="2">
+<span style="flex: none; height: {{chipH}}; display: inline-flex; align-items: center; gap: 4px; padding: 0 0 0 8px; background: #3f3f46; font-family: 'JetBrains Mono', monospace; font-size: 12px">{{c.label}}<button type="button" aria-label="Remove {{c.label}}" style="width: {{chipX}}; height: {{chipH}}; padding: 0; border: 0; background: transparent; color: #a1a1aa; font-size: 13px">×</button></span>
+</sc-for>
+<sc-if value="{{pc}}" hint-placeholder-val="{{ true }}">
+<input aria-label="Search tq tasks, issues, PRs and sessions" value="{{query}}" placeholder="{{placeholder}}" style="flex: 1 1 60px; min-width: 0; border: 0; outline: none; background: transparent; color: #fafafa; font-family: inherit; font-size: 15px">
+<kbd style="padding: 1px 6px; border: 1px solid #3f3f46; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #a1a1aa">esc</kbd>
+</sc-if>
+</div>
+
+<sc-if value="{{pc}}" hint-placeholder-val="{{ true }}">
+<div role="tablist" aria-label="Scope" style="flex: none; height: 34px; display: flex; align-items: stretch; gap: 16px; padding: 0 16px; border-bottom: 1px solid #2a2a2a; font-size: 12px">
+<sc-for list="{{scopes}}" as="s" hint-placeholder-count="4">
+<button type="button" role="tab" aria-selected="{{s.selected}}" style="padding: 0; border: 0; border-bottom: 2px solid {{s.underline}}; background: transparent; color: {{s.color}}; font-family: inherit; font-size: 12px; font-weight: {{s.weight}}">{{s.label}}</button>
+</sc-for>
+</div>
+</sc-if>
+
+<div role="listbox" aria-multiselectable="{{multiStr}}" style="flex: 1; min-height: 0; overflow: hidden; padding: 4px 0">
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="2">
+<h2 style="height: 28px; display: flex; align-items: center; gap: 8px; margin: 0; padding: 0 16px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em; color: #8b8b94">{{g.title}}<sc-if value="{{g.hasNote}}" hint-placeholder-val="{{ false }}"><span style="font-weight: 400; letter-spacing: 0">{{g.note}}</span></sc-if></h2>
+<sc-for list="{{g.items}}" as="it" hint-placeholder-count="3">
+<div role="option" aria-selected="{{it.selectedStr}}" aria-disabled="{{it.disabledStr}}" style="display: grid; grid-template-columns: 1fr auto; align-items: center; padding-right: 16px; background: {{it.bg}}; opacity: {{it.opacity}}">
+<sc-if value="{{it.isSession}}" hint-placeholder-val="{{ true }}"><dc-import name="SessionRow" s="{{ it.s }}" density="{{sessionDensity}}" hint-size="100%,69px"></dc-import></sc-if>
+<sc-if value="{{it.isOther}}" hint-placeholder-val="{{ false }}">
+<div style="min-height: {{rowH}}; box-sizing: border-box; display: grid; grid-template-columns: 16px 1fr; align-items: center; gap: 12px; padding: 5px 0 5px 16px">
+<span aria-hidden="true" style="display: grid; place-items: center; color: #a1a1aa; font-family: 'JetBrains Mono', monospace; font-weight: 700">
+<sc-if value="{{it.isTask}}" hint-placeholder-val="{{ true }}">#</sc-if>
+<sc-if value="{{it.isPr}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><path d="M13 6h3a2 2 0 0 1 2 2v7"></path><line x1="6" x2="6" y1="9" y2="21"></line></svg></sc-if>
+<sc-if value="{{it.isIssue}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="1.5" fill="currentColor"></circle></svg></sc-if>
+</span>
+<div style="min-width: 0"><div style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #fafafa"><span style="font-family: 'JetBrains Mono', monospace; font-size: 0.92em">{{it.ref}}</span> {{it.title}}</div><div style="font-size: {{metaFs}}; color: #a1a1aa; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{it.sub}}</div></div>
+</div>
+</sc-if>
+<span style="display: flex; align-items: center; gap: 8px; padding-left: 8px; font-size: {{metaFs}}; white-space: nowrap">
+<sc-if value="{{it.hasNote}}" hint-placeholder-val="{{ false }}"><span style="color: {{it.noteColor}}">{{it.note}}</span></sc-if>
+<sc-if value="{{it.picked}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="color: #fafafa; font-weight: 700">✓</span></sc-if>
+<sc-if value="{{it.hasKey}}" hint-placeholder-val="{{ false }}"><kbd style="font-family: 'JetBrains Mono', monospace; color: #a1a1aa">{{it.key}}</kbd></sc-if>
+</span>
+</div>
+</sc-for>
+</sc-for>
+</div>
+
+<sc-if value="{{hasSummary}}" hint-placeholder-val="{{ false }}">
+<div style="flex: none; padding: 8px 16px; border-top: 1px solid #2a2a2a; font-size: {{metaFs}}"><div style="color: #fafafa">{{summary}}</div><div style="color: #8b8b94">{{rule}}</div></div>
+</sc-if>
+
+<sc-if value="{{pc}}" hint-placeholder-val="{{ true }}">
+<div style="flex: none; height: 40px; display: flex; align-items: center; gap: 14px; padding: 0 8px 0 16px; border-top: 1px solid #2a2a2a; font-size: 11.5px; color: #8b8b94">
+<sc-for list="{{keys}}" as="k" hint-placeholder-count="3"><span>{{k}}</span></sc-for>
+<span style="margin-left: auto; font-family: 'JetBrains Mono', monospace">#  tq task</span>
+<sc-if value="{{multi}}" hint-placeholder-val="{{ true }}"><button type="button" aria-disabled="{{disabledStr}}" style="height: 28px; padding: 0 12px; border: 1px solid #fafafa; background: #fafafa; color: #0a0a0a; font-family: inherit; font-size: 12px; font-weight: 700; opacity: {{actionOpacity}}">{{action}} <span style="font-family: 'JetBrains Mono', monospace; font-weight: 400">⌘↵</span></button></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{phoneMulti}}" hint-placeholder-val="{{ false }}">
+<div style="flex: none; padding: 10px 16px max(30px, env(safe-area-inset-bottom)); border-top: 1px solid #2a2a2a"><button type="button" aria-disabled="{{disabledStr}}" style="width: 100%; height: 48px; border: 0; background: #fafafa; color: #0a0a0a; font-family: inherit; font-size: 16px; font-weight: 700; opacity: {{actionOpacity}}">{{action}}</button></div>
+</sc-if>
+<sc-if value="{{phoneSingle}}" hint-placeholder-val="{{ false }}">
+<div style="flex: none; padding: 10px 16px max(30px, env(safe-area-inset-bottom)); border-top: 1px solid #2a2a2a; font-size: 13px; color: #8b8b94">Tap one to wait for it. Open this again to add another.</div>
+</sc-if>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"form":{"editor":"enum","options":["pc","phone"],"default":"pc"},"pick":{"editor":"enum","options":["multi","single"],"default":"multi"},"step":{"editor":"enum","options":["open","chosen","again"],"default":"open"},"$preview":{"width":680,"height":660}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const phone = (this.props.form ?? 'pc') === 'phone';
+    // pick multi: Space or tap adds a chip, and Wait saves them all. single: ↵ or tap saves the one row, as ⌘K opens one.
+    const multi = (this.props.pick ?? 'multi') === 'multi';
+    // step: open (nothing typed); chosen (multi, PR #2051 and tq #58 picked, 再送 typed); again (single, opened again on a session that already waits for PR #2051).
+    const step = this.props.step ?? 'open';
+    const chosen = multi && step === 'chosen';
+    const again = !multi && step === 'again';
+    const repo = 'example/service';
+    const ses = (o) => ({ isSession: true, isOther: false, s: { pad: phone ? '10px 0 10px 16px' : '6px 0 7px 16px', repo, ...o } });
+    const oth = (kind, ref, title, sub) => ({ isSession: false, isOther: true, isTask: kind === 'task', isPr: kind === 'pr', isIssue: kind === 'issue', ref, title, sub });
+    const I = {
+      t58: oth('task', '#58', '再送キューを作り直す', 'tq task · P1 · subtask of #2048 · waits until it closes'),
+      p2051: oth('pr', 'PR #2051', '再送キューの上限を設定に出す', 'PR · service · CI running · waits until it merges'),
+      p2047: oth('pr', 'PR #2047', '再送処理を retry() にまとめる', 'PR · service · by this session'),
+      t2050: oth('task', '#2050', '配信チェックを入れる', 'tq task · P2'),
+      i2039: oth('issue', 'issue #2039', '再送の失敗が通知されない', 'Issue · service · open'),
+      // Picking a session waits for its tq task, so the row names that task.
+      child: { ...ses({ status: 'Working', title: '再送キューを作り直す', age: '2m', role: 'development', engine: 'codex', taskRef: 'P1 #58', taskTitle: '再送キューを作り直す' }), note: 'waits for tq #58', noteColor: '#a1a1aa' },
+      noTask: { ...ses({ status: 'Plan', title: '配信ログの保存期間を決める', age: '1h', role: 'PM', engine: 'claude', taskRef: '' }), note: 'No tq task', noteColor: '#8b8b94', disabled: true }
+    };
+    const isPicked = (k) => (chosen || again) && (k === 'p2051' || (chosen && k === 't58'));
+    let first = true;
+    const row = (k) => {
+      const it = I[k];
+      const picked = isPicked(k);
+      // The first row that is not already picked and not disabled has the keyboard focus, as in ⌘K.
+      const focus = !picked && !it.disabled && first && !phone;
+      if (focus) first = false;
+      const key = focus ? (multi ? 'Space' : '↵') : '';
+      return {
+        ...it, picked, hasNote: !!it.note, note: it.note ?? '', noteColor: it.noteColor ?? '#a1a1aa',
+        hasKey: !!key, key,
+        selectedStr: picked || focus ? 'true' : 'false', disabledStr: it.disabled ? 'true' : 'false',
+        bg: focus ? '#2a2a2e' : picked ? '#202024' : 'transparent', opacity: it.disabled ? 0.55 : 1
+      };
+    };
+    const groups = again ? [
+      { title: 'WAITING FOR', note: '· × removes', items: ['p2051'].map(row) },
+      { title: 'RELATED TO THIS SESSION', items: ['t58', 'child', 'p2047'].map(row) }
+    ] : chosen ? [
+      { title: 'TQ TASKS', items: ['t58'].map(row) },
+      { title: 'ISSUES AND PRS', items: ['p2051', 'p2047', 'i2039'].map(row) },
+      { title: 'SESSIONS', items: ['child'].map(row) }
+    ] : [
+      { title: 'RELATED TO THIS SESSION', items: ['t58', 'p2051', 'child', 'p2047'].map(row) },
+      { title: 'RECENT', items: ['t2050', 'noTask'].map(row) }
+    ];
+    // PC keeps the ⌘K scopes; Projects and Commands give way to Issues and PRs.
+    const scopes = [['all', 'All'], ['sessions', 'Sessions'], ['tasks', 'tq tasks #'], ['gh', 'Issues and PRs']].map(([id, label]) => {
+      const on = id === 'all';
+      return { label, selected: on ? 'true' : 'false', color: on ? '#fafafa' : '#a1a1aa', weight: on ? 700 : 400, underline: on ? '#fafafa' : 'transparent' };
+    });
+    const chips = chosen ? [{ label: 'PR #2051' }, { label: 'tq #58' }] : again ? [{ label: 'PR #2051' }] : [];
+    const n = chips.length;
+    return {
+      phone, pc: !phone, multi, multiStr: multi ? 'true' : 'false', phoneMulti: phone && multi, phoneSingle: phone && !multi,
+      query: chosen ? '再送' : '', placeholder: again ? 'Add another to wait for' : 'Search tq tasks, issues, PRs and sessions',
+      chips, groups: groups.map((g) => ({ ...g, hasNote: !!g.note, note: g.note ?? '' })), scopes,
+      keys: multi ? ['Space Add', '⌫ Remove', 'Tab Scope'] : again ? ['↵ Add and close', '⌫ Remove', 'Tab Scope'] : ['↵ Wait for it', 'Tab Scope'],
+      hasSummary: chosen || again,
+      summary: chosen ? 'Waits until PR #2051 merges and tq #58 closes' : 'Waits until PR #2051 merges · ↵ adds another',
+      rule: 'Saved on tq #2048, so both of its sessions go to Later.',
+      action: n ? 'Wait for ' + n : 'Wait', disabledStr: n ? 'false' : 'true', actionOpacity: n ? 1 : 0.4,
+      h: phone ? '844px' : '660px', bg: phone ? '#0a0a0a' : '#161616', border: phone ? '0' : '1px solid #3f3f46',
+      fs: phone ? '15px' : '13px', metaFs: phone ? '12.5px' : '11.5px', rowH: phone ? '60px' : '44px',
+      chipRowH: phone ? '56px' : '54px', chipH: phone ? '32px' : '24px', chipX: phone ? '36px' : '20px',
+      sessionDensity: phone ? 'compact-phone' : 'compact'
+    };
+  }
+}
+</script>
+</body>
+</html>

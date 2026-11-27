@@ -28,11 +28,19 @@
     },
     {
       "id": "q2",
-      "name": "2. 待つものの選び方"
+      "name": "2. 待つものの選び方 · 前の案"
+    },
+    {
+      "id": "q2k",
+      "name": "2. 待つものの選び方 · ⌘K を使う"
     },
     {
       "id": "q3",
-      "name": "3. 待っている間の見え方"
+      "name": "3. 待っている間の見え方 · 前の案"
+    },
+    {
+      "id": "q3g",
+      "name": "3. 待っている間の見え方 · Later の中でまとめる"
     },
     {
       "id": "q4",
@@ -763,6 +771,326 @@
       "h": 640,
       "title": "WaitPicker",
       "page": "parts"
+    },
+    "q1-d-pc-menu.dc.html": {
+      "x": 0,
+      "y": 3900,
+      "w": 1440,
+      "h": 900,
+      "title": "決定 · PC · ⋯ メニューの Later から Later の選択肢を出す",
+      "page": "q1"
+    },
+    "q1-d-phone-sheet.dc.html": {
+      "x": 1520,
+      "y": 3900,
+      "w": 390,
+      "h": 844,
+      "title": "決定 · iPhone · ⋯ メニューの Later で出す Later のシート",
+      "page": "q1"
+    },
+    "q2k-a-pc-open.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "A · PC · Until something else is done… で開いた直後",
+      "page": "q2k"
+    },
+    "q2k-a-pc-chosen.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "A · PC · 再送 と打って 2 つ足した",
+      "page": "q2k"
+    },
+    "q2k-a-phone-open.dc.html": {
+      "x": 3040,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "A · iPhone · 開いた直後",
+      "page": "q2k"
+    },
+    "q2k-a-phone-chosen.dc.html": {
+      "x": 3510,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "A · iPhone · 2 つ足した",
+      "page": "q2k"
+    },
+    "q2k-b-pc-open.dc.html": {
+      "x": 0,
+      "y": 1300,
+      "w": 1440,
+      "h": 900,
+      "title": "B · PC · 開いた直後 (↵ で PR #2051 を待つ)",
+      "page": "q2k"
+    },
+    "q2k-b-pc-again.dc.html": {
+      "x": 1520,
+      "y": 1300,
+      "w": 1440,
+      "h": 900,
+      "title": "B · PC · もう一度開いて 2 つ目を足す",
+      "page": "q2k"
+    },
+    "q2k-b-phone-open.dc.html": {
+      "x": 3040,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "B · iPhone · 開いた直後",
+      "page": "q2k"
+    },
+    "q2k-b-phone-again.dc.html": {
+      "x": 3510,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "B · iPhone · もう一度開いて 2 つ目を足す",
+      "page": "q2k"
+    },
+    "q3g-pc.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "A · PC · PR #2051 を 2 つのセッションが待つ",
+      "page": "q3g"
+    },
+    "q3g-pc-many.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "A · PC · 待つものが 3 通り (1 つは畳んだ)",
+      "page": "q3g"
+    },
+    "q3g-phone-inbox.dc.html": {
+      "x": 3040,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "A · iPhone · Inbox",
+      "page": "q3g"
+    },
+    "q3g-phone-chat.dc.html": {
+      "x": 3510,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "A · iPhone · 会話 (帯は前の案と同じ)",
+      "page": "q3g"
+    },
+    "q4-d-pc-set.dc.html": {
+      "x": 0,
+      "y": 5200,
+      "w": 1440,
+      "h": 900,
+      "title": "決定 · PC · Later に入れたときに送った文",
+      "page": "q4"
+    },
+    "q4-d-pc-resumed.dc.html": {
+      "x": 1520,
+      "y": 5200,
+      "w": 1440,
+      "h": 900,
+      "title": "決定 · PC · 済んで送った文で再開した",
+      "page": "q4"
+    },
+    "q4-d-phone-set.dc.html": {
+      "x": 3040,
+      "y": 5200,
+      "w": 390,
+      "h": 844,
+      "title": "決定 · iPhone · Later に入れたときに送った文",
+      "page": "q4"
+    },
+    "q4-d-phone-resumed.dc.html": {
+      "x": 3510,
+      "y": 5200,
+      "w": 390,
+      "h": 844,
+      "title": "決定 · iPhone · 済んで送った文で再開した",
+      "page": "q4"
+    },
+    "WaitPalette.dc.html": {
+      "x": 5144,
+      "y": 2200,
+      "w": 680,
+      "h": 660,
+      "title": "WaitPalette",
+      "page": "parts"
+    },
+    "q3g-b-pc.dc.html": {
+      "x": 0,
+      "y": 1300,
+      "w": 1440,
+      "h": 900,
+      "title": "B · PC · PR #2051 を 2 つのセッションが待つ",
+      "page": "q3g"
+    },
+    "q3g-b-pc-many.dc.html": {
+      "x": 1520,
+      "y": 1300,
+      "w": 1440,
+      "h": 900,
+      "title": "B · PC · 待つものが 3 通り",
+      "page": "q3g"
+    },
+    "q3g-b-phone-inbox.dc.html": {
+      "x": 3040,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "B · iPhone · Inbox",
+      "page": "q3g"
+    },
+    "q3g-c-pc.dc.html": {
+      "x": 0,
+      "y": 2600,
+      "w": 1440,
+      "h": 900,
+      "title": "C · PC · PR #2051 を 2 つのセッションが待つ",
+      "page": "q3g"
+    },
+    "q3g-c-pc-many.dc.html": {
+      "x": 1520,
+      "y": 2600,
+      "w": 1440,
+      "h": 900,
+      "title": "C · PC · 待つものが 3 通り",
+      "page": "q3g"
+    },
+    "q3g-c-phone-inbox.dc.html": {
+      "x": 3040,
+      "y": 2600,
+      "w": 390,
+      "h": 844,
+      "title": "C · iPhone · Inbox",
+      "page": "q3g"
+    },
+    "q3g-d-pc.dc.html": {
+      "x": 0,
+      "y": 3900,
+      "w": 1440,
+      "h": 900,
+      "title": "D · PC · PR #2051 を 2 つのセッションが待つ",
+      "page": "q3g"
+    },
+    "q3g-d-pc-many.dc.html": {
+      "x": 1520,
+      "y": 3900,
+      "w": 1440,
+      "h": 900,
+      "title": "D · PC · 待つものが 3 通り",
+      "page": "q3g"
+    },
+    "q3g-d-phone-inbox.dc.html": {
+      "x": 3040,
+      "y": 3900,
+      "w": 390,
+      "h": 844,
+      "title": "D · iPhone · Inbox",
+      "page": "q3g"
+    },
+    "q4s-a-pc-set.dc.html": {
+      "x": 0,
+      "y": 6500,
+      "w": 1440,
+      "h": 900,
+      "title": "A · PC · Later に入れたとき",
+      "page": "q4"
+    },
+    "q4s-a-pc-resumed.dc.html": {
+      "x": 1520,
+      "y": 6500,
+      "w": 1440,
+      "h": 900,
+      "title": "A · PC · 済んで再開したとき",
+      "page": "q4"
+    },
+    "q4s-a-phone-set.dc.html": {
+      "x": 3040,
+      "y": 6500,
+      "w": 390,
+      "h": 844,
+      "title": "A · iPhone · Later に入れたとき",
+      "page": "q4"
+    },
+    "q4s-a-phone-resumed.dc.html": {
+      "x": 3510,
+      "y": 6500,
+      "w": 390,
+      "h": 844,
+      "title": "A · iPhone · 済んで再開したとき",
+      "page": "q4"
+    },
+    "q4s-b-pc-set.dc.html": {
+      "x": 0,
+      "y": 7800,
+      "w": 1440,
+      "h": 900,
+      "title": "B · PC · Later に入れたとき",
+      "page": "q4"
+    },
+    "q4s-b-pc-resumed.dc.html": {
+      "x": 1520,
+      "y": 7800,
+      "w": 1440,
+      "h": 900,
+      "title": "B · PC · 済んで再開したとき",
+      "page": "q4"
+    },
+    "q4s-b-phone-set.dc.html": {
+      "x": 3040,
+      "y": 7800,
+      "w": 390,
+      "h": 844,
+      "title": "B · iPhone · Later に入れたとき",
+      "page": "q4"
+    },
+    "q4s-b-phone-resumed.dc.html": {
+      "x": 3510,
+      "y": 7800,
+      "w": 390,
+      "h": 844,
+      "title": "B · iPhone · 済んで再開したとき",
+      "page": "q4"
+    },
+    "q4s-c-pc-set.dc.html": {
+      "x": 0,
+      "y": 9100,
+      "w": 1440,
+      "h": 900,
+      "title": "C · PC · Later に入れたとき",
+      "page": "q4"
+    },
+    "q4s-c-pc-resumed.dc.html": {
+      "x": 1520,
+      "y": 9100,
+      "w": 1440,
+      "h": 900,
+      "title": "C · PC · 済んで再開したとき",
+      "page": "q4"
+    },
+    "q4s-c-phone-set.dc.html": {
+      "x": 3040,
+      "y": 9100,
+      "w": 390,
+      "h": 844,
+      "title": "C · iPhone · Later に入れたとき",
+      "page": "q4"
+    },
+    "q4s-c-phone-resumed.dc.html": {
+      "x": 3510,
+      "y": 9100,
+      "w": 390,
+      "h": 844,
+      "title": "C · iPhone · 済んで再開したとき",
+      "page": "q4"
     }
   },
   "notes": {
@@ -975,6 +1303,171 @@
       "w": 480,
       "page": "q4",
       "text": "共通 · 失敗したとき\n- PR が merge されずに close された\n- ブロッカーの tq task が not planned / duplicate で close された\nどちらも tq のブロッカーは残したまま、tq #2048 の 2 つのセッションを Needs action に戻し、赤い行と消えない通知を出す。帯の Remove the blocker で tq から外せる。C で送る文を決めていても送らない"
+    },
+    "q1d": {
+      "kind": "title1",
+      "x": 0,
+      "y": 3640,
+      "maxW": 1910,
+      "page": "q1",
+      "text": "決定 · Later の選択肢に足す。会話の ⋯ メニューの Later からも同じ選択肢を出す"
+    },
+    "q1d-note": {
+      "x": 1950,
+      "y": 3900,
+      "w": 480,
+      "page": "q1",
+      "text": "決定 · ⋯ メニューの Later\n- ⋯ メニューには今も Later (L) がある。押すと L と同じ Later の選択肢を横に出し、その 6 番目が Until something else is done…\n- iPhone は ⋯ メニューの Later で、Inbox のスワイプと同じ Later のシートを出す\n- ⋯ メニューに Later until done… のような別の項目は足さない。入り口は Later の選択肢の 1 つだけ\n- 選んだあとは 2 の ⌘K のパレットに進む"
+    },
+    "q2ka": {
+      "kind": "title1",
+      "x": 0,
+      "y": -260,
+      "maxW": 3900,
+      "page": "q2k",
+      "text": "A · ⌘K のパレットで、選んだものをチップに足していき Wait で決める"
+    },
+    "q2ka-note": {
+      "x": 3940,
+      "y": 0,
+      "w": 480,
+      "page": "q2k",
+      "text": "A · チップに足して Wait で決める\n+ 種類の違うものを 1 回で複数選べる\n+ 何を待つかが入力欄のチップで見え、× で外せる\n- ⌘K にない操作 (Space で足す、⌘↵ / 下のボタンで決める) が増える\n⌘K と同じ: 入力欄とチップ、スコープのタブ、見出しつきの候補、行の形 (セッションは SessionRow)、↑↓ と Tab、iPhone の全画面と Cancel\n違う: 先頭のチップが › Later until done… と対象のセッション、スコープの Projects / Commands が Issues and PRs に替わる、候補に issue と PR が入る、何も打たないうちはこのセッションに関係するものを出す、行の右に ✓ と待つ条件、Wait のボタン\nセッションを選ぶと、そのセッションの tq task を待つ。tq task がないセッションは選べない\n待たせるセッション自身に tq task がないときは、前の案のページの「共通」と同じく先に task を作るか link するかを聞く"
+    },
+    "q2kb": {
+      "kind": "title1",
+      "x": 0,
+      "y": 1040,
+      "maxW": 3900,
+      "page": "q2k",
+      "text": "B · ⌘K と同じく 1 つ選ぶとすぐ決まる。2 つ目はもう一度開いて足す"
+    },
+    "q2kb-note": {
+      "x": 3940,
+      "y": 1300,
+      "w": 480,
+      "page": "q2k",
+      "text": "B · 1 つ選ぶと決まる\n+ ⌘K とほぼ同じ操作 (↵ か tap で決まる) で、新しく覚えることがない\n+ 多くは 1 つだけ待つので、その場合は一番早い\n- 2 つ以上待つときは開き直す\n- 何を待っているかは、開き直したときの WAITING FOR と返信欄の上の帯で見る\n⌘K と同じ: A の共通部分に加えて、↵ か tap で決まること、決めるボタンがないこと\n違う: 先頭のチップ、Issues and PRs のスコープ、関係するものの候補、開き直したときの WAITING FOR の見出し"
+    },
+    "q3ga": {
+      "kind": "title1",
+      "x": 0,
+      "y": -260,
+      "maxW": 3900,
+      "page": "q3g",
+      "text": "A · Later の中で、待っているものごとに見出しを立ててセッションをまとめる"
+    },
+    "q3ga-note": {
+      "x": 3940,
+      "y": 0,
+      "w": 480,
+      "page": "q3g",
+      "text": "A · Later の中でまとめる\n- 待つものがまったく同じセッションを 1 つの見出しにまとめる。見出しは Until PR #2051 merges のように何を待つかと、その状態 (CI running) とセッションの数\n- 待つものが複数なら Until 2 are done とし、2 行目に 1 つずつの状態、右に 1 left と残りの数\n- 見出しは押すと畳める。子の行は少し右にずらし、プレビューにはセッション自身の最後のメッセージを出す\n- 時刻で戻る Later は見出しを付けずに下に並べる\n- 返信欄の上の帯 Later until PR #2051 merges は前の案と同じ\nWaiting との違い: Waiting はセッションが自分で PR や CI を待っている状態 (灰色の砂時計、In progress の上)。ここはユーザーが Later にして止めたセッションで、砂時計は使わず、待つものの PR や task のアイコンを見出しに出す"
+    },
+    "q4d": {
+      "kind": "title1",
+      "x": 0,
+      "y": 4940,
+      "maxW": 3900,
+      "page": "q4",
+      "text": "決定 · Later に入れたときと済んだときに、決まった文をセッションに送る"
+    },
+    "q4d-note": {
+      "x": 3940,
+      "y": 5200,
+      "w": 480,
+      "page": "q4",
+      "text": "決定 · 送る文\n- Later until done を決めると、その場でセッションに Later until PR #2051 merges. Stop here and wait for the next message. を送る\n- 待つものが済むと、開いていたセッションに PR #2051 was merged. Continue. を送り、同じ tq task の他のセッションは Needs action に戻す\n- どちらも会話では自分のメッセージと同じ右寄せにし、送り主を Sent by agent watch と出して左に灰色の線を付ける。You とは見分けられる\n- 送った文がその記録になるので、会話の中の Later until … や … resumed の 1 行は出さない (トーストと Activity には出す)\n- 質問の途中で Later にしたときは、送った文がその質問への返事になる"
+    },
+    "q3gb": {
+      "kind": "title1",
+      "x": 0,
+      "y": 1040,
+      "maxW": 3430,
+      "page": "q3g",
+      "text": "B · 待っている PR や tq task を親の行にし、その下に待っているセッションを Tree と同じ字下げで並べる"
+    },
+    "q3gb-note": {
+      "x": 3470,
+      "y": 1300,
+      "w": 480,
+      "page": "q3g",
+      "text": "2 つを待つセッションは、まだ済んでいないものの親の下に 1 回ずつ出る。両方とも済んでいなければ 2 か所に出る。済んだものは行のプレビューに Also waits for ✓ issue #2039 と出す"
+    },
+    "q3gc": {
+      "kind": "title1",
+      "x": 0,
+      "y": 2340,
+      "maxW": 3430,
+      "page": "q3g",
+      "text": "C · セッションの行はそのままにし、同じものを待つ行を枠で囲んで、枠の上に小さく Until PR #2051 merges と出す"
+    },
+    "q3gc-note": {
+      "x": 3470,
+      "y": 2600,
+      "w": 480,
+      "page": "q3g",
+      "text": "C · 枠で囲む\n+ セッションの行は他の区分と同じ形のままで、字下げもしない\n+ 枠の上の 1 行が小さいので、A や B より縦に場所を取らない\n- 畳めない。待つものが多いと Later が長くなる\n- 枠の上の 1 行は小さく、待つものの状態は短くしか出せない\n右の数字はそのまとまりのセッションの数。複数を待つまとまりは 1 left のように残りの数"
+    },
+    "q3gd": {
+      "kind": "title1",
+      "x": 0,
+      "y": 3640,
+      "maxW": 3430,
+      "page": "q3g",
+      "text": "D · 見出しを畳んだ状態を既定にし、見出しに待っているものの状態と待っているセッションの名前を出す"
+    },
+    "q3gd-note": {
+      "x": 3470,
+      "y": 3900,
+      "w": 480,
+      "page": "q3g",
+      "text": "D · 畳んだ見出し\n+ Later を開いても見出しだけが並ぶので、何を待っているかを短く見渡せる\n+ 見出しに CI running や 2 of 3 checks と、待っているセッションの名前が出る\n- セッションの質問やプレビューは、見出しを開くまで見えない\n- 会話で開いているセッションの行が見えず、見出しの背景だけで示す\n見出しは押すと A と同じ形に開く"
+    },
+    "q4sa": {
+      "kind": "title1",
+      "x": 0,
+      "y": 6240,
+      "maxW": 3900,
+      "page": "q4",
+      "text": "送る文の出し方 · A · 自分のメッセージと同じ右寄せの吹き出しにし、Sent by agent watch と出す"
+    },
+    "q4sa-note": {
+      "x": 3940,
+      "y": 6500,
+      "w": 480,
+      "page": "q4",
+      "text": "A · 右寄せの吹き出し\n+ セッションに届いた文がそのまま会話に残り、セッションの返事との前後が分かる\n+ 押さなくても全文が読める\n- 自分が打った文に見えやすい。見分けるのは Sent by agent watch と左の灰色の線だけ\n- Vibe の切り替えも同じくセッションに文を送るが、そちらは灰色の 1 行で、出し方がそろわない\n決定の行と同じ見た目"
+    },
+    "q4sb": {
+      "kind": "title1",
+      "x": 0,
+      "y": 7540,
+      "maxW": 3900,
+      "page": "q4",
+      "text": "送る文の出し方 · B · Vibe の切り替えと同じ会話の中の灰色の 1 行にし、押すと送った全文を開く"
+    },
+    "q4sb-note": {
+      "x": 3940,
+      "y": 7800,
+      "w": 480,
+      "page": "q4",
+      "text": "B · 灰色の 1 行\n+ Vibe mode turned on と同じ形で、ユーザーが会話の外でしたことが会話に届いた記録として出し方がそろう\n+ 自分が打った文と取り違えない\n- 送った全文は押すまで見えない\n- 1 行が小さく、会話が長いと見落としやすい\nPC の再開と iPhone の Later は開いた状態で描いた。開いた文は枠で囲み、右寄せにしない"
+    },
+    "q4sc": {
+      "kind": "title1",
+      "x": 0,
+      "y": 8840,
+      "maxW": 3900,
+      "page": "q4",
+      "text": "送る文の出し方 · C · 会話を区切り線で切り、線の上に Later until … を、下に送った全文を小さく出す"
+    },
+    "q4sc-note": {
+      "x": 3940,
+      "y": 9100,
+      "w": 480,
+      "page": "q4",
+      "text": "C · 区切り線\n+ 止まったところと再開したところが会話の区切りとして目に入る\n+ 押さなくても全文が読める\n- 線と全文の 2 行を使い、B より場所を取る\n- 区切り線は Conversation の見出しや compact の線と同じ形で、意味が混ざりやすい"
     }
   },
   "order": [
@@ -1067,7 +1560,47 @@
     "TodoCard.dc.html",
     "UpdateBand.dc.html",
     "WaitBand.dc.html",
-    "WaitPicker.dc.html"
+    "WaitPicker.dc.html",
+    "q1-d-pc-menu.dc.html",
+    "q1-d-phone-sheet.dc.html",
+    "q2k-a-pc-open.dc.html",
+    "q2k-a-pc-chosen.dc.html",
+    "q2k-a-phone-open.dc.html",
+    "q2k-a-phone-chosen.dc.html",
+    "q2k-b-pc-open.dc.html",
+    "q2k-b-pc-again.dc.html",
+    "q2k-b-phone-open.dc.html",
+    "q2k-b-phone-again.dc.html",
+    "q3g-pc.dc.html",
+    "q3g-pc-many.dc.html",
+    "q3g-phone-inbox.dc.html",
+    "q3g-phone-chat.dc.html",
+    "q4-d-pc-set.dc.html",
+    "q4-d-pc-resumed.dc.html",
+    "q4-d-phone-set.dc.html",
+    "q4-d-phone-resumed.dc.html",
+    "WaitPalette.dc.html",
+    "q3g-b-pc.dc.html",
+    "q3g-b-pc-many.dc.html",
+    "q3g-b-phone-inbox.dc.html",
+    "q3g-c-pc.dc.html",
+    "q3g-c-pc-many.dc.html",
+    "q3g-c-phone-inbox.dc.html",
+    "q3g-d-pc.dc.html",
+    "q3g-d-pc-many.dc.html",
+    "q3g-d-phone-inbox.dc.html",
+    "q4s-a-pc-set.dc.html",
+    "q4s-a-pc-resumed.dc.html",
+    "q4s-a-phone-set.dc.html",
+    "q4s-a-phone-resumed.dc.html",
+    "q4s-b-pc-set.dc.html",
+    "q4s-b-pc-resumed.dc.html",
+    "q4s-b-phone-set.dc.html",
+    "q4s-b-phone-resumed.dc.html",
+    "q4s-c-pc-set.dc.html",
+    "q4s-c-pc-resumed.dc.html",
+    "q4s-c-phone-set.dc.html",
+    "q4s-c-phone-resumed.dc.html"
   ],
   "v": 3,
   "noteOrder": [
@@ -1098,6 +1631,28 @@
     "q4c",
     "q4c-note",
     "q4f",
-    "q4f-note"
+    "q4f-note",
+    "q1d",
+    "q1d-note",
+    "q2ka",
+    "q2ka-note",
+    "q2kb",
+    "q2kb-note",
+    "q3ga",
+    "q3ga-note",
+    "q4d",
+    "q4d-note",
+    "q3gb",
+    "q3gb-note",
+    "q3gc",
+    "q3gc-note",
+    "q3gd",
+    "q3gd-note",
+    "q4sa",
+    "q4sa-note",
+    "q4sb",
+    "q4sb-note",
+    "q4sc",
+    "q4sc-note"
   ]
 }

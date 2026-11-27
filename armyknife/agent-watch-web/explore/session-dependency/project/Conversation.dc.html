@@ -44,11 +44,12 @@ a{color:#ef4444}
 <button type="button" aria-label="More actions" title="More actions" aria-haspopup="menu" aria-expanded="{{menuOpenStr}}" style="width: 28px; height: 26px; display: grid; place-items: center; padding: 0; border: 1px solid {{menuBorder}}; background: {{menuBg}}; color: #d4d4d8"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg></button>
 <sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
 <div role="menu" aria-label="Session actions" style="position: absolute; z-index: 5; top: 32px; right: 0; width: 220px; display: flex; flex-direction: column; padding: 4px 0; border: 1px solid #3f3f46; background: #1f1f1f; box-shadow: 0 12px 36px rgb(0 0 0 / 24%); font-size: 13px">
-<button type="button" role="menuitem" style="display: flex; align-items: center; gap: 10px; height: 32px; padding: 0 12px; border: 0; background: transparent; color: #fafafa; font-family: inherit; font-size: 13px; text-align: left"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: #a1a1aa"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg><span style="flex: 1">Later</span><kbd style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8b8b94">L</kbd></button>
+<button type="button" role="menuitem" aria-haspopup="menu" aria-expanded="{{menuLaterStr}}" style="display: flex; align-items: center; gap: 10px; height: 32px; padding: 0 12px; border: 0; background: {{laterItemBg}}; color: #fafafa; font-family: inherit; font-size: 13px; text-align: left"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: #a1a1aa"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg><span style="flex: 1">Later</span><kbd style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8b8b94">L</kbd><sc-if value="{{menuLater}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="color: #a1a1aa">‹</span></sc-if></button>
 <sc-if value="{{menuWait}}" hint-placeholder-val="{{ false }}"><button type="button" role="menuitem" aria-haspopup="dialog" style="display: flex; align-items: center; gap: 10px; height: 32px; padding: 0 12px; border: 0; background: #2a2a2e; color: #fafafa; font-family: inherit; font-size: 13px; text-align: left"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: #a1a1aa"><path d="M5 22h14"></path><path d="M5 2h14"></path><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"></path><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"></path></svg><span style="flex: 1">Later until done…</span><kbd style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8b8b94">⇧L</kbd></button></sc-if>
 <div role="separator" style="height: 1px; margin: 4px 0; background: #2a2a2a"></div>
 <button type="button" role="menuitem" aria-haspopup="dialog" style="display: flex; align-items: center; gap: 10px; height: 32px; padding: 0 12px; border: 0; background: {{closeBg}}; color: #f87171; font-family: inherit; font-size: 13px; text-align: left"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg><span style="flex: 1">Close session…</span></button>
 </div>
+<sc-if value="{{menuLater}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; z-index: 6; top: 32px; right: 224px; width: 300px"><dc-import name="LaterMenu" form="menu" until="{{ true }}" pressed="{{ true }}" hint-size="300px,300px"></dc-import></div></sc-if>
 </sc-if>
 </span>
 </sc-if>
@@ -175,7 +176,9 @@ a{color:#ef4444}
 <sc-if value="{{hasTimeline}}" hint-placeholder-val="{{ false }}">
 <sc-for list="{{timeline}}" as="t" hint-placeholder-count="3">
 <sc-if value="{{t.isLine}}" hint-placeholder-val="{{ true }}"><div style="flex: none"><dc-import name="ActionItem" a="{{ t.line }}" form="line" hint-size="100%,24px"></dc-import></div></sc-if>
-<sc-if value="{{t.isYou}}" hint-placeholder-val="{{ false }}"><article style="flex: none; align-self: flex-end; max-width: 80%; display: flex; flex-direction: column; gap: 4px"><div style="display: flex; justify-content: flex-end; gap: 8px; font-size: 12px; color: #8b8b94">You · {{t.time}}</div><div style="padding: 10px 14px; background: #1f1f1f; color: #fafafa">{{t.you}}</div></article></sc-if>
+<sc-if value="{{t.isYou}}" hint-placeholder-val="{{ false }}"><article style="flex: none; align-self: flex-end; max-width: 80%; display: flex; flex-direction: column; gap: 4px"><div style="display: flex; justify-content: flex-end; gap: 8px; font-size: 12px; color: #8b8b94">{{t.who}} · {{t.time}}</div><div style="padding: 10px 14px; background: #1f1f1f; color: #fafafa; box-shadow: {{t.edge}}">{{t.you}}</div></article></sc-if>
+<sc-if value="{{t.isEvent}}" hint-placeholder-val="{{ false }}"><div style="flex: none; display: flex; flex-direction: column; align-items: center; gap: 6px"><button type="button" aria-expanded="{{t.openStr}}" style="padding: 0; border: 0; background: transparent; color: #a1a1aa; font-family: inherit; font-size: 11px">{{t.event}} <span aria-hidden="true" style="color: #71717a">{{t.caret}}</span></button><sc-if value="{{t.open}}" hint-placeholder-val="{{ false }}"><div style="max-width: 80%; padding: 8px 12px; border: 1px solid #2a2a2a; color: #d4d4d8; font-size: 12.5px">{{t.sent}}</div></sc-if></div></sc-if>
+<sc-if value="{{t.isRule}}" hint-placeholder-val="{{ false }}"><div role="separator" style="flex: none; display: flex; flex-direction: column; gap: 4px"><div style="display: flex; align-items: center; gap: 12px; font-size: 11px; color: #a1a1aa; white-space: nowrap"><span style="flex: 1; height: 1px; background: #3f3f46"></span><span>{{t.rule}}</span><span style="flex: 1; height: 1px; background: #3f3f46"></span></div><div style="text-align: center; font-size: 12px; color: #8b8b94">Sent to the session: "{{t.sent}}"</div></div></sc-if>
 <sc-if value="{{t.isText}}" hint-placeholder-val="{{ false }}"><article style="flex: none; max-width: 100%; color: #d4d4d8">{{t.text}}</article></sc-if>
 </sc-for>
 </sc-if>
@@ -210,7 +213,7 @@ a{color:#ef4444}
 <div style="flex: none; box-sizing: border-box; width: min(712px, calc(100% - 48px)); margin: 0 auto 12px"><dc-import name="SessionUsage" engine="{{engine}}" hint-size="100%,18px"></dc-import></div>
 </section>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["question","working","review","drafts","todo","code"],"default":"question"},"draftsDetail":{"editor":null},"todo":{"editor":"enum","options":["folded","added"],"default":"folded"},"todoNow":{"editor":"boolean","default":true},"todoRunning":{"editor":"boolean","default":false},"panelOpen":{"editor":"boolean","default":false},"prsOpen":{"editor":"boolean","default":false},"ended":{"editor":"enum","options":["no","ended","resuming"],"default":"no"},"vibe":{"editor":null},"vibeOpen":{"editor":"boolean","default":false},"ciFailing":{"editor":"boolean","default":false},"menu":{"editor":"enum","options":["closed","open","confirming"],"default":"closed"},"done":{"editor":"boolean","default":false},"mergeState":{"editor":"enum","options":["idle","merging","merged","alreadyMerged","queued","failed"],"default":"idle"},"mergeTarget":{"editor":null},"actionLine":{"editor":null},"timeline":{"editor":null},"bang":{"editor":null},"bangHighlight":{"editor":"boolean","default":false},"vibeEvents":{"editor":null},"webUiLink":{"editor":"boolean","default":false},"draft":{"editor":"boolean","default":false},"h":{"editor":null},"wait":{"editor":null},"menuWait":{"editor":"boolean","default":false},"resumed":{"editor":"boolean","default":false},"$preview":{"width":880,"height":900},"codeState":{"editor":"enum","options":["normal","copied","scrolled","user"],"default":"normal"}}'>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["question","working","review","drafts","todo","code"],"default":"question"},"draftsDetail":{"editor":null},"todo":{"editor":"enum","options":["folded","added"],"default":"folded"},"todoNow":{"editor":"boolean","default":true},"todoRunning":{"editor":"boolean","default":false},"panelOpen":{"editor":"boolean","default":false},"prsOpen":{"editor":"boolean","default":false},"ended":{"editor":"enum","options":["no","ended","resuming"],"default":"no"},"vibe":{"editor":null},"vibeOpen":{"editor":"boolean","default":false},"ciFailing":{"editor":"boolean","default":false},"menu":{"editor":"enum","options":["closed","open","confirming"],"default":"closed"},"done":{"editor":"boolean","default":false},"mergeState":{"editor":"enum","options":["idle","merging","merged","alreadyMerged","queued","failed"],"default":"idle"},"mergeTarget":{"editor":null},"actionLine":{"editor":null},"timeline":{"editor":null},"bang":{"editor":null},"bangHighlight":{"editor":"boolean","default":false},"vibeEvents":{"editor":null},"webUiLink":{"editor":"boolean","default":false},"draft":{"editor":"boolean","default":false},"h":{"editor":null},"wait":{"editor":null},"menuWait":{"editor":"boolean","default":false},"menuLater":{"editor":"boolean","default":false},"paused":{"editor":"boolean","default":false},"resumed":{"editor":"boolean","default":false},"$preview":{"width":880,"height":900},"codeState":{"editor":"enum","options":["normal","copied","scrolled","user"],"default":"normal"}}'>
 class Component extends DCLogic {
   // bang: the ! command in the last reply. '' (none) | idle | running | succeeded | failed | timedOut.
   // The server sends each run's result to the session as your message; bangHighlight outlines it (Show output landed there).
@@ -320,7 +323,11 @@ class Component extends DCLogic {
     // resumed: the server sent the queued message when the wait ended, so the question is answered and the session works again.
     const resumed = this.props.resumed ?? false;
     if (resumed) Object.assign(V, { bandState: 'working', bandLabel: 'Working · 8s', bandDetail: 'Edit retry.ts' });
-    const timeline = (this.props.timeline ?? []).map((t) => ({ ...t, isLine: !!t.line, isYou: !!t.you, isText: !!t.text }));
+    // t.by: the sender of a message the server sent, such as 'Sent by agent watch'. Its bubble gets a gray left edge.
+    const timeline = (this.props.timeline ?? []).map((t) => ({ ...t, isLine: !!t.line, isYou: !!t.you, isText: !!t.text, isEvent: !!t.event, isRule: !!t.rule, open: !!t.open, openStr: t.open ? 'true' : 'false', caret: t.open ? '▾' : '›', who: t.by ?? 'You', edge: t.by ? 'inset 2px 0 0 #71717a' : 'none' }));
+    // paused: the session got the Later message and stopped, so no question is pending and no band shows.
+    const paused = this.props.paused ?? false;
+    if (paused) Object.assign(V, { bandState: 'idle' });
     return {
       hasDraft: draft, noDraft: !draft, sendOpacity: draft ? '1' : '0.5',
       // h: shorter when the update band takes the top of the window.
@@ -353,10 +360,12 @@ class Component extends DCLogic {
       resumeLabel: resuming ? 'Resuming…' : 'Resume',
       resumeBg: resuming ? 'transparent' : '#fafafa',
       resumeFg: resuming ? '#a1a1aa' : '#0a0a0a',
-      isQuestion: q && !resumed,
+      isQuestion: q && !resumed && !paused,
       // wait: { mode, state, conds, send } of a Later until done on this session, or null.
       hasWait: !!wait, waitMode: wait?.mode ?? 'line', waitState: wait?.state ?? 'waiting', waitConds: wait?.conds ?? 'one', waitSend: !!wait?.send,
-      menuWait: this.props.menuWait ?? false, closeBg: (this.props.menuWait ?? false) ? 'transparent' : '#2a2a2e',
+      menuWait: this.props.menuWait ?? false, closeBg: (this.props.menuWait || this.props.menuLater) ? 'transparent' : '#2a2a2e',
+      // menuLater: Later in the ⋯ menu is open and shows the Later choices beside it.
+      menuLater: this.props.menuLater ?? false, menuLaterStr: this.props.menuLater ? 'true' : 'false', laterItemBg: this.props.menuLater ? '#2a2a2e' : 'transparent',
       isWorking: w,
       isTodo: variant === 'todo',
       todoItems,
@@ -380,7 +389,7 @@ class Component extends DCLogic {
       ...this.bangVals(), scrollJustify: this.props.bang || timeline.length ? "flex-end" : "flex-start",
       actionLine: this.props.actionLine ?? null,
       hasActionLine: !!this.props.actionLine,
-      // timeline: entries after the reply above, oldest first: { line } (a result line where its action started), { you, time } or { text }.
+      // timeline: entries after the reply above, oldest first: { line } (a result line where its action started), { you, time }, { text }, { event, sent, open } (a gray line that opens to the text sent) or { rule, sent } (a divider over the text sent).
       timeline, hasTimeline: timeline.length > 0,
       // vibeEvents: lines like 'Vibe mode turned on · 10:14'. The switch reaches the session as a message but draws as an event, not as You.
       vibeEvents: this.props.vibeEvents ?? [],

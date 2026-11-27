@@ -15,8 +15,8 @@ body{margin:0}
 </helmet>
 <div style="position: relative; width: 1440px; height: 900px; display: flex; overflow: hidden; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 13px; line-height: 1.55">
 <div style="flex: none; width: 240px"><dc-import name="Nav" view="inbox" activity="{{ activity }}" activity-open="{{ activityOpen }}" hint-size="240px,900px"></dc-import></div>
-<div style="flex: none; width: 460px; border-right: 1px solid #2a2a2a"><dc-import name="InboxList" filter="none" wait="{{i.wait}}" wait-current="{{ i.waitCurrent }}" current="{{ i.current }}" later-menu-open="{{ i.laterMenuOpen }}" hint-size="460px,900px"></dc-import></div>
-<div style="flex: 1; min-width: 0"><dc-import name="Conversation" variant="{{c.variant}}" menu="{{c.menu}}" menu-wait="{{ c.menuWait }}" wait="{{ c.wait }}" timeline="{{ c.timeline }}" resumed="{{ c.resumed }}" hint-size="100%,900px"></dc-import></div>
+<div style="flex: none; width: 460px; border-right: 1px solid #2a2a2a"><dc-import name="InboxList" filter="none" wait="{{i.wait}}" later-group="{{i.laterGroup}}" wait-current="{{ i.waitCurrent }}" current="{{ i.current }}" later-menu-open="{{ i.laterMenuOpen }}" hint-size="460px,900px"></dc-import></div>
+<div style="flex: 1; min-width: 0"><dc-import name="Conversation" variant="{{c.variant}}" menu="{{c.menu}}" menu-wait="{{ c.menuWait }}" wait="{{ c.wait }}" timeline="{{ c.timeline }}" resumed="{{ c.resumed }}" menu-later="{{ c.menuLater }}" paused="{{ c.paused }}" hint-size="100%,900px"></dc-import></div>
 
 <sc-if value="{{isLater}}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; inset: 0; display: grid; place-items: center; background: rgba(0, 0, 0, 0.35)">
@@ -49,23 +49,31 @@ body{margin:0}
 </div>
 </sc-if>
 
+<sc-if value="{{isWaitPalette}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; display: flex; justify-content: center; padding-top: 96px; box-sizing: border-box; background: rgba(0, 0, 0, 0.58)">
+<div style="width: 680px"><dc-import name="WaitPalette" form="pc" pick="{{wp.pick}}" step="{{wp.step}}" hint-size="680px,660px"></dc-import></div>
+</div>
+</sc-if>
+
 <sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; z-index: 10; left: 16px; bottom: 16px; width: 360px"><dc-import name="ToastStack" items="{{ toasts }}" hint-size="100%,150px"></dc-import></div></sc-if>
 <sc-if value="{{activityOpen}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; z-index: 10; left: 248px; bottom: 148px; width: 400px"><dc-import name="Activity" items="{{ activityItems }}" hint-size="100%,520px"></dc-import></div></sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"inbox":{"editor":null},"conv":{"editor":null},"overlay":{"editor":"enum","options":["none","later","picker","paletteCmd"],"default":"none"},"laterPressed":{"editor":"boolean","default":false},"laterUntil":{"editor":"boolean","default":true},"picker":{"editor":null},"toasts":{"editor":null},"activity":{"editor":null},"activityItems":{"editor":null},"$preview":{"width":1440,"height":900}}'>
+<script type="text/x-dc" data-dc-script data-props='{"inbox":{"editor":null},"conv":{"editor":null},"overlay":{"editor":"enum","options":["none","later","picker","paletteCmd","waitPalette"],"default":"none"},"laterPressed":{"editor":"boolean","default":false},"laterUntil":{"editor":"boolean","default":true},"picker":{"editor":null},"waitPalette":{"editor":null},"toasts":{"editor":null},"activity":{"editor":null},"activityItems":{"editor":null},"$preview":{"width":1440,"height":900}}'>
 class Component extends DCLogic {
   renderVals() {
     const o = this.props.overlay ?? 'none';
     const toasts = this.props.toasts ?? [];
     const activityItems = this.props.activityItems ?? null;
     return {
-      i: { wait: 'none', current: 0, laterMenuOpen: o === 'later', waitCurrent: false, ...(this.props.inbox ?? {}) },
-      c: { variant: 'question', menu: 'closed', menuWait: false, wait: null, timeline: [], resumed: false, ...(this.props.conv ?? {}) },
+      i: { wait: 'none', current: 0, laterGroup: 'heading', laterMenuOpen: o === 'later', waitCurrent: false, ...(this.props.inbox ?? {}) },
+      c: { variant: 'question', menu: 'closed', menuWait: false, wait: null, timeline: [], resumed: false, menuLater: false, paused: false, ...(this.props.conv ?? {}) },
       p: { frame: 'dialog', mode: 'suggest', step: 'open', onClear: false, head: 'Wait for…', action: 'Wait', ...(this.props.picker ?? {}) },
       // laterUntil: the Later menu carries "Until something else is done…".
       isLater: o === 'later', laterPressed: this.props.laterPressed ?? false, laterUntil: this.props.laterUntil ?? true,
       isPicker: o === 'picker', isPaletteCmd: o === 'paletteCmd',
+      // waitPalette: the ⌘K palette picking what to wait for; wp: { pick, step }.
+      isWaitPalette: o === 'waitPalette', wp: { pick: 'multi', step: 'open', ...(this.props.waitPalette ?? {}) },
       toasts, hasToast: toasts.length > 0,
       activity: this.props.activity ?? { count: '', tone: 'idle' },
       activityOpen: !!activityItems, activityItems: activityItems ?? []

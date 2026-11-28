@@ -2003,14 +2003,6 @@
       "h": 844,
       "title": "iPhone · 画像がもうない",
       "page": "conversation"
-    },
-    "before/BeforeMain.dc.html": {
-      "x": 1520,
-      "y": 0,
-      "w": 1440,
-      "h": 5040,
-      "title": "Before · 仕様のまとめ",
-      "page": "inbox"
     }
   },
   "order": [
@@ -2264,8 +2256,7 @@
     "ConversationSentImage.dc.html",
     "PhoneChatSentImage.dc.html",
     "ConversationSentImageGone.dc.html",
-    "PhoneChatSentImageGone.dc.html",
-    "before/BeforeMain.dc.html"
+    "PhoneChatSentImageGone.dc.html"
   ],
   "pages": [
     {
@@ -2700,14 +2691,6 @@
       "kind": "title1",
       "maxW": 3900,
       "page": "conversation"
-    },
-    "diffMain": {
-      "x": 3040,
-      "y": 0,
-      "w": 480,
-      "page": "inbox",
-      "fill": "orange",
-      "text": "変わったところ (左が今、右が前)\n- 会話の節に 1 文を足した: 送った画像は文の下に出し、幅 560px・高さ 480px までに収め、押すと大きく開く。画像がもう無いときは「画像はもうありません」を出す。\n- 文が増えて下の節がはみ出すので、ボードの高さを 5040px から 5200px にし、Inbox ページの下の行を 160px 下げた"
     }
   },
   "v": 3,

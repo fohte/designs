@@ -37,7 +37,7 @@ class Component extends DCLogic {
     const palette = (p.place ?? 'pane') === 'palette';
     const choosing = (p.step ?? 'message') === 'dir';
     const hl = p.hl ?? 'claude';
-    // Model and Effort belong to the engine row the highlight was last on.
+    // codex: which engine's OPTIONS section holds the highlight when it is on worktree / Model / Effort.
     const codex = hl === 'codex' || (hl !== 'claude' && (p.codex ?? false));
     const wt = p.worktree ?? true;
     const engines = {
@@ -84,8 +84,8 @@ class Component extends DCLogic {
       ? [{ title: 'RECENT', rows: shown.map((d, i) => ({ on: i === 0, name: d.name, nameStyle: i === 0 ? 'font-weight: 700' : '', sub: phone ? '' : d.path, subStyle: 'font-family: \'JetBrains Mono\', monospace; font-size: 11px; color: #8b8b94', style: rowStyle(i === 0), vals: [], hasWhen: true, when: d.when, hasKey: i === 0 && !phone, key: '↵' })) }]
       : [
           { title: 'START WITH', rows: [engRow('claude'), engRow('codex')] },
-          // iPhone starts on tapping an engine row, so both engines' options are shown up front.
-          ...(phone ? [optSection('claude'), optSection('codex')] : [optSection(codex ? 'codex' : 'claude')])
+          // Both engines' options are always listed, so ↑↓ reaches each of them without passing through the other engine row.
+          optSection('claude'), optSection('codex')
         ];
 
     const onOption = ['worktree', 'model', 'effort'].includes(hl);

@@ -187,7 +187,7 @@ a{color:#ef4444}
 <sc-if value="{{hasTimeline}}" hint-placeholder-val="{{ false }}">
 <sc-for list="{{timeline}}" as="t" hint-placeholder-count="3">
 <sc-if value="{{t.isLine}}" hint-placeholder-val="{{ true }}"><div style="flex: none"><dc-import name="ActionItem" a="{{ t.line }}" form="line" hint-size="100%,24px"></dc-import></div></sc-if>
-<sc-if value="{{t.isYou}}" hint-placeholder-val="{{ false }}"><article style="flex: none; align-self: flex-end; max-width: 80%; display: flex; flex-direction: column; gap: 4px"><div style="display: flex; justify-content: flex-end; gap: 8px; font-size: 12px; color: #8b8b94">You · {{t.time}}</div><div style="padding: 10px 14px; background: #1f1f1f; color: #fafafa">{{t.you}}</div></article></sc-if>
+<sc-if value="{{t.isYou}}" hint-placeholder-val="{{ false }}"><div style="flex: none"><dc-import name="UserMessage" form="pc" m="{{ t }}" hint-size="100%,56px"></dc-import></div></sc-if>
 <sc-if value="{{t.isText}}" hint-placeholder-val="{{ false }}"><article style="flex: none; max-width: 100%; color: #d4d4d8">{{t.text}}</article></sc-if>
 <sc-if value="{{t.isPlace}}" hint-placeholder-val="{{ false }}"><div style="flex: none"><dc-import name="DetailsPlace" place="{{t.place}}" hint-size="100%,420px"></dc-import></div></sc-if>
 </sc-for>
@@ -413,7 +413,7 @@ class Component extends DCLogic {
       ...this.bangVals(), scrollJustify: this.props.bang || timeline.length ? "flex-end" : "flex-start",
       actionLine: this.props.actionLine ?? null,
       hasActionLine: !!this.props.actionLine,
-      // timeline: entries after the reply above, oldest first: { line } (a result line where its action started), { you, time } or { text }.
+      // timeline: entries after the reply above, oldest first: { line } (a result line where its action started), { you, time, undelivered, count } (UserMessage) or { text }.
       timeline, hasTimeline: timeline.length > 0,
       // vibeEvents: lines like 'Vibe mode turned on · 10:14'. The switch reaches the session as a message but draws as an event, not as You.
       vibeEvents: this.props.vibeEvents ?? [],

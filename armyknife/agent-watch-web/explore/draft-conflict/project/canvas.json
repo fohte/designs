@@ -1,0 +1,421 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-11-29T07:00:36Z"
+  },
+  "title": "agent-watch-web · draft-conflict",
+  "launch": {
+    "view": "canvas",
+    "page": "options"
+  },
+  "pages": [
+    {
+      "id": "current",
+      "name": "今の画面"
+    },
+    {
+      "id": "shared",
+      "name": "決まっていること"
+    },
+    {
+      "id": "options",
+      "name": "案"
+    },
+    {
+      "id": "parts",
+      "name": "部品"
+    }
+  ],
+  "boards": {
+    "draft-conflict-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 900,
+      "title": "今 · PC · footer の文",
+      "page": "current"
+    },
+    "draft-conflict-current-phone.dc.html": {
+      "x": 720,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "今 · iPhone · footer の文",
+      "page": "current"
+    },
+    "draft-conflict-current-toast.dc.html": {
+      "x": 1190,
+      "y": 0,
+      "w": 392,
+      "h": 124,
+      "title": "今 · PC · Create PR の toast",
+      "page": "current"
+    },
+    "draft-conflict-current-toast-phone.dc.html": {
+      "x": 1662,
+      "y": 0,
+      "w": 390,
+      "h": 124,
+      "title": "今 · iPhone · Create PR の toast",
+      "page": "current"
+    },
+    "draft-conflict-synced.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 900,
+      "title": "共通 · PC · 編集していないので最新に切り替わった",
+      "page": "shared"
+    },
+    "draft-conflict-synced-phone.dc.html": {
+      "x": 720,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "共通 · iPhone · 編集していないので最新に切り替わった",
+      "page": "shared"
+    },
+    "draft-conflict-toast.dc.html": {
+      "x": 0,
+      "y": 1300,
+      "w": 392,
+      "h": 220,
+      "title": "共通 · PC · 409 の toast",
+      "page": "shared"
+    },
+    "draft-conflict-toast-phone.dc.html": {
+      "x": 472,
+      "y": 1300,
+      "w": 390,
+      "h": 250,
+      "title": "共通 · iPhone · 409 の toast",
+      "page": "shared"
+    },
+    "draft-conflict-a-band.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 900,
+      "title": "A · PC · 気づいたとき",
+      "page": "options"
+    },
+    "draft-conflict-a-band-phone.dc.html": {
+      "x": 720,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "A · iPhone · 気づいたとき",
+      "page": "options"
+    },
+    "draft-conflict-a-compare.dc.html": {
+      "x": 1190,
+      "y": 0,
+      "w": 640,
+      "h": 900,
+      "title": "A · PC · 差分と選択",
+      "page": "options"
+    },
+    "draft-conflict-a-compare-phone.dc.html": {
+      "x": 1910,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "A · iPhone · 差分と選択",
+      "page": "options"
+    },
+    "draft-conflict-a-reedit.dc.html": {
+      "x": 2380,
+      "y": 0,
+      "w": 640,
+      "h": 900,
+      "title": "A · PC · Use latest and re-edit の後",
+      "page": "options"
+    },
+    "draft-conflict-a-reedit-phone.dc.html": {
+      "x": 3100,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "A · iPhone · Use latest and re-edit の後",
+      "page": "options"
+    },
+    "draft-conflict-b-edit.dc.html": {
+      "x": 0,
+      "y": 1300,
+      "w": 640,
+      "h": 900,
+      "title": "B · PC · 編集中 (何も出ない)",
+      "page": "options"
+    },
+    "draft-conflict-b-edit-phone.dc.html": {
+      "x": 720,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "B · iPhone · 編集中 (何も出ない)",
+      "page": "options"
+    },
+    "draft-conflict-b-dialog.dc.html": {
+      "x": 1190,
+      "y": 1300,
+      "w": 640,
+      "h": 900,
+      "title": "B · PC · Create PR を押した · 差分と選択",
+      "page": "options"
+    },
+    "draft-conflict-b-dialog-phone.dc.html": {
+      "x": 1910,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "B · iPhone · Create PR を押した · 差分と選択",
+      "page": "options"
+    },
+    "draft-conflict-b-reedit.dc.html": {
+      "x": 2380,
+      "y": 1300,
+      "w": 640,
+      "h": 900,
+      "title": "B · PC · Use latest and re-edit の後",
+      "page": "options"
+    },
+    "draft-conflict-b-reedit-phone.dc.html": {
+      "x": 3100,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "B · iPhone · Use latest and re-edit の後",
+      "page": "options"
+    },
+    "draft-conflict-c-split.dc.html": {
+      "x": 0,
+      "y": 2600,
+      "w": 640,
+      "h": 900,
+      "title": "C · PC · 気づいたとき (2 列に分かれた)",
+      "page": "options"
+    },
+    "draft-conflict-c-split-phone.dc.html": {
+      "x": 720,
+      "y": 2600,
+      "w": 390,
+      "h": 844,
+      "title": "C · iPhone · 気づいたとき (2 列に分かれた)",
+      "page": "options"
+    },
+    "draft-conflict-c-changes.dc.html": {
+      "x": 1190,
+      "y": 2600,
+      "w": 640,
+      "h": 900,
+      "title": "C · PC · 差分と選択 (変わった行だけ)",
+      "page": "options"
+    },
+    "draft-conflict-c-changes-phone.dc.html": {
+      "x": 1910,
+      "y": 2600,
+      "w": 390,
+      "h": 844,
+      "title": "C · iPhone · 差分と選択 (変わった行だけ)",
+      "page": "options"
+    },
+    "draft-conflict-c-reedit.dc.html": {
+      "x": 2380,
+      "y": 2600,
+      "w": 640,
+      "h": 900,
+      "title": "C · PC · Use latest and re-edit の後",
+      "page": "options"
+    },
+    "draft-conflict-c-reedit-phone.dc.html": {
+      "x": 3100,
+      "y": 2600,
+      "w": 390,
+      "h": 844,
+      "title": "C · iPhone · Use latest and re-edit の後",
+      "page": "options"
+    },
+    "StatusTabs.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 49,
+      "title": "StatusTabs",
+      "page": "parts"
+    },
+    "ConflictScreen.dc.html": {
+      "x": 720,
+      "y": 0,
+      "w": 640,
+      "h": 900,
+      "title": "ConflictScreen",
+      "page": "parts"
+    },
+    "DraftConflict.dc.html": {
+      "x": 1440,
+      "y": 0,
+      "w": 640,
+      "h": 852,
+      "title": "DraftConflict",
+      "page": "parts"
+    },
+    "ConflictDiff.dc.html": {
+      "x": 2160,
+      "y": 0,
+      "w": 600,
+      "h": 560,
+      "title": "ConflictDiff",
+      "page": "parts"
+    },
+    "DraftToast.dc.html": {
+      "x": 2840,
+      "y": 0,
+      "w": 360,
+      "h": 170,
+      "title": "DraftToast",
+      "page": "parts"
+    }
+  },
+  "order": [
+    "draft-conflict-current.dc.html",
+    "draft-conflict-current-phone.dc.html",
+    "draft-conflict-current-toast.dc.html",
+    "draft-conflict-current-toast-phone.dc.html",
+    "draft-conflict-synced.dc.html",
+    "draft-conflict-synced-phone.dc.html",
+    "draft-conflict-toast.dc.html",
+    "draft-conflict-toast-phone.dc.html",
+    "draft-conflict-a-band.dc.html",
+    "draft-conflict-a-band-phone.dc.html",
+    "draft-conflict-a-compare.dc.html",
+    "draft-conflict-a-compare-phone.dc.html",
+    "draft-conflict-a-reedit.dc.html",
+    "draft-conflict-a-reedit-phone.dc.html",
+    "draft-conflict-b-edit.dc.html",
+    "draft-conflict-b-edit-phone.dc.html",
+    "draft-conflict-b-dialog.dc.html",
+    "draft-conflict-b-dialog-phone.dc.html",
+    "draft-conflict-b-reedit.dc.html",
+    "draft-conflict-b-reedit-phone.dc.html",
+    "draft-conflict-c-split.dc.html",
+    "draft-conflict-c-split-phone.dc.html",
+    "draft-conflict-c-changes.dc.html",
+    "draft-conflict-c-changes-phone.dc.html",
+    "draft-conflict-c-reedit.dc.html",
+    "draft-conflict-c-reedit-phone.dc.html",
+    "StatusTabs.dc.html",
+    "ConflictScreen.dc.html",
+    "DraftConflict.dc.html",
+    "ConflictDiff.dc.html",
+    "DraftToast.dc.html"
+  ],
+  "notes": {
+    "currentTitle": {
+      "kind": "title1",
+      "x": 0,
+      "y": -260,
+      "maxW": 2052,
+      "page": "current",
+      "text": "今 · 開いた後に書き換えられると、Create PR が 409 で止まる"
+    },
+    "currentNote": {
+      "x": 2132,
+      "y": 0,
+      "w": 460,
+      "page": "current",
+      "text": "今\n- 開いた後にエージェントが draft を書き換えても、パネルは開いたときの内容のまま\n- footer に This draft changed since you opened it… と出る (文の続きと色はここでは推測)\n- Create PR や Save は開いたときの revision を送るので 409 になり、toast は Create PR failed / Conflict だけ\n- 何が変わったのか、自分の入力がどうなるのか、次に何をすればいいのかが分からない\n- データはすべて架空"
+    },
+    "syncedTitle": {
+      "kind": "title1",
+      "x": 0,
+      "y": -260,
+      "maxW": 1110,
+      "page": "shared",
+      "text": "共通 · 編集していなければ最新に切り替わる"
+    },
+    "syncedNote": {
+      "x": 1190,
+      "y": 0,
+      "w": 460,
+      "page": "shared",
+      "text": "編集していないとき (決まっている)\n- タイトル、frontmatter、本文が、最後に読み込んだか保存した内容と同じなら、新しいファイルと revision に自動で切り替わる\n- 見出しの下に Updated to the agent’s latest · 14:20 と小さく出す。色は付けない\n- 切り替わった後に Create PR を押しても 409 にならない\n- 3 案のどれでも同じ"
+    },
+    "toastTitle": {
+      "kind": "title1",
+      "x": 0,
+      "y": 1040,
+      "maxW": 1400,
+      "page": "shared",
+      "text": "共通 · 409 の toast"
+    },
+    "toastNote": {
+      "x": 942,
+      "y": 1300,
+      "w": 460,
+      "page": "shared",
+      "text": "409 の toast (決まっている)\n- 題名で、PR を作らなかったことと理由を言う: Did not create PR · draft was rewritten\n- 本文で、開いた後に書き換えられたこと、自分の入力はパネルに残っていること、比べて選んでから PR を作ることを書く\n- Compare で各案の差分の画面を開く (A はパネルの中、B はダイアログ、C は 2 列)\n- 失敗の toast なので、閉じるまで残る\n- 3 案のどれでも同じ"
+    },
+    "about": {
+      "x": 0,
+      "y": -1300,
+      "w": 720,
+      "page": "options",
+      "text": "問い\n- 開いている draft をエージェントが書き換えたとき、編集中の食い違いをどう見せて、どう解決するか\n\n3 案で共通の決まり\n- パネルで打った内容は、黙って上書きも破棄もしない\n- 未保存の編集がなければ、新しいファイルと revision に自動で切り替わる (「決まっていること」のページ)\n- 未保存の編集があってファイルが変わったら、入力を残したまま、自分の内容と最新の差分を見せる。Keep my version (自分の内容で上書き) か Use latest and re-edit (最新を読み込んで編集し直す) を選ぶ\n- Use latest and re-edit の後も、自分が打った内容をコピーできる\n- 409 の toast は、開いた後に書き換えられたことと、次にすることを書く\n\n差分の例\n- エージェント: frontmatter の depends_on の行を消し、Why の 1 文を直した\n- 自分: タイトルと、What の別の 1 文を直した\n- 差分の行ごとに、誰が変えたかを出す (開いたときの revision と比べて分かる)\n- Yours は青、Latest は黄。色だけでなく文字のラベルも付ける\n- データはすべて架空"
+    },
+    "aTitle": {
+      "kind": "title1",
+      "x": 0,
+      "y": -260,
+      "maxW": 3490,
+      "page": "options",
+      "text": "A · 帯で通知し、Compare でパネルの中に差分を開く"
+    },
+    "aNote": {
+      "x": 3570,
+      "y": 0,
+      "w": 460,
+      "page": "options",
+      "text": "A\n- ファイルが変わると、パネルの上に黄色の帯が出る。Updated by the agent at 14:20 · your edits are kept と Compare\n- Compare でパネルの中身が差分になり、下に 2 つの選択肢が出る。Back to editing で編集に戻る\n- Use latest and re-edit の後は、上に自分の編集 (タイトルと What の 1 文) が並び、1 つずつ Copy できる\n+ 変わったときにすぐ気づける\n+ 差分を見るかどうかを自分で決められ、編集を止めずに済む\n- 帯を無視して Create PR を押すと、409 の toast になる\n- 差分を見ている間は編集できない"
+    },
+    "bTitle": {
+      "kind": "title1",
+      "x": 0,
+      "y": 1040,
+      "maxW": 3490,
+      "page": "options",
+      "text": "B · Create PR を押したときにダイアログで差分を出す"
+    },
+    "bNote": {
+      "x": 3570,
+      "y": 1300,
+      "w": 460,
+      "page": "options",
+      "text": "B\n- 編集中は何も出ない。Create PR か Save を押すと、409 を受けてパネルの上にダイアログが出る\n- ダイアログに差分と Use latest and re-edit / Keep my version / Cancel。Keep my version は自分の内容で上書きして、そのまま PR を作る\n- Use latest and re-edit の後は、footer の上に Your previous version is kept が残る。Show で全文を見て、Copy all でまとめてコピーする\n+ 編集中に邪魔が入らない\n+ 押した結果として出るので、なぜ止まったかが分かる\n- 押すまで気づかず、古い内容のまま編集を続けてしまう\n- コピーは全文まとめてなので、必要なところを探して貼り直す手間がある"
+    },
+    "cTitle": {
+      "kind": "title1",
+      "x": 0,
+      "y": 2340,
+      "maxW": 3490,
+      "page": "options",
+      "text": "C · パネルを Your version と Latest の 2 列に分ける"
+    },
+    "cNote": {
+      "x": 3570,
+      "y": 2600,
+      "w": 460,
+      "page": "options",
+      "text": "C\n- ファイルが変わると、パネルが自動で Your version | Latest の 2 列に分かれる。iPhone は上のタブで切り替える\n- 変わった行に色が付き、↑ ↓ で次の差分へ移る。Changed lines only で変わっていない行をたたむ\n- 左の列は分かれた後も編集できる。下に 2 つの選択肢\n- Use latest and re-edit の後は、右の列が編集になり、左に自分の前の内容が残る。変えた行ごとに Copy\n+ 全文を並べて見られ、どこが変わったかが分かりやすい\n+ 選んだ後も、前の内容を横に置いたまま直せる\n- 640px のパネルを 2 列にすると、1 行が短くなって折り返しが増える\n- iPhone では片方ずつしか見えない\n- 編集中に急にレイアウトが変わる"
+    }
+  },
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-11-29T07:00:36Z"
+    }
+  ]
+}

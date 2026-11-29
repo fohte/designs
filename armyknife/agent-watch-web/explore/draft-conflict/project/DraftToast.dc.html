@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Create PR failure toast</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div role="status" aria-live="polite" style="width: 100%; box-sizing: border-box; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: {{fs}}; line-height: 1.5">
+<div style="position: relative; overflow: hidden; box-sizing: border-box; display: grid; grid-template-columns: 16px 1fr {{closeW}}; column-gap: 10px; align-items: start; padding: 12px {{padR}} 12px 14px; border: 1px solid #3f3f46; background: #1f1f1f; box-shadow: 0 12px 36px rgb(0 0 0 / 30%)">
+<span style="padding-top: 2px; color: #f87171"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></svg></span>
+<sc-if value="{{current}}" hint-placeholder-val="{{ false }}">
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 2px"><strong>Create PR failed</strong><span style="color: #a1a1aa; font-size: {{subFs}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">通知の再送処理を見直す</span><span style="color: #d4d4d8; font-size: {{subFs}}">Conflict</span></div>
+</sc-if>
+<sc-if value="{{improved}}" hint-placeholder-val="{{ true }}">
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 2px"><strong>Did not create PR · draft was rewritten</strong><span style="color: #a1a1aa; font-size: {{subFs}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">通知の再送処理を見直す</span><span style="color: #d4d4d8; font-size: {{subFs}}">The agent rewrote this draft at 14:20, after you opened it. Your edits are still in the panel. Compare them with the latest, pick one, then create the PR.</span>
+<div style="display: grid; grid-template-columns: {{actCols}}; gap: 8px; margin-top: 8px"><button type="button" style="min-height: {{btnH}}; padding: 0 12px; border: 1px solid #fafafa; background: #fafafa; color: #0a0a0a; font-family: inherit; font-size: {{subFs}}; font-weight: 700; white-space: nowrap">Compare</button></div></div>
+</sc-if>
+<button type="button" aria-label="Dismiss" style="width: {{closeW}}; height: {{closeH}}; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: #8b8b94"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"form":{"editor":"enum","options":["desktop","phone"],"default":"desktop"},"kind":{"editor":"enum","options":["current","improved"],"default":"improved"},"$preview":{"width":360,"height":170}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // The ActionItem toast look (screens/). Failures stay until dismissed.
+    const phone = (this.props.form ?? 'desktop') === 'phone';
+    const kind = this.props.kind ?? 'improved';
+    return {
+      current: kind === 'current', improved: kind === 'improved',
+      fs: phone ? '14px' : '13px', subFs: phone ? '13px' : '12px',
+      btnH: phone ? '44px' : '26px', actCols: phone ? '1fr' : 'max-content',
+      closeW: phone ? '44px' : '22px', closeH: phone ? '32px' : '22px', padR: phone ? '0' : '10px'
+    };
+  }
+}
+</script>
+</body>
+</html>

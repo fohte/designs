@@ -2411,14 +2411,6 @@
       "h": 560,
       "title": "LinkThread",
       "page": "components"
-    },
-    "before/BeforeMain.dc.html": {
-      "x": 1520,
-      "y": 0,
-      "w": 1440,
-      "h": 7300,
-      "title": "Before · 仕様のまとめ",
-      "page": "inbox"
     }
   },
   "order": [
@@ -2723,8 +2715,7 @@
     "PhoneChatLinkMissing.dc.html",
     "ConversationLinkCopy.dc.html",
     "PhoneChatLinkCopy.dc.html",
-    "LinkThread.dc.html",
-    "before/BeforeMain.dc.html"
+    "LinkThread.dc.html"
   ],
   "pages": [
     {
@@ -3247,14 +3238,6 @@
       "maxW": 740,
       "page": "components",
       "text": "リンクから開いた会話のメッセージ (PC と iPhone で共通)"
-    },
-    "diffMain": {
-      "x": 3040,
-      "y": 0,
-      "w": 420,
-      "fill": "orange",
-      "page": "inbox",
-      "text": "仕様のまとめ (左) と Before (右) の違い\n- 会話に 2 つ足した: メッセージのリンクの取り方と開き方 (前後を会話に置き、最新との間は空きにする。Back to latest)\n- リンクのメッセージがもうないときは、最新の位置で開き、上に通知を出す"
     }
   },
   "v": 3,

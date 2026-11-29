@@ -56,6 +56,18 @@ body{margin:0}
 </section>
 
 <button type="button" aria-expanded="{{laterOpenStr}}" style="width: 100%; height: 38px; display: flex; align-items: center; gap: 8px; padding: 0 18px; border: 0; border-bottom: 1px solid #2a2a2a; background: #141414; color: #d4d4d8; font-family: inherit; font-size: 12.5px; font-weight: 700; text-align: left"><span>◷ Later</span><span style="font-family: 'JetBrains Mono', monospace; font-weight: 400; color: #a1a1aa">{{laterCount}}</span><span style="margin-left: auto; font-weight: 400; color: #8b8b94">{{laterNext}}</span></button>
+<sc-if value="{{laterOpen}}" hint-placeholder-val="{{ false }}">
+<section aria-label="Later" style="display: flex; flex-direction: column; gap: 8px; padding: 8px 10px 0">
+<sc-for list="{{laterGroups}}" as="g" hint-placeholder-count="3">
+<dc-import name="LaterGroup" g="{{ g }}" form="pc" hint-size="100%,192px"></dc-import>
+</sc-for>
+</section>
+<ul style="margin: 0; padding: 0; list-style: none">
+<sc-for list="{{laterRows}}" as="s" hint-placeholder-count="2">
+<li><dc-import name="SessionRow" s="{{ s }}" density="full" hint-size="100%,76px"></dc-import></li>
+</sc-for>
+</ul>
+</sc-if>
 
 <sc-if value="{{showWaiting}}" hint-placeholder-val="{{ false }}">
 <section aria-label="Waiting">
@@ -105,7 +117,7 @@ body{margin:0}
 <sc-if value="{{sortOpen}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; top: 42px; right: 14px; z-index: 20"><dc-import name="SortMenu" form="pc" value="{{sort}}" hint-size="236px,150px"></dc-import></div></sc-if>
 </section>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"h":{"editor":null},"filter":{"editor":"enum","options":["none","chips","saving"],"default":"none"},"laterMenuOpen":{"editor":"boolean","default":false},"current":{"editor":"int","default":0},"close":{"editor":"enum","options":["none","closing","failed","closed"],"default":"none"},"closeReason":{"editor":"text","default":""},"todoLater":{"editor":"boolean","default":false},"sort":{"editor":"enum","options":["priority","updated","project"],"default":"priority"},"sortOpen":{"editor":"boolean","default":false},"wait":{"editor":"boolean","default":false},"long":{"editor":"boolean","default":false},"ended":{"editor":"boolean","default":false},"$preview":{"width":460,"height":900},"removed":{"editor":"int","default":-1}}'>
+<script type="text/x-dc" data-dc-script data-props='{"h":{"editor":null},"filter":{"editor":"enum","options":["none","chips","saving"],"default":"none"},"laterMenuOpen":{"editor":"boolean","default":false},"current":{"editor":"int","default":0},"close":{"editor":"enum","options":["none","closing","failed","closed"],"default":"none"},"closeReason":{"editor":"text","default":""},"todoLater":{"editor":"boolean","default":false},"sort":{"editor":"enum","options":["priority","updated","project"],"default":"priority"},"sortOpen":{"editor":"boolean","default":false},"wait":{"editor":"boolean","default":false},"long":{"editor":"boolean","default":false},"later":{"editor":"enum","options":["none","open","resumed","failed"],"default":"none"},"ended":{"editor":"boolean","default":false},"$preview":{"width":460,"height":900},"removed":{"editor":"int","default":-1}}'>
 class Component extends DCLogic {
   renderVals() {
     const cur = this.props.current ?? 0;
@@ -171,6 +183,39 @@ class Component extends DCLogic {
         { status: 'Working', title: '配信メトリクスを追加する', age: '18s', role: 'development', engine: 'codex', taskRef: 'P3 #2055', taskTitle: '監視を整える', repo: 'example/observability', vibe: 'on' },
         { status: 'Working', title: 'リクエストの遅延を計測する', age: '1m', role: 'research', engine: 'claude', taskRef: '', repo: 'example/service' });
     }
+    // later: open shows the Later list, where sessions that wait for the same things share a frame and time-based ones follow without a heading.
+    // resumed: PR #2051 was merged; the session Later was set on runs again and the other session of tq #2048 is back in Needs action.
+    // failed: PR #2051 was closed without merging, so both sessions are back in Needs action in red.
+    const later = this.props.later ?? 'none';
+    const task = { role: 'development', taskRef: 'P1 #2048', taskTitle: '通知の信頼性を上げる', repo: 'example/service' };
+    const a = { ...task, status: 'Question', title: '通知の再送処理を見直す', engine: 'claude', age: '30m', preview: '再試行は 3 回で止めてよいですか?' };
+    const b = { ...task, status: 'Plan', title: '再送のテストを足す', engine: 'codex', age: '40m', preview: '計画を確認してください。' };
+    const laterGroups = later !== 'open' ? [] : [
+      { items: [{ kind: 'pr', ref: 'PR #2051', title: '配信のリトライを直す', state: 'CI running' }], count: '2 sessions', rows: [{ ...a, current: 'true', bg: '#262626' }, b] },
+      { items: [{ kind: 'task', ref: 'tq #61', title: '再送の上限を決める', state: 'open' }, { kind: 'issue', ref: 'issue #2039', title: '再送が二重に走る', state: 'closed', done: true }], left: '1 left', count: '1 session',
+        rows: [{ status: 'Review', title: '再送の上限を設定に書く', age: '1h', preview: '設定ファイルの差分を見てください。', role: 'development', engine: 'claude', taskRef: 'P2 #2054', taskTitle: '再送の上限を設定に出す', repo: 'example/service' }] },
+      { items: [{ kind: 'task', ref: 'tq #58', title: '再送キューを作り直す', state: 'open' }], count: '1 session', open: false, rows: [] }
+    ];
+    const laterRows = later !== 'open' ? [] : [
+      { status: 'Proposal', title: '配信ログの保存期間を決める', age: '2h', preview: '◷ Back at 19:00', role: 'designer', engine: 'claude', taskRef: '', repo: 'example/service' },
+      { status: 'Review', title: 'アラートの文言を直す', age: '3h', preview: '◷ Back tomorrow 9:00', role: '', engine: 'codex', taskRef: 'P3 #2055', taskTitle: '監視を整える', repo: 'example/observability' }
+    ];
+    // 通知の再送処理を見直す is in Later in these states, so it leaves Needs action.
+    if (later !== 'none') need.shift();
+    if (later === 'open') { need.splice(2); need.forEach((r) => Object.assign(r, { current: 'false', bg: 'transparent', outline: 'none' })); }
+    if (later === 'resumed') {
+      need.splice(4);
+      need.unshift({ ...b, age: '1s', unread: true, preview: '✓ PR #2051 was merged', previewColor: '#d4d4d8', current: 'false', bg: 'transparent', outline: 'none' });
+      working.splice(1, 1);
+      working.unshift({ ...a, status: 'Working', age: '1s', preview: '✓ PR #2051 was merged · resumed', previewColor: '#d4d4d8', bg: '#262626' });
+      need.forEach((r) => Object.assign(r, { current: 'false', bg: 'transparent', outline: 'none' }));
+    }
+    if (later === 'failed') {
+      need.splice(3);
+      const why = { preview: '! PR #2051 was closed without merging · Wait failed', previewColor: '#f87171', age: '1s', unread: true, outline: 'none' };
+      need.unshift({ ...a, ...why, current: 'true', bg: '#2a1414' }, { ...b, ...why, current: 'false', bg: '#1f1212' });
+      need.slice(2).forEach((r) => Object.assign(r, { current: 'false', bg: 'transparent' }));
+    }
     // sort: Priority keeps the order above (tq priority, ties by newest update); Updated and Project reorder inside each section only.
     const sort = this.props.sort ?? 'priority';
     const secs = (a) => parseInt(a, 10) * ({ s: 1, m: 60, h: 3600 }[a.slice(-1)] ?? 1);
@@ -190,14 +235,15 @@ class Component extends DCLogic {
       notSaving: filter !== 'saving',
       need: order(need),
       needCount: need.length,
-      laterCount: filtered ? 0 : 2,
-      laterOpenStr: 'false',
-      laterNext: filtered ? '' : 'Next back 19:00 ▸',
+      laterCount: filtered ? 0 : later === 'open' ? 5 : later === 'none' ? 2 : 3,
+      laterOpen: later === 'open', laterOpenStr: later === 'open' ? 'true' : 'false',
+      laterGroups, laterRows: laterRows.map((s) => ({ ...s, w: 460 })),
+      laterNext: filtered ? '' : later === 'open' ? 'Next back 19:00 ▾' : 'Next back 19:00 ▸',
       showInProgress: !filtered,
       showWaiting: waits.length > 0 && !filtered,
       waitRows: order(waits).slice(0, 2), waitCount: waits.length, waitMore: waits.length - 2,
       working: order(working).slice(0, 2),
-      workingCount: wait ? 3 : todoLater ? 6 : 5, moreCount: wait ? 1 : todoLater ? 4 : 3,
+      workingCount: wait ? 3 : todoLater || later === 'resumed' ? 6 : 5, moreCount: wait ? 1 : todoLater || later === 'resumed' ? 4 : 3,
       done: order(done),
       doneCount: done.length,
       closeAllOpacity: done.length ? 1 : 0.5

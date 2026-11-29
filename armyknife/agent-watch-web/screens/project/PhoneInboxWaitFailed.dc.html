@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Phone: Inbox after the wait failed</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #0a0a0a">
+<dc-import name="PhoneInbox" later="failed" activity="{{ activity }}" hint-size="390px,844px"></dc-import>
+<div style="position: absolute; z-index: 10; left: 12px; right: 12px; bottom: 30px"><dc-import name="ToastStack" items="{{ toasts }}" phone="{{ true }}" hint-size="100%,200px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      activity: { count: '1', tone: 'failure' },
+      toasts: [{ result: 'waitFailed', what: 'PR #2051', reason: 'PR #2051 was closed without merging. 2 sessions of tq #2048 are back in Needs action.', session: '通知の再送処理を見直す', time: '15:02' }]
+    };
+  }
+}
+</script>
+</body>
+</html>

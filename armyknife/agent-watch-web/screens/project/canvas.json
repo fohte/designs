@@ -1,157 +1,101 @@
 {
   "title": "agent watch UI",
   "boards": {
-    "Main.dc.html": {
-      "x": 0,
-      "y": 0,
-      "w": 1440,
-      "h": 1500,
-      "title": "仕様のまとめ",
-      "page": "inbox"
-    },
-    "Inbox.dc.html": {
-      "x": 0,
-      "y": 1620,
-      "w": 1440,
-      "h": 900,
-      "title": "Inbox と会話",
-      "page": "inbox"
-    },
-    "Later.dc.html": {
-      "x": 2460,
-      "y": 1620,
-      "w": 1440,
-      "h": 900,
-      "title": "Later メニュー (L)",
-      "page": "inbox"
-    },
-    "InboxFilter.dc.html": {
+    "ActionActivity.dc.html": {
       "x": 3980,
-      "y": 1620,
+      "y": 13820,
       "w": 1440,
       "h": 900,
-      "title": "Inbox の絞り込み (/)",
-      "page": "inbox"
+      "title": "確定したあと · Activity を開いた",
+      "page": "topbar"
     },
-    "InboxFiltered.dc.html": {
-      "x": 5500,
-      "y": 1620,
-      "w": 1440,
-      "h": 900,
-      "title": "絞り込んだ状態と Save view",
-      "page": "inbox"
-    },
-    "TaskLinks.dc.html": {
-      "x": 7020,
-      "y": 1620,
-      "w": 1440,
-      "h": 900,
-      "title": "1 つのセッションに tq タスクが複数",
-      "page": "inbox"
-    },
-    "PhoneInbox.dc.html": {
-      "x": 1520,
-      "y": 1620,
-      "w": 390,
-      "h": 844,
-      "title": "iPhone · Inbox",
-      "page": "inbox"
-    },
-    "PhoneDrawer.dc.html": {
+    "ActionAway.dc.html": {
       "x": 1990,
-      "y": 1620,
-      "w": 390,
-      "h": 844,
-      "title": "iPhone · ナビゲーション",
-      "page": "inbox"
-    },
-    "NewSession.dc.html": {
-      "x": 0,
-      "y": 2640,
+      "y": 13820,
       "w": 1440,
       "h": 900,
-      "title": "新しいセッション",
-      "page": "inbox"
+      "title": "確定したあと · 別のセッションに移っている間に終わった",
+      "page": "topbar"
     },
-    "NewSessionPicker.dc.html": {
+    "ActionCopy.dc.html": {
+      "x": 6910,
+      "y": 13820,
+      "w": 1640,
+      "h": 1400,
+      "title": "確定したあとの結果 · 種類ごとの文言",
+      "page": "topbar"
+    },
+    "ActionFailure.dc.html": {
+      "x": 4450,
+      "y": 12500,
+      "w": 1440,
+      "h": 900,
+      "title": "確定したあと · Merge と Close が失敗",
+      "page": "topbar"
+    },
+    "ActionItem.dc.html": {
+      "x": 960,
+      "y": 2240,
+      "w": 360,
+      "h": 110,
+      "title": "ActionItem",
+      "page": "components"
+    },
+    "ActionQueued.dc.html": {
+      "x": 0,
+      "y": 13820,
+      "w": 1440,
+      "h": 900,
+      "title": "確定したあと · マージキューに入った (PR の一覧を開いた状態)",
+      "page": "topbar"
+    },
+    "ActionRunning.dc.html": {
+      "x": 0,
+      "y": 12500,
+      "w": 1440,
+      "h": 900,
+      "title": "確定したあと · Merge と Close を裏で実行中",
+      "page": "topbar"
+    },
+    "ActionSuccess.dc.html": {
+      "x": 2460,
+      "y": 12500,
+      "w": 1440,
+      "h": 900,
+      "title": "確定したあと · Merge と Close が成功",
+      "page": "topbar"
+    },
+    "Activity.dc.html": {
+      "x": 1840,
+      "y": 2240,
+      "w": 400,
+      "h": 360,
+      "title": "Activity",
+      "page": "components"
+    },
+    "ActivityButton.dc.html": {
+      "x": 2560,
+      "y": 2240,
+      "w": 224,
+      "h": 44,
+      "title": "ActivityButton",
+      "page": "components"
+    },
+    "ActivityEmpty.dc.html": {
+      "x": 0,
+      "y": 16904,
+      "w": 1440,
+      "h": 900,
+      "title": "Activity · 操作がまだないとき (数を出さず、ラベルを薄く)",
+      "page": "topbar"
+    },
+    "ActivityEmptyOpen.dc.html": {
       "x": 1520,
-      "y": 2640,
+      "y": 16904,
       "w": 1440,
       "h": 900,
-      "title": "新しいセッション · ディレクトリを選ぶ",
-      "page": "inbox"
-    },
-    "PhoneNewSession.dc.html": {
-      "x": 3040,
-      "y": 2640,
-      "w": 390,
-      "h": 844,
-      "title": "iPhone · 新しいセッション",
-      "page": "inbox"
-    },
-    "PhoneNewSessionPicker.dc.html": {
-      "x": 3510,
-      "y": 2640,
-      "w": 390,
-      "h": 844,
-      "title": "iPhone · ディレクトリを選ぶ",
-      "page": "inbox"
-    },
-    "Nav.dc.html": {
-      "x": 0,
-      "y": 0,
-      "w": 240,
-      "h": 900,
-      "title": "Nav",
-      "page": "components"
-    },
-    "InboxList.dc.html": {
-      "x": 320,
-      "y": 0,
-      "w": 460,
-      "h": 900,
-      "title": "InboxList",
-      "page": "components"
-    },
-    "Conversation.dc.html": {
-      "x": 860,
-      "y": 0,
-      "w": 880,
-      "h": 900,
-      "title": "Conversation",
-      "page": "components"
-    },
-    "SessionRow.dc.html": {
-      "x": 1820,
-      "y": 0,
-      "w": 460,
-      "h": 76,
-      "title": "SessionRow",
-      "page": "components"
-    },
-    "Quota.dc.html": {
-      "x": 1820,
-      "y": 200,
-      "w": 240,
-      "h": 140,
-      "title": "Quota",
-      "page": "components"
-    },
-    "SessionUsage.dc.html": {
-      "x": 1820,
-      "y": 460,
-      "w": 672,
-      "h": 40,
-      "title": "SessionUsage",
-      "page": "components"
-    },
-    "StatusBand.dc.html": {
-      "x": 1820,
-      "y": 620,
-      "w": 760,
-      "h": 60,
-      "title": "StatusBand",
-      "page": "components"
+      "title": "Activity · 操作がないときに開いた",
+      "page": "topbar"
     },
     "Board.dc.html": {
       "x": 0,
@@ -161,149 +105,1944 @@
       "title": "Board",
       "page": "board"
     },
-    "Palette.dc.html": {
-      "x": 0,
-      "y": 0,
-      "w": 1440,
-      "h": 900,
-      "title": "⌘K · 開いた直後",
-      "page": "palette"
-    },
-    "PaletteQuery.dc.html": {
-      "x": 1520,
-      "y": 0,
-      "w": 1440,
-      "h": 900,
-      "title": "⌘K · # で tq タスクに絞る",
-      "page": "palette"
-    },
-    "PaletteNewSession.dc.html": {
-      "x": 3040,
-      "y": 0,
-      "w": 1440,
-      "h": 900,
-      "title": "コマンドパレット · 新しいセッション",
-      "page": "palette"
-    },
-    "PhonePaletteNewSession.dc.html": {
-      "x": 4560,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "iPhone · コマンドパレット · 新しいセッション",
-      "page": "palette"
-    },
-    "StatusRunning.dc.html": {
-      "x": 0,
-      "y": 0,
-      "w": 1440,
-      "h": 900,
-      "title": "状況パネル · Running",
-      "page": "status-panel"
-    },
-    "StatusTree.dc.html": {
-      "x": 1520,
-      "y": 0,
-      "w": 1440,
-      "h": 900,
-      "title": "状況パネル · Tree",
-      "page": "status-panel"
-    },
-    "StatusDecisions.dc.html": {
-      "x": 3040,
-      "y": 0,
-      "w": 1440,
-      "h": 900,
-      "title": "状況パネル · Decisions",
-      "page": "status-panel"
-    },
-    "StatusReview.dc.html": {
-      "x": 4560,
-      "y": 0,
-      "w": 1440,
-      "h": 900,
-      "title": "状況パネル · Review",
-      "page": "status-panel"
-    },
-    "StatusWebUi.dc.html": {
-      "x": 6080,
-      "y": 0,
-      "w": 1440,
-      "h": 900,
-      "title": "状況パネル · Web UI (crit)",
-      "page": "status-panel"
-    },
-    "StatusTasks.dc.html": {
-      "x": 7600,
-      "y": 0,
-      "w": 1440,
-      "h": 900,
-      "title": "状況パネル · Tasks",
-      "page": "status-panel"
-    },
-    "StatusPanel.dc.html": {
-      "x": 2660,
-      "y": 0,
-      "w": 640,
-      "h": 900,
-      "title": "StatusPanel",
-      "page": "components"
-    },
-    "MessageKinds.dc.html": {
-      "x": 0,
-      "y": 0,
-      "w": 1440,
-      "h": 2300,
-      "title": "会話に出るメッセージ",
-      "page": "conversation"
-    },
     "Cards.dc.html": {
-      "x": 1520,
-      "y": 0,
+      "x": 1990,
+      "y": 300,
       "w": 1440,
       "h": 3200,
       "title": "返答を待つカード",
       "page": "conversation"
     },
-    "Dialogs.dc.html": {
+    "CloseChecks.dc.html": {
+      "x": 4840,
+      "y": 1400,
+      "w": 408,
+      "h": 170,
+      "title": "CloseChecks",
+      "page": "components"
+    },
+    "CloseConfirm.dc.html": {
+      "x": 1990,
+      "y": 5020,
+      "w": 1440,
+      "h": 900,
+      "title": "Close session… を押したあと",
+      "page": "topbar"
+    },
+    "CloseCopy.dc.html": {
+      "x": 7490,
+      "y": 5020,
+      "w": 1440,
+      "h": 1340,
+      "title": "閉じる前の確認 · 状態ごとの文言",
+      "page": "topbar"
+    },
+    "CloseFailActivity.dc.html": {
+      "x": 3510,
+      "y": 6780,
+      "w": 1440,
+      "h": 900,
+      "title": "Close が失敗 · Details で Activity を開いた (3 つの確認を全部並べる)",
+      "page": "topbar"
+    },
+    "CloseFailConversation.dc.html": {
+      "x": 0,
+      "y": 6780,
+      "w": 1440,
+      "h": 900,
+      "title": "Close が失敗 · 会話から閉じた (Done の Close、⋯ の Close session…、⌘K の Close this session)",
+      "page": "topbar"
+    },
+    "CloseFailCopy.dc.html": {
+      "x": 5500,
+      "y": 6780,
+      "w": 1440,
+      "h": 1780,
+      "title": "Close の失敗 · 残っているものごとの文言",
+      "page": "topbar"
+    },
+    "CloseFailInbox.dc.html": {
+      "x": 1990,
+      "y": 6780,
+      "w": 1440,
+      "h": 900,
+      "title": "Close が失敗 · Inbox の e で、開いていないセッションを閉じた",
+      "page": "topbar"
+    },
+    "CloseInbox.dc.html": {
       "x": 3980,
-      "y": 0,
+      "y": 5020,
+      "w": 1440,
+      "h": 900,
+      "title": "Inbox で Review の行に e",
+      "page": "topbar"
+    },
+    "CloseMenu.dc.html": {
+      "x": 0,
+      "y": 5020,
+      "w": 1440,
+      "h": 900,
+      "title": "会話のヘッダー · Done 以外は ⋯ に Close session…",
+      "page": "topbar"
+    },
+    "CodeBlock.dc.html": {
+      "x": 5328,
+      "y": 1620,
+      "w": 672,
+      "h": 160,
+      "title": "CodeBlock",
+      "page": "components"
+    },
+    "CodeCopy.dc.html": {
+      "x": 0,
+      "y": 10490,
+      "w": 1440,
+      "h": 900,
+      "title": "コードブロック · 長い行を横にスクロールしても帯は動かない",
+      "page": "conversation"
+    },
+    "CodeCopyCopied.dc.html": {
+      "x": 1990,
+      "y": 10490,
+      "w": 1440,
+      "h": 900,
+      "title": "コードブロック · Copy を押した直後 (1.5 秒 ✓ Copied)",
+      "page": "conversation"
+    },
+    "CodeCopyUser.dc.html": {
+      "x": 3980,
+      "y": 10490,
+      "w": 1440,
+      "h": 900,
+      "title": "コードブロック · 自分のメッセージの中のコードをコピー",
+      "page": "conversation"
+    },
+    "ConfirmDialog.dc.html": {
+      "x": 0,
+      "y": 2240,
+      "w": 380,
+      "h": 200,
+      "title": "ConfirmDialog",
+      "page": "components"
+    },
+    "Conversation.dc.html": {
+      "x": 860,
+      "y": 300,
+      "w": 880,
+      "h": 900,
+      "title": "Conversation",
+      "page": "components"
+    },
+    "ConversationDone.dc.html": {
+      "x": 5500,
+      "y": 5020,
+      "w": 1440,
+      "h": 900,
+      "title": "会話 · Done のセッション (ヘッダーの Close で確認なしに閉じる)",
+      "page": "topbar"
+    },
+    "ConversationEnded.dc.html": {
+      "x": 1370,
+      "y": 4310,
+      "w": 1440,
+      "h": 900,
+      "title": "終わったセッション",
+      "page": "conversation"
+    },
+    "ConversationPrs.dc.html": {
+      "x": 0,
+      "y": 300,
+      "w": 1848,
+      "h": 970,
+      "title": "セッションのヘッダー · PR のボタンを押したとき",
+      "page": "topbar"
+    },
+    "ConversationUpdate.dc.html": {
+      "x": 0,
+      "y": 300,
+      "w": 1440,
+      "h": 900,
+      "title": "PC · 返信を入力中に新しいバージョンが届いた",
+      "page": "app"
+    },
+    "ConversationUpdateToast.dc.html": {
+      "x": 1520,
+      "y": 300,
+      "w": 1440,
+      "h": 900,
+      "title": "PC · Activity の toast と同時 (帯は上、toast は左下)",
+      "page": "app"
+    },
+    "DeniedCard.dc.html": {
+      "x": 2452,
+      "y": 1620,
+      "w": 672,
+      "h": 200,
+      "title": "DeniedCard",
+      "page": "components"
+    },
+    "Dialogs.dc.html": {
+      "x": 2398,
+      "y": 300,
       "w": 1440,
       "h": 900,
       "title": "確認ダイアログ",
+      "page": "topbar"
+    },
+    "Inbox.dc.html": {
+      "x": 0,
+      "y": 5860,
+      "w": 1440,
+      "h": 900,
+      "title": "Inbox と会話",
+      "page": "inbox"
+    },
+    "InboxFilter.dc.html": {
+      "x": 3400,
+      "y": 7180,
+      "w": 1440,
+      "h": 900,
+      "title": "Inbox の絞り込み (/)",
+      "page": "inbox"
+    },
+    "InboxFiltered.dc.html": {
+      "x": 5390,
+      "y": 7180,
+      "w": 1440,
+      "h": 900,
+      "title": "絞り込んだ状態と Save view",
+      "page": "inbox"
+    },
+    "InboxList.dc.html": {
+      "x": 320,
+      "y": 300,
+      "w": 460,
+      "h": 900,
+      "title": "InboxList",
+      "page": "components"
+    },
+    "InboxTodoLater.dc.html": {
+      "x": 0,
+      "y": 11140,
+      "w": 1440,
+      "h": 900,
+      "title": "畳んだ to-do だけのセッションは In progress に出す",
+      "page": "inbox"
+    },
+    "Later.dc.html": {
+      "x": 0,
+      "y": 7180,
+      "w": 1440,
+      "h": 900,
+      "title": "Later メニュー (L)",
+      "page": "inbox"
+    },
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 5600,
+      "title": "仕様のまとめ",
+      "page": "inbox"
+    },
+    "MergeBand.dc.html": {
+      "x": 6080,
+      "y": 1620,
+      "w": 760,
+      "h": 60,
+      "title": "MergeBand",
+      "page": "components"
+    },
+    "MessageKinds.dc.html": {
+      "x": 0,
+      "y": 300,
+      "w": 1440,
+      "h": 2300,
+      "title": "会話に出るメッセージ",
+      "page": "conversation"
+    },
+    "Nav.dc.html": {
+      "x": 0,
+      "y": 300,
+      "w": 240,
+      "h": 900,
+      "title": "Nav",
+      "page": "components"
+    },
+    "NewSession.dc.html": {
+      "x": 1520,
+      "y": 8500,
+      "w": 1440,
+      "h": 900,
+      "title": "新しいセッション · ↵ でディレクトリがチップになり、同じ入力にメッセージを打つ",
+      "page": "inbox"
+    },
+    "NewSessionModel.dc.html": {
+      "x": 0,
+      "y": 9820,
+      "w": 1440,
+      "h": 900,
+      "title": "新しいセッション · ↓ で Model の行に移り、→ で borealis-5 に変えた",
+      "page": "inbox"
+    },
+    "NewSessionPicker.dc.html": {
+      "x": 0,
+      "y": 8500,
+      "w": 1440,
+      "h": 900,
+      "title": "新しいセッション · c か + で開いた直後 · 1 本の入力に打つとディレクトリの候補",
+      "page": "inbox"
+    },
+    "Palette.dc.html": {
+      "x": 0,
+      "y": 300,
+      "w": 1440,
+      "h": 900,
+      "title": "⌘K · 開いた直後",
+      "page": "palette"
+    },
+    "PaletteClose.dc.html": {
+      "x": 3040,
+      "y": 300,
+      "w": 1440,
+      "h": 900,
+      "title": "コマンドパレット · Close this session",
+      "page": "palette"
+    },
+    "PaletteNewSession.dc.html": {
+      "x": 1990,
+      "y": 1620,
+      "w": 1440,
+      "h": 900,
+      "title": "⌘K · New session · ディレクトリで Tab を押すと ⌘K の中で書ける (+ の画面と同じ箱)",
+      "page": "palette"
+    },
+    "PaletteQuery.dc.html": {
+      "x": 1520,
+      "y": 300,
+      "w": 1440,
+      "h": 900,
+      "title": "⌘K · # で tq タスクに絞る",
+      "page": "palette"
+    },
+    "PhoneActionActivity.dc.html": {
+      "x": 6440,
+      "y": 13820,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · ナビゲーションから Activity を開いた",
+      "page": "topbar"
+    },
+    "PhoneActionAway.dc.html": {
+      "x": 3510,
+      "y": 13820,
+      "w": 390,
+      "h": 844,
+      "page": "topbar"
+    },
+    "PhoneActionClose.dc.html": {
+      "x": 1990,
+      "y": 12500,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · Close を裏で実行中",
+      "page": "topbar"
+    },
+    "PhoneActionDrawer.dc.html": {
+      "x": 5970,
+      "y": 13820,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · ナビゲーションの Activity (quota の上)",
+      "page": "topbar"
+    },
+    "PhoneActionFailure.dc.html": {
+      "x": 5970,
+      "y": 12500,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · Merge が失敗",
+      "page": "topbar"
+    },
+    "ActionTimeline.dc.html": {
+      "x": 6440,
+      "y": 12500,
+      "w": 1440,
+      "h": 900,
+      "title": "結果の行は押した時点の位置に残り、あとのメッセージと一緒に上へ流れる",
+      "page": "topbar"
+    },
+    "PhoneActionTimeline.dc.html": {
+      "x": 7960,
+      "y": 12500,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 結果の行が会話と一緒に流れる",
+      "page": "topbar"
+    },
+    "PhoneActionInbox.dc.html": {
+      "x": 5500,
+      "y": 13820,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · Merge が失敗したあと Inbox に戻った (ナビゲーションのボタンに赤い印)",
+      "page": "topbar"
+    },
+    "PhoneActionQueued.dc.html": {
+      "x": 1520,
+      "y": 13820,
+      "w": 390,
+      "h": 844,
+      "page": "topbar"
+    },
+    "PhoneActionRunning.dc.html": {
+      "x": 1520,
+      "y": 12500,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 返信欄の上の帯の Merge を押して実行中",
+      "page": "topbar"
+    },
+    "PhoneActionSuccess.dc.html": {
+      "x": 3980,
+      "y": 12500,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · Merge が成功",
+      "page": "topbar"
+    },
+    "PhoneActivityEmpty.dc.html": {
+      "x": 3040,
+      "y": 16904,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · ナビゲーションの Activity · 操作がまだないとき",
+      "page": "topbar"
+    },
+    "PhoneActivityEmptyOpen.dc.html": {
+      "x": 3510,
+      "y": 16904,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 操作がないときに Activity を開いた",
+      "page": "topbar"
+    },
+    "PhoneBoard.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · Board",
+      "page": "board"
+    },
+    "PhoneCards.dc.html": {
+      "x": 3510,
+      "y": 300,
+      "w": 390,
+      "h": 3590,
       "page": "conversation"
     },
     "PhoneChat.dc.html": {
-      "x": 3040,
-      "y": 0,
+      "x": 3980,
+      "y": 300,
       "w": 390,
       "h": 844,
       "title": "iPhone · 会話から答える",
       "page": "conversation"
     },
-    "PhoneChatMenu.dc.html": {
+    "PhoneChatClose.dc.html": {
+      "x": 1520,
+      "y": 5020,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · Done 以外のメニューに Close session…",
+      "page": "topbar"
+    },
+    "PhoneChatCloseConfirm.dc.html": {
       "x": 3510,
-      "y": 0,
+      "y": 5020,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · Close session… を押したあと",
+      "page": "topbar"
+    },
+    "PhoneChatCodeCopy.dc.html": {
+      "x": 1520,
+      "y": 10490,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · コードブロックの帯 (44px)",
+      "page": "conversation"
+    },
+    "PhoneChatCodeCopyCopied.dc.html": {
+      "x": 3510,
+      "y": 10490,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · Copy を押した直後",
+      "page": "conversation"
+    },
+    "PhoneChatCodeCopyUser.dc.html": {
+      "x": 5500,
+      "y": 10490,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 自分のメッセージの中のコードをコピー",
+      "page": "conversation"
+    },
+    "PhoneChatEnded.dc.html": {
+      "x": 2890,
+      "y": 4310,
+      "w": 390,
+      "h": 844,
+      "title": "スマホ: 終わったセッション",
+      "page": "conversation"
+    },
+    "PhoneChatMenu.dc.html": {
+      "x": 7020,
+      "y": 5020,
       "w": 390,
       "h": 844,
       "title": "iPhone · セッションの操作メニュー",
+      "page": "topbar"
+    },
+    "PhoneChatPrs.dc.html": {
+      "x": 1928,
+      "y": 300,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 状況パネルのボタンで開いた · 先頭に PR の一覧",
+      "page": "topbar"
+    },
+    "PhoneChatResuming.dc.html": {
+      "x": 3360,
+      "y": 4310,
+      "w": 390,
+      "h": 844,
+      "title": "スマホ: Resume を押した",
       "page": "conversation"
     },
     "PhoneChatReview.dc.html": {
-      "x": 3040,
-      "y": 964,
+      "x": 4450,
+      "y": 300,
       "w": 390,
       "h": 844,
       "title": "iPhone · crit のレビュー待ち",
       "page": "conversation"
     },
-    "StatusBandStates.dc.html": {
+    "PhoneChatTasks.dc.html": {
+      "x": 0,
+      "y": 15640,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · tq タスクが 4 件 · 主タスクの右に +3 (押すと状況パネルの Tasks)",
+      "page": "topbar"
+    },
+    "PhoneChatTodoFolded.dc.html": {
+      "x": 1520,
+      "y": 9170,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · to-do を畳む",
+      "page": "conversation"
+    },
+    "PhoneChatUpdate.dc.html": {
+      "x": 3040,
+      "y": 300,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 会話で入力中 (帯はヘッダーのすぐ下)",
+      "page": "app"
+    },
+    "PhoneChatVibe.dc.html": {
+      "x": 1928,
+      "y": 1690,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · vibe mode のシート",
+      "page": "topbar"
+    },
+    "PhoneChatVibeNotice.dc.html": {
+      "x": 1520,
+      "y": 6530,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · vibe mode を切り替えたあと",
+      "page": "conversation"
+    },
+    "PhoneChatWebUiLink.dc.html": {
+      "x": 1520,
+      "y": 7850,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 会話の中の web UI のリンク",
+      "page": "conversation"
+    },
+    "PhoneCloseFail.dc.html": {
+      "x": 1520,
+      "y": 6780,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · Close が失敗",
+      "page": "topbar"
+    },
+    "PhoneCloseFailActivity.dc.html": {
+      "x": 5030,
+      "y": 6780,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · Close が失敗してナビゲーションから Activity を開いた",
+      "page": "topbar"
+    },
+    "PhoneDialogs.dc.html": {
+      "x": 3918,
+      "y": 300,
+      "w": 390,
+      "h": 673,
+      "page": "topbar"
+    },
+    "PhoneDrawer.dc.html": {
+      "x": 1990,
+      "y": 5860,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · ナビゲーション",
+      "page": "inbox"
+    },
+    "PhoneInbox.dc.html": {
+      "x": 1520,
+      "y": 5860,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · Inbox",
+      "page": "inbox"
+    },
+    "PhoneInboxClose.dc.html": {
+      "x": 2930,
+      "y": 7180,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · Close を押したあと",
+      "page": "inbox"
+    },
+    "PhoneInboxFilter.dc.html": {
+      "x": 4920,
+      "y": 7180,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 絞り込みの欄を押したあと (kind: を入力中)",
+      "page": "inbox"
+    },
+    "PhoneInboxFiltered.dc.html": {
+      "x": 6910,
+      "y": 7180,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 絞り込んだ状態",
+      "page": "inbox"
+    },
+    "PhoneInboxLater.dc.html": {
+      "x": 2460,
+      "y": 7180,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · Later を押したあと",
+      "page": "inbox"
+    },
+    "PhoneInboxRowMenu.dc.html": {
+      "x": 1990,
+      "y": 7180,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 行を長押し",
+      "page": "inbox"
+    },
+    "PhoneInboxSaveView.dc.html": {
+      "x": 7380,
+      "y": 7180,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · Save view を押したあと",
+      "page": "inbox"
+    },
+    "PhoneInboxSwipe.dc.html": {
+      "x": 1520,
+      "y": 7180,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 行の中で左にスワイプ (Later と Close が出る)",
+      "page": "inbox"
+    },
+    "PhoneInboxTodoLater.dc.html": {
+      "x": 1520,
+      "y": 11140,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 畳んだ to-do だけのセッションは In progress に出す",
+      "page": "inbox"
+    },
+    "PhoneInboxUpdate.dc.html": {
+      "x": 3510,
+      "y": 300,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · Inbox",
+      "page": "app"
+    },
+    "PhoneLaterSheet.dc.html": {
+      "x": 470,
+      "y": 3340,
+      "w": 390,
+      "h": 420,
+      "title": "PhoneLaterSheet",
+      "page": "components"
+    },
+    "PhoneMessageKinds.dc.html": {
+      "x": 1520,
+      "y": 300,
+      "w": 390,
+      "h": 2960,
+      "page": "conversation"
+    },
+    "PhoneNewSession.dc.html": {
+      "x": 3510,
+      "y": 8500,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · メッセージを打った · engine の行を押すと始まる",
+      "page": "inbox"
+    },
+    "PhoneNewSessionModel.dc.html": {
+      "x": 1520,
+      "y": 9820,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · Model の borealis-5 を押した",
+      "page": "inbox"
+    },
+    "PhoneNewSessionPicker.dc.html": {
+      "x": 3040,
+      "y": 8500,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · + で開いた直後 · ディレクトリの候補",
+      "page": "inbox"
+    },
+    "PhonePaletteNewSession.dc.html": {
+      "x": 1520,
+      "y": 1620,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · ⌘K · New session · ディレクトリを押すと + の画面へ移る",
+      "page": "palette"
+    },
+    "PhoneRowMenu.dc.html": {
+      "x": 0,
+      "y": 3340,
+      "w": 390,
+      "h": 250,
+      "title": "PhoneRowMenu",
+      "page": "components"
+    },
+    "PhoneRunCommandActivity.dc.html": {
+      "x": 11470,
+      "y": 12110,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · Activity の行",
+      "page": "conversation"
+    },
+    "PhoneRunCommandFailed.dc.html": {
       "x": 5500,
-      "y": 0,
+      "y": 12110,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 失敗",
+      "page": "conversation"
+    },
+    "PhoneRunCommandOutput.dc.html": {
+      "x": 9480,
+      "y": 12110,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · Show output を押した",
+      "page": "conversation"
+    },
+    "PhoneRunCommandRunning.dc.html": {
+      "x": 1520,
+      "y": 12110,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 実行中",
+      "page": "conversation"
+    },
+    "PhoneRunCommandSucceeded.dc.html": {
+      "x": 3510,
+      "y": 12110,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 成功",
+      "page": "conversation"
+    },
+    "PhoneRunCommandTimedOut.dc.html": {
+      "x": 7490,
+      "y": 12110,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 時間切れ",
+      "page": "conversation"
+    },
+    "PhoneSaveViewSheet.dc.html": {
+      "x": 940,
+      "y": 3340,
+      "w": 390,
+      "h": 300,
+      "title": "PhoneSaveViewSheet",
+      "page": "components"
+    },
+    "PhoneStatusDecisions.dc.html": {
+      "x": 5500,
+      "y": 300,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 状況パネル · Decisions",
+      "page": "status-panel"
+    },
+    "PhoneStatusPanel.dc.html": {
+      "x": 2540,
+      "y": 300,
+      "w": 390,
+      "h": 844,
+      "title": "PhoneStatusPanel",
+      "page": "components"
+    },
+    "PhoneStatusReview.dc.html": {
+      "x": 7490,
+      "y": 300,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 状況パネル · Review · PR draft (日本語で PR を書く repo) · Preview",
+      "page": "status-panel"
+    },
+    "PhoneStatusReviewPreview.dc.html": {
+      "x": 1520,
+      "y": 4500,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 状況パネル · Review · PR draft · Edit",
+      "page": "status-panel"
+    },
+    "PhoneStatusRunning.dc.html": {
+      "x": 1520,
+      "y": 300,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 状況パネル · Running",
+      "page": "status-panel"
+    },
+    "PhoneStatusTasks.dc.html": {
+      "x": 11470,
+      "y": 300,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 状況パネル · Tasks",
+      "page": "status-panel"
+    },
+    "PhoneStatusTasksMany.dc.html": {
+      "x": 0,
+      "y": 2940,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 状況パネル · Tasks · 主でないタスクに Make primary",
+      "page": "status-panel"
+    },
+    "PhoneStatusTree.dc.html": {
+      "x": 3510,
+      "y": 300,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 状況パネル · Tree",
+      "page": "status-panel"
+    },
+    "PhoneStatusWebUi.dc.html": {
+      "x": 9480,
+      "y": 300,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 状況パネル · Web UI (crit)",
+      "page": "status-panel"
+    },
+    "PhoneWebUiFull.dc.html": {
+      "x": 1520,
+      "y": 1620,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · web UI のリンクを押した · web UI だけのページを重ねる",
+      "page": "status-panel"
+    },
+    "PrButton.dc.html": {
+      "x": 2320,
+      "y": 2240,
+      "w": 44,
+      "h": 44,
+      "title": "PrButton",
+      "page": "components"
+    },
+    "Quota.dc.html": {
+      "x": 540,
+      "y": 1620,
+      "w": 240,
+      "h": 140,
+      "title": "Quota",
+      "page": "components"
+    },
+    "RunCommandActivity.dc.html": {
+      "x": 9950,
+      "y": 12110,
+      "w": 1440,
+      "h": 900,
+      "title": "Run command · Activity の行",
+      "page": "conversation"
+    },
+    "RunCommandFailed.dc.html": {
+      "x": 3980,
+      "y": 12110,
+      "w": 1440,
+      "h": 900,
+      "title": "Run command · 失敗 (Show output を置く)",
+      "page": "conversation"
+    },
+    "RunCommandOutput.dc.html": {
+      "x": 7960,
+      "y": 12110,
+      "w": 1440,
+      "h": 900,
+      "title": "Run command · Show output を押した (結果のメッセージを枠で示す)",
+      "page": "conversation"
+    },
+    "RunCommandRunning.dc.html": {
+      "x": 0,
+      "y": 12110,
+      "w": 1440,
+      "h": 900,
+      "title": "Run command · 押すとダイアログを閉じ、トーストで実行中を示す",
+      "page": "conversation"
+    },
+    "RunCommandSucceeded.dc.html": {
+      "x": 1990,
+      "y": 12110,
+      "w": 1440,
+      "h": 900,
+      "title": "Run command · 成功 (トーストは自動で消える)",
+      "page": "conversation"
+    },
+    "RunCommandTimedOut.dc.html": {
+      "x": 5970,
+      "y": 12110,
+      "w": 1440,
+      "h": 900,
+      "title": "Run command · 30 秒で時間切れ",
+      "page": "conversation"
+    },
+    "RunPc.dc.html": {
+      "x": 0,
+      "y": 4360,
+      "w": 1440,
+      "h": 900,
+      "title": "RunPc",
+      "page": "components"
+    },
+    "RunPhone.dc.html": {
+      "x": 1520,
+      "y": 4360,
+      "w": 390,
+      "h": 844,
+      "title": "RunPhone",
+      "page": "components"
+    },
+    "SessionRow.dc.html": {
+      "x": 0,
+      "y": 1620,
+      "w": 460,
+      "h": 76,
+      "title": "SessionRow",
+      "page": "components"
+    },
+    "SessionUsage.dc.html": {
+      "x": 860,
+      "y": 1620,
+      "w": 672,
+      "h": 40,
+      "title": "SessionUsage",
+      "page": "components"
+    },
+    "StatusBand.dc.html": {
+      "x": 1612,
+      "y": 1620,
+      "w": 760,
+      "h": 60,
+      "title": "StatusBand",
+      "page": "components"
+    },
+    "StatusBandStates.dc.html": {
+      "x": 0,
+      "y": 4310,
       "w": 1290,
-      "h": 1690,
+      "h": 1800,
       "title": "返信欄の上の帯 · 状態ごと",
       "page": "conversation"
+    },
+    "StatusBody.dc.html": {
+      "x": 3010,
+      "y": 429,
+      "w": 640,
+      "h": 852,
+      "title": "StatusBody",
+      "page": "components"
+    },
+    "StatusDecisions.dc.html": {
+      "x": 3980,
+      "y": 300,
+      "w": 1440,
+      "h": 900,
+      "title": "状況パネル · Decisions",
+      "page": "status-panel"
+    },
+    "StatusPanel.dc.html": {
+      "x": 1820,
+      "y": 300,
+      "w": 640,
+      "h": 900,
+      "title": "StatusPanel",
+      "page": "components"
+    },
+    "StatusReview.dc.html": {
+      "x": 5970,
+      "y": 300,
+      "w": 1440,
+      "h": 900,
+      "title": "状況パネル · Review · PR draft (日本語で PR を書く repo) · Preview",
+      "page": "status-panel"
+    },
+    "StatusReviewPreview.dc.html": {
+      "x": 0,
+      "y": 4500,
+      "w": 1440,
+      "h": 900,
+      "title": "状況パネル · Review · PR draft · Edit",
+      "page": "status-panel"
+    },
+    "StatusRunning.dc.html": {
+      "x": 0,
+      "y": 300,
+      "w": 1440,
+      "h": 900,
+      "title": "状況パネル · Running",
+      "page": "status-panel"
+    },
+    "StatusTabs.dc.html": {
+      "x": 3010,
+      "y": 300,
+      "w": 640,
+      "h": 49,
+      "title": "StatusTabs",
+      "page": "components"
+    },
+    "StatusTasks.dc.html": {
+      "x": 9950,
+      "y": 300,
+      "w": 1440,
+      "h": 900,
+      "title": "状況パネル · Tasks",
+      "page": "status-panel"
+    },
+    "StatusTree.dc.html": {
+      "x": 1990,
+      "y": 300,
+      "w": 1440,
+      "h": 900,
+      "title": "状況パネル · Tree",
+      "page": "status-panel"
+    },
+    "StatusWebUi.dc.html": {
+      "x": 7960,
+      "y": 300,
+      "w": 1440,
+      "h": 900,
+      "title": "状況パネル · Web UI (crit)",
+      "page": "status-panel"
+    },
+    "TaskLinks.dc.html": {
+      "x": 2460,
+      "y": 5860,
+      "w": 1440,
+      "h": 900,
+      "title": "1 つのセッションに tq タスクが複数 · +1 で状況パネルの Tasks を開く",
+      "page": "inbox"
+    },
+    "ToastStack.dc.html": {
+      "x": 1400,
+      "y": 2240,
+      "w": 360,
+      "h": 240,
+      "title": "ToastStack",
+      "page": "components"
+    },
+    "TodoCard.dc.html": {
+      "x": 3956,
+      "y": 1620,
+      "w": 672,
+      "h": 40,
+      "title": "TodoCard",
+      "page": "components"
+    },
+    "TodoFolded.dc.html": {
+      "x": 0,
+      "y": 9170,
+      "w": 1440,
+      "h": 900,
+      "title": "to-do を畳む · セッションが畳んで出した to-do と、⌃ のあるカード",
+      "page": "conversation"
+    },
+    "UpdateBand.dc.html": {
+      "x": 2864,
+      "y": 2240,
+      "w": 760,
+      "h": 40,
+      "title": "UpdateBand",
+      "page": "components"
+    },
+    "VibeNotice.dc.html": {
+      "x": 0,
+      "y": 6530,
+      "w": 1440,
+      "h": 900,
+      "title": "vibe mode を切り替えたあと · 会話にイベントとして出る",
+      "page": "conversation"
+    },
+    "VibePopover.dc.html": {
+      "x": 0,
+      "y": 1690,
+      "w": 1848,
+      "h": 2910,
+      "title": "セッションのヘッダー · vibe mode のボタンを押したとき",
+      "page": "topbar"
+    },
+    "WebUiFull.dc.html": {
+      "x": 0,
+      "y": 1620,
+      "w": 1440,
+      "h": 900,
+      "title": "web UI のリンクを押した · web UI を全画面で開く",
+      "page": "status-panel"
+    },
+    "WebUiLink.dc.html": {
+      "x": 0,
+      "y": 7850,
+      "w": 1440,
+      "h": 900,
+      "title": "会話の中の web UI のリンク · 後ろに開く先のタブ名",
+      "page": "conversation"
+    },
+    "StatusReviewComment.dc.html": {
+      "x": 1990,
+      "y": 4500,
+      "w": 1440,
+      "h": 900,
+      "title": "状況パネル · Review · issue へのコメント",
+      "page": "status-panel"
+    },
+    "PhoneStatusReviewComment.dc.html": {
+      "x": 3510,
+      "y": 4500,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 状況パネル · Review · issue へのコメント",
+      "page": "status-panel"
+    },
+    "StatusReviewIssue.dc.html": {
+      "x": 3980,
+      "y": 4500,
+      "w": 1440,
+      "h": 900,
+      "title": "状況パネル · Review · issue の編集 (frontmatter を入力欄に)",
+      "page": "status-panel"
+    },
+    "PhoneStatusReviewIssue.dc.html": {
+      "x": 5500,
+      "y": 4500,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 状況パネル · Review · issue の編集 (frontmatter を入力欄に)",
+      "page": "status-panel"
+    },
+    "StatusReviewThreads.dc.html": {
+      "x": 5970,
+      "y": 4500,
+      "w": 1440,
+      "h": 900,
+      "title": "状況パネル · Review · draft が 4 つ · レビューへの返信のタブ",
+      "page": "status-panel"
+    },
+    "PhoneStatusReviewThreads.dc.html": {
+      "x": 7490,
+      "y": 4500,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 状況パネル · Review · draft が 4 つ · レビューへの返信のタブ",
+      "page": "status-panel"
+    },
+    "StatusReviewTranslate.dc.html": {
+      "x": 7960,
+      "y": 4500,
+      "w": 1440,
+      "h": 900,
+      "title": "状況パネル · Review · 英語で PR を書く repo · 1 日本語の draft を翻訳へ",
+      "page": "status-panel"
+    },
+    "PhoneStatusReviewTranslate.dc.html": {
+      "x": 9480,
+      "y": 4500,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 状況パネル · Review · 英語で PR を書く repo · 1 日本語の draft を翻訳へ",
+      "page": "status-panel"
+    },
+    "StatusReviewEnglish.dc.html": {
+      "x": 9950,
+      "y": 4500,
+      "w": 1440,
+      "h": 900,
+      "title": "状況パネル · Review · 英語で PR を書く repo · 2 英語の draft で Create PR",
+      "page": "status-panel"
+    },
+    "PhoneStatusReviewEnglish.dc.html": {
+      "x": 11470,
+      "y": 4500,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 状況パネル · Review · 英語で PR を書く repo · 2 英語の draft で Create PR",
+      "page": "status-panel"
+    },
+    "StatusReviewFull.dc.html": {
+      "x": 11940,
+      "y": 4500,
+      "w": 1440,
+      "h": 900,
+      "title": "状況パネル · Review · ⛶ で全幅に開いた (会話の列を置き換える)",
+      "page": "status-panel"
+    },
+    "DraftReview.dc.html": {
+      "x": 3730,
+      "y": 429,
+      "w": 640,
+      "h": 852,
+      "title": "DraftReview",
+      "page": "components"
+    },
+    "DraftFocus.dc.html": {
+      "x": 4450,
+      "y": 300,
+      "w": 800,
+      "h": 900,
+      "title": "DraftFocus",
+      "page": "components"
+    },
+    "MergeButton.dc.html": {
+      "x": 2384,
+      "y": 2240,
+      "w": 160,
+      "h": 44,
+      "title": "MergeButton",
+      "page": "components"
+    },
+    "PhoneChatLongTitle.dc.html": {
+      "x": 470,
+      "y": 15640,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 長いタイトル · 2 行まで折り返し、3 行目から … で切る",
+      "page": "topbar"
+    },
+    "InboxSort.dc.html": {
+      "x": 0,
+      "y": 12760,
+      "w": 1440,
+      "h": 900,
+      "title": "Inbox · Sort を押すとメニュー (今の並び順に ✓)",
+      "page": "inbox"
+    },
+    "PhoneInboxSort.dc.html": {
+      "x": 1520,
+      "y": 12760,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · Sort を押すと下からシート",
+      "page": "inbox"
+    },
+    "InboxSortProject.dc.html": {
+      "x": 1990,
+      "y": 12760,
+      "w": 1440,
+      "h": 900,
+      "title": "Inbox · Project で並べた (区分の中に project ごとの小見出し)",
+      "page": "inbox"
+    },
+    "PhoneInboxSortProject.dc.html": {
+      "x": 3510,
+      "y": 12760,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · Project で並べた",
+      "page": "inbox"
+    },
+    "SortControl.dc.html": {
+      "x": 3704,
+      "y": 2240,
+      "w": 240,
+      "h": 44,
+      "page": "components",
+      "title": "SortControl"
+    },
+    "SortMenu.dc.html": {
+      "x": 1410,
+      "y": 3340,
+      "w": 390,
+      "h": 300,
+      "page": "components",
+      "title": "SortMenu"
+    },
+    "InboxWaiting.dc.html": {
+      "x": 0,
+      "y": 14380,
+      "w": 1440,
+      "h": 900,
+      "title": "Inbox · 他の作業を待っているセッションは Later の下の Waiting に分ける (先頭を会話で開いている)",
+      "page": "inbox"
+    },
+    "PhoneInboxWaiting.dc.html": {
+      "x": 1520,
+      "y": 14380,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · Waiting 3 ⌄ を開いた",
+      "page": "inbox"
+    },
+    "PhoneDrawerWaiting.dc.html": {
+      "x": 1990,
+      "y": 14380,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · ナビゲーションの待っているセッションにも砂時計",
+      "page": "inbox"
+    },
+    "InboxLongNames.dc.html": {
+      "x": 0,
+      "y": 15600,
+      "w": 1440,
+      "h": 900,
+      "title": "長い repo 名とブランチ名 · repo とブランチから … で縮め、タスク名を残す (Proposal の行の repo にマウスを置いた)",
+      "page": "inbox"
+    },
+    "PhoneInboxLongNames.dc.html": {
+      "x": 1520,
+      "y": 15600,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 長い repo 名 · org を … にして repo 名を残す",
+      "page": "inbox"
+    },
+    "PhoneDrawerLongNames.dc.html": {
+      "x": 1990,
+      "y": 15600,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · ナビゲーション · 長い repo 名とブランチ名 (入れば org も出す)",
+      "page": "inbox"
+    },
+    "MdDetails.dc.html": {
+      "x": 0,
+      "y": 5680,
+      "w": 672,
+      "h": 200,
+      "title": "MdDetails",
+      "page": "components"
+    },
+    "DetailsPlace.dc.html": {
+      "x": 752,
+      "y": 5680,
+      "w": 672,
+      "h": 420,
+      "title": "DetailsPlace",
+      "page": "components"
+    },
+    "DetailsMessage.dc.html": {
+      "x": 0,
+      "y": 13430,
+      "w": 1440,
+      "h": 900,
+      "title": "Markdown の折りたたみ · 会話のメッセージ (閉じた details と開いた details、入れ子、長い要約)",
+      "page": "conversation"
+    },
+    "PhoneChatDetailsMessage.dc.html": {
+      "x": 1520,
+      "y": 13430,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 会話のメッセージ (要約の行は 44px)",
+      "page": "conversation"
+    },
+    "DetailsTodo.dc.html": {
+      "x": 1990,
+      "y": 13430,
+      "w": 1440,
+      "h": 900,
+      "title": "Markdown の折りたたみ · To-do のカード",
+      "page": "conversation"
+    },
+    "PhoneChatDetailsTodo.dc.html": {
+      "x": 3510,
+      "y": 13430,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · To-do のカード",
+      "page": "conversation"
+    },
+    "DetailsProposal.dc.html": {
+      "x": 3980,
+      "y": 13430,
+      "w": 1440,
+      "h": 900,
+      "title": "Markdown の折りたたみ · Proposal のカード",
+      "page": "conversation"
+    },
+    "PhoneChatDetailsProposal.dc.html": {
+      "x": 5500,
+      "y": 13430,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · Proposal のカード",
+      "page": "conversation"
+    },
+    "StatusReviewDetails.dc.html": {
+      "x": 0,
+      "y": 5820,
+      "w": 1440,
+      "h": 900,
+      "title": "状況パネル · Review · PR draft の Preview の details (閉じたものと開いたもの)",
+      "page": "status-panel"
+    },
+    "PhoneStatusReviewDetails.dc.html": {
+      "x": 1520,
+      "y": 5820,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 状況パネル · Review · PR draft の Preview の details",
+      "page": "status-panel"
+    },
+    "ConversationStuckClosed.dc.html": {
+      "x": 0,
+      "y": 14750,
+      "w": 1440,
+      "h": 900,
+      "title": "Resume から 20 秒たっても返事がない · Session hasn't started",
+      "page": "conversation"
+    },
+    "PhoneChatStuckClosed.dc.html": {
+      "x": 1520,
+      "y": 14750,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · Session hasn't started",
+      "page": "conversation"
+    },
+    "ConversationStuckOpen.dc.html": {
+      "x": 1990,
+      "y": 14750,
+      "w": 1440,
+      "h": 900,
+      "title": "Show pane を押した · 帯の中に pane の画面 (撮った時刻と Refresh)",
+      "page": "conversation"
+    },
+    "PhoneChatStuckOpen.dc.html": {
+      "x": 3510,
+      "y": 14750,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · Show pane を押した",
+      "page": "conversation"
+    },
+    "StuckBand.dc.html": {
+      "x": 0,
+      "y": 6700,
+      "w": 760,
+      "h": 90,
+      "title": "StuckBand",
+      "page": "components"
+    },
+    "PaneSnapshot.dc.html": {
+      "x": 840,
+      "y": 6700,
+      "w": 672,
+      "h": 380,
+      "title": "PaneSnapshot",
+      "page": "components"
+    },
+    "ConversationStuckPaused.dc.html": {
+      "x": 5970,
+      "y": 14750,
+      "w": 1440,
+      "h": 900,
+      "title": "止まっているセッションにメッセージを送り、20 秒たっても返事がない",
+      "page": "conversation"
+    },
+    "PhoneChatStuckPaused.dc.html": {
+      "x": 7490,
+      "y": 14750,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 止まっているセッションにメッセージを送り、返事がない",
+      "page": "conversation"
+    },
+    "ConversationStuckRefreshing.dc.html": {
+      "x": 3980,
+      "y": 14750,
+      "w": 1440,
+      "h": 900,
+      "title": "pane の Refresh を押した · 新しい画面が届くまで Refreshing…",
+      "page": "conversation"
+    },
+    "PhoneChatStuckRefreshing.dc.html": {
+      "x": 5500,
+      "y": 14750,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · pane の Refresh を押した",
+      "page": "conversation"
+    },
+    "WithdrawnCard.dc.html": {
+      "x": 3956,
+      "y": 1740,
+      "w": 672,
+      "h": 80,
+      "title": "WithdrawnCard",
+      "page": "components"
+    },
+    "ConversationWithdrawn.dc.html": {
+      "x": 0,
+      "y": 16070,
+      "w": 1440,
+      "h": 900,
+      "title": "終わったセッション · 答えていなかった to-do と proposal は取り下げ済みになる (Recent から開いた)",
+      "page": "conversation"
+    },
+    "PhoneChatWithdrawn.dc.html": {
+      "x": 1520,
+      "y": 16070,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 取り下げ済みの to-do と proposal",
+      "page": "conversation"
+    },
+    "NewSessionStarting.dc.html": {
+      "x": 0,
+      "y": 17200,
+      "w": 1440,
+      "h": 900,
+      "title": "新しいセッション · Start を押した直後 (送ったメッセージと Starting Claude Code in …)",
+      "page": "inbox"
+    },
+    "PhoneNewSessionStarting.dc.html": {
+      "x": 1520,
+      "y": 17200,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · Start を押した直後",
+      "page": "inbox"
+    },
+    "NewSessionStartingAway.dc.html": {
+      "x": 1990,
+      "y": 17200,
+      "w": 1440,
+      "h": 900,
+      "title": "別のセッションを開いた · 左下のトーストとナビの Activity に青い 1",
+      "page": "inbox"
+    },
+    "NewSessionStartingActivity.dc.html": {
+      "x": 3980,
+      "y": 17200,
+      "w": 1440,
+      "h": 900,
+      "title": "Activity を開いた · 先頭に Starting session の行",
+      "page": "inbox"
+    },
+    "PhoneNewSessionStartingAway.dc.html": {
+      "x": 3510,
+      "y": 17200,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · Inbox に戻った · 下端のトースト",
+      "page": "inbox"
+    },
+    "PhoneNewSessionStartingActivity.dc.html": {
+      "x": 5500,
+      "y": 17200,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · ☰ から Activity を開いた",
+      "page": "inbox"
+    },
+    "NewSessionStarted.dc.html": {
+      "x": 0,
+      "y": 18820,
+      "w": 1440,
+      "h": 900,
+      "title": "始まった · トーストが Session started と Open に変わり、5 秒で消える",
+      "page": "inbox"
+    },
+    "PhoneNewSessionStarted.dc.html": {
+      "x": 1520,
+      "y": 18820,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 始まった",
+      "page": "inbox"
+    },
+    "NewSessionStartFailed.dc.html": {
+      "x": 1990,
+      "y": 18820,
+      "w": 1440,
+      "h": 900,
+      "title": "始められなかった · 赤いトーストに理由と Retry、Details",
+      "page": "inbox"
+    },
+    "NewSessionStartFailedActivity.dc.html": {
+      "x": 3980,
+      "y": 18820,
+      "w": 1440,
+      "h": 900,
+      "title": "Details で Activity を開いた · 行に理由と Retry",
+      "page": "inbox"
+    },
+    "PhoneNewSessionStartFailed.dc.html": {
+      "x": 3510,
+      "y": 18820,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 始められなかった (☰ に赤い印)",
+      "page": "inbox"
+    },
+    "CloseDiscardConfirm.dc.html": {
+      "x": 7020,
+      "y": 6780,
+      "w": 1440,
+      "h": 900,
+      "title": "Close が失敗 · Discard changes… を押した (区分ごとに 5 件、残りは Show 9 more)",
+      "page": "topbar"
+    },
+    "PhoneCloseDiscardConfirm.dc.html": {
+      "x": 8540,
+      "y": 6780,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · Discard changes… を押した (下からのシート)",
+      "page": "topbar"
+    },
+    "DiscardDialog.dc.html": {
+      "x": 4024,
+      "y": 2240,
+      "w": 520,
+      "h": 620,
+      "title": "DiscardDialog",
+      "page": "components"
+    },
+    "CloseDiscardRunning.dc.html": {
+      "x": 0,
+      "y": 9420,
+      "w": 1440,
+      "h": 900,
+      "title": "Discard changes and close · 実行中 (トーストと会話の行が Deleting worktree…)",
+      "page": "topbar"
+    },
+    "PhoneCloseDiscardRunning.dc.html": {
+      "x": 1520,
+      "y": 9420,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · Discard changes and close を実行中",
+      "page": "topbar"
+    },
+    "CloseDiscardSuccess.dc.html": {
+      "x": 1990,
+      "y": 9420,
+      "w": 1440,
+      "h": 900,
+      "title": "Discard changes and close · 成功 (Closed session and deleted worktree)",
+      "page": "topbar"
+    },
+    "PhoneCloseDiscardSuccess.dc.html": {
+      "x": 3510,
+      "y": 9420,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · Discard changes and close が成功",
+      "page": "topbar"
+    },
+    "CloseDiscardFailure.dc.html": {
+      "x": 3980,
+      "y": 9420,
+      "w": 1440,
+      "h": 900,
+      "title": "Discard changes and close · 失敗 (Delete failed と理由、Retry)",
+      "page": "topbar"
+    },
+    "PhoneCloseDiscardFailure.dc.html": {
+      "x": 5500,
+      "y": 9420,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · Discard changes and close が失敗",
+      "page": "topbar"
+    },
+    "CloseDiscardChanged.dc.html": {
+      "x": 0,
+      "y": 10740,
+      "w": 1440,
+      "h": 900,
+      "title": "Discard changes and close · 確認したあとに増えた (何も消さずに止め、Review again)",
+      "page": "topbar"
+    },
+    "PhoneCloseDiscardChanged.dc.html": {
+      "x": 1520,
+      "y": 10740,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 確認したあとに増えた",
+      "page": "topbar"
+    },
+    "CloseDiscardAgain.dc.html": {
+      "x": 1990,
+      "y": 10740,
+      "w": 1440,
+      "h": 900,
+      "title": "Discard changes and close · Review again (増えたものを New として先頭に)",
+      "page": "topbar"
+    },
+    "PhoneCloseDiscardAgain.dc.html": {
+      "x": 3510,
+      "y": 10740,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · Review again (下からのシート)",
+      "page": "topbar"
+    },
+    "CloseDiscardProcess.dc.html": {
+      "x": 3980,
+      "y": 10740,
+      "w": 1440,
+      "h": 900,
+      "title": "Discard changes and close · プロセスが動いていた (止めてから Retry)",
+      "page": "topbar"
+    },
+    "PhoneCloseDiscardProcess.dc.html": {
+      "x": 5500,
+      "y": 10740,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · プロセスが動いていた",
+      "page": "topbar"
+    },
+    "DiscardResult.dc.html": {
+      "x": 4624,
+      "y": 2240,
+      "w": 1440,
+      "h": 900,
+      "title": "DiscardResult",
+      "page": "components"
+    },
+    "NewSessionRestored.dc.html": {
+      "x": 1990,
+      "y": 9820,
+      "w": 1440,
+      "h": 900,
+      "title": "新しいセッション · Esc で閉じて c で開き直した · 書きかけの入力がそのまま戻る",
+      "page": "inbox"
+    },
+    "PhoneNewSessionRestored.dc.html": {
+      "x": 3510,
+      "y": 9820,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · ‹ で戻って + で開き直した · 書きかけの入力がそのまま戻る",
+      "page": "inbox"
+    },
+    "NewSessionForm.dc.html": {
+      "x": 0,
+      "y": 7700,
+      "w": 740,
+      "h": 520,
+      "title": "NewSessionForm",
+      "page": "components"
+    },
+    "NewSessionImages.dc.html": {
+      "x": 0,
+      "y": 20140,
+      "w": 1440,
+      "h": 900,
+      "title": "新しいセッション · 画像を 3 枚貼った (箱の上にサムネイル、下の行の左に +、右に送信)",
+      "page": "inbox"
+    },
+    "PhoneNewSessionImages.dc.html": {
+      "x": 1520,
+      "y": 20140,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 画像を 3 枚貼った (+ と送信と × は 44px)",
+      "page": "inbox"
+    },
+    "NewSessionPickerImage.dc.html": {
+      "x": 1990,
+      "y": 20140,
+      "w": 1440,
+      "h": 900,
+      "title": "新しいセッション · ディレクトリを選ぶ前に画像を貼った (画像は残り、送信は灰色で押せない)",
+      "page": "inbox"
+    },
+    "PhoneNewSessionPickerImage.dc.html": {
+      "x": 3510,
+      "y": 20140,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · ディレクトリを選ぶ前に画像を貼った",
+      "page": "inbox"
+    },
+    "NewSessionDrop.dc.html": {
+      "x": 3980,
+      "y": 20140,
+      "w": 1440,
+      "h": 900,
+      "title": "新しいセッション · ファイルを持ってくると右側全体に点線 (どこに落としても入る)",
+      "page": "inbox"
+    },
+    "ConversationImage.dc.html": {
+      "x": 0,
+      "y": 17390,
+      "w": 1440,
+      "h": 900,
+      "title": "会話 · 返信欄に画像を 1 枚貼った (+ で選ぶこともできる)",
+      "page": "conversation"
+    },
+    "PhoneChatImage.dc.html": {
+      "x": 1520,
+      "y": 17390,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 返信欄に画像を 1 枚貼った",
+      "page": "conversation"
+    },
+    "ConversationDrop.dc.html": {
+      "x": 1990,
+      "y": 17390,
+      "w": 1440,
+      "h": 900,
+      "title": "会話 · ファイルを持ってくると右側全体に点線",
+      "page": "conversation"
+    },
+    "PaletteNewSessionDir.dc.html": {
+      "x": 0,
+      "y": 1620,
+      "w": 1440,
+      "h": 900,
+      "title": "⌘K · New session · ディレクトリを選び、↵ でディレクトリの入った + の画面へ移る",
+      "page": "palette"
+    },
+    "Composer.dc.html": {
+      "x": 820,
+      "y": 7700,
+      "w": 712,
+      "h": 200,
+      "title": "Composer",
+      "page": "components"
+    },
+    "SentImage.dc.html": {
+      "x": 1612,
+      "y": 7700,
+      "w": 560,
+      "h": 350,
+      "title": "SentImage",
+      "page": "components"
+    },
+    "ConversationSentImage.dc.html": {
+      "x": 0,
+      "y": 18710,
+      "w": 1440,
+      "h": 900,
+      "title": "会話 · 送った画像が文の下に出る (高さ 480px まで、幅は列の 80%・560px まで)",
+      "page": "conversation"
+    },
+    "PhoneChatSentImage.dc.html": {
+      "x": 1520,
+      "y": 18710,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 送った画像が文の下に出る",
+      "page": "conversation"
+    },
+    "ConversationSentImageGone.dc.html": {
+      "x": 1990,
+      "y": 18710,
+      "w": 1440,
+      "h": 900,
+      "title": "会話 · 画像がもうない (画像はもうありません)",
+      "page": "conversation"
+    },
+    "PhoneChatSentImageGone.dc.html": {
+      "x": 3510,
+      "y": 18710,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 画像がもうない",
+      "page": "conversation"
+    },
+    "HeaderNoParent.dc.html": {
+      "x": 0,
+      "y": 18224,
+      "w": 880,
+      "h": 900,
+      "title": "会話のヘッダー · 親も worktree もないセッション (repo だけ)",
+      "page": "topbar"
+    },
+    "PhoneChatNoParent.dc.html": {
+      "x": 960,
+      "y": 18224,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 親も worktree もないセッション (親の行がない)",
+      "page": "topbar"
+    },
+    "HeaderBranchTip.dc.html": {
+      "x": 1430,
+      "y": 18224,
+      "w": 880,
+      "h": 900,
+      "title": "会話のヘッダー · ブランチの上にマウスを置いた (worktree のパス)",
+      "page": "topbar"
+    },
+    "PhoneChatBranchPress.dc.html": {
+      "x": 2390,
+      "y": 18224,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · ブランチを長押しした (worktree のパス)",
+      "page": "topbar"
+    },
+    "HeaderNarrow.dc.html": {
+      "x": 2860,
+      "y": 18224,
+      "w": 480,
+      "h": 900,
+      "title": "会話のヘッダー · 状況パネルを開いて会話が 480px · tq タスクの名前から縮み、親はタイトルより先に縮む",
+      "page": "topbar"
     }
   },
   "order": [
@@ -322,11 +2061,14 @@
     "NewSessionPicker.dc.html",
     "PhoneNewSession.dc.html",
     "PhoneNewSessionPicker.dc.html",
+    "NewSessionModel.dc.html",
+    "PhoneNewSessionModel.dc.html",
     "SessionRow.dc.html",
     "Quota.dc.html",
     "SessionUsage.dc.html",
     "StatusBand.dc.html",
     "Board.dc.html",
+    "PhoneBoard.dc.html",
     "Palette.dc.html",
     "PaletteQuery.dc.html",
     "PaletteNewSession.dc.html",
@@ -337,14 +2079,229 @@
     "StatusReview.dc.html",
     "StatusWebUi.dc.html",
     "StatusTasks.dc.html",
+    "PhoneStatusRunning.dc.html",
+    "PhoneStatusTree.dc.html",
+    "PhoneStatusDecisions.dc.html",
+    "PhoneStatusReview.dc.html",
+    "PhoneStatusWebUi.dc.html",
+    "PhoneStatusTasks.dc.html",
+    "PhoneStatusPanel.dc.html",
     "StatusPanel.dc.html",
     "MessageKinds.dc.html",
+    "PhoneMessageKinds.dc.html",
     "Cards.dc.html",
+    "PhoneCards.dc.html",
     "PhoneChat.dc.html",
     "PhoneChatMenu.dc.html",
     "Dialogs.dc.html",
+    "PhoneDialogs.dc.html",
     "PhoneChatReview.dc.html",
-    "StatusBandStates.dc.html"
+    "StatusBandStates.dc.html",
+    "PhoneChatPrs.dc.html",
+    "ConversationEnded.dc.html",
+    "PhoneChatEnded.dc.html",
+    "PhoneChatResuming.dc.html",
+    "VibePopover.dc.html",
+    "ConversationPrs.dc.html",
+    "PhoneChatVibe.dc.html",
+    "VibeNotice.dc.html",
+    "PhoneChatVibeNotice.dc.html",
+    "DeniedCard.dc.html",
+    "PaletteClose.dc.html",
+    "CloseMenu.dc.html",
+    "PhoneChatClose.dc.html",
+    "CloseConfirm.dc.html",
+    "PhoneChatCloseConfirm.dc.html",
+    "CloseInbox.dc.html",
+    "CloseCopy.dc.html",
+    "ConfirmDialog.dc.html",
+    "ConversationDone.dc.html",
+    "ActionItem.dc.html",
+    "ToastStack.dc.html",
+    "Activity.dc.html",
+    "TodoCard.dc.html",
+    "ActionRunning.dc.html",
+    "ActionSuccess.dc.html",
+    "ActionFailure.dc.html",
+    "ActionQueued.dc.html",
+    "PhoneActionQueued.dc.html",
+    "ActionAway.dc.html",
+    "PhoneActionAway.dc.html",
+    "ActionActivity.dc.html",
+    "PhoneActionRunning.dc.html",
+    "PhoneActionSuccess.dc.html",
+    "PhoneActionFailure.dc.html",
+    "ActionTimeline.dc.html",
+    "PhoneActionTimeline.dc.html",
+    "PhoneActionClose.dc.html",
+    "PhoneActionInbox.dc.html",
+    "PhoneActionDrawer.dc.html",
+    "PhoneActionActivity.dc.html",
+    "ActionCopy.dc.html",
+    "ActivityButton.dc.html",
+    "CloseChecks.dc.html",
+    "CloseFailConversation.dc.html",
+    "PhoneCloseFail.dc.html",
+    "CloseFailInbox.dc.html",
+    "CloseFailActivity.dc.html",
+    "PhoneCloseFailActivity.dc.html",
+    "CloseFailCopy.dc.html",
+    "WebUiLink.dc.html",
+    "PhoneChatWebUiLink.dc.html",
+    "WebUiFull.dc.html",
+    "PhoneWebUiFull.dc.html",
+    "TodoFolded.dc.html",
+    "PhoneChatTodoFolded.dc.html",
+    "CodeCopy.dc.html",
+    "PhoneChatCodeCopy.dc.html",
+    "CodeCopyCopied.dc.html",
+    "PhoneChatCodeCopyCopied.dc.html",
+    "CodeCopyUser.dc.html",
+    "PhoneChatCodeCopyUser.dc.html",
+    "CodeBlock.dc.html",
+    "InboxTodoLater.dc.html",
+    "PhoneInboxTodoLater.dc.html",
+    "PhoneInboxSwipe.dc.html",
+    "PhoneInboxRowMenu.dc.html",
+    "PhoneInboxLater.dc.html",
+    "PhoneInboxClose.dc.html",
+    "PhoneInboxFilter.dc.html",
+    "PhoneInboxFiltered.dc.html",
+    "PhoneInboxSaveView.dc.html",
+    "PhoneRowMenu.dc.html",
+    "PhoneLaterSheet.dc.html",
+    "PhoneSaveViewSheet.dc.html",
+    "PhoneChatTasks.dc.html",
+    "PhoneStatusTasksMany.dc.html",
+    "ConversationUpdate.dc.html",
+    "ConversationUpdateToast.dc.html",
+    "PhoneChatUpdate.dc.html",
+    "PhoneInboxUpdate.dc.html",
+    "UpdateBand.dc.html",
+    "ActivityEmpty.dc.html",
+    "ActivityEmptyOpen.dc.html",
+    "PhoneActivityEmpty.dc.html",
+    "PhoneActivityEmptyOpen.dc.html",
+    "RunCommandRunning.dc.html",
+    "PhoneRunCommandRunning.dc.html",
+    "RunCommandSucceeded.dc.html",
+    "PhoneRunCommandSucceeded.dc.html",
+    "RunCommandFailed.dc.html",
+    "PhoneRunCommandFailed.dc.html",
+    "RunCommandTimedOut.dc.html",
+    "PhoneRunCommandTimedOut.dc.html",
+    "RunCommandOutput.dc.html",
+    "PhoneRunCommandOutput.dc.html",
+    "RunCommandActivity.dc.html",
+    "PhoneRunCommandActivity.dc.html",
+    "RunPc.dc.html",
+    "RunPhone.dc.html",
+    "StatusBody.dc.html",
+    "StatusTabs.dc.html",
+    "StatusReviewPreview.dc.html",
+    "PhoneStatusReviewPreview.dc.html",
+    "PrButton.dc.html",
+    "MergeBand.dc.html",
+    "DraftReview.dc.html",
+    "DraftFocus.dc.html",
+    "StatusReviewComment.dc.html",
+    "PhoneStatusReviewComment.dc.html",
+    "StatusReviewIssue.dc.html",
+    "PhoneStatusReviewIssue.dc.html",
+    "StatusReviewThreads.dc.html",
+    "PhoneStatusReviewThreads.dc.html",
+    "StatusReviewTranslate.dc.html",
+    "PhoneStatusReviewTranslate.dc.html",
+    "StatusReviewEnglish.dc.html",
+    "PhoneStatusReviewEnglish.dc.html",
+    "StatusReviewFull.dc.html",
+    "MergeButton.dc.html",
+    "PhoneChatLongTitle.dc.html",
+    "InboxSort.dc.html",
+    "PhoneInboxSort.dc.html",
+    "InboxSortProject.dc.html",
+    "PhoneInboxSortProject.dc.html",
+    "SortControl.dc.html",
+    "SortMenu.dc.html",
+    "InboxWaiting.dc.html",
+    "PhoneInboxWaiting.dc.html",
+    "PhoneDrawerWaiting.dc.html",
+    "InboxLongNames.dc.html",
+    "PhoneInboxLongNames.dc.html",
+    "PhoneDrawerLongNames.dc.html",
+    "MdDetails.dc.html",
+    "DetailsPlace.dc.html",
+    "DetailsMessage.dc.html",
+    "PhoneChatDetailsMessage.dc.html",
+    "DetailsTodo.dc.html",
+    "PhoneChatDetailsTodo.dc.html",
+    "DetailsProposal.dc.html",
+    "PhoneChatDetailsProposal.dc.html",
+    "StatusReviewDetails.dc.html",
+    "PhoneStatusReviewDetails.dc.html",
+    "ConversationStuckClosed.dc.html",
+    "PhoneChatStuckClosed.dc.html",
+    "ConversationStuckOpen.dc.html",
+    "PhoneChatStuckOpen.dc.html",
+    "StuckBand.dc.html",
+    "PaneSnapshot.dc.html",
+    "ConversationStuckPaused.dc.html",
+    "PhoneChatStuckPaused.dc.html",
+    "ConversationStuckRefreshing.dc.html",
+    "PhoneChatStuckRefreshing.dc.html",
+    "WithdrawnCard.dc.html",
+    "ConversationWithdrawn.dc.html",
+    "PhoneChatWithdrawn.dc.html",
+    "DiscardDialog.dc.html",
+    "DiscardResult.dc.html",
+    "CloseDiscardConfirm.dc.html",
+    "PhoneCloseDiscardConfirm.dc.html",
+    "CloseDiscardRunning.dc.html",
+    "PhoneCloseDiscardRunning.dc.html",
+    "CloseDiscardSuccess.dc.html",
+    "PhoneCloseDiscardSuccess.dc.html",
+    "CloseDiscardFailure.dc.html",
+    "PhoneCloseDiscardFailure.dc.html",
+    "CloseDiscardChanged.dc.html",
+    "PhoneCloseDiscardChanged.dc.html",
+    "CloseDiscardAgain.dc.html",
+    "PhoneCloseDiscardAgain.dc.html",
+    "CloseDiscardProcess.dc.html",
+    "PhoneCloseDiscardProcess.dc.html",
+    "NewSessionStarting.dc.html",
+    "PhoneNewSessionStarting.dc.html",
+    "NewSessionStartingAway.dc.html",
+    "NewSessionStartingActivity.dc.html",
+    "PhoneNewSessionStartingAway.dc.html",
+    "PhoneNewSessionStartingActivity.dc.html",
+    "NewSessionStarted.dc.html",
+    "PhoneNewSessionStarted.dc.html",
+    "NewSessionStartFailed.dc.html",
+    "NewSessionStartFailedActivity.dc.html",
+    "PhoneNewSessionStartFailed.dc.html",
+    "NewSessionRestored.dc.html",
+    "PhoneNewSessionRestored.dc.html",
+    "NewSessionForm.dc.html",
+    "NewSessionImages.dc.html",
+    "PhoneNewSessionImages.dc.html",
+    "NewSessionPickerImage.dc.html",
+    "PhoneNewSessionPickerImage.dc.html",
+    "NewSessionDrop.dc.html",
+    "ConversationImage.dc.html",
+    "PhoneChatImage.dc.html",
+    "ConversationDrop.dc.html",
+    "PaletteNewSessionDir.dc.html",
+    "Composer.dc.html",
+    "SentImage.dc.html",
+    "ConversationSentImage.dc.html",
+    "PhoneChatSentImage.dc.html",
+    "ConversationSentImageGone.dc.html",
+    "PhoneChatSentImageGone.dc.html",
+    "HeaderNoParent.dc.html",
+    "PhoneChatNoParent.dc.html",
+    "HeaderBranchTip.dc.html",
+    "PhoneChatBranchPress.dc.html",
+    "HeaderNarrow.dc.html"
   ],
   "pages": [
     {
@@ -360,19 +2317,435 @@
       "name": "Palette"
     },
     {
-      "id": "status-panel",
-      "name": "Status panel"
+      "id": "conversation",
+      "name": "会話"
     },
     {
-      "id": "conversation",
-      "name": "Conversation"
+      "id": "topbar",
+      "name": "トップバー"
+    },
+    {
+      "id": "status-panel",
+      "name": "右側のタブ"
+    },
+    {
+      "id": "app",
+      "name": "アプリ全体"
     },
     {
       "id": "components",
       "name": "部品"
     }
   ],
-  "notes": {},
+  "notes": {
+    "confirmDialogUsers": {
+      "x": 460,
+      "y": 2240,
+      "w": 420,
+      "page": "components",
+      "text": "ConfirmDialog: 確認ダイアログの共通部品。form で形を選ぶ\n- modal: Merge の確認 (確認ダイアログ)、閉じる前の確認 (Close session… を押したあと、Inbox の e、状態ごとの文言)\n- popover: 会話のヘッダーの vibe mode\n- sheet: iPhone の vibe mode、iPhone の閉じる前の確認 (会話の ⋯ と Inbox の行の Close)、iPhone の Merge の確認、iPhone の ! コマンドの確認\n- panel: ! コマンドの確認 (確認ダイアログ)"
+    },
+    "rowActionMore": {
+      "x": 0,
+      "y": 13520,
+      "text": "Merge と Close を裏で実行 · キュー、別セッション、Activity、文言",
+      "kind": "title1",
+      "maxW": 8550,
+      "page": "topbar"
+    },
+    "rowActionResult": {
+      "x": 0,
+      "y": 12200,
+      "text": "Merge と Close を裏で実行 · 実行中、成功、失敗、会話の中の結果の行",
+      "kind": "title1",
+      "maxW": 8350,
+      "page": "topbar"
+    },
+    "rowActivityEmpty": {
+      "x": 0,
+      "y": 16604,
+      "text": "Activity · 操作がないとき",
+      "kind": "title1",
+      "maxW": 3900,
+      "page": "topbar"
+    },
+    "rowCloseFailure": {
+      "x": 0,
+      "y": 6480,
+      "text": "セッションを閉じる · Close の失敗",
+      "kind": "title1",
+      "maxW": 8930,
+      "page": "topbar"
+    },
+    "rowCloseSession": {
+      "x": 0,
+      "y": 4720,
+      "text": "セッションを閉じる · Close session… と Done",
+      "kind": "title1",
+      "maxW": 8930,
+      "page": "topbar"
+    },
+    "rowCodeCopy": {
+      "kind": "title1",
+      "x": 0,
+      "y": 10190,
+      "maxW": 5890,
+      "page": "conversation",
+      "text": "コードブロック · 言語名と Copy の帯"
+    },
+    "rowConversationBandEnded": {
+      "x": 0,
+      "y": 4010,
+      "text": "会話 · 返信欄の上の帯、終わったセッション",
+      "kind": "title1",
+      "maxW": 3430,
+      "page": "conversation"
+    },
+    "rowConversationMessages": {
+      "x": 0,
+      "y": 0,
+      "text": "会話 · メッセージと返答を待つカード",
+      "kind": "title1",
+      "maxW": 4840,
+      "page": "conversation"
+    },
+    "rowHeaderPrs": {
+      "x": 0,
+      "y": 0,
+      "text": "ヘッダー · PR の一覧と確認ダイアログ",
+      "kind": "title1",
+      "maxW": 4308,
+      "page": "topbar"
+    },
+    "rowHeaderVibe": {
+      "x": 0,
+      "y": 1390,
+      "text": "ヘッダー · vibe mode",
+      "kind": "title1",
+      "maxW": 2318,
+      "page": "topbar"
+    },
+    "rowInboxConversation": {
+      "x": 0,
+      "y": 5637,
+      "text": "Inbox と会話 · tq タスクが複数のとき",
+      "kind": "title1",
+      "maxW": 3900,
+      "page": "inbox"
+    },
+    "rowInboxLaterFilter": {
+      "x": 0,
+      "y": 6880,
+      "text": "Inbox · Later、閉じる、絞り込み · iPhone は行の中のスワイプか長押しと、/ と同じ絞り込みの欄",
+      "kind": "title1",
+      "maxW": 7770,
+      "page": "inbox"
+    },
+    "rowNewSession": {
+      "x": 0,
+      "y": 8200,
+      "text": "新しいセッション · ⌘K の New session と同じ 1 本の入力と一覧",
+      "kind": "title1",
+      "maxW": 3900,
+      "page": "inbox"
+    },
+    "rowNewSessionModel": {
+      "x": 0,
+      "y": 9520,
+      "text": "新しいセッション · engine ごとの Model と Effort、閉じて開き直すと入力が戻る",
+      "kind": "title1",
+      "maxW": 3900,
+      "page": "inbox"
+    },
+    "rowPaletteBasic": {
+      "x": 0,
+      "y": 0,
+      "text": "⌘K · 開く、# で絞る、Close this session",
+      "kind": "title1",
+      "maxW": 4480,
+      "page": "palette"
+    },
+    "rowPaletteNewSession": {
+      "x": 0,
+      "y": 1320,
+      "text": "⌘K · 新しいセッション · ↵ で + の画面へ移って書き、Tab なら ⌘K の中で書く",
+      "kind": "title1",
+      "maxW": 3430,
+      "page": "palette"
+    },
+    "rowPartsDialogs": {
+      "x": 0,
+      "y": 1940,
+      "text": "ダイアログ、通知、ボタン",
+      "kind": "title1",
+      "maxW": 3944,
+      "page": "components"
+    },
+    "rowPartsLayout": {
+      "x": 0,
+      "y": 0,
+      "text": "画面の区画",
+      "kind": "title1",
+      "maxW": 5250,
+      "page": "components"
+    },
+    "rowPartsPhoneInbox": {
+      "x": 0,
+      "y": 3040,
+      "text": "Inbox のシートと並び順のメニュー",
+      "kind": "title1",
+      "maxW": 1800,
+      "page": "components"
+    },
+    "rowPartsRows": {
+      "x": 0,
+      "y": 1320,
+      "text": "行、帯、カード",
+      "kind": "title1",
+      "maxW": 3124,
+      "page": "components"
+    },
+    "rowPartsRunCommand": {
+      "kind": "title1",
+      "x": 0,
+      "y": 4060,
+      "maxW": 1910,
+      "page": "components",
+      "text": "Run command の画面"
+    },
+    "rowPhoneStatusTasks": {
+      "kind": "title1",
+      "x": 0,
+      "y": 2640,
+      "maxW": 1330,
+      "page": "status-panel",
+      "text": "状況パネル · Tasks · iPhone で +N から開いたとき"
+    },
+    "rowPhoneTasks": {
+      "kind": "title1",
+      "x": 0,
+      "y": 15340,
+      "maxW": 1330,
+      "page": "topbar",
+      "text": "ヘッダー · tq タスクが複数 (iPhone も +N で状況パネルの Tasks) と長いタイトル"
+    },
+    "rowReviewPreview": {
+      "x": 0,
+      "y": 4200,
+      "text": "状況パネル · Review · draft を読んで、そのまま投稿や PR の作成をする",
+      "kind": "title1",
+      "maxW": 13380,
+      "page": "status-panel"
+    },
+    "rowRunCommand": {
+      "kind": "title1",
+      "x": 0,
+      "y": 11810,
+      "maxW": 11860,
+      "page": "conversation",
+      "text": "Run command · toast で結果を出す"
+    },
+    "rowStatusTabs": {
+      "x": 0,
+      "y": 0,
+      "text": "状況パネル · タブごと",
+      "kind": "title1",
+      "maxW": 11860,
+      "page": "status-panel"
+    },
+    "rowTodoFolded": {
+      "kind": "title1",
+      "x": 0,
+      "y": 8870,
+      "maxW": 2450,
+      "page": "conversation",
+      "text": "後で確かめる to-do · タイトルだけの 1 行に畳む"
+    },
+    "rowTodoLater": {
+      "kind": "title1",
+      "x": 0,
+      "y": 10840,
+      "maxW": 2450,
+      "page": "inbox",
+      "text": "Inbox · 畳んだ to-do だけのセッションは元の区分に出す"
+    },
+    "rowUpdateBand": {
+      "kind": "title1",
+      "x": 0,
+      "y": 0,
+      "maxW": 3900,
+      "page": "app",
+      "text": "新しいバージョンの通知 · 一番上の全幅の帯"
+    },
+    "rowVibeNotice": {
+      "x": 0,
+      "y": 6230,
+      "text": "vibe mode を切り替えたあと · 会話に出るイベント",
+      "kind": "title1",
+      "maxW": 1910,
+      "page": "conversation"
+    },
+    "rowWebUiFull": {
+      "x": 0,
+      "y": 1320,
+      "text": "web UI のリンクを押したあと · web UI を全画面で開く",
+      "kind": "title1",
+      "maxW": 1910,
+      "page": "status-panel"
+    },
+    "rowWebUiLink": {
+      "kind": "title1",
+      "x": 0,
+      "y": 7550,
+      "maxW": 1910,
+      "page": "conversation",
+      "text": "会話の中の web UI のリンク · 開く先のタブ名"
+    },
+    "rowInboxSort": {
+      "x": 0,
+      "y": 12460,
+      "text": "Inbox · 並び順 · 見出しの右の Sort で選び、区分は変えない",
+      "kind": "title1",
+      "maxW": 3900,
+      "page": "inbox"
+    },
+    "rowInboxWaiting": {
+      "x": 0,
+      "y": 14080,
+      "text": "Inbox · 他の作業を待っているセッション · Waiting の区分と灰色の砂時計",
+      "kind": "title1",
+      "maxW": 2380,
+      "page": "inbox"
+    },
+    "rowLongNames": {
+      "x": 0,
+      "y": 15300,
+      "text": "Inbox · 長い repo 名とブランチ名 · repo やブランチから … で縮め、タイトルとタスク名を残す",
+      "kind": "title1",
+      "maxW": 2380,
+      "page": "inbox"
+    },
+    "rowDetailsFold": {
+      "x": 0,
+      "y": 13130,
+      "text": "Markdown の折りたたみ · details と summary",
+      "kind": "title1",
+      "maxW": 5890,
+      "page": "conversation"
+    },
+    "rowReviewDetails": {
+      "x": 0,
+      "y": 5520,
+      "text": "状況パネル · Review · Preview の details",
+      "kind": "title1",
+      "maxW": 1910,
+      "page": "status-panel"
+    },
+    "rowPartsDetails": {
+      "x": 0,
+      "y": 5380,
+      "text": "Markdown の details",
+      "kind": "title1",
+      "maxW": 1424,
+      "page": "components"
+    },
+    "rowStuckResume": {
+      "x": 0,
+      "y": 14450,
+      "text": "再開後に起動しないとき · 帯で示し、Show pane で帯の中に pane の画面を開く (止まっているセッションへの送信で再開したときも)",
+      "kind": "title1",
+      "maxW": 11370,
+      "page": "conversation"
+    },
+    "rowPartsStuck": {
+      "x": 0,
+      "y": 6400,
+      "text": "再開後に起動しないときの帯",
+      "kind": "title1",
+      "maxW": 1512,
+      "page": "components"
+    },
+    "rowWithdrawn": {
+      "x": 0,
+      "y": 15770,
+      "text": "終わったセッションの to-do と proposal · 終わったときに取り下げ、会話には見出しとタイトルだけ残す",
+      "kind": "title1",
+      "maxW": 3900,
+      "page": "conversation"
+    },
+    "rowNewSessionStarting": {
+      "x": 0,
+      "y": 16900,
+      "text": "新しいセッション · Start のあとは裏で待つ · + の画面を離れたらトーストと Activity の先頭の行に Starting session",
+      "kind": "title1",
+      "maxW": 5890,
+      "page": "inbox"
+    },
+    "rowNewSessionStarted": {
+      "x": 0,
+      "y": 18520,
+      "text": "新しいセッション · 始まったら Session started と Open、始められなかったら理由と Retry",
+      "kind": "title1",
+      "maxW": 5420,
+      "page": "inbox"
+    },
+    "rowCloseDiscardResult": {
+      "x": 0,
+      "y": 9120,
+      "text": "セッションを閉じる · Discard changes and close を確定したあと · 実行中、成功、失敗",
+      "kind": "title1",
+      "maxW": 5890,
+      "page": "topbar"
+    },
+    "rowCloseDiscardStopped": {
+      "x": 0,
+      "y": 10440,
+      "text": "セッションを閉じる · Discard changes and close を確定したあと · 何も消さずに止めた",
+      "kind": "title1",
+      "maxW": 5890,
+      "page": "topbar"
+    },
+    "rowPartsNewSession": {
+      "x": 0,
+      "y": 7400,
+      "text": "新しいセッションの入力と一覧、返信欄の箱 (+ と ⌘K と会話で共通)",
+      "kind": "title1",
+      "maxW": 1532,
+      "page": "components"
+    },
+    "rowNewSessionAttach": {
+      "x": 0,
+      "y": 19840,
+      "text": "新しいセッション · 最初のメッセージに画像を添える · 会話の返信欄と同じ箱",
+      "kind": "title1",
+      "maxW": 5420,
+      "page": "inbox"
+    },
+    "rowConversationAttach": {
+      "x": 0,
+      "y": 17090,
+      "text": "会話 · 返信欄に画像を添える · + で選ぶ、貼る、右側に落とす",
+      "kind": "title1",
+      "maxW": 3430,
+      "page": "conversation"
+    },
+    "rowSentImage": {
+      "x": 0,
+      "y": 18410,
+      "text": "会話 · 送った画像 · 文の下に出し、押すと大きく開く (新しいセッションの最初のメッセージも返信も同じ)",
+      "kind": "title1",
+      "maxW": 3900,
+      "page": "conversation"
+    },
+    "rowHeaderContext": {
+      "x": 0,
+      "y": 17924,
+      "text": "ヘッダー · 親セッションとブランチ",
+      "kind": "title1",
+      "maxW": 3340,
+      "page": "topbar"
+    }
+  },
   "v": 3,
   "createdOnFiles": {
     "v": 1,
@@ -391,5 +2764,33 @@
       "copiedAt": "2026-11-15T10:37:15Z"
     }
   ],
-  "noteOrder": null
+  "noteOrder": [
+    "confirmDialogUsers",
+    "rowInboxConversation",
+    "rowInboxLaterFilter",
+    "rowNewSession",
+    "rowNewSessionModel",
+    "rowPaletteBasic",
+    "rowPaletteNewSession",
+    "rowStatusTabs",
+    "rowConversationMessages",
+    "rowConversationBandEnded",
+    "rowHeaderPrs",
+    "rowHeaderVibe",
+    "rowCloseSession",
+    "rowCloseFailure",
+    "rowActionResult",
+    "rowActionMore",
+    "rowPartsLayout",
+    "rowPartsRows",
+    "rowPartsDialogs",
+    "rowPhoneTasks",
+    "rowPhoneStatusTasks",
+    "rowReviewPreview",
+    "rowDetailsFold",
+    "rowReviewDetails",
+    "rowPartsDetails",
+    "rowInboxWaiting",
+    "rowWithdrawn"
+  ]
 }

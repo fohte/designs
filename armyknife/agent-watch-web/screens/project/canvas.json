@@ -2075,14 +2075,6 @@
       "h": 120,
       "title": "UserMessage",
       "page": "components"
-    },
-    "before/BeforeMain.dc.html": {
-      "x": 1520,
-      "y": 0,
-      "w": 1440,
-      "h": 5200,
-      "title": "Before · 仕様のまとめ",
-      "page": "inbox"
     }
   },
   "order": [
@@ -2345,8 +2337,7 @@
     "PhoneChatUndeliveredResending.dc.html",
     "ConversationUndeliveredTwo.dc.html",
     "PhoneChatUndeliveredTwo.dc.html",
-    "UserMessage.dc.html",
-    "before/BeforeMain.dc.html"
+    "UserMessage.dc.html"
   ],
   "pages": [
     {
@@ -2797,13 +2788,6 @@
       "maxW": 1440,
       "page": "components",
       "text": "会話の自分のメッセージ · 届かなかったときの帯 (PC と iPhone で共通)"
-    },
-    "diffMain": {
-      "x": 3040,
-      "y": 0,
-      "w": 460,
-      "page": "inbox",
-      "text": "仕様のまとめの変更 (左が今、右が前)\n- 会話の節に、届かなかったメッセージの 1 文を足した (赤い帯と Resend / Discard、終わったセッションの Resume and resend と Resending…、2 件以上のときは最後の 1 件の下にまとめる、iPhone のボタンは 44px)\n- そのぶん高さを 5200px から 5500px にし、下の行を 300px 下げた"
     }
   },
   "v": 3,

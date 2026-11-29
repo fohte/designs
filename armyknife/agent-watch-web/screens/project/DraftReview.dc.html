@@ -38,7 +38,34 @@ body{margin:0}
 </div>
 <sc-if value="{{doc.titleStatic}}" hint-placeholder-val="{{ true }}"><h2 style="margin: 0; font-size: {{z.titleFs}}; font-weight: 700; color: #fafafa">{{doc.title}}</h2></sc-if>
 <sc-if value="{{doc.hasNote}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: {{z.metaFs}}; color: #a1a1aa">{{doc.note}}</p></sc-if>
+<sc-if value="{{cf.synced}}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 0; display: flex; align-items: center; gap: 6px; color: #8b8b94; font-size: {{z.metaFs}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"></path><path d="M21 3v5h-5"></path></svg>Updated to the agent’s latest · 14:20</p></sc-if>
 </header>
+
+<sc-if value="{{cf.band}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px {{z.padX}}; border-bottom: 1px solid #3a2f0b; background: #1c1708; font-size: {{z.metaFs}}">
+<span style="flex: 1 1 240px; min-width: 0; display: flex; align-items: center; gap: 8px; color: #fef3c7"><span aria-hidden="true" style="flex: none; width: 7px; height: 7px; background: #fbbf24"></span>Updated by the agent at 14:20 · your edits are kept</span>
+<button type="button" style="flex: {{z.bandBtnFlex}}; height: {{z.btnH}}; padding: 0 12px; border: 1px solid #fafafa; background: #fafafa; color: #0a0a0a; font-family: inherit; font-size: {{z.btnFs}}; font-weight: 700">Compare</button>
+</div>
+</sc-if>
+
+<sc-if value="{{cf.compare}}" hint-placeholder-val="{{ false }}">
+<div style="flex: none; display: flex; align-items: flex-start; gap: 12px; padding: 10px {{z.padX}}; border-bottom: 1px solid #2a2a2a; background: #141414; font-size: {{z.metaFs}}">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><strong style="color: #fafafa; font-size: {{z.btnFs}}">Compare with the latest</strong><span style="color: #a1a1aa"><span style="color: #93c5fd">Yours</span> is what you have in this panel. <span style="color: #fcd34d">Latest</span> is the file the agent saved at 14:20.</span></div>
+<button type="button" style="flex: none; height: {{z.btnH}}; padding: 0 12px; border: 1px solid #3f3f46; background: transparent; color: #fafafa; font-family: inherit; font-size: {{z.btnFs}}">Back to editing</button>
+</div>
+</sc-if>
+
+<sc-if value="{{cf.reedit}}" hint-placeholder-val="{{ false }}">
+<section aria-label="Your previous edits" style="flex: none; display: flex; flex-direction: column; gap: 8px; padding: 10px {{z.padX}}; border-bottom: 1px solid #1e3a5f; background: #0c1626; font-size: {{z.metaFs}}">
+<div style="display: flex; align-items: center; gap: 8px"><span style="flex: 1; min-width: 0; color: #dbeafe">Loaded the latest at 14:21. Your edits from before:</span><button type="button" style="flex: none; height: {{z.btnH}}; padding: 0 10px; border: 0; background: transparent; color: #a1a1aa; font-family: inherit; font-size: {{z.btnFs}}">Dismiss</button></div>
+<sc-for list="{{cf.mine}}" as="m" hint-placeholder-count="2">
+<div style="display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 10px; border: 1px solid #1e3a5f; background: #0a0a0a">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px"><span style="font-family: 'JetBrains Mono', monospace; color: #93c5fd; font-size: 11px">{{m.where}}</span><span style="color: #fafafa; overflow-wrap: anywhere">{{m.text}}</span></div>
+<button type="button" aria-label="{{m.label}}" style="flex: none; min-width: {{z.copyW}}; height: {{z.btnH}}; padding: 0 10px; border: 1px solid #3f3f46; background: #0f0f0f; color: #fafafa; font-family: inherit; font-size: {{z.btnFs}}">Copy</button>
+</div>
+</sc-for>
+</section>
+</sc-if>
 
 <div ref="{{ bodyScroll }}" style="flex: 1; min-height: 0; display: flex; flex-direction: column; overflow-y: auto">
 <sc-if value="{{hasFm}}" hint-placeholder-val="{{ false }}">
@@ -79,6 +106,10 @@ body{margin:0}
 </section>
 </sc-if>
 
+<sc-if value="{{cf.compare}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 12px {{z.padX}}"><dc-import name="ConflictDiff" form="{{size}}" hint-size="100%,420px"></dc-import></div>
+</sc-if>
+<sc-if value="{{cf.notCompare}}" hint-placeholder-val="{{ true }}">
 <section aria-label="Body" style="flex: 1 0 auto; display: flex; flex-direction: column; padding: 8px {{z.padX}} 12px">
 <div style="flex: none; height: {{z.segRowH}}; display: flex; align-items: center; gap: 8px">
 <h3 style="margin: 0; color: #8b8b94; font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em">BODY</h3>
@@ -137,6 +168,7 @@ body{margin:0}
 <pre role="textbox" aria-multiline="true" contenteditable="true" aria-label="Markdown body" style="flex: 1; min-height: 0; margin: 6px 0 0; overflow-y: auto; padding: 10px 12px; border: 1px solid #3f3f46; background: #0a0a0a; color: #d4d4d8; font-family: 'JetBrains Mono', monospace; font-size: {{z.editorFs}}; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; outline: none">{{doc.editRaw}}</pre>
 </sc-if>
 </section>
+</sc-if>
 </div>
 
 <footer style="flex: none; display: flex; flex-direction: column; gap: 10px; padding: 10px {{z.padX}} {{z.footPadB}}; border-top: 1px solid #2a2a2a; background: #0f0f0f">
@@ -147,16 +179,25 @@ body{margin:0}
 </sc-for>
 </ol>
 </sc-if>
+<sc-if value="{{cf.compare}}" hint-placeholder-val="{{ false }}">
+<div role="group" aria-label="Choose a version" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<button type="button" style="flex: {{z.choiceFlex}}; height: {{z.btnH}}; padding: 0 14px; margin-left: {{z.backMl}}; border: 1px solid #fafafa; background: transparent; color: #fafafa; font-family: inherit; font-size: {{z.btnFs}}; font-weight: 700">Use latest and re-edit</button>
+<button type="button" style="flex: {{z.choiceFlex}}; height: {{z.btnH}}; padding: 0 14px; border: 1px solid #fafafa; background: transparent; color: #fafafa; font-family: inherit; font-size: {{z.btnFs}}; font-weight: 700">Keep my version</button>
+</div>
+<p style="margin: 0; color: #8b8b94; font-size: 11.5px">Keep my version saves yours over the agent’s changes. Use latest and re-edit loads the agent’s file and keeps your edits to copy from.</p>
+</sc-if>
+<sc-if value="{{cf.notCompare}}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
 <button type="button" style="height: {{z.btnH}}; padding: 0 12px; border: 0; background: transparent; color: #d4d4d8; font-family: inherit; font-size: {{z.btnFs}}">Save</button>
 <sc-if value="{{doc.sendBack}}" hint-placeholder-val="{{ true }}"><button type="button" title="Close the editor without approving. The session reads your edits and revises the draft." style="flex: {{z.bFlex}}; height: {{z.btnH}}; padding: 0 12px; margin-left: {{z.backMl}}; border: 1px solid #3f3f46; background: transparent; color: #fafafa; font-family: inherit; font-size: {{z.btnFs}}">Send back</button></sc-if>
 <button type="button" style="flex: {{z.bFlex}}; height: {{z.btnH}}; padding: 0 14px; margin-left: {{primaryMl}}; border: 1px solid #fafafa; background: #fafafa; color: #0a0a0a; font-family: inherit; font-size: {{z.btnFs}}; font-weight: 700">{{doc.primary}}</button>
 </div>
 <p style="margin: 0; color: #8b8b94; font-size: 11.5px">{{doc.help}}</p>
+</sc-if>
 </footer>
 </article>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"size":{"editor":"enum","options":["desktop","phone"],"default":"desktop"},"draft":{"editor":"int","min":0,"max":4,"default":1},"many":{"editor":"boolean","default":false},"view":{"editor":"enum","options":["preview","edit"],"default":"preview"},"stage":{"editor":"int","min":0,"max":2,"default":0},"wide":{"editor":"boolean","default":false},"details":{"editor":"boolean","default":false},"$preview":{"width":640,"height":852}}'>
+<script type="text/x-dc" data-dc-script data-props='{"size":{"editor":"enum","options":["desktop","phone"],"default":"desktop"},"draft":{"editor":"int","min":0,"max":4,"default":1},"many":{"editor":"boolean","default":false},"view":{"editor":"enum","options":["preview","edit"],"default":"preview"},"stage":{"editor":"int","min":0,"max":2,"default":0},"wide":{"editor":"boolean","default":false},"details":{"editor":"boolean","default":false},"conflict":{"editor":"enum","options":["none","synced","band","compare","reedit"],"default":"none"},"$preview":{"width":640,"height":852}}'>
 class Component extends DCLogic {
   renderVals() {
     // The Review tab of the session status panel, shared by the PC right panel and the iPhone page through StatusBody.
@@ -173,8 +214,8 @@ class Component extends DCLogic {
     // The panel already fills the iPhone screen, so there is no full width to open.
     const wide = !phone && (this.props.wide ?? false);
     const z = phone
-      ? { padX: '16px', headPadR: '16px', metaFs: '12.5px', titleFs: '16px', titleInputFs: '16px', titleAreaH: '66px', inputH: '44px', segRowH: '48px', segH: '44px', segPadX: '16px', segFs: '14px', btnH: '44px', btnFs: '14px', bFlex: '1 1 auto', backMl: '0', footPadB: 'max(16px, env(safe-area-inset-bottom))', bodyFs: '15px', h4Fs: '16px', editorFs: '16px', diffFs: '12px', replyFs: '16px', checkSize: '20px', chipMaxW: '160px', chipH: '52px', chipH2: '44px', xSize: '44px', fmLabelCol: '84px', addInputW: '96px', addInputFs: '16px' }
-      : { padX: '18px', headPadR: '10px', metaFs: '12px', titleFs: '15px', titleInputFs: '14px', titleAreaH: '36px', inputH: '32px', segRowH: '32px', segH: '26px', segPadX: '12px', segFs: '12px', btnH: '30px', btnFs: '12px', bFlex: '0 0 auto', backMl: 'auto', footPadB: '10px', bodyFs: '14px', h4Fs: '15px', editorFs: '12.5px', diffFs: '11.5px', replyFs: '13px', checkSize: '16px', chipMaxW: '180px', chipH: '46px', chipH2: '28px', xSize: '24px', fmLabelCol: '96px', addInputW: '120px', addInputFs: '12px' };
+      ? { padX: '16px', headPadR: '16px', metaFs: '12.5px', titleFs: '16px', titleInputFs: '16px', titleAreaH: '66px', inputH: '44px', segRowH: '48px', segH: '44px', segPadX: '16px', segFs: '14px', btnH: '44px', btnFs: '14px', bFlex: '1 1 auto', backMl: '0', footPadB: 'max(16px, env(safe-area-inset-bottom))', bodyFs: '15px', h4Fs: '16px', editorFs: '16px', diffFs: '12px', replyFs: '16px', checkSize: '20px', chipMaxW: '160px', chipH: '52px', chipH2: '44px', xSize: '44px', fmLabelCol: '84px', addInputW: '96px', addInputFs: '16px', bandBtnFlex: '1 1 100%', choiceFlex: '1 1 100%', copyW: '72px' }
+      : { padX: '18px', headPadR: '10px', metaFs: '12px', titleFs: '15px', titleInputFs: '14px', titleAreaH: '36px', inputH: '32px', segRowH: '32px', segH: '26px', segPadX: '12px', segFs: '12px', btnH: '30px', btnFs: '12px', bFlex: '0 0 auto', backMl: 'auto', footPadB: '10px', bodyFs: '14px', h4Fs: '15px', editorFs: '12.5px', diffFs: '11.5px', replyFs: '13px', checkSize: '16px', chipMaxW: '180px', chipH: '46px', chipH2: '28px', xSize: '24px', fmLabelCol: '96px', addInputW: '120px', addInputFs: '12px', bandBtnFlex: '0 0 auto', choiceFlex: '0 0 auto', copyW: '0' };
 
     const IN = '#fbbf24';
     const Q = '#71717a';
@@ -297,9 +338,34 @@ class Component extends DCLogic {
         chipWeight: sel ? 700 : 400
       };
     });
-    const doc = D[di];
+    // conflict: the agent rewrote the open PR draft at 14:20 (removed depends_on, reworded Why). Only the PR draft draws it.
+    // synced: no unsaved edits, so the panel follows the latest file. band / compare: the user had edited the title and a What line (Yours).
+    // reedit: after Use latest and re-edit, the panel holds the latest and lists the user's earlier edits to copy.
+    const cs = di === 1 && stage === 0 ? (this.props.conflict ?? 'none') : 'none';
+    const YT = '再送の上限を環境変数で変えられるようにする';
+    const whatY = '既定値は 3 回のままにし、0 なら再送しない';
+    const whyL = '再送の上限が 3 回で固定されていて、応答に 10 秒以上かかる送信先では足りない。';
+    const yours = cs === 'band';
+    const latest = cs === 'synced' || cs === 'reedit';
+    const base = D[di];
+    const doc = cs === 'none' ? base : {
+      ...base,
+      title: yours ? YT : base.title,
+      editRaw: yours
+        ? base.editRaw.replace('既定値は 3 回のまま', whatY)
+        : base.editRaw.replace(/^再送の上限が.*$/m, whyL),
+      blocks: latest ? base.blocks.map((b) => (b.p && b.text.startsWith('再送の上限が') ? { ...b, text: whyL } : b)) : base.blocks
+    };
+    const cf = {
+      synced: cs === 'synced', band: cs === 'band', compare: cs === 'compare', reedit: cs === 'reedit', notCompare: cs !== 'compare',
+      mine: [
+        { where: 'PR title', text: YT, label: 'Copy your PR title' },
+        { where: '## What', text: '- ' + whatY, label: 'Copy your line under What' }
+      ]
+    };
     return {
       z,
+      cf,
       many,
       docs: D.slice(0, 4),
       doc,
@@ -312,7 +378,7 @@ class Component extends DCLogic {
       wide,
       notWide: !wide,
       fullLabel: wide ? 'Back to the conversation' : 'Open full width',
-      hasFm: !!doc.fm,
+      hasFm: !!doc.fm && cs !== 'compare',
       isIssue: !!doc.labels,
       // The open suggestions would push the body below the fold on the iPhone.
       suggestOpen: !phone,

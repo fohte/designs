@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Review tab: PR draft rewritten while open</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<article aria-label="Draft" style="position: absolute; inset: 0; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; background: #0f0f0f; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 13px; line-height: 1.55">
+
+<header style="flex: none; display: flex; flex-direction: column; gap: 6px; padding: 10px {{z.headPadR}} 12px {{z.padX}}; border-bottom: 1px solid #1a1a1a">
+<div style="display: flex; align-items: center; gap: 8px; min-width: 0; font-size: {{z.metaFs}}">
+<span style="flex: none; padding: 0 6px; border: 1px solid #3f3f46; color: #fafafa; line-height: 1.6">PR draft</span>
+<span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: 'JetBrains Mono', monospace; color: #a1a1aa">example/handbook · feature/retry-limit</span>
+<span style="flex: none; margin-left: auto; display: inline-flex; align-items: center; gap: 6px; color: #8b8b94"><span aria-hidden="true" style="width: 7px; height: 7px; background: #fbbf24"></span>In the editor · 9m</span>
+<sc-if value="{{desk}}" hint-placeholder-val="{{ true }}"><button type="button" aria-label="Open full width" title="Open full width" style="flex: none; width: 28px; height: 28px; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: #a1a1aa"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"></path><path d="m21 3-7 7"></path><path d="m3 21 7-7"></path><path d="M9 21H3v-6"></path></svg></button></sc-if>
+</div>
+<sc-if value="{{synced}}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 0; display: flex; align-items: center; gap: 6px; color: #8b8b94; font-size: {{z.metaFs}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"></path><path d="M21 3v5h-5"></path></svg>Updated to the agent’s latest · 14:20</p></sc-if>
+</header>
+
+<sc-if value="{{aBand}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px {{z.padX}}; border-bottom: 1px solid #3a2f0b; background: #1c1708; font-size: {{z.metaFs}}">
+<span style="flex: 1 1 240px; min-width: 0; display: flex; align-items: center; gap: 8px; color: #fef3c7"><span aria-hidden="true" style="flex: none; width: 7px; height: 7px; background: #fbbf24"></span>Updated by the agent at 14:20 · your edits are kept</span>
+<button type="button" style="flex: {{z.bandBtnFlex}}; height: {{z.btnH}}; padding: 0 12px; border: 1px solid #fafafa; background: #fafafa; color: #0a0a0a; font-family: inherit; font-size: {{z.btnFs}}; font-weight: 700">Compare</button>
+</div>
+</sc-if>
+
+<sc-if value="{{aCompare}}" hint-placeholder-val="{{ false }}">
+<div style="flex: none; display: flex; align-items: flex-start; gap: 12px; padding: 10px {{z.padX}}; border-bottom: 1px solid #2a2a2a; background: #141414; font-size: {{z.metaFs}}">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><strong style="color: #fafafa; font-size: {{z.btnFs}}">Compare with the latest</strong><span style="color: #a1a1aa"><span style="color: #93c5fd">Yours</span> is what you have in this panel. <span style="color: #fcd34d">Latest</span> is the file the agent saved at 14:20.</span></div>
+<button type="button" style="flex: none; height: {{z.btnH}}; padding: 0 12px; border: 1px solid #3f3f46; background: transparent; color: #fafafa; font-family: inherit; font-size: {{z.btnFs}}">Back to editing</button>
+</div>
+</sc-if>
+
+<sc-if value="{{aReedit}}" hint-placeholder-val="{{ false }}">
+<section aria-label="Your previous edits" style="flex: none; display: flex; flex-direction: column; gap: 8px; padding: 10px {{z.padX}}; border-bottom: 1px solid #1e3a5f; background: #0c1626; font-size: {{z.metaFs}}">
+<div style="display: flex; align-items: center; gap: 8px"><span style="flex: 1; min-width: 0; color: #dbeafe">Loaded the latest at 14:21. Your edits from before:</span><button type="button" style="flex: none; height: {{z.btnH}}; padding: 0 10px; border: 0; background: transparent; color: #a1a1aa; font-family: inherit; font-size: {{z.btnFs}}">Dismiss</button></div>
+<sc-for list="{{mine}}" as="m" hint-placeholder-count="2">
+<div style="display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 10px; border: 1px solid #1e3a5f; background: #0a0a0a">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px"><span style="font-family: 'JetBrains Mono', monospace; color: #93c5fd; font-size: 11px">{{m.where}}</span><span style="color: #fafafa; overflow-wrap: anywhere">{{m.text}}</span></div>
+<button type="button" aria-label="{{m.label}}" style="flex: none; min-width: {{z.copyW}}; height: {{z.btnH}}; padding: 0 10px; border: 1px solid #3f3f46; background: #0f0f0f; color: #fafafa; font-family: inherit; font-size: {{z.btnFs}}">Copy</button>
+</div>
+</sc-for>
+</section>
+</sc-if>
+
+<sc-if value="{{cBar}}" hint-placeholder-val="{{ false }}">
+<div style="flex: none; display: flex; flex-direction: column; gap: 8px; padding: 8px {{z.padX}}; border-bottom: 1px solid #2a2a2a; background: #141414; font-size: {{z.metaFs}}">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px">
+<span style="flex: 1 1 220px; min-width: 0; color: #d4d4d8">{{cText}}</span>
+<sc-if value="{{cNav}}" hint-placeholder-val="{{ true }}">
+<label style="flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: {{z.btnH}}; color: #d4d4d8"><input type="checkbox" checked="{{changesOnly}}" style="width: {{z.checkSize}}; height: {{z.checkSize}}; margin: 0; accent-color: #fafafa">Changed lines only</label>
+<div role="group" aria-label="Differences" style="flex: none; display: inline-flex; align-items: center; gap: 4px"><span style="padding: 0 4px; font-family: 'JetBrains Mono', monospace; color: #a1a1aa">{{navText}}</span><button type="button" aria-label="Previous difference" style="width: {{z.navW}}; height: {{z.btnH}}; display: grid; place-items: center; padding: 0; border: 1px solid #3f3f46; background: transparent; color: #fafafa"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"></path></svg></button><button type="button" aria-label="Next difference" style="width: {{z.navW}}; height: {{z.btnH}}; display: grid; place-items: center; padding: 0; border: 1px solid #3f3f46; background: transparent; color: #fafafa"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></div>
+</sc-if>
+<sc-if value="{{cReedit}}" hint-placeholder-val="{{ false }}"><button type="button" style="flex: {{z.bandBtnFlex}}; height: {{z.btnH}}; padding: 0 12px; border: 1px solid #3f3f46; background: transparent; color: #fafafa; font-family: inherit; font-size: {{z.btnFs}}">Close previous version</button></sc-if>
+</div>
+<sc-if value="{{desk}}" hint-placeholder-val="{{ true }}">
+<div aria-hidden="true" style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; margin: 0 -{{z.padX}} -8px; border-top: 1px solid #1f1f1f; font-weight: 700">
+<span style="display: flex; align-items: center; gap: 6px; padding: 6px 10px; border-right: 1px solid #2a2a2a; color: #93c5fd"><span style="width: 7px; height: 7px; background: #60a5fa"></span>{{leftHead}}</span>
+<span style="display: flex; align-items: center; gap: 6px; padding: 6px 10px; color: #fcd34d"><span style="width: 7px; height: 7px; background: #fbbf24"></span>{{rightHead}}</span>
+</div>
+</sc-if>
+<sc-if value="{{phone}}" hint-placeholder-val="{{ false }}">
+<div role="tablist" aria-label="Versions" style="display: grid; grid-template-columns: 1fr 1fr">
+<sc-for list="{{vtabs}}" as="t" hint-placeholder-count="2">
+<button type="button" role="tab" aria-selected="{{t.sel}}" style="height: 44px; display: flex; align-items: center; justify-content: center; gap: 6px; margin-left: {{t.ml}}; padding: 0 8px; border: 1px solid {{t.border}}; background: {{t.bg}}; color: {{t.fg}}; font-family: inherit; font-size: 14px; font-weight: {{t.weight}}"><span aria-hidden="true" style="width: 7px; height: 7px; background: {{t.dot}}"></span>{{t.label}}</button>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; overflow-y: auto">
+<sc-if value="{{editMode}}" hint-placeholder-val="{{ true }}">
+<section aria-label="Frontmatter" style="flex: none; display: flex; flex-direction: column; padding: 8px {{z.padX}} 14px; border-bottom: 1px solid #2a2a2a; color: #d4d4d8; font-size: {{z.bodyFs}}">
+<h3 style="flex: none; margin: 0; height: 32px; display: flex; align-items: center; color: #8b8b94; font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em">FRONTMATTER</h3>
+<label style="display: flex; flex-direction: column; gap: 4px; padding-top: 6px"><span style="font-size: {{z.metaFs}}; color: #8b8b94">PR title</span><textarea value="{{title}}" style="display: block; width: 100%; height: {{z.titleAreaH}}; box-sizing: border-box; padding: 6px 8px; border: 1px solid #3f3f46; background: #0a0a0a; color: #fafafa; font-family: inherit; font-size: {{z.titleInputFs}}; font-weight: 700; line-height: 1.4; resize: none"></textarea></label>
+</section>
+<section aria-label="Body" style="flex: 1 0 auto; display: flex; flex-direction: column; padding: 8px {{z.padX}} 12px">
+<div style="flex: none; height: {{z.segRowH}}; display: flex; align-items: center; gap: 8px">
+<h3 style="margin: 0; color: #8b8b94; font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em">BODY</h3>
+<div role="group" aria-label="Body view" style="margin-left: auto; display: flex">
+<button type="button" aria-pressed="{{previewOn}}" style="height: {{z.segH}}; padding: 0 {{z.segPadX}}; border: 1px solid {{seg.pBorder}}; background: {{seg.pBg}}; color: {{seg.pFg}}; font-family: inherit; font-size: {{z.segFs}}">Preview</button>
+<button type="button" aria-pressed="{{editOn}}" style="height: {{z.segH}}; margin-left: -1px; padding: 0 {{z.segPadX}}; border: 1px solid {{seg.eBorder}}; background: {{seg.eBg}}; color: {{seg.eFg}}; font-family: inherit; font-size: {{z.segFs}}">Edit</button>
+</div>
+</div>
+<sc-if value="{{isPreview}}" hint-placeholder-val="{{ false }}">
+<div style="padding-top: 6px; color: #d4d4d8; font-size: {{z.bodyFs}}">
+<h4 style="margin: 4px 0 6px; color: #fafafa; font-size: {{z.h4Fs}}">Why</h4>
+<p style="margin: 0 0 10px">再送の上限が 3 回で固定されていて、応答に 10 秒以上かかる送信先では足りない。</p>
+<h4 style="margin: 4px 0 6px; color: #fafafa; font-size: {{z.h4Fs}}">What</h4>
+<p style="margin: 0 0 4px; padding-left: 14px; text-indent: -12px">· 上限を RETRY_LIMIT で変えられるようにする</p>
+<p style="margin: 0 0 4px; padding-left: 14px; text-indent: -12px">· 既定値は 3 回のまま</p>
+</div>
+</sc-if>
+<sc-if value="{{isEdit}}" hint-placeholder-val="{{ true }}">
+<pre role="textbox" aria-multiline="true" contenteditable="true" aria-label="Markdown body" style="flex: 1; min-height: 0; margin: 6px 0 0; overflow-y: auto; padding: 10px 12px; border: 1px solid #3f3f46; background: #0a0a0a; color: #d4d4d8; font-family: 'JetBrains Mono', monospace; font-size: {{z.editorFs}}; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; outline: none">{{raw}}</pre>
+</sc-if>
+</section>
+</sc-if>
+
+<sc-if value="{{diffMode}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 12px {{z.padX}}"><dc-import name="ConflictDiff" form="{{form}}" view="unified" hint-size="100%,560px"></dc-import></div>
+</sc-if>
+
+<sc-if value="{{splitMode}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 0 0 12px"><dc-import name="ConflictDiff" form="{{form}}" view="{{splitView}}" changes-only="{{changesOnly}}" copy="{{copyMine}}" editing="{{editingLatest}}" focus="{{focus}}" hint-size="100%,420px"></dc-import></div>
+</sc-if>
+</div>
+
+<footer style="flex: none; display: flex; flex-direction: column; gap: 10px; padding: 10px {{z.padX}} {{z.footPadB}}; border-top: 1px solid #2a2a2a; background: #0f0f0f">
+<sc-if value="{{bKept}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 6px 6px 6px 10px; border: 1px solid #1e3a5f; background: #0c1626; font-size: {{z.metaFs}}">
+<span style="flex: {{z.keptTextFlex}}; min-width: 0; display: flex; align-items: center; gap: 8px; color: #dbeafe"><span aria-hidden="true" style="flex: none; width: 7px; height: 7px; background: #60a5fa"></span>Your previous version is kept · 14:21</span>
+<button type="button" style="flex: {{z.keptBtnFlex}}; height: {{z.btnH}}; padding: 0 10px; border: 1px solid #3f3f46; background: #0f0f0f; color: #fafafa; font-family: inherit; font-size: {{z.btnFs}}">Show</button>
+<button type="button" style="flex: {{z.keptBtnFlex}}; height: {{z.btnH}}; padding: 0 10px; border: 1px solid #3f3f46; background: #0f0f0f; color: #fafafa; font-family: inherit; font-size: {{z.btnFs}}">Copy all</button>
+</div>
+</sc-if>
+<sc-if value="{{normalFoot}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<button type="button" style="height: {{z.btnH}}; padding: 0 12px; border: 0; background: transparent; color: #d4d4d8; font-family: inherit; font-size: {{z.btnFs}}">Save</button>
+<button type="button" title="Close the editor without approving. The session reads your edits and revises the draft." style="flex: {{z.bFlex}}; height: {{z.btnH}}; padding: 0 12px; margin-left: {{z.backMl}}; border: 1px solid #3f3f46; background: transparent; color: #fafafa; font-family: inherit; font-size: {{z.btnFs}}">Send back</button>
+<button type="button" style="flex: {{z.bFlex}}; height: {{z.btnH}}; padding: 0 14px; border: 1px solid #fafafa; background: #fafafa; color: #0a0a0a; font-family: inherit; font-size: {{z.btnFs}}; font-weight: 700; outline: {{pressRing}}; outline-offset: 2px">Create PR</button>
+</div>
+<sc-if value="{{oldHelp}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; color: #fbbf24; font-size: 11.5px">This draft changed since you opened it…</p></sc-if>
+<sc-if value="{{plainHelp}}" hint-placeholder-val="{{ true }}"><p style="margin: 0; color: #8b8b94; font-size: 11.5px">Create PR creates the PR on example/handbook right away. Send back returns your edits to the session.</p></sc-if>
+</sc-if>
+<sc-if value="{{choiceFoot}}" hint-placeholder-val="{{ false }}">
+<div role="group" aria-label="Choose a version" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<button type="button" style="flex: {{z.choiceFlex}}; height: {{z.btnH}}; padding: 0 14px; margin-left: {{z.backMl}}; border: 1px solid #fafafa; background: transparent; color: #fafafa; font-family: inherit; font-size: {{z.btnFs}}; font-weight: 700">Use latest and re-edit</button>
+<button type="button" style="flex: {{z.choiceFlex}}; height: {{z.btnH}}; padding: 0 14px; border: 1px solid #fafafa; background: transparent; color: #fafafa; font-family: inherit; font-size: {{z.btnFs}}; font-weight: 700">Keep my version</button>
+</div>
+<p style="margin: 0; color: #8b8b94; font-size: 11.5px">Keep my version saves yours over the agent’s changes. Use latest and re-edit loads the agent’s file and keeps your edits to copy from.</p>
+</sc-if>
+</footer>
+
+<sc-if value="{{bDialog}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; display: flex; align-items: {{z.sheetAlign}}; justify-content: center; padding: {{z.sheetPad}}; box-sizing: border-box; background: rgb(0 0 0 / 64%)">
+<section role="dialog" aria-modal="true" aria-labelledby="conflict-title" style="width: 100%; max-height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; padding: 16px {{z.sheetPadX}} {{z.footPadB}}; border: 1px solid #2a2a2a; border-radius: {{z.sheetRadius}}; background: #0f0f0f; box-shadow: 0 12px 36px rgb(0 0 0 / 30%)">
+<h2 id="conflict-title" style="margin: 0; font-size: {{z.dlgTitleFs}}; font-weight: 700">This draft was rewritten after you opened it</h2>
+<p style="margin: 0; color: #d4d4d8; font-size: {{z.metaFs}}">The agent saved a new version at 14:20, so Create PR is on hold. Pick the version to go on with.</p>
+<div style="flex: 1; min-height: 0; overflow-y: auto"><dc-import name="ConflictDiff" form="{{form}}" view="unified" hint-size="100%,520px"></dc-import></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<button type="button" style="order: {{z.cancelOrder}}; flex: {{z.cancelFlex}}; height: {{z.btnH}}; padding: 0 12px; border: 0; background: transparent; color: #d4d4d8; font-family: inherit; font-size: {{z.btnFs}}">Cancel</button>
+<button type="button" style="flex: {{z.choiceFlex}}; height: {{z.btnH}}; padding: 0 14px; margin-left: {{z.backMl}}; border: 1px solid #fafafa; background: transparent; color: #fafafa; font-family: inherit; font-size: {{z.btnFs}}; font-weight: 700">Use latest and re-edit</button>
+<button type="button" style="flex: {{z.choiceFlex}}; height: {{z.btnH}}; padding: 0 14px; border: 1px solid #fafafa; background: transparent; color: #fafafa; font-family: inherit; font-size: {{z.btnFs}}; font-weight: 700">Keep my version</button>
+</div>
+<p style="margin: 0; color: #8b8b94; font-size: 11.5px">Keep my version saves yours and creates the PR. Use latest and re-edit loads the agent’s file and keeps yours to copy from.</p>
+</section>
+</div>
+</sc-if>
+</article>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"form":{"editor":"enum","options":["desktop","phone"],"default":"desktop"},"state":{"editor":"enum","options":["current","synced","aBand","aCompare","aReedit","bEdit","bDialog","bReedit","cSplit","cChanges","cReedit"],"default":"aBand"},"$preview":{"width":640,"height":852}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // The Review tab's PR draft when the agent rewrites the file while it is open (DraftReview in screens/, draft 1, Edit view).
+    // The user opened it at 14:11 and edited the title and the What list; the agent saved at 14:20, removing depends_on and editing the Why sentence.
+    const phone = (this.props.form ?? 'desktop') === 'phone';
+    const s = this.props.state ?? 'aBand';
+    const z = phone
+      ? { padX: '16px', headPadR: '16px', metaFs: '12.5px', titleInputFs: '16px', titleAreaH: '66px', segRowH: '48px', segH: '44px', segPadX: '16px', segFs: '14px', btnH: '44px', btnFs: '14px', bFlex: '1 1 auto', choiceFlex: '1 1 100%', bandBtnFlex: '1 1 100%', backMl: '0', footPadB: 'max(16px, env(safe-area-inset-bottom))', bodyFs: '15px', h4Fs: '16px', editorFs: '16px', checkSize: '20px', navW: '44px', copyW: '72px', sheetAlign: 'flex-end', sheetPad: '48px 0 0', sheetPadX: '16px', sheetRadius: '12px 12px 0 0', dlgTitleFs: '16px', cancelOrder: '3', cancelFlex: '1 1 100%', keptTextFlex: '1 1 100%', keptBtnFlex: '1 1 0' }
+      : { padX: '18px', headPadR: '10px', metaFs: '12px', titleInputFs: '14px', titleAreaH: '36px', segRowH: '32px', segH: '26px', segPadX: '12px', segFs: '12px', btnH: '30px', btnFs: '12px', bFlex: '0 0 auto', choiceFlex: '0 0 auto', bandBtnFlex: '0 0 auto', backMl: 'auto', footPadB: '16px', bodyFs: '14px', h4Fs: '15px', editorFs: '12.5px', checkSize: '16px', navW: '30px', copyW: '0', sheetAlign: 'center', sheetPad: '24px', sheetPadX: '16px', sheetRadius: '8px', dlgTitleFs: '14px', cancelOrder: '0', cancelFlex: '0 0 auto', keptTextFlex: '1 1 200px', keptBtnFlex: '0 0 auto' };
+    const YT = '再送の上限を環境変数で変えられるようにする';
+    const LT = '再送の上限を設定で変えられるようにする';
+    const whyY = '再送の上限が 3 回で固定されていて、応答の遅い送信先では足りない。';
+    const whyL = '再送の上限が 3 回で固定されていて、応答に 10 秒以上かかる送信先では足りない。';
+    const whatY = '- 既定値は 3 回のままにし、0 なら再送しない';
+    const whatL = '- 既定値は 3 回のまま';
+    const body = (why, what) => '## Why\n\n' + why + '\n\n## What\n\n- 上限を `RETRY_LIMIT` で変えられるようにする\n' + what;
+    // After Use latest and re-edit the panel holds the agent's file.
+    const latest = ['synced', 'aReedit', 'bReedit'].includes(s);
+    const editMode = ['current', 'synced', 'aBand', 'aReedit', 'bEdit', 'bDialog', 'bReedit'].includes(s);
+    const preview = s === 'synced';
+    const cBar = ['cSplit', 'cChanges', 'cReedit'].includes(s);
+    const cReedit = s === 'cReedit';
+    // iPhone C: one column at a time, switched by the version tabs.
+    const phoneSide = s === 'cChanges' ? 'latest' : 'yours';
+    const tabDefs = cReedit
+      ? [['Editing', '#fbbf24', false], ['Your previous version', '#60a5fa', true]]
+      : [['Your version', '#60a5fa', phoneSide === 'yours'], ['Latest · 14:20', '#fbbf24', phoneSide === 'latest']];
+    return {
+      z, form: phone ? 'phone' : 'desktop', desk: !phone, phone,
+      synced: s === 'synced',
+      aBand: s === 'aBand', aCompare: s === 'aCompare', aReedit: s === 'aReedit',
+      mine: [
+        { where: 'PR title', text: YT, label: 'Copy your PR title' },
+        { where: '## What', text: whatY, label: 'Copy your line under What' }
+      ],
+      cBar, cReedit, cNav: !cReedit,
+      cText: cReedit
+        ? (phone ? 'Editing the latest. Your previous version stays here until you close it.' : 'Editing the latest on the right. Your previous version stays on the left until you close it.')
+        : 'The agent rewrote this draft at 14:20. 4 differences.',
+      changesOnly: s === 'cChanges',
+      navText: s === 'cChanges' ? '3 / 4' : '1 / 4',
+      focus: s === 'cSplit' ? 0 : s === 'cChanges' ? 2 : -1,
+      leftHead: cReedit ? 'Your previous version · read only' : 'Your version · editing',
+      rightHead: cReedit ? 'Latest · editing' : 'Latest · 14:20 · read only',
+      vtabs: tabDefs.map(([label, dot, on], i) => ({ label, dot, sel: on ? 'true' : 'false', ml: i ? '-1px' : '0', border: on ? '#a1a1aa' : '#3f3f46', bg: on ? '#262626' : 'transparent', fg: on ? '#fafafa' : '#a1a1aa', weight: on ? 700 : 400 })),
+      splitView: phone ? (cReedit ? 'yours' : phoneSide) : 'split',
+      copyMine: cReedit,
+      editingLatest: cReedit && !phone,
+      editMode, diffMode: s === 'aCompare', splitMode: cBar,
+      isPreview: preview, isEdit: !preview,
+      previewOn: preview ? 'true' : 'false', editOn: preview ? 'false' : 'true',
+      seg: preview
+        ? { pBorder: '#a1a1aa', pBg: '#262626', pFg: '#fafafa', eBorder: '#3f3f46', eBg: 'transparent', eFg: '#a1a1aa' }
+        : { pBorder: '#3f3f46', pBg: 'transparent', pFg: '#a1a1aa', eBorder: '#a1a1aa', eBg: '#262626', eFg: '#fafafa' },
+      title: latest ? LT : YT,
+      raw: latest ? body(whyL, whatL) : body(whyY, whatY),
+      bKept: s === 'bReedit',
+      normalFoot: !['aCompare', 'cSplit', 'cChanges'].includes(s),
+      choiceFoot: ['aCompare', 'cSplit', 'cChanges'].includes(s),
+      oldHelp: s === 'current', plainHelp: s !== 'current',
+      // B: the moment Create PR is pressed, before the server answers.
+      pressRing: s === 'bEdit' ? '2px solid #60a5fa' : '0',
+      bDialog: s === 'bDialog'
+    };
+  }
+}
+</script>
+</body>
+</html>

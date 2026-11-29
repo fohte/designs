@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Draft conflict diff</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 100%; box-sizing: border-box; color: #d4d4d8; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: {{fs}}; line-height: 1.55">
+
+<sc-if value="{{isUnified}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{hunks}}" as="h" hint-placeholder-count="4">
+<section aria-label="{{h.where}}" style="border: 1px solid #2a2a2a; background: #0a0a0a">
+<header style="display: flex; align-items: center; gap: 8px; min-height: {{headH}}; padding: 0 10px; border-bottom: 1px solid #1f1f1f; font-size: {{metaFs}}">
+<span style="font-family: 'JetBrains Mono', monospace; color: #fafafa">{{h.where}}</span>
+<span style="margin-left: auto; display: inline-flex; align-items: center; gap: 6px; color: #a1a1aa"><span aria-hidden="true" style="width: 7px; height: 7px; background: {{h.whoDot}}"></span>{{h.who}}</span>
+</header>
+<div style="padding: 4px 0; font-family: 'JetBrains Mono', monospace; font-size: {{codeFs}}; line-height: 1.6">
+<sc-for list="{{h.lines}}" as="l" hint-placeholder-count="2">
+<div style="display: grid; grid-template-columns: {{tagCol}} minmax(0, 1fr); column-gap: 8px; padding: 2px 10px 2px 8px; border-left: 2px solid {{l.mark}}; background: {{l.bg}}">
+<span style="color: {{l.tagFg}}; font-family: 'Helvetica Neue', Arial, sans-serif; font-size: {{tagFs}}; font-weight: 700">{{l.tag}}</span>
+<span style="min-width: 0; color: {{l.fg}}; font-style: {{l.fstyle}}; white-space: pre-wrap; overflow-wrap: anywhere">{{l.text}}</span>
+</div>
+</sc-for>
+</div>
+</section>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{isSplit}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; font-family: 'JetBrains Mono', monospace; font-size: {{codeFs}}; line-height: 1.6">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="10">
+<sc-if value="{{r.fold}}" hint-placeholder-val="{{ false }}"><div style="padding: 3px 10px; border-top: 1px solid #1f1f1f; border-bottom: 1px solid #1f1f1f; background: #0c0c0c; color: #8b8b94; font-family: 'Helvetica Neue', Arial, sans-serif; font-size: {{metaFs}}; text-align: center">{{r.foldText}}</div></sc-if>
+<sc-if value="{{r.line}}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: {{cols}}; outline: {{r.outline}}; outline-offset: -1px">
+<sc-for list="{{r.cells}}" as="c" hint-placeholder-count="2">
+<div style="min-width: 0; display: flex; align-items: flex-start; gap: 6px; padding: 1px 8px 1px 8px; border-left: 2px solid {{c.mark}}; border-right: {{c.divider}}; background: {{c.bg}}">
+<span style="flex: 1; min-width: 0; min-height: 1.6em; color: {{c.fg}}; font-style: {{c.fstyle}}; white-space: pre-wrap; overflow-wrap: anywhere">{{c.text}}</span>
+<sc-if value="{{c.copy}}" hint-placeholder-val="{{ false }}"><button type="button" aria-label="{{c.copyLabel}}" style="flex: none; min-height: {{copyH}}; padding: 0 8px; border: 1px solid #3f3f46; background: #0f0f0f; color: #fafafa; font-family: 'Helvetica Neue', Arial, sans-serif; font-size: {{metaFs}}">Copy</button></sc-if>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</sc-for>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"form":{"editor":"enum","options":["desktop","phone"],"default":"desktop"},"view":{"editor":"enum","options":["unified","split","yours","latest"],"default":"unified"},"changesOnly":{"editor":"boolean","default":false},"copy":{"editor":"boolean","default":false},"editing":{"editor":"boolean","default":false},"focus":{"editor":"int","min":-1,"max":3,"default":-1},"$preview":{"width":600,"height":560}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // The diff between what the user has in the panel (Yours) and the file the agent rewrote (Latest).
+    // The server knows the revision the panel opened, so each difference says who made it.
+    const phone = (this.props.form ?? 'desktop') === 'phone';
+    const view = this.props.view ?? 'unified';
+    const changesOnly = this.props.changesOnly ?? false;
+    // copy: the Yours side is the previous version kept after Use latest and re-edit; its changed lines can be copied.
+    const copy = this.props.copy ?? false;
+    // editing: the Latest side is the editor again (after Use latest and re-edit).
+    const editing = this.props.editing ?? false;
+    const focus = this.props.focus ?? -1;
+    const YT = '再送の上限を環境変数で変えられるようにする';
+    const LT = '再送の上限を設定で変えられるようにする';
+    const R = [
+      ['---', '---'],
+      ['title: ' + YT, 'title: ' + LT, 0],
+      ['depends_on: example/web-app#2047', null, 1],
+      ['---', '---'],
+      ['## Why', '## Why'],
+      ['再送の上限が 3 回で固定されていて、応答の遅い送信先では足りない。', '再送の上限が 3 回で固定されていて、応答に 10 秒以上かかる送信先では足りない。', 2],
+      ['## What', '## What'],
+      ['- 上限を `RETRY_LIMIT` で変えられるようにする', '- 上限を `RETRY_LIMIT` で変えられるようにする'],
+      ['- 既定値は 3 回のままにし、0 なら再送しない', '- 既定値は 3 回のまま', 3]
+    ];
+    const H = [
+      { where: 'title', who: 'You changed this', you: true },
+      { where: 'depends_on', who: 'The agent removed this', you: false },
+      { where: '## Why', who: 'The agent changed this', you: false },
+      { where: '## What', who: 'You changed this', you: true }
+    ];
+    const Y = { mark: '#60a5fa', bg: '#0f1b2d', fg: '#dbeafe', tagFg: '#93c5fd' };
+    const L = { mark: '#fbbf24', bg: '#2a2108', fg: '#fef3c7', tagFg: '#fcd34d' };
+    const gone = (side) => ({ text: side === 'y' ? '(not in your version)' : '(removed in the latest)', fg: '#8b8b94', fstyle: 'italic' });
+    const hunks = R.filter((r) => r.length > 2).map(([y, l, d]) => ({
+      ...H[d],
+      whoDot: H[d].you ? '#60a5fa' : '#fbbf24',
+      lines: [
+        { tag: 'Yours', mark: Y.mark, bg: Y.bg, tagFg: Y.tagFg, fg: Y.fg, fstyle: 'normal', text: y, ...(y == null ? gone('y') : {}) },
+        { tag: 'Latest', mark: L.mark, bg: L.bg, tagFg: L.tagFg, fg: L.fg, fstyle: 'normal', text: l, ...(l == null ? gone('l') : {}) }
+      ]
+    }));
+    const sides = view === 'split' ? ['y', 'l'] : view === 'yours' ? ['y'] : ['l'];
+    const cell = (r, side) => {
+      const changed = r.length > 2;
+      const t = side === 'y' ? r[0] : r[1];
+      const S = side === 'y' ? Y : L;
+      const base = {
+        text: t ?? '', fstyle: 'normal',
+        mark: changed ? S.mark : 'transparent',
+        bg: changed ? S.bg : (editing && side === 'l' ? '#0a0a0a' : 'transparent'),
+        fg: changed ? S.fg : '#a1a1aa',
+        divider: view === 'split' && side === 'y' ? '1px solid #2a2a2a' : '0',
+        // Only the lines the user wrote are worth copying back.
+        copy: copy && side === 'y' && changed && t != null && H[r[2]].you,
+        copyLabel: 'Copy your line: ' + (t ?? '')
+      };
+      return t == null ? { ...base, ...gone(side), bg: '#121212' } : base;
+    };
+    const rows = [];
+    const foldText = (n) => n + (n === 1 ? ' unchanged line' : ' unchanged lines');
+    let skipped = 0;
+    R.forEach((r) => {
+      const changed = r.length > 2;
+      if (changesOnly && !changed) { skipped++; return; }
+      if (skipped) { rows.push({ fold: true, line: false, foldText: foldText(skipped), cells: [] }); skipped = 0; }
+      rows.push({ fold: false, line: true, foldText: '', outline: changed && r[2] === focus ? '1px solid #fafafa' : '0', cells: sides.map((s) => cell(r, s)) });
+    });
+    if (skipped) rows.push({ fold: true, line: false, foldText: foldText(skipped), cells: [] });
+    return {
+      isUnified: view === 'unified', isSplit: view !== 'unified',
+      hunks, rows,
+      cols: sides.length === 2 ? 'minmax(0, 1fr) minmax(0, 1fr)' : 'minmax(0, 1fr)',
+      fs: phone ? '15px' : '13px', metaFs: phone ? '12.5px' : '12px',
+      codeFs: phone ? '13px' : '12px', tagFs: phone ? '12px' : '11px',
+      tagCol: phone ? '48px' : '44px', headH: phone ? '40px' : '30px', copyH: phone ? '44px' : '22px'
+    };
+  }
+}
+</script>
+</body>
+</html>

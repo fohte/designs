@@ -2323,6 +2323,102 @@
       "h": 660,
       "title": "WaitPalette",
       "page": "components"
+    },
+    "StatusReviewSynced.dc.html": {
+      "x": 0,
+      "y": 7140,
+      "w": 1440,
+      "h": 900,
+      "title": "状況パネル · Review · 書き換えられた · 編集していないので最新に切り替わった",
+      "page": "status-panel"
+    },
+    "PhoneStatusReviewSynced.dc.html": {
+      "x": 1520,
+      "y": 7140,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 状況パネル · Review · 書き換えられた · 編集していないので最新に切り替わった",
+      "page": "status-panel"
+    },
+    "StatusReviewRewritten.dc.html": {
+      "x": 1990,
+      "y": 7140,
+      "w": 1440,
+      "h": 900,
+      "title": "状況パネル · Review · 編集中に書き換えられた · 上に帯を出す",
+      "page": "status-panel"
+    },
+    "PhoneStatusReviewRewritten.dc.html": {
+      "x": 3510,
+      "y": 7140,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 状況パネル · Review · 編集中に書き換えられた · 上に帯を出す",
+      "page": "status-panel"
+    },
+    "StatusReviewCompare.dc.html": {
+      "x": 3980,
+      "y": 7140,
+      "w": 1440,
+      "h": 900,
+      "title": "状況パネル · Review · Compare · パネルの中の差分と選択肢",
+      "page": "status-panel"
+    },
+    "PhoneStatusReviewCompare.dc.html": {
+      "x": 5500,
+      "y": 7140,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 状況パネル · Review · Compare · パネルの中の差分と選択肢",
+      "page": "status-panel"
+    },
+    "StatusReviewReedit.dc.html": {
+      "x": 5970,
+      "y": 7140,
+      "w": 1440,
+      "h": 900,
+      "title": "状況パネル · Review · Use latest and re-edit の後 · 前の編集を Copy できる",
+      "page": "status-panel"
+    },
+    "PhoneStatusReviewReedit.dc.html": {
+      "x": 7490,
+      "y": 7140,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 状況パネル · Review · Use latest and re-edit の後 · 前の編集を Copy できる",
+      "page": "status-panel"
+    },
+    "StatusReviewConflict.dc.html": {
+      "x": 7960,
+      "y": 7140,
+      "w": 1440,
+      "h": 900,
+      "title": "状況パネル · Review · 帯のまま Create PR を押した · 409 の toast と Compare",
+      "page": "status-panel"
+    },
+    "PhoneStatusReviewConflict.dc.html": {
+      "x": 9480,
+      "y": 7140,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 状況パネル · Review · 帯のまま Create PR を押した · 409 の toast と Compare",
+      "page": "status-panel"
+    },
+    "ConflictDiff.dc.html": {
+      "x": 0,
+      "y": 10360,
+      "w": 600,
+      "h": 420,
+      "title": "ConflictDiff",
+      "page": "components"
+    },
+    "before/BeforeMain.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 7300,
+      "title": "Before · 仕様のまとめ",
+      "page": "inbox"
     }
   },
   "order": [
@@ -2616,7 +2712,19 @@
     "LaterMenu.dc.html",
     "LaterGroup.dc.html",
     "WaitRule.dc.html",
-    "WaitPalette.dc.html"
+    "WaitPalette.dc.html",
+    "StatusReviewSynced.dc.html",
+    "PhoneStatusReviewSynced.dc.html",
+    "StatusReviewRewritten.dc.html",
+    "PhoneStatusReviewRewritten.dc.html",
+    "StatusReviewCompare.dc.html",
+    "PhoneStatusReviewCompare.dc.html",
+    "StatusReviewReedit.dc.html",
+    "PhoneStatusReviewReedit.dc.html",
+    "StatusReviewConflict.dc.html",
+    "PhoneStatusReviewConflict.dc.html",
+    "ConflictDiff.dc.html",
+    "before/BeforeMain.dc.html"
   ],
   "pages": [
     {
@@ -3123,6 +3231,29 @@
       "kind": "title1",
       "maxW": 2312,
       "page": "components"
+    },
+    "rowReviewConflict": {
+      "x": 0,
+      "y": 6840,
+      "kind": "title1",
+      "maxW": 9870,
+      "page": "status-panel",
+      "text": "状況パネル · Review · 開いている PR draft をエージェントが書き換えたとき"
+    },
+    "rowPartsConflictDiff": {
+      "x": 0,
+      "y": 10060,
+      "kind": "title1",
+      "maxW": 1440,
+      "page": "components",
+      "text": "PR draft の書き換えの差分 (Compare で Review タブに出す)"
+    },
+    "diffMain": {
+      "x": 3040,
+      "y": 0,
+      "w": 460,
+      "page": "inbox",
+      "text": "仕様のまとめの変更 (左が今回、右が前)\n- 状況パネルの節に 2 段落を足した\n- 開いている PR draft をエージェントが書き換えたとき: 編集していなければ最新に切り替わる、編集中なら上に帯と Compare\n- Compare で差分と Keep my version / Use latest and re-edit、re-edit の後は前の編集を Copy できる\n- 帯のまま Create PR を押すと 409 の toast と Compare\n- 高さは変えていない"
     }
   },
   "v": 3,

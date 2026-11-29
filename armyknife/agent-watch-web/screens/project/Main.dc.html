@@ -109,6 +109,8 @@ class Component extends DCLogic {
           'Review はセッションがエディタで開いた draft を読んで承認します。上に種類 (PR draft、Issue comment、Review replies、Draft など) と対象 (repo · ブランチや #番号)、エディタに出ているか順番待ちかを出します。draft が複数あれば、その下に draft ごとのタブを並べます。',
           '本文は 1 列で Preview と Edit を切り替え、開いたときは Preview です。Preview は種類ごとに読める形で出します。PR draft は title、issue は Title、Labels、Assignees、Parent issue、Sub-issues を Body の上の FRONTMATTER の入力欄にし、レビューへの返信はスレッドごとのカード (file:line、コメントされた行に印をつけた diff、レビュアーのコメント、返信の入力欄、Resolve) にします。PC は ⛶ で会話の列を置き換え、Markdown とプレビューを左右に並べて読めます。',
           '下のボタンは書いてあるとおりにすぐ実行します (Post comment は投稿し、Create PR は PR を作る)。Send back は編集内容をセッションに返して直してもらいます。英語で PR を書く repo の PR draft は、日本語の draft で Approve for translation、訳された英語の draft で Create PR の 2 段で、上に 1 Review · 2 Translate · 3 Create PR の段を出します。',
+          '開いている PR draft をエージェントが書き換えたとき、未保存の編集がなければ、パネルは新しいファイルに自動で切り替わり、見出しの下に Updated to the agent’s latest · 14:20 と小さく出します。未保存の編集があれば、入力は残したまま、パネルの上に黄色の帯で Updated by the agent at 14:20 · your edits are kept と Compare を出します。',
+          'Compare でパネルの中身を差分にします。変わった項目ごとに、自分の内容 (Yours、青) と最新 (Latest、黄) を並べ、誰が変えたかを出します。下の Keep my version は自分の内容で上書きし、Use latest and re-edit は最新を読み込んで、上に自分の前の編集を並べて 1 つずつ Copy できるようにします。Back to editing で編集に戻ります。帯を見ずに Create PR を押しても黙って失敗せず、閉じるまで残る Did not create PR · draft was rewritten の toast を出し、その Compare で同じ差分をパネルに開きます。',
           'draft を開いているあいだ、返信欄の上の帯は crit と同じ黄色の Waiting for your review にし、draft の数とエディタに出ている draft を出します。Open drafts で Review タブを開きます。'
         ] },
         { title: 'セッションの行', items: [

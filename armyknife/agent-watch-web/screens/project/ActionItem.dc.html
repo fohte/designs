@@ -113,7 +113,9 @@ class Component extends DCLogic {
       // The conversation shows these as its own divider, so they have no line form.
       waitSet: { icon: 'queue', title: 'Later until ' + (a.what ?? ''), line: '' },
       waitResumed: { icon: 'ok', title: 'Resumed · ' + (a.what ?? ''), line: '' },
-      waitFailed: { icon: 'err', title: 'Wait failed · ' + (a.what ?? ''), line: '' }
+      waitFailed: { icon: 'err', title: 'Wait failed · ' + (a.what ?? ''), line: '' },
+      // Create PR answered 409: the agent rewrote the draft after the Review panel opened it. Compare opens the diff in the panel.
+      prConflict: { icon: 'err', title: 'Did not create PR · draft was rewritten', line: 'Did not create PR · draft was rewritten', msg: 'The agent rewrote this draft at ' + (a.at ?? '') + ', after you opened it. Your edits are still in the panel. Compare them with the latest, pick one, then create the PR.' }
     }[a.result];
     const IC = { spin: '#a1a1aa', ok: '#4ade80', done: '#a1a1aa', queue: '#60a5fa', err: '#f87171', timeout: '#f87171' };
     const isCmd = ['running', 'succeeded', 'commandFailed', 'timedOut'].includes(a.result);
@@ -158,12 +160,14 @@ class Component extends DCLogic {
       again: { ...B.keep, label: 'Review again', aria: 'Review again' },
       keepPlain: { ...B.retry, label: 'Close and keep worktree' },
       retryMain: { ...B.keep, label: 'Retry', aria: 'Retry' },
-      terminal: B.terminal, details: B.details
+      terminal: B.terminal, details: B.details,
+      compare: { ...B.keep, label: 'Compare', aria: 'Compare with the latest in the Review panel' }
     };
     const sets = {
       deleteChanged: { toast: ['again', 'keepPlain'], row: ['again', 'keepPlain'], line: ['again', 'keepPlain'] },
       deleteBlocked: { toast: ['retryMain', 'terminal'], row: ['retryMain', 'terminal', 'keepPlain'], line: ['retryMain'] },
-      deleteFailed: { toast: ['retryMain', 'details'], row: ['retryMain'], line: ['retryMain'] }
+      deleteFailed: { toast: ['retryMain', 'details'], row: ['retryMain'], line: ['retryMain'] },
+      prConflict: { toast: ['compare'], row: ['compare'], line: ['compare'] }
     };
     const names = sets[a.result]?.[form] ?? null;
     const btns = names ? names.map((k) => ({

@@ -108,13 +108,20 @@ class Component extends DCLogic {
       // The line stands under the sent first message on the New session screen, so it names the engine and says you can leave.
       starting: { icon: 'spin', title: 'Starting session', line: 'Starting ' + (a.engine ?? 'session') + (a.repo ? ' in ' + a.repo : '') + '…', lineMsg: 'You can leave this page. We’ll let you know when it starts.' },
       started: { icon: 'ok', title: 'Session started', line: 'Session started' },
-      startFailed: { icon: 'err', title: 'Could not start session', line: 'Could not start session' }
+      startFailed: { icon: 'err', title: 'Could not start session', line: 'Could not start session' },
+      // Later until something else is done. a.what: what it waits for, worded for the result ('PR #2051 is merged', 'PR #2051 was merged').
+      // The conversation shows these as its own divider, so they have no line form.
+      waitSet: { icon: 'queue', title: 'Later until ' + (a.what ?? ''), line: '' },
+      waitResumed: { icon: 'ok', title: 'Resumed · ' + (a.what ?? ''), line: '' },
+      waitFailed: { icon: 'err', title: 'Wait failed · ' + (a.what ?? ''), line: '' }
     }[a.result];
     const IC = { spin: '#a1a1aa', ok: '#4ade80', done: '#a1a1aa', queue: '#60a5fa', err: '#f87171', timeout: '#f87171' };
     const isCmd = ['running', 'succeeded', 'commandFailed', 'timedOut'].includes(a.result);
     const failed = W.icon === 'err' || W.icon === 'timeout';
     const isLaunch = ['starting', 'started', 'startFailed'].includes(a.result);
-    const hasOpen = a.result === 'started';
+    // A failed wait has nothing to retry: the session is back in Needs action and opens from here.
+    const waitFailed = a.result === 'waitFailed';
+    const hasOpen = ['started', 'waitResumed', 'waitFailed'].includes(a.result);
     // a.checks: a close stopped by its guards, with all three results (the close API runs every guard):
     // path, files (uncommitted), branch + merged + reason, processes ('pid name'). Without it, a.reason is the API's plain message.
     const c = a.checks ?? null;
@@ -172,7 +179,7 @@ class Component extends DCLogic {
     return {
       btns, hasBtns: !!names,
       // A close failure without guard results has nothing more to show in Activity.
-      hasDetails: !hasOpen && (isCmd || !(a.result === 'closeFailed' && !c)),
+      hasDetails: waitFailed || (!hasOpen && (isCmd || !(a.result === 'closeFailed' && !c))),
       hasRetry: !isCmd && !hasOpen, hasOpen,
       hasOutputBtn: isCmd && failed,
       toastControls: (failed && !c && !names) || hasOpen, rowControls: (failed && !c && !names) || hasOpen, lineControls: failed && !isCmd && !c && !names,
@@ -203,7 +210,7 @@ class Component extends DCLogic {
       autoDismiss: W.icon === 'ok' || W.icon === 'done' || W.icon === 'queue',
       fs: phone ? '14px' : '13px', subFs: phone ? '13px' : '12px',
       btnH: phone ? '44px' : '26px', lineBtnH: phone ? '44px' : '24px', retryW: phone ? '88px' : '0',
-      actCols: phone ? (isCmd || hasOpen ? '1fr' : '1fr 1fr') : 'max-content max-content',
+      actCols: phone ? ((isCmd || hasOpen) && !waitFailed ? '1fr' : '1fr 1fr') : 'max-content max-content',
       closeW: phone ? '44px' : '22px', closeH: phone ? '32px' : '22px', toastPadR: phone ? '0' : '10px',
       gap: phone ? '12px' : '10px', rowPad: phone ? '12px 16px' : '10px 14px'
     };

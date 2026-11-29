@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>B · PC · Later に入れたとき</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1440px; height: 900px; overflow: hidden; background: #0a0a0a">
+<dc-import name="ScenePc" inbox="{{ inbox }}" conv="{{ conv }}" hint-size="1440px,900px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      "inbox": {
+        "wait": "group",
+        "waitCurrent": true
+      },
+      "conv": {
+        "paused": true,
+        "wait": {
+          "mode": "line"
+        },
+        "timeline": [
+          {
+            "event": "Later until PR #2051 merges · sent to the session · 12:10",
+            "sent": "Later until PR #2051 merges. Stop here and wait for the next message."
+          },
+          {
+            "text": "PR #2051 が merge されるまで止まります。再試行の上限は、merge のあとに設定の値を見て決めます。"
+          }
+        ]
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

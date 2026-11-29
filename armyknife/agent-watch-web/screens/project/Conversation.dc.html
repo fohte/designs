@@ -48,10 +48,13 @@ a{color:#ef4444}
 <button type="button" aria-label="More actions" title="More actions" aria-haspopup="menu" aria-expanded="{{menuOpenStr}}" style="width: 28px; height: 26px; display: grid; place-items: center; padding: 0; border: 1px solid {{menuBorder}}; background: {{menuBg}}; color: #d4d4d8"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg></button>
 <sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
 <div role="menu" aria-label="Session actions" style="position: absolute; z-index: 5; top: 32px; right: 0; width: 220px; display: flex; flex-direction: column; padding: 4px 0; border: 1px solid #3f3f46; background: #1f1f1f; box-shadow: 0 12px 36px rgb(0 0 0 / 24%); font-size: 13px">
-<button type="button" role="menuitem" style="display: flex; align-items: center; gap: 10px; height: 32px; padding: 0 12px; border: 0; background: transparent; color: #fafafa; font-family: inherit; font-size: 13px; text-align: left"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: #a1a1aa"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg><span style="flex: 1">Later</span><kbd style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8b8b94">L</kbd></button>
+<button type="button" role="menuitem" aria-haspopup="menu" aria-expanded="{{laterOpenStr}}" style="display: flex; align-items: center; gap: 10px; height: 32px; padding: 0 12px; border: 0; background: {{laterItemBg}}; color: #fafafa; font-family: inherit; font-size: 13px; text-align: left"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: #a1a1aa"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg><span style="flex: 1">Later</span><kbd style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8b8b94">L</kbd></button>
 <div role="separator" style="height: 1px; margin: 4px 0; background: #2a2a2a"></div>
-<button type="button" role="menuitem" aria-haspopup="dialog" style="display: flex; align-items: center; gap: 10px; height: 32px; padding: 0 12px; border: 0; background: #2a2a2e; color: #f87171; font-family: inherit; font-size: 13px; text-align: left"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg><span style="flex: 1">Close session…</span></button>
+<button type="button" role="menuitem" aria-haspopup="dialog" style="display: flex; align-items: center; gap: 10px; height: 32px; padding: 0 12px; border: 0; background: {{closeItemBg}}; color: #f87171; font-family: inherit; font-size: 13px; text-align: left"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg><span style="flex: 1">Close session…</span></button>
 </div>
+</sc-if>
+<sc-if value="{{laterOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; z-index: 6; top: 32px; right: 224px; width: 300px"><dc-import name="LaterMenu" title="{{laterTitle}}" until="{{ true }}" pressed="{{ true }}" shadow="0 12px 36px rgb(0 0 0 / 24%)" hint-size="300px,300px"></dc-import></div>
 </sc-if>
 </span>
 </sc-if>
@@ -151,18 +154,18 @@ a{color:#ef4444}
 <div style="margin: 0; padding: 0 16px 12px; font-size: 15px">再試行は 3 回で止めてよいですか?</div>
 <div style="display: flex; flex-direction: column; border-top: 1px solid #2a2a2a">
 <sc-for list="{{choices}}" as="c" hint-placeholder-count="3">
-<button type="button" aria-pressed="false" style="width: 100%; min-height: 42px; box-sizing: border-box; display: flex; align-items: flex-start; gap: 12px; padding: 0 16px; border: 0; border-top: {{c.divider}}; background: transparent; color: #fafafa; font-family: inherit; font-size: 14px; text-align: left"><kbd style="padding-top: 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #a1a1aa">{{c.key}}</kbd><span style="flex: 1; display: flex; flex-direction: column; padding-block: 8px"><span>{{c.label}}</span><sc-if value="{{c.hasDesc}}" hint-placeholder-val="{{ false }}"><small style="color: #a1a1aa; font-size: 11.5px">{{c.desc}}</small></sc-if></span></button>
+<button type="button" aria-pressed="false" style="width: 100%; min-height: 42px; opacity: {{choiceOpacity}}; box-sizing: border-box; display: flex; align-items: flex-start; gap: 12px; padding: 0 16px; border: 0; border-top: {{c.divider}}; background: transparent; color: #fafafa; font-family: inherit; font-size: 14px; text-align: left"><kbd style="padding-top: 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #a1a1aa">{{c.key}}</kbd><span style="flex: 1; display: flex; flex-direction: column; padding-block: 8px"><span>{{c.label}}</span><sc-if value="{{c.hasDesc}}" hint-placeholder-val="{{ false }}"><small style="color: #a1a1aa; font-size: 11.5px">{{c.desc}}</small></sc-if></span></button>
 </sc-for>
 </div>
-<div style="margin: 12px 16px">
+<sc-if value="{{askOpen}}" hint-placeholder-val="{{ true }}"><div style="margin: 12px 16px">
 <label for="own-answer" style="display: block; padding: 8px 12px 0; color: #a1a1aa; font-size: 14px">Or enter your own answer</label>
 <textarea id="own-answer" rows="2" style="display: block; width: 100%; box-sizing: border-box; padding: 4px 12px; border: 0; background: transparent; color: #fafafa; font-family: inherit; font-size: 14px; resize: none; outline: none"></textarea>
-</div>
+</div></sc-if>
 </section>
-<div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; padding: 0 16px 12px">
+<sc-if value="{{askOpen}}" hint-placeholder-val="{{ true }}"><div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; padding: 0 16px 12px">
 <button type="button" style="min-height: 26px; padding: 0 10px; border: 1px solid #2a2a2a; background: transparent; color: #d4d4d8; font-family: inherit; font-size: 12px">No answer (Esc)</button>
 <button type="button" style="min-height: 28px; padding: 0 10px; border: 1px solid #fafafa; background: #fafafa; color: #0a0a0a; font-family: inherit; font-size: 12px; font-weight: 700">Send answers</button>
-</div>
+</div></sc-if>
 </article>
 </sc-if>
 
@@ -190,6 +193,7 @@ a{color:#ef4444}
 <sc-if value="{{t.isYou}}" hint-placeholder-val="{{ false }}"><div style="flex: none"><dc-import name="UserMessage" form="pc" m="{{ t }}" hint-size="100%,56px"></dc-import></div></sc-if>
 <sc-if value="{{t.isText}}" hint-placeholder-val="{{ false }}"><article style="flex: none; max-width: 100%; color: #d4d4d8">{{t.text}}</article></sc-if>
 <sc-if value="{{t.isPlace}}" hint-placeholder-val="{{ false }}"><div style="flex: none"><dc-import name="DetailsPlace" place="{{t.place}}" hint-size="100%,420px"></dc-import></div></sc-if>
+<sc-if value="{{t.isRule}}" hint-placeholder-val="{{ false }}"><div style="flex: none"><dc-import name="WaitRule" rule="{{ t.rule }}" form="pc" hint-size="100%,24px"></dc-import></div></sc-if>
 </sc-for>
 </sc-if>
 <sc-if value="{{hasActionLine}}" hint-placeholder-val="{{ false }}">
@@ -215,7 +219,7 @@ a{color:#ef4444}
 <sc-if value="{{notStarting}}" hint-placeholder-val="{{ true }}"><div style="flex: none; box-sizing: border-box; width: min(712px, calc(100% - 48px)); margin: 0 auto 12px"><dc-import name="SessionUsage" engine="{{engine}}" hint-size="100%,18px"></dc-import></div></sc-if>
 </section>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["question","working","waiting","review","drafts","todo","code","starting"],"default":"question"},"draftsDetail":{"editor":null},"todo":{"editor":"enum","options":["folded","added"],"default":"folded"},"todoNow":{"editor":"boolean","default":true},"todoRunning":{"editor":"boolean","default":false},"withdrawn":{"editor":"boolean","default":false},"panelOpen":{"editor":"boolean","default":false},"prsOpen":{"editor":"boolean","default":false},"ended":{"editor":"enum","options":["no","ended","resuming"],"default":"no"},"stuck":{"editor":"enum","options":["no","closed","open"],"default":"no"},"vibe":{"editor":null},"vibeOpen":{"editor":"boolean","default":false},"ciFailing":{"editor":"boolean","default":false},"menu":{"editor":"enum","options":["closed","open","confirming"],"default":"closed"},"done":{"editor":"boolean","default":false},"mergeState":{"editor":"enum","options":["idle","merging","merged","alreadyMerged","queued","failed"],"default":"idle"},"mergeTarget":{"editor":null},"actionLine":{"editor":null},"timeline":{"editor":null},"bang":{"editor":null},"bangHighlight":{"editor":"boolean","default":false},"vibeEvents":{"editor":null},"webUiLink":{"editor":"boolean","default":false},"draft":{"editor":"boolean","default":false},"composerText":{"editor":"text","default":"上限は 5 回にしてください。待ち時間は 1 秒から倍にしていき、最後に失敗したときだけ"},"composerImages":{"editor":"int","default":0},"h":{"editor":null},"parent":{"editor":"text","default":"通知まわりの改修"},"branch":{"editor":"text","default":"fix-retry-limit"},"tip":{"editor":"enum","options":["","branch"],"default":""},"tipLeft":{"editor":"text","default":"130px"},"$preview":{"width":880,"height":900},"codeState":{"editor":"enum","options":["normal","copied","scrolled","user"],"default":"normal"},"paneBusy":{"editor":"boolean","default":false},"sentImage":{"editor":"enum","options":["none","shown","gone"],"default":"none"}}'>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["question","working","waiting","review","drafts","todo","code","starting"],"default":"question"},"draftsDetail":{"editor":null},"todo":{"editor":"enum","options":["folded","added"],"default":"folded"},"todoNow":{"editor":"boolean","default":true},"todoRunning":{"editor":"boolean","default":false},"withdrawn":{"editor":"boolean","default":false},"panelOpen":{"editor":"boolean","default":false},"prsOpen":{"editor":"boolean","default":false},"ended":{"editor":"enum","options":["no","ended","resuming"],"default":"no"},"stuck":{"editor":"enum","options":["no","closed","open"],"default":"no"},"vibe":{"editor":null},"vibeOpen":{"editor":"boolean","default":false},"ciFailing":{"editor":"boolean","default":false},"menu":{"editor":"enum","options":["closed","open","confirming","later"],"default":"closed"},"done":{"editor":"boolean","default":false},"mergeState":{"editor":"enum","options":["idle","merging","merged","alreadyMerged","queued","failed"],"default":"idle"},"mergeTarget":{"editor":null},"actionLine":{"editor":null},"timeline":{"editor":null},"band":{"editor":null},"bang":{"editor":null},"bangHighlight":{"editor":"boolean","default":false},"vibeEvents":{"editor":null},"webUiLink":{"editor":"boolean","default":false},"draft":{"editor":"boolean","default":false},"composerText":{"editor":"text","default":"上限は 5 回にしてください。待ち時間は 1 秒から倍にしていき、最後に失敗したときだけ"},"composerImages":{"editor":"int","default":0},"h":{"editor":null},"parent":{"editor":"text","default":"通知まわりの改修"},"branch":{"editor":"text","default":"fix-retry-limit"},"tip":{"editor":"enum","options":["","branch"],"default":""},"tipLeft":{"editor":"text","default":"130px"},"$preview":{"width":880,"height":900},"codeState":{"editor":"enum","options":["normal","copied","scrolled","user"],"default":"normal"},"paneBusy":{"editor":"boolean","default":false},"sentImage":{"editor":"enum","options":["none","shown","gone"],"default":"none"}}'>
 class Component extends DCLogic {
   // bang: the ! command in the last reply. '' (none) | idle | running | succeeded | failed | timedOut.
   // The server sends each run's result to the session as your message; bangHighlight outlines it (Show output landed there).
@@ -311,6 +315,8 @@ class Component extends DCLogic {
     ] : []);
     // todoRunning: the session is still working while its only pending to-do is folded, matching its row in In progress.
     if (variant === 'todo' && (this.props.todoRunning ?? false)) Object.assign(V, { bandState: 'working', bandLabel: 'Working · 12s', bandDetail: 'Bash  npm test -- notify' });
+    // band: the session moved on after the screen's messages, e.g. it resumed when what it waited for was done.
+    if (this.props.band) Object.assign(V, { bandState: this.props.band.state, bandLabel: this.props.band.label ?? '', bandDetail: this.props.band.detail ?? '' });
     // vibe: 'on' | 'onParent' (on here and in an ancestor) | 'inherited' | 'off' | 'unavailable' (the repository's setting forbids it).
     const vibe = this.props.vibe ?? { question: 'inherited', working: 'on', review: 'off' }[variant] ?? 'off';
     const vibeOpen = this.props.vibeOpen ?? false;
@@ -330,13 +336,16 @@ class Component extends DCLogic {
     const stuck = this.props.stuck ?? 'no';
     // confirming: the close confirmation is open over the screen, and ⋯ stays pressed under it.
     const menu = this.props.menu ?? 'closed';
-    const menuOpen = menu === 'open';
+    // later: ⋯ is open with Later chosen, and its choices open beside it, the same as the Inbox's L.
+    const laterOpen = menu === 'later';
+    const menuOpen = menu === 'open' || laterOpen;
     const menuOn = menu !== 'closed';
     // draft: the composer holds an unsent message, as while typing.
     const draft = this.props.draft ?? false;
     const composerImages = Number(this.props.composerImages ?? 0);
-    const timeline = (this.props.timeline ?? []).map((t) => ({ ...t, isLine: !!t.line, isYou: !!t.you, isText: !!t.text, isPlace: !!t.place }));
+    const timeline = (this.props.timeline ?? []).map((t) => ({ ...t, isLine: !!t.line, isYou: !!t.you, isText: !!t.text, isPlace: !!t.place, isRule: !!t.rule }));
     return {
+      laterTitle: V.title, laterOpen, laterOpenStr: laterOpen ? 'true' : 'false', laterItemBg: laterOpen ? '#2a2a2e' : 'transparent', closeItemBg: laterOpen ? 'transparent' : '#2a2a2e',
       composerText: draft ? (this.props.composerText ?? '上限は 5 回にしてください。待ち時間は 1 秒から倍にしていき、最後に失敗したときだけ') : '',
       composerImages,
       composerSend: (draft || composerImages > 0) && variant !== 'starting' ? 'on' : 'dim',
@@ -394,6 +403,8 @@ class Component extends DCLogic {
       todoItems,
       hasTasks: w,
       hasTask: !!V.taskId,
+      // answered: Later until was set during the question, and its stop message answered it, so nothing is chosen and every choice fades.
+      askOpen: !this.props.answered, choiceOpacity: this.props.answered ? 0.45 : 1,
       choices: [
         { key: '1', label: '3 回で止める', desc: '失敗が続くときは早めに諦める。', hasDesc: true, divider: '0' },
         { key: '2', label: '5 回まで続ける', desc: '', hasDesc: false, divider: '1px solid #2a2a2a' },

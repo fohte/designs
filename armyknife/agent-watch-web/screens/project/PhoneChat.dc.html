@@ -106,7 +106,7 @@ body{margin:0}
 <h2 style="margin: 0; padding: 10px 14px 4px; color: #fbbf24; font-size: 12.5px; font-weight: 700">Question</h2>
 <div style="padding: 0 14px 10px; font-size: 15px">再試行は 3 回で止めてよいですか?</div>
 <sc-for list="{{choices}}" as="c" hint-placeholder-count="3">
-<button type="button" style="width: 100%; min-height: 48px; display: flex; align-items: center; padding: 0 14px; border: 0; border-top: 1px solid #2a2a2a; background: transparent; color: #fafafa; font-family: inherit; font-size: 15px; text-align: left">{{c}}</button>
+<button type="button" style="width: 100%; min-height: 48px; opacity: {{choiceOpacity}}; display: flex; align-items: center; padding: 0 14px; border: 0; border-top: 1px solid #2a2a2a; background: transparent; color: #fafafa; font-family: inherit; font-size: 15px; text-align: left">{{c}}</button>
 </sc-for>
 </article>
 </sc-if>
@@ -141,6 +141,7 @@ body{margin:0}
 <sc-if value="{{t.isYou}}" hint-placeholder-val="{{ false }}"><div style="flex: none"><dc-import name="UserMessage" form="phone" m="{{ t }}" hint-size="100%,60px"></dc-import></div></sc-if>
 <sc-if value="{{t.isText}}" hint-placeholder-val="{{ false }}"><article style="color: #d4d4d8">{{t.text}}</article></sc-if>
 <sc-if value="{{t.isPlace}}" hint-placeholder-val="{{ false }}"><div style="flex: none; min-width: 0"><dc-import name="DetailsPlace" place="{{t.place}}" form="phone" hint-size="100%,420px"></dc-import></div></sc-if>
+<sc-if value="{{t.isRule}}" hint-placeholder-val="{{ false }}"><div style="flex: none"><dc-import name="WaitRule" rule="{{ t.rule }}" form="phone" hint-size="100%,40px"></dc-import></div></sc-if>
 </sc-for>
 </sc-if>
 <sc-if value="{{hasActionLine}}" hint-placeholder-val="{{ false }}">
@@ -171,6 +172,12 @@ body{margin:0}
 </div>
 </sc-if>
 
+<sc-if value="{{laterSheet}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 30; display: flex; flex-direction: column; justify-content: flex-end; background: rgba(0, 0, 0, 0.55)">
+<dc-import name="PhoneLaterSheet" session="{{ closeSession }}" until="{{ true }}" pressed="{{ true }}" hint-size="100%,480px"></dc-import>
+</div>
+</sc-if>
+
 <sc-if value="{{closeConfirm}}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; inset: 0; z-index: 30; display: flex; flex-direction: column; justify-content: flex-end; background: rgba(0, 0, 0, 0.55)">
 <dc-import name="ConfirmDialog" form="sheet" head="Close without answering?" body="It is waiting for your answer to a question. Closing ends the session, and the question stays unanswered." action="Close session" session="{{ closeSession }}" hint-size="100%,260px"></dc-import>
@@ -178,7 +185,7 @@ body{margin:0}
 </sc-if>
 </main>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844},"update":{"editor":"boolean","default":false},"draft":{"editor":"boolean","default":false},"composerText":{"editor":"text","default":"上限は 5 回にしてください。待ち時間は 1 秒から倍にしていき、最後に失敗したときだけ"},"composerImages":{"editor":"int","default":0},"composerRows":{"editor":"int","default":1},"state":{"editor":"enum","options":["question","review","todo","code","starting"],"default":"question"},"todo":{"editor":"enum","options":["folded","added"],"default":"folded"},"withdrawn":{"editor":"boolean","default":false},"menuOpen":{"editor":"boolean","default":false},"done":{"editor":"boolean","default":false},"ended":{"editor":"enum","options":["no","ended","resuming"],"default":"no"},"stuck":{"editor":"enum","options":["no","closed","open"],"default":"no"},"vibe":{"editor":"enum","options":["on","onParent","inherited","off","unavailable"],"default":"inherited"},"vibeOpen":{"editor":"boolean","default":false},"closeConfirm":{"editor":"boolean","default":false},"mergeState":{"editor":"enum","options":["idle","merging","merged","alreadyMerged","queued","failed"],"default":"idle"},"toasts":{"editor":null},"actionLine":{"editor":null},"timeline":{"editor":null},"bang":{"editor":null},"bangHighlight":{"editor":"boolean","default":false},"vibeEvents":{"editor":null},"webUiLink":{"editor":"boolean","default":false},"tasks":{"editor":"enum","options":["one","many"],"default":"one"},"longTitle":{"editor":"boolean","default":false},"activity":{"editor":null},"codeState":{"editor":"enum","options":["normal","copied","scrolled","user"],"default":"normal"},"paneBusy":{"editor":"boolean","default":false},"sentImage":{"editor":"enum","options":["none","shown","gone"],"default":"none"},"parent":{"editor":"text","default":"通知まわりの改修"},"branch":{"editor":"text","default":"fix-retry-limit"},"tip":{"editor":"enum","options":["","branch"],"default":""}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844},"update":{"editor":"boolean","default":false},"draft":{"editor":"boolean","default":false},"composerText":{"editor":"text","default":"上限は 5 回にしてください。待ち時間は 1 秒から倍にしていき、最後に失敗したときだけ"},"composerImages":{"editor":"int","default":0},"composerRows":{"editor":"int","default":1},"state":{"editor":"enum","options":["question","review","todo","code","starting"],"default":"question"},"todo":{"editor":"enum","options":["folded","added"],"default":"folded"},"withdrawn":{"editor":"boolean","default":false},"menuOpen":{"editor":"boolean","default":false},"done":{"editor":"boolean","default":false},"ended":{"editor":"enum","options":["no","ended","resuming"],"default":"no"},"stuck":{"editor":"enum","options":["no","closed","open"],"default":"no"},"vibe":{"editor":"enum","options":["on","onParent","inherited","off","unavailable"],"default":"inherited"},"vibeOpen":{"editor":"boolean","default":false},"closeConfirm":{"editor":"boolean","default":false},"mergeState":{"editor":"enum","options":["idle","merging","merged","alreadyMerged","queued","failed"],"default":"idle"},"toasts":{"editor":null},"actionLine":{"editor":null},"timeline":{"editor":null},"band":{"editor":null},"laterSheet":{"editor":"boolean","default":false},"bang":{"editor":null},"bangHighlight":{"editor":"boolean","default":false},"vibeEvents":{"editor":null},"webUiLink":{"editor":"boolean","default":false},"tasks":{"editor":"enum","options":["one","many"],"default":"one"},"longTitle":{"editor":"boolean","default":false},"activity":{"editor":null},"codeState":{"editor":"enum","options":["normal","copied","scrolled","user"],"default":"normal"},"paneBusy":{"editor":"boolean","default":false},"sentImage":{"editor":"enum","options":["none","shown","gone"],"default":"none"},"parent":{"editor":"text","default":"通知まわりの改修"},"branch":{"editor":"text","default":"fix-retry-limit"},"tip":{"editor":"enum","options":["","branch"],"default":""}}'>
 class Component extends DCLogic {
   // bang: the ! command in the last reply. '' (none) | idle | running | succeeded | failed | timedOut.
   // The server sends each run's result to the session as your message; bangHighlight outlines it (Show output landed there).
@@ -247,7 +254,7 @@ class Component extends DCLogic {
     const toasts = this.props.toasts ?? [];
     // A failed result on screen (this session's or another's) means Activity holds a failure, so ☰ carries the red dot as on Inbox.
     // activity: { count, tone } of the navigation's Activity when the artboard's scene has one; tone failure also marks ☰.
-    const navFailed = this.props.activity?.tone === 'failure' || [this.props.actionLine, ...toasts].some((a) => ['mergeFailed', 'closeFailed', 'commandFailed', 'timedOut', 'deleteChanged', 'deleteBlocked', 'deleteFailed'].includes(a?.result));
+    const navFailed = this.props.activity?.tone === 'failure' || [this.props.actionLine, ...toasts].some((a) => ['mergeFailed', 'closeFailed', 'commandFailed', 'timedOut', 'deleteChanged', 'deleteBlocked', 'deleteFailed', 'waitFailed'].includes(a?.result));
     // tasks many: 4 tq tasks; the +3 after the primary task opens the status panel on its Tasks tab, as the PC header's +N does.
     const manyTasks = (this.props.tasks ?? 'one') === 'many';
     const draft = this.props.draft ?? false;
@@ -266,8 +273,10 @@ class Component extends DCLogic {
       toasts, toastsInline: toasts.length > 0,
       ...this.bangVals(),
       actionLine: this.props.actionLine ?? null, hasActionLine: !!this.props.actionLine,
-      // timeline: entries after the reply above, oldest first: { line } (a result line where its action started), { you, time, undelivered, count } (UserMessage) or { text }.
-      timeline: (this.props.timeline ?? []).map((t) => ({ ...t, isLine: !!t.line, isYou: !!t.you, isText: !!t.text, isPlace: !!t.place })),
+      // timeline: entries after the reply above, oldest first: { line } (a result line where its action started), { you, time, undelivered, count } (UserMessage), { rule } or { text }.
+      timeline: (this.props.timeline ?? []).map((t) => ({ ...t, isLine: !!t.line, isYou: !!t.you, isText: !!t.text, isPlace: !!t.place, isRule: !!t.rule })),
+      // laterSheet: ⋯'s Later opens the same sheet as the Inbox's swipe.
+      laterSheet: this.props.laterSheet ?? false,
       hasTimeline: (this.props.timeline ?? []).length > 0,
       // vibeEvents: lines like 'Vibe mode turned on · 10:14'. The switch reaches the session as a message but draws as an event, not as You.
       vibeEvents: this.props.vibeEvents ?? [], hasVibeEvents: (this.props.vibeEvents ?? []).length > 0,
@@ -318,11 +327,14 @@ class Component extends DCLogic {
       prBadge: { failed: 'mergeFailed', merging: 'merging', queued: 'merging' }[mergeState] ?? 'running',
       mergeBand, hasMergeBand: review && mergeBand.length > 0,
       headerPadB: '6px',
-      bandState: todo ? 'idle' : review ? 'crit' : 'question',
-      bandDetail: todo ? '' : review ? 'crit · PR #2050 · 1m' : '再試行は 3 回で止めてよいですか?',
+      // band: the session moved on after the screen's messages, e.g. it resumed when what it waited for was done.
+      bandState: this.props.band?.state ?? (todo ? 'idle' : review ? 'crit' : 'question'),
+      bandDetail: this.props.band?.detail ?? (todo ? '' : review ? 'crit · PR #2050 · 1m' : '再試行は 3 回で止めてよいですか?'),
       // starting: the New session screen after Start, drawn as the conversation to come; the board passes the sent message and the starting line as timeline.
       isStarting: st === 'starting', notStarting: st !== 'starting',
-      placeholder: st === 'starting' ? 'Reply once the session starts' : todo ? 'Message the session' : review ? 'Message PR 2050' : 'Choose an option above, or message the session',
+      placeholder: st === 'starting' ? 'Reply once the session starts' : todo || this.props.answered ? 'Message the session' : review ? 'Message PR 2050' : 'Choose an option above, or message the session',
+      // answered: Later until was set during the question, and its stop message answered it, so every choice fades.
+      choiceOpacity: this.props.answered ? 0.45 : 1,
       choices: ['3 回で止める', '5 回まで続ける', '上限を設定ファイルに出す'],
       menuOpen,
       done: this.props.done ?? false,

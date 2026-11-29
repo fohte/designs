@@ -32,7 +32,7 @@ a{color:#ef4444}
 <div style="position: absolute; top: {{barTop}}; right: 0; display: flex; border: 1px solid #3f3f46; background: #1f1f1f; box-shadow: 0 8px 24px rgb(0 0 0 / 18%)">
 <button type="button" style="height: {{barH}}; display: inline-flex; align-items: center; gap: 6px; padding: 0 {{barPadX}}; border: 0; background: transparent; color: #d4d4d8; font-family: inherit; font-size: {{barFs}}"><svg width="{{barIcon}}" height="{{barIcon}}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>Copy link</button>
 <sc-if value="{{barIconOnly}}" hint-placeholder-val="{{ true }}">
-<button type="button" aria-label="Copy text" title="Copy text" style="width: 28px; height: 28px; display: grid; place-items: center; padding: 0; border: 0; border-left: 1px solid #2a2a2a; background: transparent; color: #d4d4d8"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg></button>
+<button type="button" aria-label="Copy text" title="Copy text" style="width: 24px; height: 24px; display: grid; place-items: center; padding: 0; border: 0; border-left: 1px solid #2a2a2a; background: transparent; color: #d4d4d8"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg></button>
 </sc-if>
 <sc-if value="{{barLabeled}}" hint-placeholder-val="{{ false }}">
 <button type="button" style="height: {{barH}}; display: inline-flex; align-items: center; gap: 6px; padding: 0 {{barPadX}}; border: 0; border-left: 1px solid #2a2a2a; background: transparent; color: #d4d4d8; font-family: inherit; font-size: {{barFs}}"><svg width="{{barIcon}}" height="{{barIcon}}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>Copy text</button>
@@ -99,7 +99,8 @@ class Component extends DCLogic {
     const scene = this.props.scene ?? 'landed';
     const copyOn = scene === 'copy';
     const you = (time, text) => ({ isYou: true, time, text });
-    const text = (t, extra) => ({ isText: true, text: t, margin: '0', padding: '0', bg: 'transparent', ...extra });
+    // PC: every reply keeps 12px above its text, so the hover bar fits between it and the message above.
+    const text = (t, extra) => ({ isText: true, text: t, margin: phone ? '0' : '0 -10px', padding: phone ? '0' : '12px 10px 4px', bg: 'transparent', ...extra });
     const tools = (t) => ({ isTools: true, text: t });
     // The same look ⌥↑ / ⌥↓ gives the message it jumps to; it fades after 1.5 s.
     const target = (landed) => ({ isTarget: true, outline: landed ? '2px solid #60a5fa' : 'none' });
@@ -113,7 +114,7 @@ class Component extends DCLogic {
       you('11:12', 'テストは通った?'),
       text('通りました。待ち時間はテストの中だけ 1 ミリ秒にしています。'),
       you('11:30', 'ログの出力もそろえておいて。'),
-      text('試行回数と待ち時間をログに出すようにしました。テストは全部通っています。', copyOn ? { hover: true, margin: '0 -10px', padding: '8px 10px', bg: '#141414' } : {}),
+      text('試行回数と待ち時間をログに出すようにしました。上限に達したときは、最後に失敗した理由も 1 行で出します。テストは全部通っています。', copyOn ? (phone ? { hover: true, margin: '0 -10px', padding: '8px 10px', bg: '#141414' } : { hover: true, bg: '#141414' }) : {}),
       tools('Edit client.rs · Edit queue.rs · Shell ×2'),
       text('残りは上限の回数だけです。決めてください。')
     ];
@@ -143,8 +144,9 @@ class Component extends DCLogic {
         { n: '4 以降', cur: '120 回まで続く', nw: '7 回で止まる' }
       ],
       // iPhone: tapping elsewhere hides the bar; both buttons carry a label and are 44px tall.
-      barTop: phone ? '-36px' : '-16px',
-      barH: phone ? '44px' : '28px',
+      // The bar's bottom stays 2px above the first line of text.
+      barTop: phone ? '-38px' : '-14px',
+      barH: phone ? '44px' : '24px',
       barPadX: phone ? '14px' : '10px',
       barFs: phone ? '14px' : '12px',
       barIcon: phone ? '16' : '13',

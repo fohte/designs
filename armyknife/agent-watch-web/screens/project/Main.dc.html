@@ -13,7 +13,7 @@
 body{margin:0}
 </style>
 </helmet>
-<div style="width: 1440px; height: 7300px; box-sizing: border-box; padding: 72px 96px; display: flex; flex-direction: column; gap: 40px; background: #0a0a0a; color: #d4d4d8; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 15px; line-height: 1.7">
+<div style="width: 1440px; height: 7700px; box-sizing: border-box; padding: 72px 96px; display: flex; flex-direction: column; gap: 40px; background: #0a0a0a; color: #d4d4d8; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 15px; line-height: 1.7">
 <header>
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; color: #fafafa"><span style="margin-right: 10px; color: #ef4444">&gt;</span>agent watch</div>
 <h1 style="margin: 12px 0 0; font-size: 32px; font-weight: 700; color: #fafafa">いまの画面の仕様</h1>
@@ -31,7 +31,7 @@ body{margin:0}
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7300}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7700}}'>
 class Component extends DCLogic {
   renderVals() {
     return {
@@ -80,6 +80,8 @@ class Component extends DCLogic {
           'メッセージの中のコードブロックには、上に左が言語名 (ts、bash、text)、右が Copy の帯を付けます。押すと 1.5 秒 ✓ Copied に変わります。帯は PC で 30px、iPhone で 44px の高さで、コードと一緒に横へスクロールしないので、長い行のコードに重なりません。',
           'Markdown の details は会話、カード、PR draft の Preview で GitHub と同じく、要約の左の ▸ で畳み、開くと ▾ にして中身を字下げせずに続けます。開いた状態はページを開いている間だけ保ちます。',
           '↵ で送り、Esc で止め、⌥↑ / ⌥↓ で自分のメッセージをたどります。',
+          'メッセージ 1 つへのリンクは、PC ではメッセージにポインタを載せると右上に出るメニュー、iPhone では長押しのメニューの Copy link で取ります。リンクを開くと、そのメッセージを会話欄のまん中に置き、⌥↑ / ⌥↓ で飛んだときと同じ青い枠を 1.5 秒出します。前後のメッセージも同じ会話に並べ、そのメッセージと最新の間のまだ読み込んでいない分は 34 messages not loaded の形の空きにします。空きまでスクロールすると Loading 34 messages… にして読み込み、そのまま最新まで読めます。右下の Back to latest でも最新へ戻れます。最新へ戻ったあとも空きは残り、上へスクロールすると空きに当たります。',
+          'リンクのメッセージがもうないときは、最新の位置で開き、上に The linked message is no longer in this session の通知を出します。会話も返信欄も使え、通知は × を押すかスクロールすると消えます。iPhone の Back to latest と × は 44px です。',
           '返信欄は新しいセッションの最初のメッセージと同じ箱です。画像は貼り付け、左下の + で選ぶ、PC では右側の画面のどこかに落とす、のどれでも添えられ、ファイルを持ってくると右側の画面に点線の枠を出します。添えた画像は箱の中の文の上にサムネイルで並べ、右上の × で外します。iPhone の +、送信、× は 44px です。',
           '送った画像は文の下に出し、幅 560px・高さ 480px までに収め、押すと大きく開きます。画像がもう無いときは「画像はもうありません」を出します。',
           '送ったメッセージをセッションのプロセスが読む前に終わり、届かなかったとき (サーバーが undelivered: true を返したとき) は、名前の行の Queued を消し、吹き出しの下に赤い枠の帯をつなげて Not delivered. The session exited before it read this message. と Resend、Discard を出します。終わったセッションでは Resend を Resume and resend にし、押すと再開してから同じ文を送ります。そのあいだ帯は Resending… になります。2 件以上届かなかったときは最後の 1 件の下にだけ帯を付け、2 messages were not delivered. と Resend 2 (終わったセッションでは Resume and resend 2)、Discard 2 を置き、送った順に送り直します。iPhone では帯のボタンを文の下に等分に並べ、44px の高さにします。',

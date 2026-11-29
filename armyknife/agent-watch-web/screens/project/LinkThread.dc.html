@@ -29,9 +29,14 @@ a{color:#ef4444}
 <sc-if value="{{it.isText}}" hint-placeholder-val="{{ true }}">
 <article style="position: relative; flex: none; max-width: 100%; margin: {{it.margin}}; padding: {{it.padding}}; background: {{it.bg}}; color: #d4d4d8">{{it.text}}
 <sc-if value="{{it.hover}}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; top: -16px; right: 0; display: flex; border: 1px solid #3f3f46; background: #1f1f1f; box-shadow: 0 8px 24px rgb(0 0 0 / 18%)">
-<button type="button" style="height: 28px; display: inline-flex; align-items: center; gap: 6px; padding: 0 10px; border: 0; background: transparent; color: #d4d4d8; font-family: inherit; font-size: 12px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>Copy link</button>
+<div style="position: absolute; top: {{barTop}}; right: 0; display: flex; border: 1px solid #3f3f46; background: #1f1f1f; box-shadow: 0 8px 24px rgb(0 0 0 / 18%)">
+<button type="button" style="height: {{barH}}; display: inline-flex; align-items: center; gap: 6px; padding: 0 {{barPadX}}; border: 0; background: transparent; color: #d4d4d8; font-family: inherit; font-size: {{barFs}}"><svg width="{{barIcon}}" height="{{barIcon}}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>Copy link</button>
+<sc-if value="{{barIconOnly}}" hint-placeholder-val="{{ true }}">
 <button type="button" aria-label="Copy text" title="Copy text" style="width: 28px; height: 28px; display: grid; place-items: center; padding: 0; border: 0; border-left: 1px solid #2a2a2a; background: transparent; color: #d4d4d8"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg></button>
+</sc-if>
+<sc-if value="{{barLabeled}}" hint-placeholder-val="{{ false }}">
+<button type="button" style="height: {{barH}}; display: inline-flex; align-items: center; gap: 6px; padding: 0 {{barPadX}}; border: 0; border-left: 1px solid #2a2a2a; background: transparent; color: #d4d4d8; font-family: inherit; font-size: {{barFs}}"><svg width="{{barIcon}}" height="{{barIcon}}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>Copy text</button>
+</sc-if>
 </div>
 </sc-if>
 </article>
@@ -90,9 +95,9 @@ class Component extends DCLogic {
   renderVals() {
     const phone = (this.props.form ?? 'pc') === 'phone';
     // landed: opened from the link, the first 1.5 s. loading: scrolled down into the gap. latest: after Back to latest.
-    // missing: the linked message is gone, so it opens at the latest. copy: the pointer is on a message (PC; iPhone long-press is PhoneChat's sheet).
+    // missing: the linked message is gone, so it opens at the latest. copy: the pointer is on a message (PC), or the message was tapped (iPhone; long-press stays text selection).
     const scene = this.props.scene ?? 'landed';
-    const copyPc = scene === 'copy' && !phone;
+    const copyOn = scene === 'copy';
     const you = (time, text) => ({ isYou: true, time, text });
     const text = (t, extra) => ({ isText: true, text: t, margin: '0', padding: '0', bg: 'transparent', ...extra });
     const tools = (t) => ({ isTools: true, text: t });
@@ -108,7 +113,7 @@ class Component extends DCLogic {
       you('11:12', 'テストは通った?'),
       text('通りました。待ち時間はテストの中だけ 1 ミリ秒にしています。'),
       you('11:30', 'ログの出力もそろえておいて。'),
-      text('試行回数と待ち時間をログに出すようにしました。テストは全部通っています。', copyPc ? { hover: true, margin: '0 -10px', padding: '8px 10px', bg: '#141414' } : {}),
+      text('試行回数と待ち時間をログに出すようにしました。テストは全部通っています。', copyOn ? { hover: true, margin: '0 -10px', padding: '8px 10px', bg: '#141414' } : {}),
       tools('Edit client.rs · Edit queue.rs · Shell ×2'),
       text('残りは上限の回数だけです。決めてください。')
     ];
@@ -137,6 +142,14 @@ class Component extends DCLogic {
         { n: '3', cur: '5 秒', nw: '8 秒' },
         { n: '4 以降', cur: '120 回まで続く', nw: '7 回で止まる' }
       ],
+      // iPhone: tapping elsewhere hides the bar; both buttons carry a label and are 44px tall.
+      barTop: phone ? '-36px' : '-16px',
+      barH: phone ? '44px' : '28px',
+      barPadX: phone ? '14px' : '10px',
+      barFs: phone ? '14px' : '12px',
+      barIcon: phone ? '16' : '13',
+      barIconOnly: !phone,
+      barLabeled: phone,
       gapHint: !phone,
       missing,
       ovX: phone ? '12px' : pcX,

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Desktop: the PR was closed, so the wait failed</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 1440px; height: 900px; display: flex; overflow: hidden; background: #0a0a0a; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif">
+<div style="flex: none; width: 240px"><dc-import name="DecidedNav" view="inbox" activity="{{ activity }}" hint-size="240px,900px"></dc-import></div>
+<div style="flex: none; width: 460px; border-right: 1px solid #2a2a2a"><dc-import name="DecidedInboxList" filter="none" later="failed" hint-size="460px,900px"></dc-import></div>
+<div style="flex: 1; min-width: 0"><dc-import name="DecidedConversation" variant="question" answered="{{ true }}" band="{{ idle }}" timeline="{{ timeline }}" hint-size="100%,900px"></dc-import></div>
+<div style="position: absolute; z-index: 10; left: 16px; bottom: 16px; width: 360px"><dc-import name="DecidedToastStack" items="{{ toasts }}" hint-size="100%,150px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const pr = { ref: 'PR #2051', name: '配信のリトライを直す' };
+    return {
+      idle: { state: 'idle' },
+      activity: { count: '1', tone: 'failure' },
+      timeline: [
+        { rule: { ...pr, lead: 'Later until', tail: 'is merged', time: '14:20' } },
+        { rule: { ...pr, lead: '', tail: 'was closed without merging · back in Needs action', time: '15:02', tone: 'failed' } }
+      ],
+      toasts: [{ result: 'waitFailed', what: 'PR #2051', reason: 'PR #2051 was closed without merging. 2 sessions of tq #2048 are back in Needs action.', session: '通知の再送処理を見直す', time: '15:02' }]
+    };
+  }
+}
+</script>
+</body>
+</html>

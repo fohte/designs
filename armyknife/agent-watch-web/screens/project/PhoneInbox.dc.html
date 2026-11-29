@@ -61,6 +61,16 @@ body{margin:0}
 </div>
 </sc-for>
 <div style="height: 48px; display: flex; align-items: center; gap: 8px; padding: 0 16px; border-bottom: 1px solid #1f1f1f; font-size: 13px"><span>◷ Later</span><span style="font-family: 'JetBrains Mono', monospace; color: #8b8b94">{{laterCount}}</span><span style="margin-left: auto; color: #8b8b94">{{laterNext}}</span></div>
+<sc-if value="{{laterOpen}}" hint-placeholder-val="{{ false }}">
+<section aria-label="Later" style="display: flex; flex-direction: column; gap: 8px; padding: 8px 12px">
+<sc-for list="{{laterGroups}}" as="g" hint-placeholder-count="3">
+<dc-import name="LaterGroup" g="{{ g }}" form="phone" hint-size="100%,228px"></dc-import>
+</sc-for>
+</section>
+<sc-for list="{{laterRows}}" as="r" hint-placeholder-count="2">
+<dc-import name="SessionRow" s="{{ r }}" density="phone" hint-size="100%,88px"></dc-import>
+</sc-for>
+</sc-if>
 <sc-if value="{{showWaiting}}" hint-placeholder-val="{{ false }}">
 <button type="button" aria-expanded="true" style="width: 100%; height: 48px; display: flex; align-items: center; gap: 8px; padding: 0 16px; border: 0; border-bottom: 1px solid #1f1f1f; background: transparent; color: #fafafa; font-family: inherit; font-size: 13px; text-align: left"><span>Waiting</span><span style="font-family: 'JetBrains Mono', monospace; color: #a1a1aa">{{waitCount}}</span><span aria-hidden="true" style="margin-left: auto; color: #52525b">⌄</span></button>
 <sc-for list="{{waitRows}}" as="r" hint-placeholder-count="3">
@@ -79,7 +89,7 @@ body{margin:0}
 </sc-if>
 <sc-if value="{{sheetLater}}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; inset: 0; z-index: 30; display: flex; flex-direction: column; justify-content: flex-end; background: rgba(0, 0, 0, 0.55)">
-<dc-import name="PhoneLaterSheet" session="{{ target }}" hint-size="100%,420px"></dc-import>
+<dc-import name="PhoneLaterSheet" session="{{ target }}" until="{{ until }}" pressed="{{ until }}" hint-size="100%,420px"></dc-import>
 </div>
 </sc-if>
 <sc-if value="{{sheetClose}}" hint-placeholder-val="{{ false }}">
@@ -99,7 +109,7 @@ body{margin:0}
 </sc-if>
 </main>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"update":{"editor":"boolean","default":false},"close":{"editor":"enum","options":["none","closing","failed","closed"],"default":"none"},"activity":{"editor":null},"todoLater":{"editor":"boolean","default":false},"filtered":{"editor":"boolean","default":false},"swipe":{"editor":"boolean","default":false},"sheet":{"editor":"enum","options":["none","rowMenu","later","close","saveView","sort"],"default":"none"},"sort":{"editor":"enum","options":["priority","updated","project"],"default":"priority"},"wait":{"editor":"boolean","default":false},"long":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"update":{"editor":"boolean","default":false},"close":{"editor":"enum","options":["none","closing","failed","closed"],"default":"none"},"activity":{"editor":null},"todoLater":{"editor":"boolean","default":false},"filtered":{"editor":"boolean","default":false},"swipe":{"editor":"boolean","default":false},"sheet":{"editor":"enum","options":["none","rowMenu","later","close","saveView","sort"],"default":"none"},"sort":{"editor":"enum","options":["priority","updated","project"],"default":"priority"},"wait":{"editor":"boolean","default":false},"long":{"editor":"boolean","default":false},"later":{"editor":"enum","options":["none","open","resumed","failed"],"default":"none"},"until":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
   renderVals() {
     // close: a confirmed close of the Proposal row running in the background. 'closed' takes the row out.
@@ -136,22 +146,49 @@ class Component extends DCLogic {
     const wait = this.props.wait ?? false;
     if (wait) rows = rows.slice(0, 2);
     const waits = wait && !filtered ? this.waits() : [];
+    // later: open shows the Later list, where sessions that wait for the same things share a frame and time-based ones follow.
+    // resumed: PR #2051 was merged; the session Later was set on runs again and the other session of tq #2048 is back here.
+    // failed: PR #2051 was closed without merging, so both sessions are back here in red.
+    const later = this.props.later ?? 'none';
+    const task = { role: 'development', taskRef: 'P1 #2048', taskTitle: '通知の信頼性を上げる', repo: 'example/service', shift: '0' };
+    const a = { ...task, status: 'Question', title: '通知の再送処理を見直す', engine: 'claude', age: '30m', preview: '再試行は 3 回で止めてよいですか?' };
+    const b = { ...task, status: 'Plan', title: '再送のテストを足す', engine: 'codex', age: '40m', preview: '計画を確認してください' };
+    // 通知の再送処理を見直す is in Later in these states, so it leaves Needs action.
+    if (later !== 'none') rows = rows.slice(1);
+    if (later === 'open') rows = rows.slice(0, 1);
+    if (later === 'resumed') rows = [{ ...b, age: '1s', unread: true, preview: '✓ PR #2051 was merged', previewColor: '#d4d4d8', bg: 'transparent' }, ...rows.slice(0, 2)];
+    if (later === 'failed') {
+      const why = { preview: '! PR #2051 was closed without merging · Wait failed', previewColor: '#f87171', age: '1s', unread: true };
+      rows = [{ ...a, ...why, bg: '#2a1414' }, { ...b, ...why, bg: '#1f1212' }, ...rows.slice(0, 2)];
+    }
+    const laterGroups = later !== 'open' ? [] : [
+      { items: [{ kind: 'pr', ref: 'PR #2051', title: '配信のリトライを直す', state: 'CI running' }], count: '2 sessions', rows: [a, b] },
+      { items: [{ kind: 'task', ref: 'tq #61', title: '再送の上限を決める', state: 'open' }, { kind: 'issue', ref: 'issue #2039', title: '再送が二重に走る', state: 'closed', done: true }], left: '1 left', count: '1 session',
+        rows: [{ status: 'Review', title: '再送の上限を設定に書く', age: '1h', preview: '設定ファイルの差分を見てください', role: 'development', engine: 'claude', taskRef: 'P2 #2054', taskTitle: '再送の上限を設定に出す', repo: 'example/service' }] },
+      { items: [{ kind: 'task', ref: 'tq #58', title: '再送キューを作り直す', state: 'open' }], count: '1 session', open: false, rows: [] }
+    ];
+    const laterRows = later !== 'open' ? [] : [
+      { status: 'Proposal', title: '配信ログの保存期間を決める', age: '2h', preview: '◷ Back at 19:00', role: 'designer', engine: 'claude', taskRef: '', repo: 'example/service' },
+      { status: 'Review', title: 'アラートの文言を直す', age: '3h', preview: '◷ Back tomorrow 9:00', role: '', engine: 'codex', taskRef: 'P3 #2055', taskTitle: '監視を整える', repo: 'example/observability' }
+    ];
     rows = order(rows);
     return {
+      until: this.props.until ?? false,
+      laterOpen: later === 'open', laterGroups, laterRows: laterRows.map((r) => ({ ...r, w: 390 })),
       sort, sortOpen: sheet === 'sort',
       showWaiting: waits.length > 0, waitRows: order(waits), waitCount: waits.length,
       // The second starred session is the one waiting on a PR merge, as in the navigation.
       starred2: wait ? '配信チェックを本番に出す' : '配信ログの保存期間を決める',
       // update: a new version is ready; the band sits right under the header.
       update: this.props.update ?? false,
-      rows, needCount: wait ? rows.length : filtered ? 2 : close === 'closed' ? 5 : 6,
+      rows, needCount: wait ? rows.length : filtered ? 2 : close === 'closed' ? 5 : later === 'open' ? 5 : later === 'resumed' ? 6 : later === 'failed' ? 7 : 6,
       showEntry: !filtered, filtered,
-      laterCount: filtered ? 0 : 2, laterNext: filtered ? '' : 'in 2h ›',
+      laterCount: filtered ? 0 : later === 'open' ? 5 : later === 'none' ? 2 : 3, laterNext: filtered ? '' : later === 'open' ? 'in 2h ⌄' : 'in 2h ›',
       doneCount: filtered ? 0 : 3, closeAllOpacity: filtered ? 0.5 : 1,
       sheetRowMenu: sheet === 'rowMenu', sheetLater: sheet === 'later', sheetClose: sheet === 'close', sheetSaveView: sheet === 'saveView',
       target: { state: 'Review', dot: '#fbbf24', round: false, color: '#fbbf24', title: '配信チェックの PR を確認する' },
       // todoLater: a running session whose pending to-dos are all folded, counted in In progress instead of Needs action.
-      todoLater: this.props.todoLater ?? false, workingCount: wait ? 3 : (this.props.todoLater ?? false) ? 6 : 5,
+      todoLater: this.props.todoLater ?? false, workingCount: wait ? 3 : (this.props.todoLater ?? false) || later === 'resumed' ? 6 : 5,
       failed, navAria: failed ? 'Open navigation, Activity has a failure' : 'Open navigation'
     };
   }

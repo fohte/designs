@@ -889,7 +889,7 @@
       "y": 5200,
       "w": 1440,
       "h": 900,
-      "title": "決定 · PC · Later に入れたときに送った文",
+      "title": "吹き出しの案 · PC · Later に入れたときに送った文",
       "page": "q4"
     },
     "q4-d-pc-resumed.dc.html": {
@@ -897,7 +897,7 @@
       "y": 5200,
       "w": 1440,
       "h": 900,
-      "title": "決定 · PC · 済んで送った文で再開した",
+      "title": "吹き出しの案 · PC · 済んで送った文で再開した",
       "page": "q4"
     },
     "q4-d-phone-set.dc.html": {
@@ -905,7 +905,7 @@
       "y": 5200,
       "w": 390,
       "h": 844,
-      "title": "決定 · iPhone · Later に入れたときに送った文",
+      "title": "吹き出しの案 · iPhone · Later に入れたときに送った文",
       "page": "q4"
     },
     "q4-d-phone-resumed.dc.html": {
@@ -913,7 +913,7 @@
       "y": 5200,
       "w": 390,
       "h": 844,
-      "title": "決定 · iPhone · 済んで送った文で再開した",
+      "title": "吹き出しの案 · iPhone · 済んで送った文で再開した",
       "page": "q4"
     },
     "WaitPalette.dc.html": {
@@ -1091,6 +1091,350 @@
       "h": 844,
       "title": "C · iPhone · 済んで再開したとき",
       "page": "q4"
+    },
+    "decided/DecidedInboxLaterGroup.dc.html": {
+      "x": 0,
+      "y": 5200,
+      "w": 1440,
+      "h": 900,
+      "title": "決定 · PC · Later の枠 (見出しは A の形、行は C のまま)",
+      "page": "q3g"
+    },
+    "decided/DecidedPhoneInboxLaterGroup.dc.html": {
+      "x": 1520,
+      "y": 5200,
+      "w": 390,
+      "h": 844,
+      "title": "決定 · iPhone · Later の枠",
+      "page": "q3g"
+    },
+    "decided/DecidedConversationLaterUntil.dc.html": {
+      "x": 0,
+      "y": 10400,
+      "w": 1440,
+      "h": 900,
+      "title": "決定 · PC · Later until を決めた (会話の中央に線)",
+      "page": "q4"
+    },
+    "decided/DecidedPhoneChatLaterUntil.dc.html": {
+      "x": 1520,
+      "y": 10400,
+      "w": 390,
+      "h": 844,
+      "title": "決定 · iPhone · Later until を決めた",
+      "page": "q4"
+    },
+    "decided/DecidedConversationWaitResumed.dc.html": {
+      "x": 1990,
+      "y": 10400,
+      "w": 1440,
+      "h": 900,
+      "title": "決定 · PC · 済んで自動で再開した",
+      "page": "q4"
+    },
+    "decided/DecidedPhoneChatWaitResumed.dc.html": {
+      "x": 3510,
+      "y": 10400,
+      "w": 390,
+      "h": 844,
+      "title": "決定 · iPhone · 済んで自動で再開した",
+      "page": "q4"
+    },
+    "decided/DecidedConversationWaitFailed.dc.html": {
+      "x": 3980,
+      "y": 10400,
+      "w": 1440,
+      "h": 900,
+      "title": "決定 · PC · 失敗して Needs action に戻った",
+      "page": "q4"
+    },
+    "decided/DecidedPhoneChatWaitFailed.dc.html": {
+      "x": 5500,
+      "y": 10400,
+      "w": 390,
+      "h": 844,
+      "title": "決定 · iPhone · 失敗して Needs action に戻った",
+      "page": "q4"
+    },
+    "decided/DecidedConversation.dc.html": {
+      "x": 0,
+      "y": 3280,
+      "w": 880,
+      "h": 900,
+      "title": "DecidedConversation",
+      "page": "parts"
+    },
+    "decided/DecidedInboxList.dc.html": {
+      "x": 960,
+      "y": 3280,
+      "w": 460,
+      "h": 900,
+      "title": "DecidedInboxList",
+      "page": "parts"
+    },
+    "decided/DecidedNav.dc.html": {
+      "x": 1500,
+      "y": 3280,
+      "w": 240,
+      "h": 900,
+      "title": "DecidedNav",
+      "page": "parts"
+    },
+    "decided/DecidedPhoneInbox.dc.html": {
+      "x": 1820,
+      "y": 3280,
+      "w": 390,
+      "h": 844,
+      "title": "DecidedPhoneInbox",
+      "page": "parts"
+    },
+    "decided/DecidedPhoneChat.dc.html": {
+      "x": 2290,
+      "y": 3280,
+      "w": 390,
+      "h": 844,
+      "title": "DecidedPhoneChat",
+      "page": "parts"
+    },
+    "decided/DecidedDetailsPlace.dc.html": {
+      "x": 2760,
+      "y": 3280,
+      "w": 672,
+      "h": 420,
+      "title": "DecidedDetailsPlace",
+      "page": "parts"
+    },
+    "decided/DecidedPhoneLaterSheet.dc.html": {
+      "x": 3512,
+      "y": 3280,
+      "w": 390,
+      "h": 420,
+      "title": "DecidedPhoneLaterSheet",
+      "page": "parts"
+    },
+    "decided/DecidedPaneSnapshot.dc.html": {
+      "x": 3982,
+      "y": 3280,
+      "w": 672,
+      "h": 380,
+      "title": "DecidedPaneSnapshot",
+      "page": "parts"
+    },
+    "decided/DecidedSentImage.dc.html": {
+      "x": 4734,
+      "y": 3280,
+      "w": 560,
+      "h": 350,
+      "title": "DecidedSentImage",
+      "page": "parts"
+    },
+    "decided/DecidedSortMenu.dc.html": {
+      "x": 5374,
+      "y": 3280,
+      "w": 390,
+      "h": 300,
+      "title": "DecidedSortMenu",
+      "page": "parts"
+    },
+    "decided/DecidedPhoneSaveViewSheet.dc.html": {
+      "x": 5844,
+      "y": 3280,
+      "w": 390,
+      "h": 300,
+      "title": "DecidedPhoneSaveViewSheet",
+      "page": "parts"
+    },
+    "decided/DecidedLaterMenu.dc.html": {
+      "x": 6314,
+      "y": 3280,
+      "w": 280,
+      "h": 250,
+      "title": "DecidedLaterMenu",
+      "page": "parts"
+    },
+    "decided/DecidedPhoneRowMenu.dc.html": {
+      "x": 0,
+      "y": 4300,
+      "w": 390,
+      "h": 250,
+      "title": "DecidedPhoneRowMenu",
+      "page": "parts"
+    },
+    "decided/DecidedToastStack.dc.html": {
+      "x": 470,
+      "y": 4300,
+      "w": 360,
+      "h": 240,
+      "title": "DecidedToastStack",
+      "page": "parts"
+    },
+    "decided/DecidedComposer.dc.html": {
+      "x": 910,
+      "y": 4300,
+      "w": 712,
+      "h": 200,
+      "title": "DecidedComposer",
+      "page": "parts"
+    },
+    "decided/DecidedConfirmDialog.dc.html": {
+      "x": 1702,
+      "y": 4300,
+      "w": 380,
+      "h": 200,
+      "title": "DecidedConfirmDialog",
+      "page": "parts"
+    },
+    "decided/DecidedLaterGroup.dc.html": {
+      "x": 2162,
+      "y": 4300,
+      "w": 440,
+      "h": 200,
+      "title": "DecidedLaterGroup",
+      "page": "parts"
+    },
+    "decided/DecidedMdDetails.dc.html": {
+      "x": 2682,
+      "y": 4300,
+      "w": 672,
+      "h": 200,
+      "title": "DecidedMdDetails",
+      "page": "parts"
+    },
+    "decided/DecidedCloseChecks.dc.html": {
+      "x": 3434,
+      "y": 4300,
+      "w": 408,
+      "h": 170,
+      "title": "DecidedCloseChecks",
+      "page": "parts"
+    },
+    "decided/DecidedCodeBlock.dc.html": {
+      "x": 3922,
+      "y": 4300,
+      "w": 672,
+      "h": 160,
+      "title": "DecidedCodeBlock",
+      "page": "parts"
+    },
+    "decided/DecidedQuota.dc.html": {
+      "x": 4674,
+      "y": 4300,
+      "w": 240,
+      "h": 140,
+      "title": "DecidedQuota",
+      "page": "parts"
+    },
+    "decided/DecidedActionItem.dc.html": {
+      "x": 4994,
+      "y": 4300,
+      "w": 360,
+      "h": 110,
+      "title": "DecidedActionItem",
+      "page": "parts"
+    },
+    "decided/DecidedStuckBand.dc.html": {
+      "x": 5434,
+      "y": 4300,
+      "w": 760,
+      "h": 90,
+      "title": "DecidedStuckBand",
+      "page": "parts"
+    },
+    "decided/DecidedWithdrawnCard.dc.html": {
+      "x": 6274,
+      "y": 4300,
+      "w": 672,
+      "h": 80,
+      "title": "DecidedWithdrawnCard",
+      "page": "parts"
+    },
+    "decided/DecidedSessionRow.dc.html": {
+      "x": 0,
+      "y": 4670,
+      "w": 460,
+      "h": 76,
+      "title": "DecidedSessionRow",
+      "page": "parts"
+    },
+    "decided/DecidedMergeBand.dc.html": {
+      "x": 540,
+      "y": 4670,
+      "w": 760,
+      "h": 60,
+      "title": "DecidedMergeBand",
+      "page": "parts"
+    },
+    "decided/DecidedStatusBand.dc.html": {
+      "x": 1380,
+      "y": 4670,
+      "w": 760,
+      "h": 60,
+      "title": "DecidedStatusBand",
+      "page": "parts"
+    },
+    "decided/DecidedMergeButton.dc.html": {
+      "x": 2220,
+      "y": 4670,
+      "w": 160,
+      "h": 44,
+      "title": "DecidedMergeButton",
+      "page": "parts"
+    },
+    "decided/DecidedPrButton.dc.html": {
+      "x": 2460,
+      "y": 4670,
+      "w": 44,
+      "h": 44,
+      "title": "DecidedPrButton",
+      "page": "parts"
+    },
+    "decided/DecidedSortControl.dc.html": {
+      "x": 2584,
+      "y": 4670,
+      "w": 240,
+      "h": 44,
+      "title": "DecidedSortControl",
+      "page": "parts"
+    },
+    "decided/DecidedActivityButton.dc.html": {
+      "x": 2904,
+      "y": 4670,
+      "w": 224,
+      "h": 44,
+      "title": "DecidedActivityButton",
+      "page": "parts"
+    },
+    "decided/DecidedSessionUsage.dc.html": {
+      "x": 3208,
+      "y": 4670,
+      "w": 672,
+      "h": 40,
+      "title": "DecidedSessionUsage",
+      "page": "parts"
+    },
+    "decided/DecidedTodoCard.dc.html": {
+      "x": 3960,
+      "y": 4670,
+      "w": 672,
+      "h": 40,
+      "title": "DecidedTodoCard",
+      "page": "parts"
+    },
+    "decided/DecidedWaitRule.dc.html": {
+      "x": 4712,
+      "y": 4670,
+      "w": 672,
+      "h": 40,
+      "title": "DecidedWaitRule",
+      "page": "parts"
+    },
+    "decided/DecidedUpdateBand.dc.html": {
+      "x": 5464,
+      "y": 4670,
+      "w": 760,
+      "h": 40,
+      "title": "DecidedUpdateBand",
+      "page": "parts"
     }
   },
   "notes": {
@@ -1265,7 +1609,7 @@
       "y": 1040,
       "maxW": 2460,
       "page": "q4",
-      "text": "B · 開いていたセッションに「PR #2051 was merged. Continue.」を送って自動で再開する"
+      "text": "B · 待っていたものが終わったら、開いていたセッションに決まった文を送って自動で再開する"
     },
     "q4b-note": {
       "x": 2500,
@@ -1362,7 +1706,7 @@
       "y": 0,
       "w": 480,
       "page": "q3g",
-      "text": "A · Later の中でまとめる\n- 待つものがまったく同じセッションを 1 つの見出しにまとめる。見出しは Until PR #2051 merges のように何を待つかと、その状態 (CI running) とセッションの数\n- 待つものが複数なら Until 2 are done とし、2 行目に 1 つずつの状態、右に 1 left と残りの数\n- 見出しは押すと畳める。子の行は少し右にずらし、プレビューにはセッション自身の最後のメッセージを出す\n- 時刻で戻る Later は見出しを付けずに下に並べる\n- 返信欄の上の帯 Later until PR #2051 merges は前の案と同じ\nWaiting との違い: Waiting はセッションが自分で PR や CI を待っている状態 (灰色の砂時計、In progress の上)。ここはユーザーが Later にして止めたセッションで、砂時計は使わず、待つものの PR や task のアイコンを見出しに出す"
+      "text": "A · Later の中でまとめる\n- 待つものがまったく同じセッションを 1 つの見出しにまとめる。見出しは何を待つか (PR #2051 など) と、その状態 (CI running) とセッションの数\n- 待つものが複数なら 2 行目に 1 つずつの状態、右に 1 left と残りの数\n- 見出しは押すと畳める。子の行は少し右にずらし、プレビューにはセッション自身の最後のメッセージを出す\n- 時刻で戻る Later は見出しを付けずに下に並べる\nWaiting との違い: Waiting はセッションが自分で PR や CI を待っている状態 (灰色の砂時計、In progress の上)。ここはユーザーが Later にして止めたセッションで、砂時計は使わず、待つものの PR や task のアイコンを見出しに出す"
     },
     "q4d": {
       "kind": "title1",
@@ -1370,14 +1714,14 @@
       "y": 4940,
       "maxW": 3900,
       "page": "q4",
-      "text": "決定 · Later に入れたときと済んだときに、決まった文をセッションに送る"
+      "text": "送った文を吹き出しで出す案 · Later に入れたときと済んだときに、決まった文をセッションに送る"
     },
     "q4d-note": {
       "x": 3940,
       "y": 5200,
       "w": 480,
       "page": "q4",
-      "text": "決定 · 送る文\n- Later until done を決めると、その場でセッションに Later until PR #2051 merges. Stop here and wait for the next message. を送る\n- 待つものが済むと、開いていたセッションに PR #2051 was merged. Continue. を送り、同じ tq task の他のセッションは Needs action に戻す\n- どちらも会話では自分のメッセージと同じ右寄せにし、送り主を Sent by agent watch と出して左に灰色の線を付ける。You とは見分けられる\n- 送った文がその記録になるので、会話の中の Later until … や … resumed の 1 行は出さない (トーストと Activity には出す)\n- 質問の途中で Later にしたときは、送った文がその質問への返事になる"
+      "text": "吹き出しの案 · 送る文 (採用しなかった)\n- 送った文を会話に自分のメッセージと同じ右寄せで出し、送り主を Sent by agent watch と出す形を描いた\n- 採用したのは下の「決定」の行: 送った文は会話に出さず、中央の線に Later until … と … was merged · resumed を出す"
     },
     "q3gb": {
       "kind": "title1",
@@ -1437,7 +1781,7 @@
       "y": 6500,
       "w": 480,
       "page": "q4",
-      "text": "A · 右寄せの吹き出し\n+ セッションに届いた文がそのまま会話に残り、セッションの返事との前後が分かる\n+ 押さなくても全文が読める\n- 自分が打った文に見えやすい。見分けるのは Sent by agent watch と左の灰色の線だけ\n- Vibe の切り替えも同じくセッションに文を送るが、そちらは灰色の 1 行で、出し方がそろわない\n決定の行と同じ見た目"
+      "text": "A · 右寄せの吹き出し\n+ セッションに届いた文がそのまま会話に残り、セッションの返事との前後が分かる\n+ 押さなくても全文が読める\n- 自分が打った文に見えやすい。見分けるのは Sent by agent watch と左の灰色の線だけ\n- Vibe の切り替えも同じくセッションに文を送るが、そちらは灰色の 1 行で、出し方がそろわない"
     },
     "q4sb": {
       "kind": "title1",
@@ -1468,6 +1812,46 @@
       "w": 480,
       "page": "q4",
       "text": "C · 区切り線\n+ 止まったところと再開したところが会話の区切りとして目に入る\n+ 押さなくても全文が読める\n- 線と全文の 2 行を使い、B より場所を取る\n- 区切り線は Conversation の見出しや compact の線と同じ形で、意味が混ざりやすい"
+    },
+    "q3g-decided": {
+      "x": 0,
+      "y": 4940,
+      "text": "決定 · 同じものを待つセッションを枠で囲み、枠の見出しは通常の大きさの 1 行にする",
+      "kind": "title1",
+      "maxW": 1910,
+      "page": "q3g"
+    },
+    "q3g-decided-note": {
+      "x": 1990,
+      "y": 5200,
+      "w": 480,
+      "page": "q3g",
+      "fill": "green",
+      "text": "決定 · Later の枠\n- C の枠で囲み、行は字下げせずにいつもの形のまま\n- 見出しは A の形で通常の大きさ: 待つもの (PR #2051 とタイトル) をリンクにし、押すと PR、tq task、セッションを開く。その右に状態 (CI running)、右端にセッションの数、左に畳む ⌄\n- 複数を待つ枠は 1 つずつ行を分け、済んだものに ✓、右に 1 left\n- iPhone は状態をリンクの下に置く\n- 時刻で決めた Later は見出しなしで枠の下に続ける"
+    },
+    "q4-decided": {
+      "x": 0,
+      "y": 10140,
+      "text": "決定 · 決まった文を送って自動で再開し、会話には中央の線だけを出す",
+      "kind": "title1",
+      "maxW": 5890,
+      "page": "q4"
+    },
+    "q4-decided-note": {
+      "x": 5970,
+      "y": 10400,
+      "w": 480,
+      "page": "q4",
+      "fill": "green",
+      "text": "決定 · 送る文と会話の線\n- Later until を決めると止める決まった文を、済むと開いていたセッションに続ける決まった文を送る。同じ tq task のほかのセッションは Needs action に戻す\n- 送った文は会話に出さず、Sent by agent watch の吹き出しも出さない\n- 会話の中央に線を引き、Later until PR #2051 配信のリトライを直す is merged · 14:20 と PR #2051 配信のリトライを直す was merged · resumed · 15:02 を出す。PR などはリンク\n- 失敗したら全部 Needs action に赤い行で戻し、線も赤にする。トーストは残る\n- トーストと Activity には、決めたとき、再開したとき、失敗したときに出す"
+    },
+    "parts-decided": {
+      "x": 0,
+      "y": 2980,
+      "text": "決定の図の部品 (screens の部品の写し)",
+      "kind": "title1",
+      "maxW": 7000,
+      "page": "parts"
     }
   },
   "order": [
@@ -1600,7 +1984,50 @@
     "q4s-c-pc-set.dc.html",
     "q4s-c-pc-resumed.dc.html",
     "q4s-c-phone-set.dc.html",
-    "q4s-c-phone-resumed.dc.html"
+    "q4s-c-phone-resumed.dc.html",
+    "decided/DecidedInboxLaterGroup.dc.html",
+    "decided/DecidedPhoneInboxLaterGroup.dc.html",
+    "decided/DecidedConversationLaterUntil.dc.html",
+    "decided/DecidedPhoneChatLaterUntil.dc.html",
+    "decided/DecidedConversationWaitResumed.dc.html",
+    "decided/DecidedPhoneChatWaitResumed.dc.html",
+    "decided/DecidedConversationWaitFailed.dc.html",
+    "decided/DecidedPhoneChatWaitFailed.dc.html",
+    "decided/DecidedConversation.dc.html",
+    "decided/DecidedInboxList.dc.html",
+    "decided/DecidedNav.dc.html",
+    "decided/DecidedPhoneInbox.dc.html",
+    "decided/DecidedPhoneChat.dc.html",
+    "decided/DecidedDetailsPlace.dc.html",
+    "decided/DecidedPhoneLaterSheet.dc.html",
+    "decided/DecidedPaneSnapshot.dc.html",
+    "decided/DecidedSentImage.dc.html",
+    "decided/DecidedSortMenu.dc.html",
+    "decided/DecidedPhoneSaveViewSheet.dc.html",
+    "decided/DecidedLaterMenu.dc.html",
+    "decided/DecidedPhoneRowMenu.dc.html",
+    "decided/DecidedToastStack.dc.html",
+    "decided/DecidedComposer.dc.html",
+    "decided/DecidedConfirmDialog.dc.html",
+    "decided/DecidedLaterGroup.dc.html",
+    "decided/DecidedMdDetails.dc.html",
+    "decided/DecidedCloseChecks.dc.html",
+    "decided/DecidedCodeBlock.dc.html",
+    "decided/DecidedQuota.dc.html",
+    "decided/DecidedActionItem.dc.html",
+    "decided/DecidedStuckBand.dc.html",
+    "decided/DecidedWithdrawnCard.dc.html",
+    "decided/DecidedSessionRow.dc.html",
+    "decided/DecidedMergeBand.dc.html",
+    "decided/DecidedStatusBand.dc.html",
+    "decided/DecidedMergeButton.dc.html",
+    "decided/DecidedPrButton.dc.html",
+    "decided/DecidedSortControl.dc.html",
+    "decided/DecidedActivityButton.dc.html",
+    "decided/DecidedSessionUsage.dc.html",
+    "decided/DecidedTodoCard.dc.html",
+    "decided/DecidedWaitRule.dc.html",
+    "decided/DecidedUpdateBand.dc.html"
   ],
   "v": 3,
   "noteOrder": [

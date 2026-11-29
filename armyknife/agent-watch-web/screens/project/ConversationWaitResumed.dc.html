@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Desktop: the PR was merged and the session resumed</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 1440px; height: 900px; display: flex; overflow: hidden; background: #0a0a0a; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif">
+<div style="flex: none; width: 240px"><dc-import name="Nav" view="inbox" hint-size="240px,900px"></dc-import></div>
+<div style="flex: none; width: 460px; border-right: 1px solid #2a2a2a"><dc-import name="InboxList" filter="none" later="resumed" hint-size="460px,900px"></dc-import></div>
+<div style="flex: 1; min-width: 0"><dc-import name="Conversation" variant="question" answered="{{ true }}" timeline="{{ timeline }}" band="{{ band }}" hint-size="100%,900px"></dc-import></div>
+<div style="position: absolute; z-index: 10; left: 16px; bottom: 16px; width: 360px"><dc-import name="ToastStack" items="{{ toasts }}" hint-size="100%,120px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const pr = { ref: 'PR #2051', name: '配信のリトライを直す' };
+    return {
+      timeline: [
+        { rule: { ...pr, lead: 'Later until', tail: 'is merged', time: '14:20' } },
+        { rule: { ...pr, lead: '', tail: 'was merged · resumed', time: '15:02' } },
+        { text: 'PR #2051 が merge されたので続けます。再試行の上限は PR #2051 で入った設定の値を使います。' }
+      ],
+      band: { state: 'working', label: 'Working · 4s', detail: 'Read  src/retry.ts' },
+      toasts: [{ result: 'waitResumed', what: 'PR #2051 was merged', session: '通知の再送処理を見直す', time: '15:02' }]
+    };
+  }
+}
+</script>
+</body>
+</html>

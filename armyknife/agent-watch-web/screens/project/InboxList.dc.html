@@ -191,10 +191,10 @@ class Component extends DCLogic {
     const a = { ...task, status: 'Question', title: '通知の再送処理を見直す', engine: 'claude', age: '30m', preview: '再試行は 3 回で止めてよいですか?' };
     const b = { ...task, status: 'Plan', title: '再送のテストを足す', engine: 'codex', age: '40m', preview: '計画を確認してください。' };
     const laterGroups = later !== 'open' ? [] : [
-      { items: [{ kind: 'pr', ref: 'PR #2051', title: '配信のリトライを直す', state: 'CI running' }], count: '2 sessions', rows: [{ ...a, current: 'true', bg: '#262626' }, b] },
-      { items: [{ kind: 'task', ref: 'tq #61', title: '再送の上限を決める', state: 'open' }, { kind: 'issue', ref: 'issue #2039', title: '再送が二重に走る', state: 'closed', done: true }], left: '1 left', count: '1 session',
+      { items: [{ kind: 'pr', ref: 'PR #2051', title: '配信のリトライを直す', state: 'Waiting' }], count: '2 sessions', rows: [{ ...a, current: 'true', bg: '#262626' }, b] },
+      { items: [{ kind: 'task', ref: 'tq #61', title: '再送の上限を決める', state: 'Waiting' }, { kind: 'issue', ref: 'issue #2039', title: '再送が二重に走る', state: 'Done', done: true }], left: '1 left', count: '1 session',
         rows: [{ status: 'Review', title: '再送の上限を設定に書く', age: '1h', preview: '設定ファイルの差分を見てください。', role: 'development', engine: 'claude', taskRef: 'P2 #2054', taskTitle: '再送の上限を設定に出す', repo: 'example/service' }] },
-      { items: [{ kind: 'task', ref: 'tq #58', title: '再送キューを作り直す', state: 'open' }], count: '1 session', open: false, rows: [] }
+      { items: [{ kind: 'task', ref: 'tq #58', title: '再送キューを作り直す', state: 'Waiting' }], count: '1 session', open: false, rows: [] }
     ];
     const laterRows = later !== 'open' ? [] : [
       { status: 'Proposal', title: '配信ログの保存期間を決める', age: '2h', preview: '◷ Back at 19:00', role: 'designer', engine: 'claude', taskRef: '', repo: 'example/service' },

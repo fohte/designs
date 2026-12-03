@@ -146,7 +146,7 @@ class Component extends DCLogic {
     const wait = this.props.wait ?? false;
     if (wait) rows = rows.slice(0, 2);
     const waits = wait && !filtered ? this.waits() : [];
-    // later: open shows the Later list, where sessions that wait for the same things share a frame and time-based ones follow.
+    // later: open shows the Later list, where each thing waited for gets a frame of the sessions that wait for it and time-based ones follow.
     // resumed: PR #2051 was merged; the session Later was set on runs again and the other session of tq #2048 is back here.
     // failed: PR #2051 was closed without merging, so both sessions are back here in red.
     const later = this.props.later ?? 'none';

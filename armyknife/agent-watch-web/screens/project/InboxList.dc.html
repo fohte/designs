@@ -183,7 +183,7 @@ class Component extends DCLogic {
         { status: 'Working', title: '配信メトリクスを追加する', age: '18s', role: 'development', engine: 'codex', taskRef: 'P3 #2055', taskTitle: '監視を整える', repo: 'example/observability', vibe: 'on' },
         { status: 'Working', title: 'リクエストの遅延を計測する', age: '1m', role: 'research', engine: 'claude', taskRef: '', repo: 'example/service' });
     }
-    // later: open shows the Later list, where sessions that wait for the same things share a frame and time-based ones follow without a heading.
+    // later: open shows the Later list, where each thing waited for gets a frame of the sessions that wait for it and time-based ones follow without a heading.
     // resumed: PR #2051 was merged; the session Later was set on runs again and the other session of tq #2048 is back in Needs action.
     // failed: PR #2051 was closed without merging, so both sessions are back in Needs action in red.
     const later = this.props.later ?? 'none';

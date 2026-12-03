@@ -121,6 +121,54 @@
       "title": "CloseChecks",
       "page": "components"
     },
+    "RestartMenu.dc.html": {
+      "x": 0,
+      "y": 19724,
+      "w": 1440,
+      "h": 900,
+      "title": "⋯ を開いた · Restart session… と Restart when idle (動いているセッション)",
+      "page": "topbar"
+    },
+    "PhoneChatRestartMenu.dc.html": {
+      "x": 1520,
+      "y": 19724,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · ⋯ を開いた",
+      "page": "topbar"
+    },
+    "RestartConfirm.dc.html": {
+      "x": 1990,
+      "y": 19724,
+      "w": 1440,
+      "h": 900,
+      "title": "Restart session… を押したあと · 今すぐ止めて再起動するか確かめる",
+      "page": "topbar"
+    },
+    "PhoneChatRestartConfirm.dc.html": {
+      "x": 3510,
+      "y": 19724,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · Restart session… を押したあと (下からのシート)",
+      "page": "topbar"
+    },
+    "RestartIdle.dc.html": {
+      "x": 3980,
+      "y": 19724,
+      "w": 1440,
+      "h": 900,
+      "title": "Restart when idle を押した · ターンと background task と subagent が終わるまで帯を出す",
+      "page": "topbar"
+    },
+    "PhoneChatRestartIdle.dc.html": {
+      "x": 5500,
+      "y": 19724,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · Restart when idle を押した",
+      "page": "topbar"
+    },
     "CloseConfirm.dc.html": {
       "x": 1990,
       "y": 5020,
@@ -2568,6 +2616,12 @@
     "PhoneChatClose.dc.html",
     "CloseConfirm.dc.html",
     "PhoneChatCloseConfirm.dc.html",
+    "RestartMenu.dc.html",
+    "PhoneChatRestartMenu.dc.html",
+    "RestartConfirm.dc.html",
+    "PhoneChatRestartConfirm.dc.html",
+    "RestartIdle.dc.html",
+    "PhoneChatRestartIdle.dc.html",
     "CloseInbox.dc.html",
     "CloseCopy.dc.html",
     "ConfirmDialog.dc.html",
@@ -2888,6 +2942,14 @@
       "text": "セッションを閉じる · Close の失敗",
       "kind": "title1",
       "maxW": 8930,
+      "page": "topbar"
+    },
+    "rowRestartSession": {
+      "x": 0,
+      "y": 19424,
+      "text": "セッションを再起動する · Restart session… と Restart when idle",
+      "kind": "title1",
+      "maxW": 5890,
       "page": "topbar"
     },
     "rowCloseSession": {
@@ -3387,6 +3449,7 @@
     "rowHeaderPrs",
     "rowHeaderVibe",
     "rowCloseSession",
+    "rowRestartSession",
     "rowCloseFailure",
     "rowActionResult",
     "rowActionMore",

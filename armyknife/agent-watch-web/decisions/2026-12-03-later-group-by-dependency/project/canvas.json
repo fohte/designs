@@ -1,0 +1,74 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-03T12:28:55Z"
+  },
+  "title": "Later の枠: 複数の相手を待つときの見出し",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "later-group-header-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 960,
+      "h": 300,
+      "title": "今: 相手ごとに 1 行 (見出しが 2 行になる)"
+    },
+    "later-group-header-more.dc.html": {
+      "x": 1040,
+      "y": 0,
+      "w": 960,
+      "h": 300,
+      "title": "案 A: まだ待つ相手 1 つ + 「+1」"
+    },
+    "later-group-header-refs.dc.html": {
+      "x": 0,
+      "y": 420,
+      "w": 960,
+      "h": 300,
+      "title": "案 B: 番号だけを横に並べる"
+    },
+    "later-group-header-first.dc.html": {
+      "x": 1040,
+      "y": 420,
+      "w": 960,
+      "h": 300,
+      "title": "案 C: まだ待つ相手 1 つだけ。済んだ相手は行の文で示す"
+    },
+    "LaterGroup.dc.html": {
+      "x": 0,
+      "y": 840,
+      "w": 440,
+      "h": 200,
+      "title": "LaterGroup"
+    },
+    "SessionRow.dc.html": {
+      "x": 520,
+      "y": 840,
+      "w": 460,
+      "h": 76,
+      "title": "SessionRow"
+    }
+  },
+  "order": [
+    "later-group-header-current.dc.html",
+    "later-group-header-more.dc.html",
+    "later-group-header-refs.dc.html",
+    "later-group-header-first.dc.html",
+    "LaterGroup.dc.html",
+    "SessionRow.dc.html"
+  ],
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-12-03T12:28:55Z"
+    }
+  ]
+}

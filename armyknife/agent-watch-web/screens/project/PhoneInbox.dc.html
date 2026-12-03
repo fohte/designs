@@ -161,10 +161,13 @@ class Component extends DCLogic {
       const why = { preview: '! PR #2051 was closed without merging · Wait failed', previewColor: '#f87171', age: '1s', unread: true };
       rows = [{ ...a, ...why, bg: '#2a1414' }, { ...b, ...why, bg: '#1f1212' }, ...rows.slice(0, 2)];
     }
+    const c = { status: 'Review', title: '再送の上限を設定に書く', age: '1h', preview: '設定ファイルの差分を見てください', role: 'development', engine: 'claude', taskRef: 'P2 #2054', taskTitle: '再送の上限を設定に出す', repo: 'example/service' };
     const laterGroups = later !== 'open' ? [] : [
       { items: [{ kind: 'pr', ref: 'PR #2051', title: '配信のリトライを直す', state: 'Waiting' }], count: '2 sessions', rows: [a, b] },
-      { items: [{ kind: 'task', ref: 'tq #61', title: '再送の上限を決める', state: 'Waiting' }, { kind: 'issue', ref: 'issue #2039', title: '再送が二重に走る', state: 'Done', done: true }], left: '1 left', count: '1 session',
-        rows: [{ status: 'Review', title: '再送の上限を設定に書く', age: '1h', preview: '設定ファイルの差分を見てください', role: 'development', engine: 'claude', taskRef: 'P2 #2054', taskTitle: '再送の上限を設定に出す', repo: 'example/service' }] },
+      // A session that waits for several things shows in each of their groups: 再送のテストを足す waits for PR #2051 and tq #61,
+      // 再送の上限を設定に書く for tq #61 and issue #2039.
+      { items: [{ kind: 'task', ref: 'tq #61', title: '再送の上限を決める', state: 'Waiting' }], count: '2 sessions', rows: [c, b] },
+      { items: [{ kind: 'issue', ref: 'issue #2039', title: '再送が二重に走る', state: 'Waiting' }], count: '1 session', rows: [c] },
       { items: [{ kind: 'task', ref: 'tq #58', title: '再送キューを作り直す', state: 'Waiting' }], count: '1 session', open: false, rows: [] }
     ];
     const laterRows = later !== 'open' ? [] : [

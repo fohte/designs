@@ -146,7 +146,7 @@ class Component extends DCLogic {
     const wait = this.props.wait ?? false;
     if (wait) rows = rows.slice(0, 2);
     const waits = wait && !filtered ? this.waits() : [];
-    // later: open shows the Later list, where sessions that wait for the same things share a frame and time-based ones follow.
+    // later: open shows the Later list, where each thing waited for gets a frame of the sessions that wait for it and time-based ones follow.
     // resumed: PR #2051 was merged; the session Later was set on runs again and the other session of tq #2048 is back here.
     // failed: PR #2051 was closed without merging, so both sessions are back here in red.
     const later = this.props.later ?? 'none';
@@ -161,11 +161,14 @@ class Component extends DCLogic {
       const why = { preview: '! PR #2051 was closed without merging · Wait failed', previewColor: '#f87171', age: '1s', unread: true };
       rows = [{ ...a, ...why, bg: '#2a1414' }, { ...b, ...why, bg: '#1f1212' }, ...rows.slice(0, 2)];
     }
+    const c = { status: 'Review', title: '再送の上限を設定に書く', age: '1h', preview: '設定ファイルの差分を見てください', role: 'development', engine: 'claude', taskRef: 'P2 #2054', taskTitle: '再送の上限を設定に出す', repo: 'example/service' };
     const laterGroups = later !== 'open' ? [] : [
-      { items: [{ kind: 'pr', ref: 'PR #2051', title: '配信のリトライを直す', state: 'CI running' }], count: '2 sessions', rows: [a, b] },
-      { items: [{ kind: 'task', ref: 'tq #61', title: '再送の上限を決める', state: 'open' }, { kind: 'issue', ref: 'issue #2039', title: '再送が二重に走る', state: 'closed', done: true }], left: '1 left', count: '1 session',
-        rows: [{ status: 'Review', title: '再送の上限を設定に書く', age: '1h', preview: '設定ファイルの差分を見てください', role: 'development', engine: 'claude', taskRef: 'P2 #2054', taskTitle: '再送の上限を設定に出す', repo: 'example/service' }] },
-      { items: [{ kind: 'task', ref: 'tq #58', title: '再送キューを作り直す', state: 'open' }], count: '1 session', open: false, rows: [] }
+      { items: [{ kind: 'pr', ref: 'PR #2051', title: '配信のリトライを直す', state: 'Waiting' }], count: '2 sessions', rows: [a, b] },
+      // A session that waits for several things shows in each of their groups: 再送のテストを足す waits for PR #2051 and tq #61,
+      // 再送の上限を設定に書く for tq #61 and issue #2039.
+      { items: [{ kind: 'task', ref: 'tq #61', title: '再送の上限を決める', state: 'Waiting' }], count: '2 sessions', rows: [c, b] },
+      { items: [{ kind: 'issue', ref: 'issue #2039', title: '再送が二重に走る', state: 'Waiting' }], count: '1 session', rows: [c] },
+      { items: [{ kind: 'task', ref: 'tq #58', title: '再送キューを作り直す', state: 'Waiting' }], count: '1 session', open: false, rows: [] }
     ];
     const laterRows = later !== 'open' ? [] : [
       { status: 'Proposal', title: '配信ログの保存期間を決める', age: '2h', preview: '◷ Back at 19:00', role: 'designer', engine: 'claude', taskRef: '', repo: 'example/service' },

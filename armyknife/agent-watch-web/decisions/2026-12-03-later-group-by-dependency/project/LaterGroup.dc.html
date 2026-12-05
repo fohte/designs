@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Later group</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<section aria-label="{{aria}}" style="width: 100%; box-sizing: border-box; border: 1px solid #3f3f46; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: {{fs}}; line-height: 1.45">
+<div style="display: grid; grid-template-columns: {{chevW}} 1fr auto; align-items: center; column-gap: 6px; min-height: {{headH}}; box-sizing: border-box; padding: {{headPad}}; background: #141414; border-bottom: {{headBorder}}">
+<button type="button" aria-expanded="{{expanded}}" aria-label="{{foldAria}}" style="width: {{chevW}}; height: {{chevH}}; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: #a1a1aa"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate({{chevRot}})"><path d="m6 9 6 6 6-6"></path></svg></button>
+<div style="min-width: 0; display: flex; align-items: center; gap: 8px"><div style="min-width: 0; display: flex; flex-direction: {{itemsDir}}; column-gap: 12px; row-gap: 3px; padding: 6px 0">
+<sc-for list="{{items}}" as="it" hint-placeholder-count="1">
+<div style="min-width: 0; display: flex; flex-wrap: {{wrap}}; align-items: center; column-gap: 7px; white-space: nowrap">
+<span aria-hidden="true" style="flex: none; width: 14px; display: grid; place-items: center; color: {{it.iconColor}}; font-family: 'JetBrains Mono', monospace; font-weight: 700">
+<sc-if value="{{it.isPr}}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><path d="M13 6h3a2 2 0 0 1 2 2v7"></path><line x1="6" x2="6" y1="9" y2="21"></line></svg></sc-if>
+<sc-if value="{{it.isTask}}" hint-placeholder-val="{{ false }}">#</sc-if>
+<sc-if value="{{it.isIssue}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="1.5" fill="currentColor"></circle></svg></sc-if>
+<sc-if value="{{it.isDone}}" hint-placeholder-val="{{ false }}">✓</sc-if>
+</span>
+<a href="#" title="{{it.tip}}" style="flex: {{linkFlex}}; min-width: 0; overflow: hidden; text-overflow: ellipsis; color: {{it.color}}; font-weight: {{it.weight}}; text-decoration: underline; text-decoration-color: #52525b; text-underline-offset: 3px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 0.92em">{{it.ref}}</span> {{it.title}}</a>
+<span style="flex: none; padding-left: {{statePad}}; font-size: {{stateFs}}; color: {{it.stateColor}}">{{stateDot}}{{it.state}}</span>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{hasMore}}" hint-placeholder-val="{{ false }}"><button type="button" aria-label="{{moreAria}}" style="flex: none; height: {{moreH}}; min-width: {{moreH}}; padding: 0 7px; border: 1px solid #3f3f46; background: #1f1f1f; color: #d4d4d8; font-family: inherit; font-size: {{stateFs}}">{{more}}</button></sc-if>
+</div>
+<div style="display: flex; flex-direction: {{rightDir}}; align-items: flex-end; gap: {{rightGap}}; font-size: {{stateFs}}; white-space: nowrap"><sc-if value="{{hasLeft}}" hint-placeholder-val="{{ false }}"><span style="font-family: 'JetBrains Mono', monospace; color: #d4d4d8">{{left}}{{leftSep}}</span></sc-if><span style="color: #a1a1aa">{{count}}</span></div>
+</div>
+<sc-if value="{{open}}" hint-placeholder-val="{{ true }}">
+<ul style="margin: 0; padding: 0; list-style: none">
+<sc-for list="{{rows}}" as="s" hint-placeholder-count="2">
+<li aria-current="{{s.current}}"><dc-import name="SessionRow" s="{{ s }}" density="{{density}}" hint-size="100%,76px"></dc-import></li>
+</sc-for>
+</ul>
+</sc-if>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"g":{"editor":null},"form":{"editor":"enum","options":["pc","phone"],"default":"pc"},"head":{"editor":"enum","options":["stack","more","refs","first"],"default":"stack"},"$preview":{"width":440,"height":200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // g: sessions in Later that wait for exactly the same things. items: what they wait for, { kind: pr | task | issue, ref, title, state, done }.
+    // Each item is a link to the PR, issue or tq task; the chevron alone folds the group.
+    const phone = (this.props.form ?? 'pc') === 'phone';
+    const g = this.props.g ?? {
+      items: [{ kind: 'pr', ref: 'PR #2051', title: '配信のリトライを直す', state: 'Waiting' }],
+      count: '2 sessions', open: true,
+      rows: [
+        { status: 'Question', title: '通知の再送処理を見直す', age: '30m', preview: 'PR #2051 が merge されるまで止まります。', role: 'development', engine: 'claude', taskRef: 'P1 #2048', taskTitle: '通知の信頼性を上げる', repo: 'example/service' },
+        { status: 'Plan', title: '再送のテストを足す', age: '40m', preview: '計画を確認してください。', role: 'development', engine: 'codex', taskRef: 'P1 #2048', taskTitle: '通知の信頼性を上げる', repo: 'example/service' }
+      ]
+    };
+    const open = g.open !== false;
+    // The rows keep their own form; w tells SessionRow the width inside the frame.
+    const w = phone ? 364 : 438;
+    // head: stack = one line per target; more = the first target still waited on, the rest folded into +N;
+    // refs = every target by its number on one line; first = the first target still waited on, nothing else.
+    const head = this.props.head ?? 'stack';
+    const waiting = g.items.filter((it) => !it.done);
+    const shown = head === 'stack' || head === 'refs' ? g.items : [waiting[0] ?? g.items[0]];
+    const refs = head === 'refs';
+    const items = shown.map((it) => ({
+      ...it, isPr: it.kind === 'pr' && !it.done, isTask: it.kind === 'task' && !it.done, isIssue: it.kind === 'issue' && !it.done, isDone: !!it.done,
+      tip: it.ref + ' ' + it.title,
+      iconColor: it.done ? '#4ade80' : '#a1a1aa', color: it.done ? '#a1a1aa' : '#fafafa', weight: it.done ? 400 : 700,
+      stateColor: it.done ? '#8b8b94' : '#d4d4d8',
+      ...(refs ? { title: '', state: '' } : {})
+    }));
+    const moreN = g.items.length - shown.length;
+    return {
+      aria: 'Waiting for ' + g.items.map((it) => it.ref).join(' and '),
+      items, count: g.count, left: g.left ?? '', hasLeft: !!g.left,
+      open, expanded: open ? 'true' : 'false', foldAria: open ? 'Fold this group' : 'Unfold this group', chevRot: open ? '0deg' : '-90deg',
+      headBorder: open ? '1px solid #2a2a2a' : '0',
+      rows: (g.rows ?? []).map((s) => ({ ...s, w, current: s.current ?? 'false' })),
+      density: phone ? 'phone' : 'full',
+      // Phone puts the state under the link so the PR or task title keeps the width.
+      itemsDir: refs ? 'row' : 'column', rightDir: 'column', rightGap: '2px', leftSep: '',
+      hasMore: head === 'more' && moreN > 0, more: '+' + moreN, moreAria: 'Show all ' + g.items.length + ' targets', moreH: phone ? '32px' : '22px',
+      wrap: phone && !refs ? 'wrap' : 'nowrap', linkFlex: phone && !refs ? '1 1 calc(100% - 21px)' : '0 1 auto', statePad: phone && !refs ? '21px' : '0', stateDot: phone || refs ? '' : '· ',
+      fs: phone ? '15px' : '13.5px', stateFs: phone ? '13px' : '12px',
+      chevW: phone ? '44px' : '24px', chevH: phone ? '44px' : '28px',
+      headH: phone ? '52px' : '40px', headPad: phone ? '0 12px 0 0' : '0 12px 0 6px'
+    };
+  }
+}
+</script>
+</body>
+</html>

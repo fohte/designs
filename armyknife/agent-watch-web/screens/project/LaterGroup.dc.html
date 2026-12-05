@@ -44,11 +44,11 @@ body{margin:0}
 <script type="text/x-dc" data-dc-script data-props='{"g":{"editor":null},"form":{"editor":"enum","options":["pc","phone"],"default":"pc"},"$preview":{"width":440,"height":200}}'>
 class Component extends DCLogic {
   renderVals() {
-    // g: sessions in Later that wait for exactly the same things. items: what they wait for, { kind: pr | task | issue, ref, title, state, done }.
+    // g: sessions in Later that wait for one thing; a session that waits for several shows in each of their groups. items: that thing, { kind: pr | task | issue, ref, title, state }.
     // Each item is a link to the PR, issue or tq task; the chevron alone folds the group.
     const phone = (this.props.form ?? 'pc') === 'phone';
     const g = this.props.g ?? {
-      items: [{ kind: 'pr', ref: 'PR #2051', title: '配信のリトライを直す', state: 'CI running' }],
+      items: [{ kind: 'pr', ref: 'PR #2051', title: '配信のリトライを直す', state: 'Waiting' }],
       count: '2 sessions', open: true,
       rows: [
         { status: 'Question', title: '通知の再送処理を見直す', age: '30m', preview: 'PR #2051 が merge されるまで止まります。', role: 'development', engine: 'claude', taskRef: 'P1 #2048', taskTitle: '通知の信頼性を上げる', repo: 'example/service' },

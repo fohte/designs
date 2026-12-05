@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Later group header</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 960px; height: 300px; box-sizing: border-box; padding: 24px; display: flex; gap: 40px; align-items: flex-start; background: #0b0b0b; color: #a1a1aa; font-family: 'Helvetica Neue', Arial, 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 12px">
+<div style="width: 440px; display: flex; flex-direction: column; gap: 8px"><span>PC</span><dc-import name="LaterGroup" g="{{ g }}" form="pc" head="{{head}}" hint-size="440px,160px"></dc-import></div>
+<div style="width: 390px; display: flex; flex-direction: column; gap: 8px"><span>iPhone</span><dc-import name="LaterGroup" g="{{ g }}" form="phone" head="{{head}}" hint-size="390px,200px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":960,"height":300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const head = 'first';
+    const preview = head === 'first' ? 'issue #2039 は済み · tq #61 を待っています' : '設定ファイルの差分を見てください。';
+    return {
+      head,
+      g: {
+        items: [
+          { kind: 'task', ref: 'tq #61', title: '再送の上限を決める', state: 'Waiting' },
+          { kind: 'issue', ref: 'issue #2039', title: '再送が二重に走る', state: 'Done', done: true }
+        ],
+        left: '1 left', count: '1 session', open: true,
+        rows: [{ status: 'Review', title: '再送の上限を設定に書く', age: '1h', preview, role: 'development', engine: 'claude', taskRef: 'P2 #2054', taskTitle: '再送の上限を設定に出す', repo: 'example/service' }]
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

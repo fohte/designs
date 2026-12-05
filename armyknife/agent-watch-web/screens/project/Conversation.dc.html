@@ -49,6 +49,11 @@ a{color:#ef4444}
 <sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
 <div role="menu" aria-label="Session actions" style="position: absolute; z-index: 5; top: 32px; right: 0; width: 220px; display: flex; flex-direction: column; padding: 4px 0; border: 1px solid #3f3f46; background: #1f1f1f; box-shadow: 0 12px 36px rgb(0 0 0 / 24%); font-size: 13px">
 <button type="button" role="menuitem" aria-haspopup="menu" aria-expanded="{{laterOpenStr}}" style="display: flex; align-items: center; gap: 10px; height: 32px; padding: 0 12px; border: 0; background: {{laterItemBg}}; color: #fafafa; font-family: inherit; font-size: 13px; text-align: left"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: #a1a1aa"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg><span style="flex: 1">Later</span><kbd style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8b8b94">L</kbd></button>
+<sc-if value="{{restartable}}" hint-placeholder-val="{{ true }}">
+<div role="separator" style="height: 1px; margin: 4px 0; background: #2a2a2a"></div>
+<button type="button" role="menuitem" aria-haspopup="dialog" style="display: flex; align-items: center; gap: 10px; height: 32px; padding: 0 12px; border: 0; background: {{restartItemBg}}; color: #fafafa; font-family: inherit; font-size: 13px; text-align: left"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: #a1a1aa"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg><span style="flex: 1">Restart session…</span></button>
+<button type="button" role="menuitem" style="display: flex; align-items: center; gap: 10px; height: 32px; padding: 0 12px; border: 0; background: transparent; color: #fafafa; font-family: inherit; font-size: 13px; text-align: left"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: #a1a1aa"><path d="M5 22h14"></path><path d="M5 2h14"></path><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"></path><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"></path></svg><span style="flex: 1">Restart when idle</span></button>
+</sc-if>
 <div role="separator" style="height: 1px; margin: 4px 0; background: #2a2a2a"></div>
 <button type="button" role="menuitem" aria-haspopup="dialog" style="display: flex; align-items: center; gap: 10px; height: 32px; padding: 0 12px; border: 0; background: {{closeItemBg}}; color: #f87171; font-family: inherit; font-size: 13px; text-align: left"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg><span style="flex: 1">Close session…</span></button>
 </div>
@@ -215,6 +220,13 @@ a{color:#ef4444}
 </div>
 </sc-if>
 <sc-if value="{{live}}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{restartIdle}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="flex: none; box-sizing: border-box; width: min(712px, calc(100% - 48px)); min-height: 44px; margin: 12px auto 0; display: flex; align-items: center; gap: 12px; padding: 6px 6px 6px 14px; border: 1px solid #3f3f46; background: #141414">
+<span aria-hidden="true" style="flex: none; width: 8px; height: 8px; background: #a1a1aa"></span>
+<span style="min-width: 0; flex: 1"><span style="color: #fafafa; font-weight: 700">Restarts when idle</span> <span style="color: #a1a1aa; font-size: 13px">· after this turn, background tasks, and subagents finish</span></span>
+<button type="button" style="flex: none; height: 32px; padding: 0 12px; border: 1px solid #3f3f46; background: transparent; color: #fafafa; font-family: inherit; font-size: 12.5px">Cancel restart</button>
+</div>
+</sc-if>
 <sc-if value="{{notStarting}}" hint-placeholder-val="{{ true }}"><div style="flex: none"><dc-import name="StatusBand" state="{{bandState}}" label="{{bandLabel}}" detail="{{bandDetail}}" hint-size="100%,58px"></dc-import></div></sc-if>
 
 <div style="flex: none; box-sizing: border-box; width: min(712px, calc(100% - 48px)); margin: 12px auto 6px"><dc-import name="Composer" form="pc" place="conversation" msg="{{composerText}}" placeholder="{{placeholder}}" images="{{composerImages}}" send="{{composerSend}}" hint="↵ Send · ⇧↵ / ⌥↵ New line · Esc Interrupt" hint2="⌥↑ / ⌥↓ My messages" hint-size="100%,110px"></dc-import></div>
@@ -222,7 +234,7 @@ a{color:#ef4444}
 <sc-if value="{{notStarting}}" hint-placeholder-val="{{ true }}"><div style="flex: none; box-sizing: border-box; width: min(712px, calc(100% - 48px)); margin: 0 auto 12px"><dc-import name="SessionUsage" engine="{{engine}}" hint-size="100%,18px"></dc-import></div></sc-if>
 </section>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["question","working","waiting","review","drafts","todo","code","starting"],"default":"question"},"draftsDetail":{"editor":null},"todo":{"editor":"enum","options":["folded","added"],"default":"folded"},"todoNow":{"editor":"boolean","default":true},"todoRunning":{"editor":"boolean","default":false},"withdrawn":{"editor":"boolean","default":false},"panelOpen":{"editor":"boolean","default":false},"prsOpen":{"editor":"boolean","default":false},"ended":{"editor":"enum","options":["no","ended","resuming"],"default":"no"},"stuck":{"editor":"enum","options":["no","closed","open"],"default":"no"},"vibe":{"editor":null},"vibeOpen":{"editor":"boolean","default":false},"ciFailing":{"editor":"boolean","default":false},"menu":{"editor":"enum","options":["closed","open","confirming","later"],"default":"closed"},"done":{"editor":"boolean","default":false},"mergeState":{"editor":"enum","options":["idle","merging","merged","alreadyMerged","queued","failed"],"default":"idle"},"mergeTarget":{"editor":null},"actionLine":{"editor":null},"timeline":{"editor":null},"band":{"editor":null},"bang":{"editor":null},"bangHighlight":{"editor":"boolean","default":false},"vibeEvents":{"editor":null},"webUiLink":{"editor":"boolean","default":false},"draft":{"editor":"boolean","default":false},"composerText":{"editor":"text","default":"上限は 5 回にしてください。待ち時間は 1 秒から倍にしていき、最後に失敗したときだけ"},"composerImages":{"editor":"int","default":0},"h":{"editor":null},"parent":{"editor":"text","default":"通知まわりの改修"},"branch":{"editor":"text","default":"fix-retry-limit"},"tip":{"editor":"enum","options":["","branch"],"default":""},"tipLeft":{"editor":"text","default":"130px"},"$preview":{"width":880,"height":900},"codeState":{"editor":"enum","options":["normal","copied","scrolled","user"],"default":"normal"},"paneBusy":{"editor":"boolean","default":false},"sentImage":{"editor":"enum","options":["none","shown","gone"],"default":"none"},"link":{"editor":"enum","options":["","landed","loading","latest","missing","copy"],"default":""}}'>
+<script type="text/x-dc" data-dc-script data-props='{"restart":{"editor":"enum","options":["no","idle"],"default":"no"},"variant":{"editor":"enum","options":["question","working","waiting","review","drafts","todo","code","starting"],"default":"question"},"draftsDetail":{"editor":null},"todo":{"editor":"enum","options":["folded","added"],"default":"folded"},"todoNow":{"editor":"boolean","default":true},"todoRunning":{"editor":"boolean","default":false},"withdrawn":{"editor":"boolean","default":false},"panelOpen":{"editor":"boolean","default":false},"prsOpen":{"editor":"boolean","default":false},"ended":{"editor":"enum","options":["no","ended","resuming"],"default":"no"},"stuck":{"editor":"enum","options":["no","closed","open"],"default":"no"},"vibe":{"editor":null},"vibeOpen":{"editor":"boolean","default":false},"ciFailing":{"editor":"boolean","default":false},"menu":{"editor":"enum","options":["closed","open","confirming","later","restart"],"default":"closed"},"done":{"editor":"boolean","default":false},"mergeState":{"editor":"enum","options":["idle","merging","merged","alreadyMerged","queued","failed"],"default":"idle"},"mergeTarget":{"editor":null},"actionLine":{"editor":null},"timeline":{"editor":null},"band":{"editor":null},"bang":{"editor":null},"bangHighlight":{"editor":"boolean","default":false},"vibeEvents":{"editor":null},"webUiLink":{"editor":"boolean","default":false},"draft":{"editor":"boolean","default":false},"composerText":{"editor":"text","default":"上限は 5 回にしてください。待ち時間は 1 秒から倍にしていき、最後に失敗したときだけ"},"composerImages":{"editor":"int","default":0},"h":{"editor":null},"parent":{"editor":"text","default":"通知まわりの改修"},"branch":{"editor":"text","default":"fix-retry-limit"},"tip":{"editor":"enum","options":["","branch"],"default":""},"tipLeft":{"editor":"text","default":"130px"},"$preview":{"width":880,"height":900},"codeState":{"editor":"enum","options":["normal","copied","scrolled","user"],"default":"normal"},"paneBusy":{"editor":"boolean","default":false},"sentImage":{"editor":"enum","options":["none","shown","gone"],"default":"none"},"link":{"editor":"enum","options":["","landed","loading","latest","missing","copy"],"default":""}}'>
 class Component extends DCLogic {
   // bang: the ! command in the last reply. '' (none) | idle | running | succeeded | failed | timedOut.
   // The server sends each run's result to the session as your message; bangHighlight outlines it (Show output landed there).
@@ -341,14 +353,15 @@ class Component extends DCLogic {
     const menu = this.props.menu ?? 'closed';
     // later: ⋯ is open with Later chosen, and its choices open beside it, the same as the Inbox's L.
     const laterOpen = menu === 'later';
-    const menuOpen = menu === 'open' || laterOpen;
+    // restart: ⋯ is open with Restart session… under the pointer.
+    const menuOpen = menu === 'open' || laterOpen || menu === 'restart';
     const menuOn = menu !== 'closed';
     // draft: the composer holds an unsent message, as while typing.
     const draft = this.props.draft ?? false;
     const composerImages = Number(this.props.composerImages ?? 0);
     const timeline = (this.props.timeline ?? []).map((t) => ({ ...t, isLine: !!t.line, isYou: !!t.you, isText: !!t.text, isPlace: !!t.place, isRule: !!t.rule }));
     return {
-      laterTitle: V.title, laterOpen, laterOpenStr: laterOpen ? 'true' : 'false', laterItemBg: laterOpen ? '#2a2a2e' : 'transparent', closeItemBg: laterOpen ? 'transparent' : '#2a2a2e',
+      laterTitle: V.title, laterOpen, laterOpenStr: laterOpen ? 'true' : 'false', laterItemBg: laterOpen ? '#2a2a2e' : 'transparent', closeItemBg: laterOpen || menu === 'restart' ? 'transparent' : '#2a2a2e', restartItemBg: menu === 'restart' ? '#2a2a2e' : 'transparent',
       composerText: draft ? (this.props.composerText ?? '上限は 5 回にしてください。待ち時間は 1 秒から倍にしていき、最後に失敗したときだけ') : '',
       composerImages,
       composerSend: (draft || composerImages > 0) && variant !== 'starting' ? 'on' : 'dim',
@@ -390,6 +403,10 @@ class Component extends DCLogic {
       isStuck: stuck !== 'no',
       stuckFrom: ended === 'no' ? 'paused' : 'ended',
       endedBand: ended !== 'no' && stuck === 'no',
+      // An ended session has no process to restart.
+      restartable: ended === 'no',
+      // restart idle: Restart when idle was chosen; the session restarts once its turn, background tasks and subagents finish.
+      restartIdle: (this.props.restart ?? 'no') === 'idle',
       stuckPane: stuck === 'open' ? 'hide' : 'show',
       // paneBusy: Refresh was pressed in the open pane.
       paneBusy: this.props.paneBusy ?? false,

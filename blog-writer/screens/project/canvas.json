@@ -11,38 +11,60 @@
     { "id": "premise", "name": "前提と根拠" },
     { "id": "articles", "name": "記事一覧" },
     { "id": "export", "name": "書き出し" },
-    { "id": "states", "name": "状態と例外" }
+    { "id": "states", "name": "状態と例外" },
+    { "id": "parts", "name": "部品" }
   ],
   "boards": {
     "Main.dc.html": { "x": 0, "y": 0, "w": 1440, "h": 920, "title": "PC 執筆画面", "page": "editor" },
+    "before/BeforeMain.dc.html": { "x": 0, "y": 1040, "w": 1440, "h": 920, "title": "変更前 · PC 執筆画面", "page": "editor" },
     "PhoneEditor.dc.html": { "x": 1520, "y": 0, "w": 390, "h": 844, "title": "iPhone 本文", "page": "editor" },
     "RequestStates.dc.html": { "x": 0, "y": 0, "w": 1280, "h": 1200, "title": "依頼の入口と提案の状態", "page": "request" },
     "PhoneRequest.dc.html": { "x": 1360, "y": 0, "w": 390, "h": 844, "title": "iPhone 依頼と提案", "page": "request" },
+    "FieldProposals.dc.html": { "x": 0, "y": 1320, "w": 1280, "h": 1560, "title": "タイトルと前提の提案の状態", "page": "request" },
+    "PhoneProposalMenu.dc.html": { "x": 1360, "y": 1320, "w": 390, "h": 844, "title": "iPhone 提案に気付く", "page": "request" },
+    "PhoneTitleProposal.dc.html": { "x": 1830, "y": 1320, "w": 390, "h": 844, "title": "iPhone タイトルの提案", "page": "request" },
     "Outline.dc.html": { "x": 0, "y": 0, "w": 1440, "h": 920, "title": "PC 構成モード (アウトライナー)", "page": "outline" },
     "PhoneOutline.dc.html": { "x": 1520, "y": 0, "w": 390, "h": 844, "title": "iPhone 構成と並べ替え", "page": "outline" },
     "MemoAdopt.dc.html": { "x": 0, "y": 0, "w": 1280, "h": 1000, "title": "メモの採用", "page": "memo" },
     "PhoneMemo.dc.html": { "x": 1360, "y": 0, "w": 390, "h": 844, "title": "iPhone メモと採用", "page": "memo" },
-    "Premise.dc.html": { "x": 0, "y": 0, "w": 1440, "h": 920, "title": "PC 前提の対話", "page": "premise" },
-    "Evidence.dc.html": { "x": 1520, "y": 0, "w": 1440, "h": 920, "title": "PC 根拠と資料 (初期外の案)", "page": "premise" },
+    "Premise.dc.html": { "x": 0, "y": 0, "w": 1440, "h": 1100, "title": "PC 前提の対話と提案", "page": "premise" },
+    "before/BeforePremise.dc.html": { "x": 0, "y": 1220, "w": 1440, "h": 920, "title": "変更前 · PC 前提の対話", "page": "premise" },
+    "PhonePremise.dc.html": { "x": 1520, "y": 0, "w": 390, "h": 844, "title": "iPhone 前提の提案", "page": "premise" },
+    "Evidence.dc.html": { "x": 1990, "y": 0, "w": 1440, "h": 920, "title": "PC 根拠と資料 (初期外の案)", "page": "premise" },
     "Articles.dc.html": { "x": 0, "y": 0, "w": 1440, "h": 860, "title": "PC 記事一覧", "page": "articles" },
+    "before/BeforeArticles.dc.html": { "x": 0, "y": 980, "w": 1440, "h": 860, "title": "変更前 · PC 記事一覧", "page": "articles" },
     "Export.dc.html": { "x": 0, "y": 0, "w": 1440, "h": 920, "title": "PC 書き出し", "page": "export" },
-    "States.dc.html": { "x": 0, "y": 0, "w": 1440, "h": 1040, "title": "状態と例外の一覧", "page": "states" }
+    "States.dc.html": { "x": 0, "y": 0, "w": 1440, "h": 1040, "title": "状態と例外の一覧", "page": "states" },
+    "ProposalCard.dc.html": { "x": 0, "y": 0, "w": 312, "h": 220, "title": "ProposalCard", "page": "parts" }
   },
   "order": [
     "Main.dc.html",
+    "before/BeforeMain.dc.html",
     "PhoneEditor.dc.html",
     "RequestStates.dc.html",
     "PhoneRequest.dc.html",
+    "FieldProposals.dc.html",
+    "PhoneProposalMenu.dc.html",
+    "PhoneTitleProposal.dc.html",
     "Outline.dc.html",
     "PhoneOutline.dc.html",
     "MemoAdopt.dc.html",
     "PhoneMemo.dc.html",
     "Premise.dc.html",
+    "before/BeforePremise.dc.html",
+    "PhonePremise.dc.html",
     "Evidence.dc.html",
     "Articles.dc.html",
+    "before/BeforeArticles.dc.html",
     "Export.dc.html",
-    "States.dc.html"
+    "States.dc.html",
+    "ProposalCard.dc.html"
   ],
-  "notes": {},
+  "notes": {
+    "diffMain": { "x": 1520, "y": 1040, "w": 460, "page": "editor", "text": "変わったところ (上が変更後、下が変更前)\n- タイトルの左に「提案」の印、見出しに緑の点線\n- 右の「前提」タブに「提案 2」\n- 本文の提案の番号がタイトルも数えて 2 / 3 になる" },
+    "diffRequest": { "x": 2300, "y": 1320, "w": 460, "page": "request", "text": "下の段の 3 枚はすべて新しい画面\n- タイトルと前提の提案の状態: 気付き方、開いたところ、例外\n- iPhone 提案に気付く: タイトルの上の印と、⋯ の件数\n- iPhone タイトルの提案: 本文の提案と同じ下のシート" },
+    "diffPremise": { "x": 1520, "y": 1220, "w": 460, "page": "premise", "text": "変わったところ (上が変更後、下が変更前)\n- 「前提」タブに「提案 2」\n- 想定読者に、対話の修正案と届いた提案が並ぶ。対話の方は「修正案 · この対話」と名乗る\n- 主張に届いた提案。理由と届いた日時が付く\n- iPhone 前提の提案は新しい画面" },
+    "diffArticles": { "x": 1520, "y": 0, "w": 460, "page": "articles", "text": "変わったところ (上が変更後、下が変更前)\n- 1 行目に緑の「提案 5」。タイトル、前提、本文の提案の合計" }
+  },
   "designSystems": []
 }

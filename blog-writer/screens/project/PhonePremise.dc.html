@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<title>前提の提案 (iPhone)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#0a0a0a}
+a{color:#ef4444;text-decoration:none}a:hover{text-decoration:underline}
+.m{font-family:'JetBrains Mono','IBM Plex Mono',ui-monospace,monospace}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+input,textarea{font:inherit;border-radius:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; overflow-x: hidden; overflow-y: auto; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; display: flex; flex-direction: column">
+  <header style="flex: none; display: flex; align-items: center; gap: 8px; padding: 0 8px 0 18px; height: 52px; border-bottom: 1px solid #2a2a2a">
+    <h2 style="margin: 0; flex: 1; font-size: 16px">前提</h2>
+    <a href="PhoneEditor.dc.html" style="height: 44px; padding: 0 12px; display: flex; align-items: center; font-size: 14px; color: #fafafa">閉じる</a>
+  </header>
+  <div style="flex: none; padding: 14px 18px; display: flex; flex-direction: column; gap: 16px; font-size: 14px; line-height: 1.7">
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <label for="pp-reader" style="font-size: 12px; font-weight: 700; color: #a1a1aa">想定読者</label>
+      <textarea id="pp-reader" rows="2" style="background: #141414; border: 1px solid #2a2a2a; color: #fafafa; padding: 8px 10px; font-size: 16px; line-height: 1.6; resize: vertical">個人開発で PWA を作っている人</textarea>
+      <dc-import name="ProposalCard" label="提案 · 12-08 21:40" pre="個人開発で" ins="、オフラインでも使える" post=" PWA を作っている人" reason="本文が圏外での利用を前提に書かれているため" phone="{{ true }}" hint-size="100%,170px"></dc-import>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <label for="pp-goal" style="font-size: 12px; font-weight: 700; color: #a1a1aa">目的</label>
+      <textarea id="pp-goal" rows="2" style="background: #141414; border: 1px solid #2a2a2a; color: #fafafa; padding: 8px 10px; font-size: 16px; line-height: 1.6; resize: vertical">CRDT を選んだ理由と、実装で詰まった点を共有する</textarea>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <label for="pp-claim" style="font-size: 12px; font-weight: 700; color: #a1a1aa">主張</label>
+      <textarea id="pp-claim" rows="2" placeholder="まだ空です" style="background: #141414; border: 1px solid #2a2a2a; color: #fafafa; padding: 8px 10px; font-size: 16px; line-height: 1.6; resize: vertical"></textarea>
+      <dc-import name="ProposalCard" label="提案 (新規) · 12-08 21:40" ins="1 人用でも、競合を人に選ばせない同期にすると書く手が止まらない" reason="「なぜ CRDT か」の結論を主張として置くため" phone="{{ true }}" hint-size="100%,170px"></dc-import>
+    </div>
+    <div style="border-top: 1px solid #2a2a2a; padding: 14px 0 20px; display: flex; flex-direction: column; gap: 12px">
+      <span style="font-size: 12px; color: #a1a1aa">このやり取りは保存されません。残るのは採用した値だけです。</span>
+      <div style="display: flex; gap: 8px">
+        <label style="flex: 1; min-width: 0; height: 44px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; border: 1px solid #a1a1aa; background: #141414; padding: 0 10px"><span class="m" style="color: #ef4444; font-weight: 700">&gt;</span><input aria-label="前提について話す" placeholder="前提について話す" style="flex: 1; min-width: 0; background: none; border: 0; color: #fafafa; font-size: 16px; outline: none"></label>
+        <button style="height: 44px; padding: 0 14px; border: 1px solid #2a2a2a; font-size: 14px">送る</button>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body></html>

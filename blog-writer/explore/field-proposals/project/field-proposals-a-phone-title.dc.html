@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<title>A タイトルの提案 (iPhone)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#0a0a0a}
+a{color:#ef4444;text-decoration:none}a:hover{text-decoration:underline}
+.m{font-family:'JetBrains Mono','IBM Plex Mono',ui-monospace,monospace}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; overflow: hidden; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; display: flex; flex-direction: column">
+  <header style="flex: none; display: flex; align-items: center; gap: 8px; padding: 0 8px; height: 52px; border-bottom: 1px solid #2a2a2a">
+    <button aria-label="記事一覧" style="width: 44px; height: 44px; font-size: 20px">‹</button>
+    <span style="flex: 1; min-width: 0; font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">SQLite を CRDT で同期する個人用 PWA を作った</span>
+    <span class="m" style="font-size: 11px; color: #a1a1aa">● 同期済み</span>
+    <button aria-label="その他 (前提の提案 2 件)" style="position: relative; width: 44px; height: 44px; font-size: 18px; color: #a1a1aa">⋯<span class="m" style="position: absolute; right: 2px; top: 4px; min-width: 16px; line-height: 16px; font-size: 11px; color: #0a0a0a; background: #4ade80; text-align: center">2</span></button>
+  </header>
+  <div style="flex: 1; min-height: 0; overflow: hidden; padding: 28px 18px 20px; display: flex; flex-direction: column; gap: 24px">
+    <h1 style="margin: 0; font-size: 26px; line-height: 1.45; outline: 1px solid #2a2a2a; outline-offset: 8px">SQLite を CRDT で同期<del style="color: #f87171; text-decoration: line-through; background: rgba(248, 113, 113, 0.12)">する</del><ins style="color: #4ade80; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; background: rgba(74, 222, 128, 0.12)">し、競合を選ばせない</ins>個人用 PWA を作った</h1>
+    <dc-import name="BodyText" phone="{{ true }}" hint-size="100%,560px"></dc-import>
+  </div>
+  <div role="group" aria-label="提案の操作" style="flex: none; border-top: 1px solid #a1a1aa; background: #141414; padding: 12px 14px 28px; display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #a1a1aa">
+      <span class="m" style="flex: 1">タイトルを置き換え</span>
+      <button aria-label="前の提案" style="width: 44px; height: 32px; border: 1px solid #2a2a2a; color: #fafafa">‹</button>
+      <span class="m">1/2</span>
+      <button aria-label="次の提案" style="width: 44px; height: 32px; border: 1px solid #2a2a2a; color: #fafafa">›</button>
+    </div>
+    <span style="font-size: 13px; line-height: 1.7; color: #a1a1aa">記事の主張がタイトルに出ていないため</span>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+      <button style="height: 48px; border: 1px solid #2a2a2a; font-size: 15px">却下</button>
+      <button style="height: 48px; background: #fafafa; color: #0a0a0a; font-weight: 700; font-size: 15px">採用</button>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body></html>

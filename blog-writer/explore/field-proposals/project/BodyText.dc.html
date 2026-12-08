@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<title>本文</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 100%; box-sizing: border-box; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; display: flex; flex-direction: column; gap: 16px; font-size: 16px; line-height: 1.95">
+  <h2 style="margin: 0; font-size: 20px; line-height: 1.5"><span style="color: #ef4444; font-weight: 400; font-family: 'JetBrains Mono', ui-monospace, monospace">## </span>はじめに</h2>
+  <p style="margin: 0">PC と iPhone の両方で使うメモアプリを作った。圏外でも書けて、つながったら勝手に揃う、という当たり前のことを個人開発の規模でやると何が大変かを残しておく。</p>
+  <h2 style="margin: 0; font-size: 20px; line-height: 1.5"><span style="color: #ef4444; font-weight: 400; font-family: 'JetBrains Mono', ui-monospace, monospace">## </span>なぜ CRDT か</h2>
+  <p style="margin: 0">個人用のツールでも、PC と iPhone の両方で書くと編集は必ず重なる。重なったときの扱いを最初に決めておかないと、あとから同期の仕組みを丸ごと作り直すことになる。</p>
+  <div>
+    <button aria-label="提案を開く" style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; line-height: 18px; color: #4ade80; background: none; border: 1px solid #4ade80; border-radius: 0; padding: 0 4px; margin-left: {{markerLeft}}; float: left; margin-top: 6px; margin-right: 8px; cursor: pointer">提案</button>
+    <p style="margin: 0">そこで、編集は操作の列として記録し、端末ごとに<span style="text-decoration: underline dotted #4ade80; text-underline-offset: 5px">あとから合流させる方式</span>にした。</p>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"phone":{"editor":"boolean","default":false},"$preview":{"width":700,"height":560}}'>
+class Component extends DCLogic {
+  renderVals() { return { markerLeft: this.props.phone ? '0' : '-40px' }; }
+}
+</script>
+</body></html>

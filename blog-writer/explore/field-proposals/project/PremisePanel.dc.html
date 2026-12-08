@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<title>前提パネルの中身</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 100%; box-sizing: border-box; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; padding: 14px; display: flex; flex-direction: column; gap: 16px; font-size: 14px; line-height: 1.7">
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <label for="pp-audience" style="font-size: 12px; font-weight: 700; color: #a1a1aa">想定読者</label>
+    <textarea id="pp-audience" rows="2" style="font: inherit; background: #141414; border: 1px solid #2a2a2a; border-radius: 0; color: #fafafa; padding: 8px 10px; resize: vertical">個人開発で PWA を作っている人</textarea>
+    <sc-if value="{{cards}}" hint-placeholder-val="{{ true }}">
+      <dc-import name="ProposalCard" label="提案 · 12-08 21:40" pre="個人開発で" ins="、オフラインでも使える" post=" PWA を作っている人" reason="本文が圏外での利用を前提に書かれているため" phone="{{phone}}" hint-size="100%,150px"></dc-import>
+    </sc-if>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <label for="pp-purpose" style="font-size: 12px; font-weight: 700; color: #a1a1aa">目的</label>
+    <textarea id="pp-purpose" rows="2" style="font: inherit; background: #141414; border: 1px solid #2a2a2a; border-radius: 0; color: #fafafa; padding: 8px 10px; resize: vertical">CRDT を選んだ理由と、実装で詰まった点を共有する</textarea>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <label for="pp-claim" style="font-size: 12px; font-weight: 700; color: #a1a1aa">主張</label>
+    <textarea id="pp-claim" rows="2" placeholder="まだ空です" style="font: inherit; background: #141414; border: 1px solid #2a2a2a; border-radius: 0; color: #fafafa; padding: 8px 10px; resize: vertical"></textarea>
+    <sc-if value="{{cards}}" hint-placeholder-val="{{ true }}">
+      <dc-import name="ProposalCard" label="提案 (新規) · 12-08 21:40" ins="1 人用でも、競合を人に選ばせない同期にすると書く手が止まらない" reason="「なぜ CRDT か」の結論を主張として置くため" phone="{{phone}}" hint-size="100%,150px"></dc-import>
+    </sc-if>
+  </div>
+  <div style="border-top: 1px solid #2a2a2a; padding-top: 14px; display: flex; flex-direction: column; gap: 12px">
+    <span style="font-size: 12px; color: #a1a1aa">このやり取りは保存されません。残るのは採用した値だけです。</span>
+    <div style="display: flex; gap: 8px">
+      <label style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; border: 1px solid #a1a1aa; padding: 6px 10px"><span style="color: #ef4444; font-weight: 700; font-family: 'JetBrains Mono', ui-monospace, monospace">&gt;</span><input aria-label="前提について話す" placeholder="前提について話す" style="font: inherit; flex: 1; min-width: 0; background: none; border: 0; color: #fafafa; outline: none"></label>
+      <button style="font: inherit; font-size: 13px; color: #fafafa; background: none; border: 1px solid #2a2a2a; border-radius: 0; padding: 0 12px; cursor: pointer">送る</button>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"cards":{"editor":"boolean","default":true},"phone":{"editor":"boolean","default":false},"$preview":{"width":340,"height":820}}'>
+class Component extends DCLogic {
+  renderVals() { return { cards: this.props.cards ?? true, phone: !!this.props.phone }; }
+}
+</script>
+</body></html>

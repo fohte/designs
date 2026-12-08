@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<title>C 提案を開く (iPhone)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#0a0a0a}
+a{color:#ef4444;text-decoration:none}a:hover{text-decoration:underline}
+.m{font-family:'JetBrains Mono','IBM Plex Mono',ui-monospace,monospace}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; overflow-x: hidden; overflow-y: auto; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; display: flex; flex-direction: column">
+  <header style="flex: none; display: flex; align-items: center; gap: 8px; padding: 0 8px 0 18px; height: 52px; border-bottom: 1px solid #2a2a2a">
+    <h2 style="margin: 0; flex: 1; font-size: 16px">提案 <span class="m" style="font-size: 12px; font-weight: 400; color: #4ade80">4</span></h2>
+    <button style="height: 44px; padding: 0 12px; font-size: 14px">閉じる</button>
+  </header>
+  <div style="padding: 14px 16px; display: flex; flex-direction: column; gap: 12px">
+    <span style="font-size: 12px; font-weight: 700; color: #a1a1aa">タイトル</span>
+    <dc-import name="ProposalCard" label="提案 · 12-08 21:40" pre="SQLite を CRDT で同期" del="する" ins="し、競合を選ばせない" post="個人用 PWA を作った" reason="記事の主張がタイトルに出ていないため" phone="{{ true }}" hint-size="100%,190px"></dc-import>
+    <span style="font-size: 12px; font-weight: 700; color: #a1a1aa">前提</span>
+    <dc-import name="ProposalCard" label="想定読者 · 12-08 21:40" pre="個人開発で" ins="、オフラインでも使える" post=" PWA を作っている人" reason="本文が圏外での利用を前提に書かれているため" phone="{{ true }}" hint-size="100%,190px"></dc-import>
+    <dc-import name="ProposalCard" label="主張 (新規) · 12-08 21:40" ins="1 人用でも、競合を人に選ばせない同期にすると書く手が止まらない" reason="「なぜ CRDT か」の結論を主張として置くため" phone="{{ true }}" hint-size="100%,190px"></dc-import>
+    <span style="font-size: 12px; font-weight: 700; color: #a1a1aa">本文</span>
+    <button style="min-height: 44px; border: 1px solid #2a2a2a; padding: 10px; display: flex; flex-direction: column; gap: 4px; text-align: left; font-size: 14px; line-height: 1.7"><span>あとから合流させる方式</span><span style="font-size: 12px; color: #a1a1aa">## なぜ CRDT か · 本文で見る →</span></button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body></html>

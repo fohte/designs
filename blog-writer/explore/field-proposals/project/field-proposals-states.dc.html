@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<title>気付き方と例外</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#0a0a0a}
+a{color:#ef4444;text-decoration:none}a:hover{text-decoration:underline}
+.m{font-family:'JetBrains Mono','IBM Plex Mono',ui-monospace,monospace}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+kbd{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;border:1px solid #2a2a2a;border-radius:2px;padding:0 4px;color:#a1a1aa;background:#141414}
+</style>
+</helmet>
+<div style="width: 1440px; min-height: 1400px; box-sizing: border-box; padding: 40px 48px; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif">
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: start">
+
+    <section style="border: 1px solid #2a2a2a; padding: 18px; display: flex; flex-direction: column; gap: 12px; grid-column: span 3">
+      <h2 class="m" style="margin: 0; font-size: 12px; color: #a1a1aa; font-weight: 400">01 記事を開いていないとき · 記事一覧の行に件数</h2>
+      <div style="border-top: 1px solid #2a2a2a">
+        <div style="display: flex; align-items: baseline; gap: 16px; padding: 16px 8px; border-bottom: 1px solid #2a2a2a"><span style="flex: 1; font-size: 16px; font-weight: 700">SQLite を CRDT で同期する個人用 PWA を作った</span><span class="m" style="font-size: 12px; color: #4ade80">提案 4</span><span class="m" style="font-size: 12px; color: #a1a1aa">未整理メモ 7</span><span class="m" style="font-size: 12px; color: #a1a1aa">作成 11-02</span></div>
+        <div style="display: flex; align-items: baseline; gap: 16px; padding: 16px 8px; border-bottom: 1px solid #2a2a2a"><span style="flex: 1; font-size: 16px; font-weight: 700">個人用の Feature Flag を 100 行で作る</span><span class="m" style="font-size: 12px; color: #a1a1aa">作成 10-05</span></div>
+      </div>
+      <p style="margin: 0; font-size: 12px; line-height: 1.8; color: #a1a1aa">件数はタイトル、前提、本文の提案の合計。開いている間に届いたときは印と件数だけが増え、書いている行は動かない。</p>
+    </section>
+
+    <section style="border: 1px solid #2a2a2a; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+      <h2 class="m" style="margin: 0; font-size: 12px; color: #a1a1aa; font-weight: 400">02 提案のあとに値を書き換えていた</h2>
+      <span style="font-size: 12px; font-weight: 700; color: #a1a1aa">想定読者</span>
+      <div style="background: #141414; border: 1px solid #2a2a2a; padding: 8px 10px; font-size: 14px; line-height: 1.7">週末に PWA を作っている人</div>
+      <dc-import name="ProposalCard" label="提案 · 12-08 21:40" del="週末に" ins="個人開発で、オフラインでも使える" post=" PWA を作っている人" stale="個人開発で PWA を作っている人" reason="本文が圏外での利用を前提に書かれているため" accept="今の値を置き換える" hint-size="100%,250px"></dc-import>
+      <p style="margin: 0; font-size: 12px; line-height: 1.8; color: #a1a1aa">欄はまるごと置き換わるので、本文と違い「適用できない提案」にはしない。<kbd>Tab</kbd> では採用されず、ボタンを押したときだけ置き換える。今の値が提案と同じになったら、提案は消える。</p>
+    </section>
+
+    <section style="border: 1px solid #2a2a2a; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+      <h2 class="m" style="margin: 0; font-size: 12px; color: #a1a1aa; font-weight: 400">03 対話の修正案と同じ欄に重なった</h2>
+      <span style="font-size: 12px; font-weight: 700; color: #a1a1aa">想定読者</span>
+      <div style="background: #141414; border: 1px solid #2a2a2a; padding: 8px 10px; font-size: 14px; line-height: 1.7">個人開発で PWA を作っている人</div>
+      <dc-import name="ProposalCard" label="修正案 · この対話" pre="個人開発で PWA を作っている人" ins="。同期の方式をまだ決めていない" hint-size="100%,130px"></dc-import>
+      <dc-import name="ProposalCard" label="提案 · 12-08 21:40" pre="個人開発で" ins="、オフラインでも使える" post=" PWA を作っている人" reason="本文が圏外での利用を前提に書かれているため" hint-size="100%,160px"></dc-import>
+      <p style="margin: 0; font-size: 12px; line-height: 1.8; color: #a1a1aa">今話している対話の修正案を上に置く。採用の扱いは 05 と同じ。</p>
+    </section>
+
+    <section style="border: 1px solid #2a2a2a; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+      <h2 class="m" style="margin: 0; font-size: 12px; color: #a1a1aa; font-weight: 400">04 空の欄への提案</h2>
+      <span style="font-size: 24px; font-weight: 700; color: #a1a1aa">タイトル</span>
+      <dc-import name="ProposalCard" label="提案 (新規) · 12-08 21:40" ins="個人用 PWA の同期に CRDT を選んだ理由" reason="本文の見出しから付けたため" hint-size="100%,130px"></dc-import>
+      <span style="font-size: 12px; font-weight: 700; color: #a1a1aa; margin-top: 8px">主張</span>
+      <div style="background: #141414; border: 1px solid #2a2a2a; padding: 8px 10px; font-size: 14px; line-height: 1.7; color: #a1a1aa">まだ空です</div>
+      <dc-import name="ProposalCard" label="提案 (新規) · 12-08 21:40" ins="1 人用でも、競合を人に選ばせない同期にすると書く手が止まらない" reason="「なぜ CRDT か」の結論を主張として置くため" hint-size="100%,160px"></dc-import>
+      <p style="margin: 0; font-size: 12px; line-height: 1.8; color: #a1a1aa">今の前提パネルと同じく「(新規)」と追加の緑だけで見せる。</p>
+    </section>
+
+    <section style="border: 1px solid #2a2a2a; padding: 18px; display: flex; flex-direction: column; gap: 12px; grid-column: span 3">
+      <h2 class="m" style="margin: 0; font-size: 12px; color: #a1a1aa; font-weight: 400">05 同じ欄に複数の提案 · 新しい順に並べる</h2>
+      <span style="font-size: 24px; font-weight: 700">SQLite を CRDT で同期する個人用 PWA を作った</span>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+        <dc-import name="ProposalCard" label="提案 1 / 2 · 12-08 21:40" pre="SQLite を CRDT で同期" del="する" ins="し、競合を選ばせない" post="個人用 PWA を作った" reason="記事の主張がタイトルに出ていないため" hint-size="100%,150px"></dc-import>
+        <dc-import name="ProposalCard" label="提案 2 / 2 · 12-08 09:12" del="SQLite を CRDT で同期する個人用 PWA を作った" ins="個人用 PWA の同期に CRDT を選んだ理由" reason="理由を書いた章が記事の半分を占めるため" hint-size="100%,150px"></dc-import>
+      </div>
+      <p style="margin: 0; font-size: 12px; line-height: 1.8; color: #a1a1aa">1 つ採用すると、同じ欄の残りは却下になる。却下はその 1 つだけ。A 案のタイトルでは並べる代わりに「1 / 2」で送る。</p>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1400}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body></html>

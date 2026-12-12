@@ -16,7 +16,7 @@ body{margin:0}
 <section aria-label="Quota" style="width: 100%; box-sizing: border-box; display: grid; gap: 8px; padding: 10px {{inset}} 12px; border-top: 1px solid #2a2a2a; background: #0f0f0f; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; line-height: 1.55">
 <sc-if value="{{proxy}}" hint-placeholder-val="{{ false }}">
 <div style="display: grid; gap: 3px">
-<button type="button" aria-expanded="{{open}}" aria-controls="quota-proxy-accounts" style="display: flex; align-items: center; gap: 6px; min-height: {{hit}}; margin: 0; padding: 0; border: 0; background: none; color: #d4d4d8; font: inherit; text-align: left; cursor: pointer"><span title="Claude Code through CLIProxyAPI" style="font-family: 'JetBrains Mono', monospace; font-size: 12px">claude</span><span style="flex: 1"></span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8b8b94">{{count}}</span><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#8b8b94" stroke-width="1.5" style="transform: rotate({{chevron}}deg)"><path d="M4 2.5 7.5 6 4 9.5"></path></svg></button>
+<button type="button" aria-expanded="{{open}}" aria-controls="quota-proxy-accounts" style="display: flex; align-items: center; gap: 6px; min-height: {{hit}}; margin: 0; padding: 0; border: 0; background: none; color: #d4d4d8; font: inherit; text-align: left; cursor: pointer"><span title="Claude Code through CLIProxyAPI" style="font-family: 'JetBrains Mono', monospace; font-size: 12px">claude</span><span style="flex: 1"></span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8b8b94">{{count}}</span><sc-if value="{{hasIssues}}" hint-placeholder-val="{{ true }}"><span title="{{issueText}}" style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: {{issueColor}}">· {{issues}}</span></sc-if><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#8b8b94" stroke-width="1.5" style="transform: rotate({{chevron}}deg)"><path d="M4 2.5 7.5 6 4 9.5"></path></svg></button>
 <sc-for list="{{pool}}" as="r" hint-placeholder-count="2">
 <div title="{{r.text}}" style="display: grid; grid-template-columns: 18px minmax(0, 1fr) 4ch 6ch 5ch; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8b8b94"><span>{{r.window}}</span><span role="meter" aria-label="claude {{r.window}} quota used across accounts" aria-valuenow="{{r.used}}" aria-valuemin="0" aria-valuemax="100" aria-valuetext="{{r.text}}" style="position: relative; display: flex; width: 100%; height: 4px; background: #262626"><sc-for list="{{r.segs}}" as="s" hint-placeholder-count="2"><span style="flex: none; width: {{s.w}}%; background: {{r.color}}; opacity: {{s.op}}; box-shadow: {{s.sep}}"></span></sc-for><sc-if value="{{r.showFc}}" hint-placeholder-val="{{ true }}"><span style="position: absolute; top: -2px; bottom: -2px; left: {{r.pace}}%; width: 1px; background: #a1a1aa"></span></sc-if></span><span style="text-align: right; color: {{r.color}}">{{r.used}}%</span><span aria-hidden="true" style="white-space: nowrap; overflow: hidden; color: {{r.fcColor}}; font-weight: {{r.weight}}"><sc-if value="{{r.showFc}}" hint-placeholder-val="{{ true }}">→ {{r.fc}}%</sc-if></span><span style="text-align: right; white-space: nowrap">{{r.reset}}</span></div>
 </sc-for>
@@ -24,7 +24,7 @@ body{margin:0}
 <div id="quota-proxy-accounts" style="display: grid; gap: 6px; margin-top: 4px; padding: 6px 0 0 8px; border-top: 1px solid #1f1f1f">
 <sc-for list="{{accounts}}" as="a" hint-placeholder-count="2">
 <div style="display: grid; gap: 3px">
-<div style="display: flex; align-items: baseline; gap: 8px; min-width: 0; font-family: 'JetBrains Mono', monospace; font-size: 11px"><span aria-hidden="true" style="flex: none; width: 8px; height: 8px; align-self: center; background: #d4d4d8; opacity: {{a.op}}"></span><span title="{{a.label}}" style="flex: 1 1 auto; min-width: 0; color: #a1a1aa; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{a.label}}</span><span style="flex: none; color: #8b8b94">{{a.flag}}</span></div>
+<div style="display: flex; align-items: baseline; gap: 8px; min-width: 0; font-family: 'JetBrains Mono', monospace; font-size: 11px"><span aria-hidden="true" style="flex: none; width: 8px; height: 8px; align-self: center; background: {{a.sw}}; opacity: {{a.op}}; box-shadow: {{a.ring}}"></span><span title="{{a.label}}" style="flex: 1 1 auto; min-width: 0; color: #a1a1aa; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{a.label}}</span><span style="flex: none; color: {{a.flagColor}}">{{a.flag}}</span></div>
 <sc-for list="{{a.rows}}" as="r" hint-placeholder-count="2">
 <div title="{{r.text}}" style="display: grid; grid-template-columns: 18px minmax(0, 1fr) 4ch 6ch 5ch; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8b8b94"><span>{{r.window}}</span><span role="meter" aria-label="{{a.label}} {{r.window}} quota used" aria-valuenow="{{r.used}}" aria-valuemin="0" aria-valuemax="100" aria-valuetext="{{r.text}}" style="position: relative; display: inline-block; width: 100%; height: 4px; background: #262626"><span style="position: absolute; inset: 0 auto 0 0; width: {{r.used}}%; background: {{r.color}}"></span><sc-if value="{{r.showFc}}" hint-placeholder-val="{{ true }}"><span style="position: absolute; top: -2px; bottom: -2px; left: {{r.pace}}%; width: 1px; background: #a1a1aa"></span></sc-if></span><span style="text-align: right; color: {{r.color}}">{{r.used}}%</span><span aria-hidden="true" style="white-space: nowrap; overflow: hidden; color: {{r.fcColor}}; font-weight: {{r.weight}}"><sc-if value="{{r.showFc}}" hint-placeholder-val="{{ true }}">→ {{r.fc}}%</sc-if></span><span style="text-align: right; white-space: nowrap">{{r.reset}}</span></div>
 </sc-for>
@@ -43,7 +43,7 @@ body{margin:0}
 </sc-for>
 </section>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"phone":{"editor":"boolean","default":false},"proxy":{"editor":"boolean","default":false},"open":{"editor":"boolean","default":false},"$preview":{"width":240,"height":140}}'>
+<script type="text/x-dc" data-dc-script data-props='{"phone":{"editor":"boolean","default":false},"proxy":{"editor":"boolean","default":false},"open":{"editor":"boolean","default":false},"trouble":{"editor":"boolean","default":false},"$preview":{"width":240,"height":140}}'>
 class Component extends DCLogic {
   renderVals() {
     const color = (used) => used >= 95 ? '#f87171' : used >= 80 ? '#fbbf24' : '#d4d4d8';
@@ -63,15 +63,25 @@ class Component extends DCLogic {
     const proxy = !!this.props.proxy;
     const open = !!this.props.open;
     // Proxy accounts; values come from each account's latest response headers. w5 null = 5h unknown: a response rejected at the weekly limit carries only the 7d headers. ageH = hours since its last request.
-    const raw = [
+    const all = [
       { label: 'main@example.com', w5: null, w7: { used: 100, reset: '3d1h', min: 4380 }, ageH: 0 },
-      { label: 'sub@example.com', w5: { used: 40, reset: '2h10m', min: 130 }, w7: { used: 30, reset: '5d2h', min: 7320 }, ageH: 9 }
+      { label: 'sub@example.com', w5: { used: 40, reset: '2h10m', min: 130 }, w7: { used: 30, reset: '5d2h', min: 7320 }, ageH: 9 },
+      ...(this.props.trouble ? [
+        { label: 'team@example.com', state: 'error', note: 'auth error' },
+        { label: 'spare@example.com', state: 'unavailable', note: 'unavailable · retry 14m' },
+        { label: 'old@example.com', state: 'disabled', note: 'disabled' },
+        { label: 'new@example.com', state: 'empty', note: 'no data yet' }
+      ] : [])
     ];
+    // raw = accounts whose values count. error / unavailable / disabled count as 0 left, so their stale values never add usable quota.
+    const raw = all.filter((a) => !a.state);
+    const zero = all.filter((a) => a.state && a.state !== 'empty');
+    // n includes the 0-left accounts; an account with no data yet is left out of the pool instead of guessed.
+    const n = raw.length + zero.length;
     const windowMin = { w5: 300, w7: 10080 };
     const paceOf = (a, key) => Math.round(100 * (windowMin[key] - a[key].min) / windowMin[key]);
-    const n = raw.length;
     // Pool pace = mean of the accounts' paces; an account with 5h unknown counts with its 7d pace, as in left5.
-    const poolPace = (key) => Math.round(raw.reduce((s, a) => s + (a[key] ? paceOf(a, key) : paceOf(a, 'w7')), 0) / n);
+    const poolPace = (key) => Math.round(raw.reduce((s, a) => s + (a[key] ? paceOf(a, key) : paceOf(a, 'w7')), 0) / raw.length);
     const left7 = raw.reduce((s, a) => s + 100 - a.w7.used, 0);
     // 5h left = what this 5h window still allows: the lower of 5h and 7d left; with 5h unknown only 7d applies.
     const left5 = raw.reduce((s, a) => s + Math.min(a.w5 ? 100 - a.w5.used : 100, 100 - a.w7.used), 0);
@@ -81,24 +91,45 @@ class Component extends DCLogic {
     // Each account's shade, shared by its segment in the pool bar and its swatch in the list.
     const shade = (i) => (i === 0 ? 1 : 0.5);
     // Pool bar = one segment per account, each its used share over n; the segments add up to the pooled %.
-    const segsOf = (usedOf) => raw.map((a, i) => ({ w: usedOf(a) / n, op: shade(i), sep: i ? '-1px 0 0 #0f0f0f' : 'none' }));
+    // 0-left accounts share one faint shade: a full 1/n segment each, at the end of the bar.
+    const zeroShade = 0.25;
+    const segsOf = (usedOf) => [
+      ...raw.map((a, i) => ({ w: usedOf(a) / n, op: shade(i) })),
+      ...zero.map(() => ({ w: 100 / n, op: zeroShade }))
+    ].map((s, i) => ({ ...s, sep: i ? '-1px 0 0 #0f0f0f' : 'none' }));
     const poolRow = (window, left, pace, reset, usedOf) => ({ ...row(window, pooled(left), pace, reset), segs: segsOf(usedOf) });
-    const accounts = raw.map((a, i) => ({
-      label: a.label,
-      op: shade(i),
-      flag: [a.w5 ? '' : '5h unknown', a.ageH >= 1 ? a.ageH + 'h ago' : ''].filter(Boolean).join(' · '),
-      rows: [
-        a.w5 && row('5h', a.w5.used, paceOf(a, 'w5'), a.w5.reset),
-        row('7d', a.w7.used, paceOf(a, 'w7'), a.w7.reset)
-      ].filter(Boolean)
-    }));
+    const stateColor = { error: '#f87171', unavailable: '#fbbf24', disabled: '#8b8b94', empty: '#8b8b94' };
+    const accounts = all.map((a) => {
+      if (a.state) {
+        // no data yet has no segment in the bar, so its swatch is an empty outline.
+        const empty = a.state === 'empty';
+        return { label: a.label, op: empty ? 1 : zeroShade, sw: empty ? 'transparent' : '#d4d4d8', ring: empty ? 'inset 0 0 0 1px #52525b' : 'none', flag: a.note, flagColor: stateColor[a.state], rows: [] };
+      }
+      return {
+        label: a.label,
+        op: shade(raw.indexOf(a)), sw: '#d4d4d8', ring: 'none',
+        flag: [a.w5 ? '' : '5h unknown', a.ageH >= 1 ? a.ageH + 'h ago' : ''].filter(Boolean).join(' · '),
+        flagColor: '#8b8b94',
+        rows: [
+          a.w5 && row('5h', a.w5.used, paceOf(a, 'w5'), a.w5.reset),
+          row('7d', a.w7.used, paceOf(a, 'w7'), a.w7.reset)
+        ].filter(Boolean)
+      };
+    });
+    const bad = all.filter((a) => a.state);
+    const issueText = bad.map((a) => `${a.label}: ${a.note}`).join(', ');
     const claude = { name: 'claude', title: 'Claude Code', rows: [row('5h', 41, 52, '2h10m'), row('7d', 76, 83, '1d14h')] };
     const codex = { name: 'codex', title: 'Codex', rows: [row('5h', 88, 64, '47m'), row('7d', 35, 40, '4d2h')] };
     return {
       inset: this.props.phone ? '4px' : '8px',
       hit: this.props.phone ? '44px' : '24px',
       proxy, open, chevron: open ? 90 : 0,
-      count: n + ' accounts',
+      count: all.length + ' accounts',
+      hasIssues: bad.length > 0,
+      issues: bad.length + (bad.length === 1 ? ' issue' : ' issues'),
+      // The worst state among the accounts sets the color.
+      issueColor: bad.some((a) => a.state === 'error') ? '#f87171' : bad.some((a) => a.state === 'unavailable') ? '#fbbf24' : '#8b8b94',
+      issueText,
       pool: [
         poolRow('5h', left5, poolPace('w5'), soonest('w5'), (a) => Math.max(a.w5 ? a.w5.used : 0, a.w7.used)),
         poolRow('7d', left7, poolPace('w7'), soonest('w7'), (a) => a.w7.used)

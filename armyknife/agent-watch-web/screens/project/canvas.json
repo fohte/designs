@@ -2627,6 +2627,38 @@
       "h": 7700,
       "title": "Before · 仕様のまとめ",
       "page": "inbox"
+    },
+    "QuotaProxyTrouble.dc.html": {
+      "x": 0,
+      "y": 12600,
+      "w": 240,
+      "h": 153,
+      "title": "Quota · CLIProxyAPI 経由 · 状態に問題があるアカウント",
+      "page": "components"
+    },
+    "QuotaProxyTroubleOpen.dc.html": {
+      "x": 320,
+      "y": 12600,
+      "w": 240,
+      "h": 359,
+      "title": "Quota · CLIProxyAPI 経由 · 状態に問題があるアカウント · 開く",
+      "page": "components"
+    },
+    "PhoneQuotaProxyTrouble.dc.html": {
+      "x": 640,
+      "y": 12600,
+      "w": 296,
+      "h": 173,
+      "title": "iPhone · Quota · CLIProxyAPI 経由 · 状態に問題があるアカウント",
+      "page": "components"
+    },
+    "PhoneQuotaProxyTroubleOpen.dc.html": {
+      "x": 1016,
+      "y": 12600,
+      "w": 296,
+      "h": 379,
+      "title": "iPhone · Quota · CLIProxyAPI 経由 · 状態に問題があるアカウント · 開く",
+      "page": "components"
     }
   },
   "order": [
@@ -2958,7 +2990,11 @@
     "before/BeforePhoneQuotaProxy.dc.html",
     "before/BeforePhoneQuotaProxyOpen.dc.html",
     "before/BeforeQuota.dc.html",
-    "before/BeforeMain.dc.html"
+    "before/BeforeMain.dc.html",
+    "QuotaProxyTrouble.dc.html",
+    "QuotaProxyTroubleOpen.dc.html",
+    "PhoneQuotaProxyTrouble.dc.html",
+    "PhoneQuotaProxyTroubleOpen.dc.html"
   ],
   "pages": [
     {
@@ -3528,7 +3564,15 @@
       "w": 420,
       "fill": "orange",
       "page": "inbox",
-      "text": "変更: CLIProxyAPI の段落で、5h の枠がないアカウント → 5h の値が分からないアカウント (週次の上限で拒否された応答には 7d の値しかない)。no 5h limit → 5h unknown"
+      "text": "変更: CLIProxyAPI の段落で、5h の枠がないアカウント → 5h の値が分からないアカウント (週次の上限で拒否された応答には 7d の値しかない)。no 5h limit → 5h unknown\n追加: 状態に問題があるアカウントの表記 (auth error など) と 4 issues、合計での数え方"
+    },
+    "diff-proxy-trouble": {
+      "x": 1392,
+      "y": 12600,
+      "w": 400,
+      "fill": "orange",
+      "page": "components",
+      "text": "追加: 状態に問題があるアカウント (左 4 枚)\n- 開くと、アカウント名の右に auth error (赤)、unavailable · retry 14m (黄)、disabled、no data yet を出し、5h / 7d の行は出さない\n- 閉じた見出しは 6 accounts · 4 issues。いちばん悪い状態の色にする\n- error / unavailable / disabled は残り 0 として数え、合計の棒の末尾に薄い区画を足す\n- no data yet は合計から外し、四角を枠だけにする"
     }
   },
   "v": 3,

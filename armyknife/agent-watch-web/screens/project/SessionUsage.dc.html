@@ -20,7 +20,7 @@ body{margin:0}
 <sc-if value="{{showWins}}" hint-placeholder-val="{{ true }}">
 <span aria-hidden="true" style="color: #3f3f46">|</span>
 <sc-for list="{{wins}}" as="w" hint-placeholder-count="2">
-<span title="{{w.text}}" style="margin-right: {{w.after}}"><span aria-hidden="true">{{w.window}}<span style="color: {{w.color}}">{{w.used}}%</span><sc-if value="{{w.showFc}}" hint-placeholder-val="{{ true }}"> <span style="color: {{w.fcColor}}; font-weight: {{w.weight}}">→ {{w.fc}}%</span></sc-if></span><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">{{w.text}}</span></span>
+<span title="{{w.text}}" style="margin-right: {{w.after}}"><span aria-hidden="true">{{w.window}} <span style="color: {{w.color}}">{{w.used}}%</span><sc-if value="{{w.showFc}}" hint-placeholder-val="{{ true }}"> <span style="color: {{w.fcColor}}; font-weight: {{w.weight}}">→ {{w.fc}}%</span></sc-if></span><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">{{w.text}}</span></span>
 </sc-for>
 </sc-if>
 <span aria-hidden="true" style="color: #3f3f46">|</span>
@@ -52,6 +52,7 @@ class Component extends DCLogic {
     // hide drops the windows; pool shows the quota panel's totals across the proxy accounts.
     const proxy = this.props.proxy ?? 'off';
     if (s.engine === 'claude' && proxy === 'pool') {
+      // Same values as the claude totals of Quota.dc.html's proxy sample; change both together.
       s.wins = [q('5h', 40, 57, '2h10m'), q('7d', 65, 42, '3d1h')];
       s.wins.forEach((w) => { w.text = 'across CLIProxyAPI accounts, ' + w.text; });
     }

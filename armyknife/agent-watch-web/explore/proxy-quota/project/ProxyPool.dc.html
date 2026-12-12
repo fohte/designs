@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Proxy pool quota</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<section aria-label="Quota" style="width: 100%; box-sizing: border-box; display: grid; gap: 8px; padding: 10px {{inset}} 12px; border-top: 1px solid #2a2a2a; background: #0f0f0f; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; line-height: 1.55">
+<sc-for list="{{engines}}" as="e" hint-placeholder-count="2">
+<div style="display: grid; gap: 3px"><span title="{{e.title}}" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #d4d4d8">{{e.name}}</span>
+<sc-for list="{{e.rows}}" as="r" hint-placeholder-count="2">
+<div title="{{r.text}}" style="display: grid; grid-template-columns: 18px minmax(0, 1fr) 4ch 6ch 5ch; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8b8b94"><span>{{r.window}}</span><span role="meter" aria-label="{{e.name}} {{r.window}} quota used" aria-valuenow="{{r.used}}" aria-valuemin="0" aria-valuemax="100" aria-valuetext="{{r.text}}" style="position: relative; display: inline-block; width: 100%; height: 4px; background: #262626"><span style="position: absolute; inset: 0 auto 0 0; width: {{r.used}}%; background: {{r.color}}"></span><span style="position: absolute; top: -2px; bottom: -2px; left: {{r.pace}}%; width: 1px; background: #a1a1aa"></span></span><span style="text-align: right; color: {{r.color}}">{{r.usedText}}</span><span aria-hidden="true" style="white-space: nowrap; overflow: hidden; color: {{r.fcColor}}; font-weight: {{r.weight}}">→ {{r.fc}}%</span><span style="text-align: right; white-space: nowrap">{{r.reset}}</span></div>
+</sc-for>
+</div>
+</sc-for>
+
+<div style="display: grid; gap: 3px">
+<button type="button" aria-expanded="{{open}}" aria-controls="proxy-accounts" style="display: flex; align-items: center; gap: 6px; min-height: {{hit}}; margin: 0; padding: 0; border: 0; background: none; color: #d4d4d8; font: inherit; text-align: left; cursor: pointer"><span title="Claude Code through the proxy" style="font-family: 'JetBrains Mono', monospace; font-size: 12px">claude · proxy</span><span style="flex: 1"></span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8b8b94">{{count}}</span><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#8b8b94" stroke-width="1.5" style="transform: rotate({{chevron}}deg)"><path d="M4 2.5 7.5 6 4 9.5"></path></svg></button>
+<sc-for list="{{pool}}" as="r" hint-placeholder-count="2">
+<div title="{{r.text}}" style="display: grid; grid-template-columns: 18px minmax(0, 1fr) 4ch 6ch 5ch; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8b8b94"><span>{{r.window}}</span><span role="meter" aria-label="proxy {{r.window}} quota used" aria-valuenow="{{r.used}}" aria-valuemin="0" aria-valuemax="100" aria-valuetext="{{r.text}}" style="position: relative; display: inline-block; width: 100%; height: 4px; background: #262626"><span style="position: absolute; inset: 0 auto 0 0; width: {{r.used}}%; background: {{r.color}}"></span></span><span style="text-align: right; color: {{r.color}}">{{r.usedText}}</span><span style="white-space: nowrap; overflow: hidden">{{r.note}}</span><span style="text-align: right; white-space: nowrap">{{r.reset}}</span></div>
+</sc-for>
+<sc-if value="{{open}}" hint-placeholder-val="{{ true }}">
+<div id="proxy-accounts" style="display: grid; gap: 6px; margin-top: 4px; padding: 6px 0 0 8px; border-top: 1px solid #1f1f1f">
+<sc-for list="{{accounts}}" as="a" hint-placeholder-count="2">
+<div style="display: grid; gap: 3px">
+<div style="display: flex; align-items: baseline; gap: 8px; min-width: 0; font-family: 'JetBrains Mono', monospace; font-size: 11px"><span title="{{a.label}}" style="flex: 1 1 auto; min-width: 0; color: #a1a1aa; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{a.label}}</span><span style="flex: none; color: #8b8b94">{{a.flag}}</span></div>
+<sc-for list="{{a.rows}}" as="r" hint-placeholder-count="2">
+<div title="{{r.text}}" style="display: grid; grid-template-columns: 18px minmax(0, 1fr) 4ch 6ch 5ch; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8b8b94"><span>{{r.window}}</span><span role="meter" aria-label="{{a.label}} {{r.window}} quota used" aria-valuenow="{{r.used}}" aria-valuemin="0" aria-valuemax="100" aria-valuetext="{{r.text}}" style="position: relative; display: inline-block; width: 100%; height: 4px; background: #262626"><span style="position: absolute; inset: 0 auto 0 0; width: {{r.used}}%; background: {{r.color}}"></span></span><span style="text-align: right; color: {{r.color}}">{{r.usedText}}</span><span>{{r.note}}</span><span style="text-align: right; white-space: nowrap">{{r.reset}}</span></div>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["d","e","f"],"default":"d"},"open":{"editor":"boolean","default":false},"phone":{"editor":"boolean","default":false},"$preview":{"width":240,"height":360}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const variant = this.props.variant ?? 'd';
+    const open = !!this.props.open;
+    const phone = !!this.props.phone;
+    const color = (used) => used >= 95 ? '#f87171' : used >= 80 ? '#fbbf24' : '#d4d4d8';
+    // pace = elapsed share of the window, in %.
+    const row = (window, used, pace, reset) => {
+      const fc = Math.round(used * 100 / pace);
+      const st = fc < 100 ? 'on' : fc < 150 ? 'warn' : 'danger';
+      return {
+        window, used, usedText: used + '%', pace, reset, color: color(used), fc,
+        fcColor: { on: '#8b8b94', warn: '#fbbf24', danger: '#f87171' }[st],
+        weight: st === 'danger' ? 700 : 400,
+        text: `${window}: ${used}% used, projected ${fc}% at window end, resets in ${reset}`
+      };
+    };
+    // main has no 5h window at all on its plan; sub has both.
+    const raw = [
+      { label: 'main@example.com', w5: null, w7: { used: 62, reset: '3d1h' }, age: '' },
+      { label: 'sub@example.com', w5: { used: 40, reset: '2h10m' }, w7: { used: 30, reset: '5d2h' }, age: '9h ago' }
+    ];
+    const meter = (window, used, note, reset, text) => ({ window, used, usedText: used + '%', color: color(used), note, reset, text });
+    const left7 = raw.reduce((s, a) => s + 100 - a.w7.used, 0);
+    const used7 = Math.round(100 - left7 / raw.length);
+    const row7 = meter('7d', used7, '', '', `7d: ${left7}% left across ${raw.length} accounts`);
+    const has5 = raw.filter((a) => a.w5);
+    let pool;
+    if (variant === 'd') {
+      // 5h counts only the accounts that have a 5h window; the note says how many.
+      const left5 = has5.reduce((s, a) => s + 100 - a.w5.used, 0);
+      const used5 = Math.round(100 - left5 / has5.length);
+      const reset5 = has5.length === 1 ? has5[0].w5.reset : '';
+      pool = [meter('5h', used5, `${has5.length}/${raw.length}`, reset5, `5h: ${left5}% left, counting only the ${has5.length} of ${raw.length} accounts that have a 5h limit`), row7];
+    } else if (variant === 'e') {
+      pool = [row7];
+    } else {
+      // 5h here = what the pool can use in this 5h window: per account min(5h left, 7d left); no 5h window means only 7d applies.
+      const leftNow = raw.reduce((s, a) => s + Math.min(a.w5 ? 100 - a.w5.used : 100, 100 - a.w7.used), 0);
+      const usedNow = Math.round(100 - leftNow / raw.length);
+      pool = [meter('5h', usedNow, '', '', `5h: ${leftNow}% usable across ${raw.length} accounts, the lower of each account's 5h and 7d left`), row7];
+    }
+    const accounts = raw.map((a) => ({
+      label: a.label,
+      flag: [a.w5 ? '' : 'no 5h limit', a.age].filter(Boolean).join(' · '),
+      rows: [
+        a.w5 && meter('5h', a.w5.used, '', a.w5.reset, `5h: ${a.w5.used}% used, resets in ${a.w5.reset}`),
+        meter('7d', a.w7.used, '', a.w7.reset, `7d: ${a.w7.used}% used, resets in ${a.w7.reset}`)
+      ].filter(Boolean)
+    }));
+    return {
+      inset: phone ? '4px' : '8px',
+      hit: phone ? '44px' : '24px',
+      engines: [
+        { name: 'claude', title: 'Claude Code', rows: [row('5h', 41, 52, '2h10m'), row('7d', 76, 83, '1d14h')] },
+        { name: 'codex', title: 'Codex', rows: [row('5h', 88, 64, '47m'), row('7d', 35, 40, '4d2h')] }
+      ],
+      open, chevron: open ? 90 : 0,
+      count: raw.length + ' accounts',
+      pool, accounts
+    };
+  }
+}
+</script>
+</body>
+</html>

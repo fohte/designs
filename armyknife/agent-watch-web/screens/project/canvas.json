@@ -2547,6 +2547,46 @@
       "h": 560,
       "title": "LinkThread",
       "page": "components"
+    },
+    "QuotaProxy.dc.html": {
+      "x": 0,
+      "y": 12180,
+      "w": 240,
+      "h": 180,
+      "title": "Quota · CLIProxyAPI 経由",
+      "page": "components"
+    },
+    "QuotaProxyOpen.dc.html": {
+      "x": 320,
+      "y": 12180,
+      "w": 240,
+      "h": 300,
+      "title": "Quota · CLIProxyAPI 経由 · アカウント別を開く",
+      "page": "components"
+    },
+    "PhoneQuotaProxy.dc.html": {
+      "x": 640,
+      "y": 12180,
+      "w": 296,
+      "h": 200,
+      "title": "iPhone · Quota · CLIProxyAPI 経由",
+      "page": "components"
+    },
+    "PhoneQuotaProxyOpen.dc.html": {
+      "x": 1016,
+      "y": 12180,
+      "w": 296,
+      "h": 320,
+      "title": "iPhone · Quota · CLIProxyAPI 経由 · アカウント別を開く",
+      "page": "components"
+    },
+    "before/BeforeMain.dc.html": {
+      "x": -1520,
+      "y": 0,
+      "w": 1440,
+      "h": 7700,
+      "title": "Before · 仕様のまとめ",
+      "page": "inbox"
     }
   },
   "order": [
@@ -2868,7 +2908,12 @@
     "PhoneChatLinkMissing.dc.html",
     "ConversationLinkCopy.dc.html",
     "PhoneChatLinkCopy.dc.html",
-    "LinkThread.dc.html"
+    "LinkThread.dc.html",
+    "QuotaProxy.dc.html",
+    "QuotaProxyOpen.dc.html",
+    "PhoneQuotaProxy.dc.html",
+    "PhoneQuotaProxyOpen.dc.html",
+    "before/BeforeMain.dc.html"
   ],
   "pages": [
     {
@@ -3415,6 +3460,30 @@
       "maxW": 740,
       "page": "components",
       "text": "リンクから開いた会話のメッセージ (PC と iPhone で共通)"
+    },
+    "rowPartsProxyQuota": {
+      "x": 0,
+      "y": 11880,
+      "text": "CLIProxyAPI 経由の claude の quota (PC と iPhone、閉じた状態と開いた状態)",
+      "kind": "title1",
+      "maxW": 1312,
+      "page": "components"
+    },
+    "diff-proxy-quota": {
+      "x": 1392,
+      "y": 12180,
+      "w": 360,
+      "fill": "orange",
+      "page": "components",
+      "text": "追加: CLIProxyAPI 経由のとき、claude の行を全アカウントの合計にする\n- 7d: 残りの和をアカウント数分の使用率に直す\n- 5h: 各アカウントの 5h と 7d の残りの小さい方の和。5h の枠がないアカウントは 7d の残りで数える\n- 合計には予測とリセットまでの時間を出さない\n- 見出しを押すとアカウント別を開く。no 5h limit と、1 時間以上前の値の 9h ago を出す\n- 直接接続のときの表示は変わらない"
+    },
+    "diff-main-quota": {
+      "x": -1520,
+      "y": -260,
+      "w": 600,
+      "fill": "orange",
+      "page": "inbox",
+      "text": "仕様のまとめ: ナビの quota の段落の後に、CLIProxyAPI 経由のときの合計とアカウント別の文を 1 つ足した"
     }
   },
   "v": 3,

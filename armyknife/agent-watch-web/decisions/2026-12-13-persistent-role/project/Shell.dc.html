@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Conversation with role</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 100%; height: {{h}}; box-sizing: border-box; display: flex; overflow: hidden; background: #0f0f0f; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 14px; line-height: 1.55">
+
+<div style="position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column">
+
+<sc-if value="{{pc}}" hint-placeholder-val="{{ true }}">
+<header style="position: relative; z-index: 3; flex: none; padding: 10px 16px 0; border-bottom: 1px solid #1a1a1a">
+<div style="display: flex; align-items: center; gap: 8px; color: #a1a1aa; font-size: 12px; white-space: nowrap">
+<span>example/service</span><span style="color: #71717a">⑂ fix-retry-limit</span><span style="color: #fafafa; font-weight: 700">P1 #2048</span><span>通知の信頼性を上げる</span>
+<span style="margin-left: auto; display: inline-flex; align-items: center; gap: 4px">
+<span style="position: relative; width: 28px; height: 26px; display: grid; place-items: center; color: #a1a1aa"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M15 3v18"></path></svg><sc-if value="{{panelDot}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position: absolute; top: 3px; right: 4px; width: 7px; height: 7px; border-radius: 50%; background: {{alertColor}}"></span></sc-if></span>
+<span style="width: 28px; height: 26px; display: grid; place-items: center; color: #a1a1aa">⋯</span>
+</span>
+</div>
+<div style="display: flex; align-items: center; gap: 8px; padding: 2px 0 10px">
+<h1 style="margin: 0; font-size: 16px; font-weight: 700">通知の再送処理を見直す</h1>
+<span style="margin-left: 10px; height: 24px; display: inline-flex; align-items: center; gap: 6px; padding: 0 8px; border: 1px solid #2a2a2a; color: #a1a1aa; font-size: 12px">Vibe off</span>
+<sc-if value="{{chip}}" hint-placeholder-val="{{ false }}">
+<span style="position: relative">
+<button type="button" aria-haspopup="dialog" aria-expanded="{{openStr}}" style="height: 24px; display: inline-flex; align-items: center; gap: 6px; padding: 0 8px; border: 1px solid {{chipBorder}}; background: {{chipBg}}; color: {{chipColor}}; font-family: inherit; font-size: 12px; white-space: nowrap"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"></path><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"></path></svg>{{roleLabel}}<sc-if value="{{alert}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: {{alertColor}}"></span></sc-if></button>
+<sc-if value="{{open}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; top: 30px; left: 0; width: 360px"><dc-import name="RoleCard" state="{{state}}" form="popover" hint-size="100%,440px"></dc-import></div></sc-if>
+</span>
+</sc-if>
+</div>
+</header>
+</sc-if>
+
+<sc-if value="{{phone}}" hint-placeholder-val="{{ false }}">
+<header style="position: relative; z-index: 3; flex: none; padding: 8px 12px 10px; border-bottom: 1px solid #1a1a1a">
+<div style="color: #a1a1aa; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">example/service ⑂ fix-retry-limit · #2048 通知の信頼性を上げる</div>
+<div style="display: flex; align-items: center; gap: 8px; margin-top: 4px">
+<span style="color: #a1a1aa; font-size: 20px">‹</span><span style="color: #a1a1aa">☰</span>
+<h1 style="flex: 1; min-width: 0; margin: 0; font-size: 15px; font-weight: 700">通知の再送処理を見直す</h1>
+<span style="position: relative; width: 36px; height: 32px; display: grid; place-items: center; border: 1px solid #2a2a2a; color: #a1a1aa"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M15 3v18"></path></svg><sc-if value="{{panelDot}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position: absolute; top: 3px; right: 3px; width: 7px; height: 7px; border-radius: 50%; background: {{alertColor}}"></span></sc-if></span>
+<span style="position: relative; width: 36px; height: 32px; display: grid; place-items: center; border: 1px solid #2a2a2a; color: #a1a1aa">⋯<sc-if value="{{menuDot}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position: absolute; top: 3px; right: 3px; width: 7px; height: 7px; border-radius: 50%; background: {{alertColor}}"></span></sc-if></span>
+</div>
+</header>
+</sc-if>
+
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; padding: 16px {{bodyPad}}">
+<div style="align-self: flex-end; max-width: 80%; padding: 10px 14px; background: #1f1f1f">再送処理を見直して。失敗したら何回か再試行したい。</div>
+<div style="color: #d4d4d8">再送処理を retry() にまとめました。上限の回数だけ決めてください。</div>
+</div>
+
+<div style="position: relative; flex: none; padding: 0 {{bodyPad}} {{bottomPad}}">
+<div style="height: {{composerH}}; box-sizing: border-box; padding: 10px 12px; border: 1px solid #2a2a2a; background: #141414; color: #71717a; font-size: 13px">Message PR 2047</div>
+<div style="display: flex; align-items: center; gap: 8px; row-gap: 2px; flex-wrap: wrap; margin-top: 6px; color: #8b8b94; font-family: 'JetBrains Mono', monospace; font-size: {{usageSize}}; white-space: nowrap">
+<sc-if value="{{rowOpt}}" hint-placeholder-val="{{ false }}">
+<button type="button" aria-haspopup="dialog" aria-expanded="{{openStr}}" style="display: inline-flex; align-items: center; gap: 5px; padding: 0 4px; margin-left: -4px; border: 0; background: {{rowBg}}; color: #d4d4d8; font-family: inherit; font-size: inherit"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"></path><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"></path></svg>{{roleLabel}}<sc-if value="{{alert}}" hint-placeholder-val="{{ false }}"><span style="color: {{alertColor}}">· {{alertText}}</span></sc-if></button>
+<span aria-hidden="true" style="color: #3f3f46">|</span>
+</sc-if>
+<span style="color: #d4d4d8">claude</span><span style="color: #d4d4d8">Sonnet 5.5</span><span>(medium)</span><span aria-hidden="true" style="color: #3f3f46">|</span><span style="display: inline-block; width: 48px; height: 4px; background: #262626"><span style="display: block; width: 42%; height: 100%; background: #d4d4d8"></span></span><span>84.3k (42%)</span><span aria-hidden="true" style="color: #3f3f46">|</span><span>v2.4.0</span>
+</div>
+<sc-if value="{{rowPopover}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; z-index: 4; bottom: 46px; left: {{bodyPad}}; width: 360px"><dc-import name="RoleCard" state="{{state}}" form="popover" hint-size="100%,440px"></dc-import></div></sc-if>
+</div>
+
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+<div role="menu" style="position: absolute; z-index: 5; top: 52px; right: 12px; width: 240px; padding: 4px 0; border: 1px solid #3f3f46; background: #1f1f1f; box-shadow: 0 12px 32px rgb(0 0 0 / 30%); font-size: 14px">
+<div role="menuitem" style="display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 14px; color: #fafafa">Vibe<span style="margin-left: auto; color: #8b8b94; font-size: 13px">off</span></div>
+<div role="menuitem" style="display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 14px; color: #fafafa">Role<span style="margin-left: auto; display: inline-flex; align-items: center; gap: 6px; color: #8b8b94; font-size: 13px">{{roleLabel}}<sc-if value="{{alert}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: {{alertColor}}"></span></sc-if></span></div>
+<div role="separator" style="height: 1px; margin: 4px 0; background: #2a2a2a"></div>
+<div role="menuitem" style="display: flex; align-items: center; height: 44px; padding: 0 14px; color: #f87171">Close session…</div>
+</div>
+</sc-if>
+
+<sc-if value="{{sheet}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; z-index: 6; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; background: rgb(0 0 0 / 55%)"><dc-import name="RoleCard" state="{{state}}" form="sheet" hint-size="100%,520px"></dc-import></div>
+</sc-if>
+</div>
+
+<sc-if value="{{sidePanel}}" hint-placeholder-val="{{ false }}">
+<aside style="flex: none; width: {{panelW}}; box-sizing: border-box; display: flex; flex-direction: column; border-left: 1px solid #1a1a1a; background: #0f0f0f; {{panelPos}}">
+<div role="tablist" style="flex: none; display: flex; align-items: center; gap: 16px; height: 44px; padding: 0 16px; border-bottom: 1px solid #1a1a1a; font-size: 13px; white-space: nowrap; overflow: hidden">
+<sc-if value="{{phone}}" hint-placeholder-val="{{ false }}"><span style="color: #a1a1aa">‹</span></sc-if>
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5"><span role="tab" aria-selected="{{t.sel}}" style="display: inline-flex; align-items: center; gap: 5px; height: 100%; border-bottom: 2px solid {{t.line}}; box-sizing: border-box; color: {{t.color}}; font-weight: {{t.weight}}">{{t.name}}<span style="color: {{t.countColor}}">{{t.count}}</span><sc-if value="{{t.dot}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: {{alertColor}}"></span></sc-if></span></sc-for>
+</div>
+<div style="flex: 1; min-height: 0; padding: 14px 16px">
+<sc-if value="{{roleTab}}" hint-placeholder-val="{{ false }}"><dc-import name="RoleCard" state="{{state}}" form="panel" hint-size="100%,420px"></dc-import></sc-if>
+<sc-if value="{{runningTab}}" hint-placeholder-val="{{ true }}"><div style="color: #8b8b94; font-size: 12px; letter-spacing: 0.04em">SUBAGENTS</div><div style="margin-top: 8px; color: #fafafa; font-size: 14px"><b>Explore</b> 再送処理の呼び出し元を探す</div><div style="color: #8b8b94; font-size: 12px">42s</div></sc-if>
+</div>
+</aside>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"option":{"editor":"enum","options":["current","chip","panel","row"],"default":"chip"},"state":{"editor":"enum","options":["synced","pending","delivering","error","none"],"default":"synced"},"open":{"editor":"boolean","default":false},"phone":{"editor":"boolean","default":false},"$preview":{"width":960,"height":520}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const option = this.props.option ?? 'chip';
+    const state = this.props.state ?? 'synced';
+    const open = this.props.open ?? false;
+    const phone = this.props.phone ?? false;
+    // Only a role waiting for its update or failing to inject asks for attention; a synced or still-delivering role stays quiet.
+    const alert = state === 'pending' || state === 'error';
+    const alertColor = state === 'error' ? '#f87171' : '#fbbf24';
+    const panelOpen = option === 'panel' && (open || !phone);
+    const tabs = [['Running', '2'], ['Tasks', '13'], ['Tree', '1'], ['Decisions', '1'], ['Role', '']].map(([name, count]) => {
+      const sel = name === (open ? 'Role' : 'Running');
+      return { name, count, sel: sel ? 'true' : 'false', line: sel ? '#fafafa' : 'transparent', color: sel ? '#fafafa' : name === 'Role' && alert ? alertColor : '#a1a1aa', weight: sel ? 700 : 400, countColor: name === 'Tasks' ? '#8b8b94' : '#60a5fa', dot: name === 'Role' && alert };
+    });
+    return {
+      h: phone ? '844px' : '520px', pc: !phone, phone,
+      state, open, openStr: open ? 'true' : 'false',
+      chip: option === 'chip', rowOpt: option === 'row',
+      roleLabel: state === 'none' ? 'No role' : 'project-manager',
+      alert, alertColor, alertText: state === 'error' ? 'injection failed' : 'update pending',
+      chipBorder: open ? '#a1a1aa' : state === 'error' ? '#f87171' : '#2a2a2a', chipBg: open ? '#262626' : 'transparent', chipColor: open ? '#fafafa' : '#a1a1aa',
+      rowBg: open ? '#262626' : 'transparent',
+      rowPopover: option === 'row' && open && !phone,
+      panelDot: option === 'panel' && alert && !panelOpen,
+      menuDot: option === 'chip' && phone && alert && !open,
+      menuOpen: false,
+      sheet: phone && open && option !== 'panel',
+      sidePanel: panelOpen, roleTab: open, runningTab: !open, tabs,
+      panelW: phone ? '100%' : '340px', panelPos: phone ? 'position: absolute; z-index: 6; inset: 0;' : '',
+      bodyPad: phone ? '12px' : '24px', bottomPad: phone ? '24px' : '14px', composerH: phone ? '64px' : '84px',
+      usageSize: phone ? '11px' : '11.5px'
+    };
+  }
+}
+</script>
+</body>
+</html>

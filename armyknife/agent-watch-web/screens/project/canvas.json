@@ -2579,6 +2579,54 @@
       "h": 287,
       "title": "iPhone · Quota · CLIProxyAPI 経由 · アカウント別を開く",
       "page": "components"
+    },
+    "before/BeforeQuotaProxy.dc.html": {
+      "x": 1440,
+      "y": 12180,
+      "w": 240,
+      "h": 153,
+      "title": "Before · Quota · CLIProxyAPI 経由",
+      "page": "components"
+    },
+    "before/BeforeQuotaProxyOpen.dc.html": {
+      "x": 1760,
+      "y": 12180,
+      "w": 240,
+      "h": 267,
+      "title": "Before · Quota · CLIProxyAPI 経由 · アカウント別を開く",
+      "page": "components"
+    },
+    "before/BeforePhoneQuotaProxy.dc.html": {
+      "x": 2080,
+      "y": 12180,
+      "w": 296,
+      "h": 173,
+      "title": "Before · iPhone · Quota · CLIProxyAPI 経由",
+      "page": "components"
+    },
+    "before/BeforePhoneQuotaProxyOpen.dc.html": {
+      "x": 2456,
+      "y": 12180,
+      "w": 296,
+      "h": 287,
+      "title": "Before · iPhone · Quota · CLIProxyAPI 経由 · アカウント別を開く",
+      "page": "components"
+    },
+    "before/BeforeQuota.dc.html": {
+      "x": 2832,
+      "y": 12180,
+      "w": 240,
+      "h": 140,
+      "title": "Before · Quota",
+      "page": "components"
+    },
+    "before/BeforeMain.dc.html": {
+      "x": -1520,
+      "y": 0,
+      "w": 1440,
+      "h": 7700,
+      "title": "Before · 仕様のまとめ",
+      "page": "inbox"
     }
   },
   "order": [
@@ -2904,7 +2952,13 @@
     "QuotaProxy.dc.html",
     "QuotaProxyOpen.dc.html",
     "PhoneQuotaProxy.dc.html",
-    "PhoneQuotaProxyOpen.dc.html"
+    "PhoneQuotaProxyOpen.dc.html",
+    "before/BeforeQuotaProxy.dc.html",
+    "before/BeforeQuotaProxyOpen.dc.html",
+    "before/BeforePhoneQuotaProxy.dc.html",
+    "before/BeforePhoneQuotaProxyOpen.dc.html",
+    "before/BeforeQuota.dc.html",
+    "before/BeforeMain.dc.html"
   ],
   "pages": [
     {
@@ -3459,6 +3513,22 @@
       "kind": "title1",
       "maxW": 1312,
       "page": "components"
+    },
+    "diff-proxy-5h-unknown": {
+      "x": 3152,
+      "y": 12180,
+      "w": 360,
+      "fill": "orange",
+      "page": "components",
+      "text": "変更: 5h の値がないアカウントの扱い (左 4 枚が新、右が Before)\n- no 5h limit → 5h unknown。プランに枠がないのでなく、週次の上限で拒否された応答に 7d の値しかないため\n- 例の main を週次の上限に達した状態 (7d 100%) にした。合計は 5h 70%、7d 65% になる\n- 数え方は変えない"
+    },
+    "diff-main-5h-unknown": {
+      "x": -1520,
+      "y": -260,
+      "w": 420,
+      "fill": "orange",
+      "page": "inbox",
+      "text": "変更: CLIProxyAPI の段落で、5h の枠がないアカウント → 5h の値が分からないアカウント (週次の上限で拒否された応答には 7d の値しかない)。no 5h limit → 5h unknown"
     }
   },
   "v": 3,

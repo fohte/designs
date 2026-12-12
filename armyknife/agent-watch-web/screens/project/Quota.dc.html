@@ -62,18 +62,18 @@ class Component extends DCLogic {
     };
     const proxy = !!this.props.proxy;
     const open = !!this.props.open;
-    // Proxy accounts; w5 null = the account's plan has no 5h window. ageH = hours since its last request.
+    // Proxy accounts; values come from each account's latest response headers. w5 null = 5h unknown: a response rejected at the weekly limit carries only the 7d headers. ageH = hours since its last request.
     const raw = [
-      { label: 'main@example.com', w5: null, w7: { used: 62, reset: '3d1h', min: 4380 }, ageH: 0 },
+      { label: 'main@example.com', w5: null, w7: { used: 100, reset: '3d1h', min: 4380 }, ageH: 0 },
       { label: 'sub@example.com', w5: { used: 40, reset: '2h10m', min: 130 }, w7: { used: 30, reset: '5d2h', min: 7320 }, ageH: 9 }
     ];
     const windowMin = { w5: 300, w7: 10080 };
     const paceOf = (a, key) => Math.round(100 * (windowMin[key] - a[key].min) / windowMin[key]);
     const n = raw.length;
-    // Pool pace = mean of the accounts' paces; an account without a 5h window counts with its 7d pace, as in left5.
+    // Pool pace = mean of the accounts' paces; an account with 5h unknown counts with its 7d pace, as in left5.
     const poolPace = (key) => Math.round(raw.reduce((s, a) => s + (a[key] ? paceOf(a, key) : paceOf(a, 'w7')), 0) / n);
     const left7 = raw.reduce((s, a) => s + 100 - a.w7.used, 0);
-    // 5h left = what this 5h window still allows: the lower of 5h and 7d left; without a 5h window only 7d applies.
+    // 5h left = what this 5h window still allows: the lower of 5h and 7d left; with 5h unknown only 7d applies.
     const left5 = raw.reduce((s, a) => s + Math.min(a.w5 ? 100 - a.w5.used : 100, 100 - a.w7.used), 0);
     const pooled = (left) => Math.round(100 - left / n);
     // The pool regains quota first when the soonest account window resets; min = minutes until that reset.
@@ -86,7 +86,7 @@ class Component extends DCLogic {
     const accounts = raw.map((a, i) => ({
       label: a.label,
       op: shade(i),
-      flag: [a.w5 ? '' : 'no 5h limit', a.ageH >= 1 ? a.ageH + 'h ago' : ''].filter(Boolean).join(' · '),
+      flag: [a.w5 ? '' : '5h unknown', a.ageH >= 1 ? a.ageH + 'h ago' : ''].filter(Boolean).join(' · '),
       rows: [
         a.w5 && row('5h', a.w5.used, paceOf(a, 'w5'), a.w5.reset),
         row('7d', a.w7.used, paceOf(a, 'w7'), a.w7.reset)

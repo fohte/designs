@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# Usage: shot <canvas-root> <out.png> <board.dc.html>...
+# Screenshots each artboard alone and joins them left to right into one PNG.
+# SHOT_VIEWPORT (default 800,600) sets the browser size; widen it for artboards larger than that.
+set -euo pipefail
+
+if [ $# -lt 3 ]; then
+  echo "usage: shot <canvas-root> <out.png> <board.dc.html>..." >&2
+  exit 2
+fi
+
+root=$1
+out=$2
+shift 2
+artifact=~/.agents/skills/claude-design/scripts/artifact.mjs
+work=$(mktemp -d "${AGENT_TMPDIR:-/tmp}/shot.XXXXXX")
+
+# The editor shows the artboard named in launch. Shots are taken from a copy so the canvas the user may be editing is never written.
+copy="$work/canvas"
+mkdir "$copy"
+cp -R "$root/project" "$copy/project"
+url=$("$artifact" open "$copy" | jq -r .url)
+trap '"$artifact" stop "$copy" >/dev/null; rm -rf "$work"' EXIT
+
+tiles=()
+for board in "$@"; do
+  i=${#tiles[@]}
+  jq --arg f "$board" '.launch = {view: "focused", file: $f}' "$root/project/canvas.json" > "$copy/project/canvas.json"
+  nlx playwright@1.64.1 screenshot --viewport-size="${SHOT_VIEWPORT:-800,600}" --wait-for-timeout=4000 "$url" "$work/raw-$i.png" >&2
+  # The top 40px is the editor's toolbar; trimming the plain page background around the artboard leaves the artboard itself.
+  magick "$work/raw-$i.png" -crop +0+40 +repage -fuzz 3% -trim +repage -bordercolor '#ececec' -border 8 "$work/tile-$i.png"
+  tiles+=("$work/tile-$i.png")
+done
+
+magick "${tiles[@]}" -background '#ececec' -gravity north +append -bordercolor '#ececec' -border 8 "$out"
+echo "$out"

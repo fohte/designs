@@ -17,15 +17,17 @@ body{margin:0}
 <span title="{{engineTitle}}" style="color: #d4d4d8">{{engine}}</span><span style="color: #d4d4d8">{{model}}</span><span>({{effort}})</span>
 <span aria-hidden="true" style="color: #3f3f46">|</span>
 <span role="meter" aria-label="Context used" aria-valuenow="{{ctx}}" aria-valuemin="0" aria-valuemax="100" style="position: relative; display: inline-block; flex: none; width: 48px; height: 4px; background: #262626"><span style="position: absolute; inset: 0 auto 0 0; width: {{ctx}}%; background: #d4d4d8"></span></span><span>{{tokens}} ({{ctx}}%)</span>
+<sc-if value="{{showWins}}" hint-placeholder-val="{{ true }}">
 <span aria-hidden="true" style="color: #3f3f46">|</span>
 <sc-for list="{{wins}}" as="w" hint-placeholder-count="2">
-<span title="{{w.text}}" style="margin-right: {{w.after}}"><span aria-hidden="true">{{w.window}} <span style="color: {{w.color}}">{{w.used}}%</span><sc-if value="{{w.showFc}}" hint-placeholder-val="{{ true }}"> <span style="color: {{w.fcColor}}; font-weight: {{w.weight}}">→ {{w.fc}}%</span></sc-if></span><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">{{w.text}}</span></span>
+<span title="{{w.text}}" style="margin-right: {{w.after}}"><span aria-hidden="true">{{w.window}}<span style="color: {{w.color}}">{{w.used}}%</span><sc-if value="{{w.showFc}}" hint-placeholder-val="{{ true }}"> <span style="color: {{w.fcColor}}; font-weight: {{w.weight}}">→ {{w.fc}}%</span></sc-if></span><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">{{w.text}}</span></span>
 </sc-for>
+</sc-if>
 <span aria-hidden="true" style="color: #3f3f46">|</span>
 <span>{{version}}</span>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"engine":{"editor":"enum","options":["claude","codex"],"default":"claude"},"phone":{"editor":"boolean","default":false},"$preview":{"width":672,"height":40}}'>
+<script type="text/x-dc" data-dc-script data-props='{"engine":{"editor":"enum","options":["claude","codex"],"default":"claude"},"phone":{"editor":"boolean","default":false},"proxy":{"editor":"enum","options":["off","hide","pool"],"default":"off"},"$preview":{"width":672,"height":40}}'>
 class Component extends DCLogic {
   renderVals() {
     // pace = elapsed share of the window in %; the forecast is used / elapsed, hidden under 5% elapsed.
@@ -46,9 +48,16 @@ class Component extends DCLogic {
     const s = (this.props.engine ?? 'claude') === 'codex'
       ? { engine: 'codex', engineTitle: 'Codex', model: 'gpt-5-codex', effort: 'high', ctx: 19, tokens: '51.2k', wins: [q('5h', 88, 64, '47m'), q('7d', 35, 40, '4d2h')], version: 'v0.60.0' }
       : { engine: 'claude', engineTitle: 'Claude Code', model: 'Sonnet 5.5', effort: 'medium', ctx: 42, tokens: '84.3k', wins: [q('5h', 41, 52, '2h10m'), q('7d', 76, 83, '1d14h')], version: 'v2.4.0' };
+    // Through CLIProxyAPI the statusline carries no rate limit, so the session's own values are stale.
+    // hide drops the windows; pool shows the quota panel's totals across the proxy accounts.
+    const proxy = this.props.proxy ?? 'off';
+    if (s.engine === 'claude' && proxy === 'pool') {
+      s.wins = [q('5h', 40, 57, '2h10m'), q('7d', 65, 42, '3d1h')];
+      s.wins.forEach((w) => { w.text = 'across CLIProxyAPI accounts, ' + w.text; });
+    }
     // Usage and forecast read as one group per window, so the windows sit further apart than the gap inside a group.
     s.wins[0].after = '10px';
-    return { ...s, size: phone ? '11px' : '11.5px' };
+    return { ...s, showWins: !(s.engine === 'claude' && proxy === 'hide'), size: phone ? '11px' : '11.5px' };
   }
 }
 </script>

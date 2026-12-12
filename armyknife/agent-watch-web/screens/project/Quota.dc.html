@@ -127,7 +127,6 @@ class Component extends DCLogic {
       count: all.length + ' accounts',
       hasIssues: bad.length > 0,
       issues: bad.length + (bad.length === 1 ? ' issue' : ' issues'),
-      // The worst state among the accounts sets the color.
       issueColor: bad.some((a) => a.state === 'error') ? '#f87171' : bad.some((a) => a.state === 'unavailable') ? '#fbbf24' : '#8b8b94',
       issueText,
       pool: [

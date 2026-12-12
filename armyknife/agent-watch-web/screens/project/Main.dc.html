@@ -87,7 +87,7 @@ class Component extends DCLogic {
           '返信欄は新しいセッションの最初のメッセージと同じ箱です。画像は貼り付け、左下の + で選ぶ、PC では右側の画面のどこかに落とす、のどれでも添えられ、ファイルを持ってくると右側の画面に点線の枠を出します。添えた画像は箱の中の文の上にサムネイルで並べ、右上の × で外します。iPhone の +、送信、× は 44px です。',
           '送った画像は文の下に出し、幅 560px・高さ 480px までに収め、押すと大きく開きます。画像がもう無いときは「画像はもうありません」を出します。',
           '送ったメッセージをセッションのプロセスが読む前に終わり、届かなかったとき (サーバーが undelivered: true を返したとき) は、名前の行の Queued を消し、吹き出しの下に赤い枠の帯をつなげて Not delivered. The session exited before it read this message. と Resend、Discard を出します。終わったセッションでは Resend を Resume and resend にし、押すと再開してから同じ文を送ります。そのあいだ帯は Resending… になります。2 件以上届かなかったときは最後の 1 件の下にだけ帯を付け、2 messages were not delivered. と Resend 2 (終わったセッションでは Resume and resend 2)、Discard 2 を置き、送った順に送り直します。iPhone では帯のボタンを文の下に等分に並べ、44px の高さにします。',
-          '返信欄の下に status line と同じ並びで engine、model (effort)、context、5h / 7d の quota (7d 76% → 92% の形で、今の使用率と窓の終わりの予測。色はナビと同じ)、バージョンを出します。表示だけで、押しても何も起きません。iPhone では折り返します。'
+          '返信欄の下に status line と同じ並びで engine、model (effort)、context、バージョンを出します。5h / 7d の quota はナビで見られるので、この行には出しません。表示だけで、押しても何も起きません。iPhone では折り返します。'
         ] },
         { title: '確認したあとの実行', items: [
           'Merge と Close session… は確認ダイアログで確定するとすぐダイアログを閉じ、裏で実行します。実行中もほかの操作や別のセッションへの移動ができます。',

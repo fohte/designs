@@ -2547,6 +2547,38 @@
       "h": 560,
       "title": "LinkThread",
       "page": "components"
+    },
+    "QuotaProxy.dc.html": {
+      "x": 0,
+      "y": 12180,
+      "w": 240,
+      "h": 153,
+      "title": "Quota · CLIProxyAPI 経由",
+      "page": "components"
+    },
+    "QuotaProxyOpen.dc.html": {
+      "x": 320,
+      "y": 12180,
+      "w": 240,
+      "h": 267,
+      "title": "Quota · CLIProxyAPI 経由 · アカウント別を開く",
+      "page": "components"
+    },
+    "PhoneQuotaProxy.dc.html": {
+      "x": 640,
+      "y": 12180,
+      "w": 296,
+      "h": 173,
+      "title": "iPhone · Quota · CLIProxyAPI 経由",
+      "page": "components"
+    },
+    "PhoneQuotaProxyOpen.dc.html": {
+      "x": 1016,
+      "y": 12180,
+      "w": 296,
+      "h": 287,
+      "title": "iPhone · Quota · CLIProxyAPI 経由 · アカウント別を開く",
+      "page": "components"
     }
   },
   "order": [
@@ -2868,7 +2900,11 @@
     "PhoneChatLinkMissing.dc.html",
     "ConversationLinkCopy.dc.html",
     "PhoneChatLinkCopy.dc.html",
-    "LinkThread.dc.html"
+    "LinkThread.dc.html",
+    "QuotaProxy.dc.html",
+    "QuotaProxyOpen.dc.html",
+    "PhoneQuotaProxy.dc.html",
+    "PhoneQuotaProxyOpen.dc.html"
   ],
   "pages": [
     {
@@ -3415,6 +3451,14 @@
       "maxW": 740,
       "page": "components",
       "text": "リンクから開いた会話のメッセージ (PC と iPhone で共通)"
+    },
+    "rowPartsProxyQuota": {
+      "x": 0,
+      "y": 11880,
+      "text": "CLIProxyAPI 経由の claude の quota (PC と iPhone、閉じた状態と開いた状態)",
+      "kind": "title1",
+      "maxW": 1312,
+      "page": "components"
     }
   },
   "v": 3,

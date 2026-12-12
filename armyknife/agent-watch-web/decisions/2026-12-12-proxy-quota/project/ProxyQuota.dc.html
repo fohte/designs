@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Proxy quota</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<section aria-label="Quota" style="width: 100%; box-sizing: border-box; display: grid; gap: 8px; padding: 10px {{inset}} 12px; border-top: 1px solid #2a2a2a; background: #0f0f0f; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; line-height: 1.55">
+<sc-for list="{{engines}}" as="e" hint-placeholder-count="2">
+<div style="display: grid; gap: 3px"><span title="{{e.title}}" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #d4d4d8">{{e.name}}</span>
+<sc-for list="{{e.rows}}" as="r" hint-placeholder-count="2">
+<div title="{{r.text}}" style="display: grid; grid-template-columns: 18px minmax(0, 1fr) 4ch 6ch 5ch; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8b8b94"><span>{{r.window}}</span><span role="meter" aria-label="{{e.name}} {{r.window}} quota used" aria-valuenow="{{r.used}}" aria-valuemin="0" aria-valuemax="100" aria-valuetext="{{r.text}}" style="position: relative; display: inline-block; width: 100%; height: 4px; background: #262626"><span style="position: absolute; inset: 0 auto 0 0; width: {{r.used}}%; background: {{r.color}}"></span><sc-if value="{{r.showFc}}" hint-placeholder-val="{{ true }}"><span style="position: absolute; top: -2px; bottom: -2px; left: {{r.pace}}%; width: 1px; background: #a1a1aa"></span></sc-if></span><span style="text-align: right; color: {{r.color}}">{{r.usedText}}</span><span aria-hidden="true" style="white-space: nowrap; overflow: hidden; color: {{r.fcColor}}; font-weight: {{r.weight}}"><sc-if value="{{r.showFc}}" hint-placeholder-val="{{ true }}">→ {{r.fc}}%</sc-if></span><span style="text-align: right; white-space: nowrap">{{r.reset}}</span></div>
+</sc-for>
+</div>
+</sc-for>
+
+<sc-if value="{{isCur}}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; gap: 6px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #d4d4d8">Claude via CLIProxyAPI</span>
+<div style="display: grid; grid-template-columns: max-content 1fr; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #d4d4d8"><span>Remaining total</span><span>{{curTotal}}</span></div>
+<sc-for list="{{curAccounts}}" as="a" hint-placeholder-count="3">
+<div style="display: grid; gap: 3px; padding-top: 6px; border-top: 1px solid #2a2a2a">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #d4d4d8">{{a.label}}</span>
+<span style="font-size: 11px; color: #a1a1aa; overflow-wrap: anywhere">{{a.status}}</span>
+<sc-for list="{{a.rows}}" as="r" hint-placeholder-count="2">
+<div style="display: grid; grid-template-columns: 18px minmax(0, 1fr) 4ch 9ch 5ch; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8b8b94"><span>{{r.window}}</span><span style="position: relative; display: inline-block; width: 100%; height: 4px; background: #262626"><span style="position: absolute; inset: 0 auto 0 0; width: {{r.used}}%; background: {{r.color}}"></span></span><span style="text-align: right; color: {{r.color}}">{{r.usedText}}</span><span>{{r.verdict}}</span><span style="text-align: right">{{r.reset}}</span></div>
+</sc-for>
+<span style="font-size: 11px; color: #8b8b94; overflow-wrap: anywhere">{{a.observed}}</span>
+</div>
+</sc-for>
+<span style="font-size: 11px; color: #8b8b94">Quota values come from each account's last request and may be stale.</span>
+</div>
+</sc-if>
+
+<sc-if value="{{isA}}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; gap: 6px"><span title="Claude Code through the proxy" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #d4d4d8">claude · proxy</span>
+<sc-for list="{{accounts}}" as="a" hint-placeholder-count="3">
+<div style="display: grid; gap: 3px">
+<div style="display: flex; align-items: baseline; gap: 8px; min-width: 0; font-family: 'JetBrains Mono', monospace; font-size: 11px"><span title="{{a.label}}" style="flex: 1 1 auto; min-width: 0; color: #a1a1aa; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{a.label}}</span><span title="{{a.tip}}" style="flex: none; color: {{a.flagColor}}">{{a.flag}}</span></div>
+<sc-for list="{{a.rows}}" as="r" hint-placeholder-count="2">
+<div title="{{r.text}}" style="display: grid; grid-template-columns: 18px minmax(0, 1fr) 4ch 6ch 5ch; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8b8b94"><span>{{r.window}}</span><span role="meter" aria-label="{{a.label}} {{r.window}} quota used" aria-valuenow="{{r.used}}" aria-valuemin="0" aria-valuemax="100" aria-valuetext="{{r.text}}" style="position: relative; display: inline-block; width: 100%; height: 4px; background: #262626"><span style="position: absolute; inset: 0 auto 0 0; width: {{r.used}}%; background: {{r.color}}"></span></span><span style="text-align: right; color: {{r.color}}">{{r.usedText}}</span><span></span><span style="text-align: right; white-space: nowrap">{{r.reset}}</span></div>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{isB}}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; gap: 3px"><span title="Claude Code through the proxy" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #d4d4d8">claude · proxy</span>
+<sc-for list="{{pool}}" as="r" hint-placeholder-count="2">
+<div title="{{r.text}}" style="display: grid; grid-template-columns: 18px minmax(0, 1fr) 4ch 6ch 5ch; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8b8b94"><span>{{r.window}}</span><span role="meter" aria-label="proxy {{r.window}} quota used across accounts" aria-valuenow="{{r.used}}" aria-valuemin="0" aria-valuemax="100" aria-valuetext="{{r.text}}" style="position: relative; display: inline-block; width: 100%; height: 4px; background: #262626"><span style="position: absolute; inset: 0 auto 0 0; width: {{r.used}}%; background: {{r.color}}"></span></span><span style="text-align: right; color: {{r.color}}">{{r.usedText}}</span><span></span><span style="text-align: right; white-space: nowrap">{{r.reset}}</span></div>
+</sc-for>
+<sc-for list="{{accounts}}" as="a" hint-placeholder-count="3">
+<div title="{{a.tip}}" style="display: flex; align-items: center; gap: 6px; min-width: 0; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8b8b94"><span aria-hidden="true" style="flex: none; width: 6px; height: 6px; background: {{a.dot}}"></span><span style="flex: 1 1 auto; min-width: 0; color: #a1a1aa; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{a.label}}</span><span style="flex: none; white-space: nowrap; color: {{a.summaryColor}}">{{a.summary}}</span></div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{isC}}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; gap: 3px"><span title="Claude Code through the proxy" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #d4d4d8">claude · proxy</span>
+<sc-for list="{{accounts}}" as="a" hint-placeholder-count="3">
+<div title="{{a.tip}}" style="display: grid; grid-template-columns: {{nameCol}} minmax(0, 1fr) 4ch 3ch 5ch; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8b8b94"><span style="min-width: 0; color: #a1a1aa; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{a.short}}</span><span role="meter" aria-label="{{a.label}} {{a.top.window}} quota used" aria-valuenow="{{a.top.used}}" aria-valuemin="0" aria-valuemax="100" aria-valuetext="{{a.tip}}" style="position: relative; display: inline-block; width: 100%; height: 4px; background: #262626"><span style="position: absolute; inset: 0 auto 0 0; width: {{a.top.used}}%; background: {{a.top.color}}"></span></span><span style="text-align: right; color: {{a.top.color}}">{{a.top.usedText}}</span><span>{{a.top.window}}</span><span style="text-align: right; white-space: nowrap">{{a.top.reset}}</span></div>
+</sc-for>
+<sc-if value="{{hasStale}}" hint-placeholder-val="{{ true }}"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8b8b94">{{staleNote}}</span></sc-if>
+</div>
+</sc-if>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"option":{"editor":"enum","options":["current","a","b","c"],"default":"a"},"phone":{"editor":"boolean","default":false},"$preview":{"width":240,"height":360}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const option = this.props.option ?? 'a';
+    const phone = !!this.props.phone;
+    const color = (used) => used >= 95 ? '#f87171' : used >= 80 ? '#fbbf24' : '#d4d4d8';
+    // pace = elapsed share of the window, in %.
+    const row = (window, used, pace, reset) => {
+      const fc = pace < 5 ? null : Math.round(used * 100 / pace);
+      const st = fc === null ? null : fc < 100 ? 'on' : fc < 150 ? 'warn' : 'danger';
+      return {
+        window, used, usedText: used + '%', pace, reset, color: color(used), fc, showFc: fc !== null,
+        fcColor: { on: '#8b8b94', warn: '#fbbf24', danger: '#f87171' }[st] ?? '#8b8b94',
+        weight: st === 'danger' ? 700 : 400,
+        text: `${window}: ${used}% used, projected ${fc}% at window end, resets in ${reset}`
+      };
+    };
+    // Proxy accounts. A null window has no value: an account at its weekly limit has no 5h value.
+    // age: how old the last request through the account is; values never refresh on their own.
+    const raw = [
+      { label: 'work@example.com', state: 'limited', w5: null, w7: { used: 100, reset: '3d1h', verdict: 'rejected' }, age: '8h ago', ageH: 8 },
+      { label: 'home@example.com', state: 'ok', w5: { used: 12, reset: '1h10m', verdict: 'allowed' }, w7: { used: 8, reset: '4d13h', verdict: 'allowed' }, age: 'just now', ageH: 0 },
+      { label: 'spare@example.com', state: 'ok', w5: { used: 64, reset: '2h40m', verdict: 'allowed' }, w7: { used: 41, reset: '2d6h', verdict: 'allowed' }, age: '9h ago', ageH: 9 }
+    ];
+    // Stale = last request 1h or more ago; a limited account shows its own flag instead.
+    const stale = (a) => a.ageH >= 1 && a.state !== 'limited';
+    const prow = (window, w) => ({ window, used: w.used, usedText: w.used + '%', color: color(w.used), reset: w.reset, text: `${window}: ${w.used}% used, resets in ${w.reset}` });
+    const accounts = raw.map((a) => {
+      const rows = [a.w5 && prow('5h', a.w5), a.w7 && prow('7d', a.w7)].filter(Boolean);
+      const top = rows.reduce((m, r) => (r.used > m.used ? r : m), rows[0]);
+      const limited = a.state === 'limited';
+      return {
+        ...a, rows, top,
+        short: a.label.split('@')[0],
+        flag: limited ? 'limited' : stale(a) ? a.age : '',
+        flagColor: limited ? '#f87171' : '#8b8b94',
+        dot: limited ? '#f87171' : '#4ade80',
+        summary: limited ? 'limited · ' + a.w7.reset : rows.map((r) => r.window + ' ' + r.usedText).join(' · ') + (stale(a) ? ' · ' + a.age : ''),
+        summaryColor: limited ? '#f87171' : '#8b8b94',
+        tip: limited ? `${a.label}: weekly limit reached, usable again in ${a.w7.reset}` : `${a.label}: ` + rows.map((r) => r.text).join('; ') + `; as of ${a.age}`
+      };
+    });
+    // Pool: remaining = sum of (100 - used) over accounts that have the window; shown as used of their combined quota.
+    const poolOf = (key) => {
+      const has = raw.filter((a) => a[key]);
+      return { has, left: has.reduce((s, a) => s + 100 - a[key].used, 0) };
+    };
+    const curTotal = [['5h', 'w5'], ['7d', 'w7']]
+      .map(([w, key]) => { const p = poolOf(key); return `${w} ${p.left.toFixed(1)}% (${p.has.length}/${raw.length} accounts)`; })
+      .join(' · ');
+    const poolRow = (window, key) => {
+      const { has, left } = poolOf(key);
+      const used = Math.round(100 - left / has.length);
+      return { window, used, usedText: used + '%', color: color(used), reset: '', text: `${window}: ${left}% left across ${has.length} accounts` };
+    };
+    const staleOnes = accounts.filter(stale);
+    const curAccounts = raw.map((a) => ({
+      label: a.label,
+      status: a.state === 'limited'
+        ? 'error: {"type":"error","error":{"type":"rate_limit_error","message":"This request would exceed your account\'s rate limit. Please try again later."},"request_id":"req_0000example"} · unavailable · retry after 3d1h'
+        : 'active:',
+      rows: [
+        a.w5 ? { window: '5h', used: a.w5.used, usedText: a.w5.used + '%', color: color(a.w5.used), verdict: a.w5.verdict, reset: a.w5.reset } : { window: '5h', used: 0, usedText: '--', color: '#8b8b94', verdict: '--', reset: '--' },
+        { window: '7d', used: a.w7.used, usedText: a.w7.used + '%', color: color(a.w7.used), verdict: a.w7.verdict, reset: a.w7.reset }
+      ],
+      observed: 'Observed ' + a.age + ' · 2026-12-11T19:16:22.926301539Z'
+    }));
+    return {
+      inset: phone ? '4px' : '8px',
+      engines: [
+        { name: 'claude', title: 'Claude Code', rows: [row('5h', 41, 52, '2h10m'), row('7d', 76, 83, '1d14h')] },
+        { name: 'codex', title: 'Codex', rows: [row('5h', 88, 64, '47m'), row('7d', 35, 40, '4d2h')] }
+      ],
+      isCur: option === 'current', isA: option === 'a', isB: option === 'b', isC: option === 'c',
+      accounts, curAccounts, curTotal,
+      pool: [poolRow('5h', 'w5'), poolRow('7d', 'w7')],
+      nameCol: phone ? '9ch' : '6ch',
+      hasStale: staleOnes.length > 0,
+      staleNote: staleOnes.map((a) => a.short + ': ' + a.age).join(' · ')
+    };
+  }
+}
+</script>
+</body>
+</html>

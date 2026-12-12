@@ -2643,6 +2643,78 @@
       "h": 60,
       "title": "iPhone · SessionUsage · CLIProxyAPI 経由 · 案 B",
       "page": "components"
+    },
+    "before/BeforeQuotaProxy.dc.html": {
+      "x": 1392,
+      "y": 12180,
+      "w": 240,
+      "h": 153,
+      "page": "components",
+      "title": "Before Quota · CLIProxyAPI 経由"
+    },
+    "before/BeforeQuotaProxyOpen.dc.html": {
+      "x": 1712,
+      "y": 12180,
+      "w": 240,
+      "h": 267,
+      "page": "components",
+      "title": "Before Quota · CLIProxyAPI 経由 · アカウント別を開く"
+    },
+    "before/BeforeQuotaProxyTrouble.dc.html": {
+      "x": 1392,
+      "y": 12600,
+      "w": 240,
+      "h": 153,
+      "page": "components",
+      "title": "Before Quota · CLIProxyAPI 経由 · 状態に問題があるアカウント"
+    },
+    "before/BeforeQuotaProxyTroubleOpen.dc.html": {
+      "x": 1712,
+      "y": 12600,
+      "w": 240,
+      "h": 359,
+      "page": "components",
+      "title": "Before Quota · CLIProxyAPI 経由 · 状態に問題があるアカウント · 開く"
+    },
+    "before/BeforePhoneQuotaProxy.dc.html": {
+      "x": 2032,
+      "y": 12180,
+      "w": 296,
+      "h": 173,
+      "page": "components",
+      "title": "Before iPhone · Quota · CLIProxyAPI 経由"
+    },
+    "before/BeforePhoneQuotaProxyOpen.dc.html": {
+      "x": 2408,
+      "y": 12180,
+      "w": 296,
+      "h": 287,
+      "page": "components",
+      "title": "Before iPhone · Quota · CLIProxyAPI 経由 · アカウント別を開く"
+    },
+    "before/BeforePhoneQuotaProxyTrouble.dc.html": {
+      "x": 2032,
+      "y": 12600,
+      "w": 296,
+      "h": 173,
+      "page": "components",
+      "title": "Before iPhone · Quota · CLIProxyAPI 経由 · 状態に問題があるアカウント"
+    },
+    "before/BeforePhoneQuotaProxyTroubleOpen.dc.html": {
+      "x": 2408,
+      "y": 12600,
+      "w": 296,
+      "h": 379,
+      "page": "components",
+      "title": "Before iPhone · Quota · CLIProxyAPI 経由 · 状態に問題があるアカウント · 開く"
+    },
+    "before/BeforeQuota.dc.html": {
+      "x": 2784,
+      "y": 13240,
+      "w": 240,
+      "h": 140,
+      "title": "Before Quota",
+      "page": "components"
     }
   },
   "order": [
@@ -2976,7 +3048,16 @@
     "SessionUsageProxyHide.dc.html",
     "SessionUsageProxyPool.dc.html",
     "PhoneSessionUsageProxyHide.dc.html",
-    "PhoneSessionUsageProxyPool.dc.html"
+    "PhoneSessionUsageProxyPool.dc.html",
+    "before/BeforeQuotaProxy.dc.html",
+    "before/BeforeQuotaProxyOpen.dc.html",
+    "before/BeforeQuotaProxyTrouble.dc.html",
+    "before/BeforeQuotaProxyTroubleOpen.dc.html",
+    "before/BeforePhoneQuotaProxy.dc.html",
+    "before/BeforePhoneQuotaProxyOpen.dc.html",
+    "before/BeforePhoneQuotaProxyTrouble.dc.html",
+    "before/BeforePhoneQuotaProxyTroubleOpen.dc.html",
+    "before/BeforeQuota.dc.html"
   ],
   "pages": [
     {
@@ -3531,6 +3612,22 @@
       "kind": "title1",
       "maxW": 1312,
       "page": "components"
+    },
+    "diffProxyQuota": {
+      "x": 2784,
+      "y": 12180,
+      "w": 420,
+      "page": "components",
+      "fill": "orange",
+      "text": "左 4 枚が変更後、右 4 枚が変更前 (Before)。\n- 7d を使い切った main は 5h unknown ではなく 7d used up と出す\n- 5h の合計と棒は 5h の値があるアカウント (sub) だけで数える: 70% → 40%\n- 週次の上限で再試行を待つだけのアカウントは issues に数えない"
+    },
+    "diffProxyTrouble": {
+      "x": 2784,
+      "y": 12600,
+      "w": 420,
+      "page": "components",
+      "fill": "orange",
+      "text": "状態に問題があるアカウントが混ざる場合。\n- 5h の合計は 5h の値があるアカウントだけで数え、エラー、利用不能、無効化も入れない: 40%\n- 7d の合計は今までどおり、エラー、利用不能、無効化を残り 0 として数える\n- Main の仕様文も同じ内容に直した"
     }
   },
   "v": 3,

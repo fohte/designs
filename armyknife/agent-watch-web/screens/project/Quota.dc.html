@@ -73,31 +73,30 @@ class Component extends DCLogic {
         { label: 'new@example.com', state: 'empty', note: 'no data yet' }
       ] : [])
     ];
-    // raw = accounts whose values count. error / unavailable / disabled count as 0 left, so their stale values never add usable quota.
+    // raw = accounts whose values count. error / unavailable / disabled count as 0 left in 7d, so their stale values never add usable quota.
     const raw = all.filter((a) => !a.state);
     const zero = all.filter((a) => a.state && a.state !== 'empty');
-    // n includes the 0-left accounts; an account with no data yet is left out of the pool instead of guessed.
-    const n = raw.length + zero.length;
+    // 5h counts only accounts that report a 5h value; one used up for the week has none and stays out of the 5h total and bar.
+    const raw5 = raw.filter((a) => a.w5);
     const windowMin = { w5: 300, w7: 10080 };
     const paceOf = (a, key) => Math.round(100 * (windowMin[key] - a[key].min) / windowMin[key]);
-    // Pool pace = mean of the accounts' paces; an account with 5h unknown counts with its 7d pace, as in left5.
-    const poolPace = (key) => Math.round(raw.reduce((s, a) => s + (a[key] ? paceOf(a, key) : paceOf(a, 'w7')), 0) / raw.length);
-    const left7 = raw.reduce((s, a) => s + 100 - a.w7.used, 0);
-    // 5h left = what this 5h window still allows: the lower of 5h and 7d left; with 5h unknown only 7d applies.
-    const left5 = raw.reduce((s, a) => s + Math.min(a.w5 ? 100 - a.w5.used : 100, 100 - a.w7.used), 0);
-    const pooled = (left) => Math.round(100 - left / n);
+    const meanPace = (list, key) => Math.round(list.reduce((s, a) => s + paceOf(a, key), 0) / list.length);
     // The pool regains quota first when the soonest account window resets; min = minutes until that reset.
-    const soonest = (key) => raw.filter((a) => a[key]).reduce((s, a) => (!s || a[key].min < s.min ? a[key] : s), null).reset;
+    const soonest = (list, key) => list.reduce((s, a) => (!s || a[key].min < s.min ? a[key] : s), null).reset;
     // Each account's shade, shared by its segment in the pool bar and its swatch in the list.
-    const shade = (i) => (i === 0 ? 1 : 0.5);
-    // Pool bar = one segment per account, each its used share over n; the segments add up to the pooled %.
-    // 0-left accounts share one faint shade: a full 1/n segment each, at the end of the bar.
+    const shade = (a) => (raw.indexOf(a) === 0 ? 1 : 0.5);
     const zeroShade = 0.25;
-    const segsOf = (usedOf) => [
-      ...raw.map((a, i) => ({ w: usedOf(a) / n, op: shade(i) })),
-      ...zero.map(() => ({ w: 100 / n, op: zeroShade }))
-    ].map((s, i) => ({ ...s, sep: i ? '-1px 0 0 #0f0f0f' : 'none' }));
-    const poolRow = (window, left, pace, reset, usedOf) => ({ ...row(window, pooled(left), pace, reset), segs: segsOf(usedOf) });
+    // One pool row: each counted account's used share over the count; the segments add up to the pooled %.
+    // 0-left accounts share one faint shade: a full segment each, at the end of the bar. no data yet is never counted.
+    const poolRow = (window, list, zeros, usedOf, key) => {
+      const n = list.length + zeros.length;
+      const used = Math.round(list.reduce((s, a) => s + usedOf(a), 0) / n + 100 * zeros.length / n);
+      const segs = [
+        ...list.map((a) => ({ w: usedOf(a) / n, op: shade(a) })),
+        ...zeros.map(() => ({ w: 100 / n, op: zeroShade }))
+      ].map((s, i) => ({ ...s, sep: i ? '-1px 0 0 #0f0f0f' : 'none' }));
+      return { ...row(window, used, meanPace(list, key), soonest(list, key)), segs };
+    };
     const stateColor = { error: '#f87171', unavailable: '#fbbf24', disabled: '#8b8b94', empty: '#8b8b94' };
     const accounts = all.map((a) => {
       if (a.state) {
@@ -107,8 +106,9 @@ class Component extends DCLogic {
       }
       return {
         label: a.label,
-        op: shade(raw.indexOf(a)), sw: '#d4d4d8', ring: 'none',
-        flag: [a.w5 ? '' : '5h unknown', a.ageH >= 1 ? a.ageH + 'h ago' : ''].filter(Boolean).join(' · '),
+        op: shade(a), sw: '#d4d4d8', ring: 'none',
+        // A quota cooldown is not an issue: the account just used up its week, and its 7d row shows when it resets.
+        flag: [a.w5 ? '' : a.w7.used >= 100 ? '7d used up' : '5h unknown', a.ageH >= 1 ? a.ageH + 'h ago' : ''].filter(Boolean).join(' · '),
         flagColor: '#8b8b94',
         rows: [
           a.w5 && row('5h', a.w5.used, paceOf(a, 'w5'), a.w5.reset),
@@ -130,9 +130,10 @@ class Component extends DCLogic {
       issueColor: bad.some((a) => a.state === 'error') ? '#f87171' : bad.some((a) => a.state === 'unavailable') ? '#fbbf24' : '#8b8b94',
       issueText,
       pool: [
-        poolRow('5h', left5, poolPace('w5'), soonest('w5'), (a) => Math.max(a.w5 ? a.w5.used : 0, a.w7.used)),
-        poolRow('7d', left7, poolPace('w7'), soonest('w7'), (a) => a.w7.used)
-      ],
+        // 5h used = 100 - the lower of 5h and 7d left: what this 5h window still allows.
+        raw5.length && poolRow('5h', raw5, [], (a) => Math.max(a.w5.used, a.w7.used), 'w5'),
+        poolRow('7d', raw, zero, (a) => a.w7.used, 'w7')
+      ].filter(Boolean),
       accounts,
       engines: proxy ? [codex] : [claude, codex]
     };

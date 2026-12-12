@@ -2579,14 +2579,6 @@
       "h": 287,
       "title": "iPhone · Quota · CLIProxyAPI 経由 · アカウント別を開く",
       "page": "components"
-    },
-    "before/BeforeMain.dc.html": {
-      "x": -1520,
-      "y": 0,
-      "w": 1440,
-      "h": 7700,
-      "title": "Before · 仕様のまとめ",
-      "page": "inbox"
     }
   },
   "order": [
@@ -2912,8 +2904,7 @@
     "QuotaProxy.dc.html",
     "QuotaProxyOpen.dc.html",
     "PhoneQuotaProxy.dc.html",
-    "PhoneQuotaProxyOpen.dc.html",
-    "before/BeforeMain.dc.html"
+    "PhoneQuotaProxyOpen.dc.html"
   ],
   "pages": [
     {
@@ -3468,22 +3459,6 @@
       "kind": "title1",
       "maxW": 1312,
       "page": "components"
-    },
-    "diff-proxy-quota": {
-      "x": 1392,
-      "y": 12180,
-      "w": 360,
-      "fill": "orange",
-      "page": "components",
-      "text": "追加: CLIProxyAPI 経由のとき、claude の行を全アカウントの合計にする\n- 7d: 残りの和をアカウント数分の使用率に直す\n- 5h: 各アカウントの 5h と 7d の残りの小さい方の和。5h の枠がないアカウントは 7d の残りで数える\n- 合計の縦線と予測は、各アカウントの窓の経過の平均から出す。アカウント別の行も縦線と予測を出す\n- 合計の棒はアカウントごとの使用分を積み上げて濃さで塗り分ける\n- リセットまでの時間は、その枠がいちばん早くリセットされるアカウントの時間\n- 見出しを押すとアカウント別を開く。no 5h limit と、1 時間以上前の値の 9h ago を出す\n- 直接接続のときの表示は変わらない"
-    },
-    "diff-main-quota": {
-      "x": -1520,
-      "y": -260,
-      "w": 600,
-      "fill": "orange",
-      "page": "inbox",
-      "text": "仕様のまとめ: ナビの quota の段落の後に、CLIProxyAPI 経由のときの合計とアカウント別の文を 1 つ足した"
     }
   },
   "v": 3,

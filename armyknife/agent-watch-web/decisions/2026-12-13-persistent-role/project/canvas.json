@@ -1,0 +1,213 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-12T16:38:54Z"
+  },
+  "title": "persistent role",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [
+    {
+      "id": "options",
+      "name": "案"
+    },
+    {
+      "id": "parts",
+      "name": "部品"
+    }
+  ],
+  "boards": {
+    "persistent-role-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 960,
+      "h": 520,
+      "title": "現在 PC",
+      "page": "options"
+    },
+    "persistent-role-current-phone.dc.html": {
+      "x": 1040,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "現在 phone",
+      "page": "options"
+    },
+    "ChipPc.dc.html": {
+      "x": 0,
+      "y": 1300,
+      "w": 960,
+      "h": 520,
+      "title": "ヘッダーの chip: PC 待ち",
+      "page": "options"
+    },
+    "ChipPcOpen.dc.html": {
+      "x": 1040,
+      "y": 1300,
+      "w": 960,
+      "h": 520,
+      "title": "ヘッダーの chip: PC 開いた",
+      "page": "options"
+    },
+    "ChipPhone.dc.html": {
+      "x": 2080,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "ヘッダーの chip: phone 待ち",
+      "page": "options"
+    },
+    "ChipPhoneOpen.dc.html": {
+      "x": 2550,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "ヘッダーの chip: phone 開いた",
+      "page": "options"
+    },
+    "PanelPc.dc.html": {
+      "x": 0,
+      "y": 2600,
+      "w": 960,
+      "h": 520,
+      "title": "status panel の Role タブ: PC 待ち",
+      "page": "options"
+    },
+    "PanelPcOpen.dc.html": {
+      "x": 1040,
+      "y": 2600,
+      "w": 960,
+      "h": 520,
+      "title": "status panel の Role タブ: PC 開いた",
+      "page": "options"
+    },
+    "PanelPhone.dc.html": {
+      "x": 2080,
+      "y": 2600,
+      "w": 390,
+      "h": 844,
+      "title": "status panel の Role タブ: phone 待ち",
+      "page": "options"
+    },
+    "PanelPhoneOpen.dc.html": {
+      "x": 2550,
+      "y": 2600,
+      "w": 390,
+      "h": 844,
+      "title": "status panel の Role タブ: phone 開いた",
+      "page": "options"
+    },
+    "RowPc.dc.html": {
+      "x": 0,
+      "y": 3900,
+      "w": 960,
+      "h": 520,
+      "title": "入力欄の下の行: PC 待ち",
+      "page": "options"
+    },
+    "RowPcOpen.dc.html": {
+      "x": 1040,
+      "y": 3900,
+      "w": 960,
+      "h": 520,
+      "title": "入力欄の下の行: PC 開いた",
+      "page": "options"
+    },
+    "RowPhone.dc.html": {
+      "x": 2080,
+      "y": 3900,
+      "w": 390,
+      "h": 844,
+      "title": "入力欄の下の行: phone 待ち",
+      "page": "options"
+    },
+    "RowPhoneOpen.dc.html": {
+      "x": 2550,
+      "y": 3900,
+      "w": 390,
+      "h": 844,
+      "title": "入力欄の下の行: phone 開いた",
+      "page": "options"
+    },
+    "RoleStates.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 2016,
+      "h": 520,
+      "title": "Role の状態: 最新 / 待ち / 分割配信中 / エラー / なし",
+      "page": "parts"
+    },
+    "RoleCard.dc.html": {
+      "x": 0,
+      "y": 800,
+      "w": 360,
+      "h": 440,
+      "title": "RoleCard",
+      "page": "parts"
+    },
+    "Shell.dc.html": {
+      "x": 440,
+      "y": 800,
+      "w": 960,
+      "h": 520,
+      "title": "Shell",
+      "page": "parts"
+    }
+  },
+  "notes": {
+    "t-chip": {
+      "x": 0,
+      "y": 1060,
+      "text": "ヘッダーの chip",
+      "kind": "title1",
+      "maxW": 2940,
+      "page": "options"
+    },
+    "t-panel": {
+      "x": 0,
+      "y": 2360,
+      "text": "status panel の Role タブ",
+      "kind": "title1",
+      "maxW": 2940,
+      "page": "options"
+    },
+    "t-row": {
+      "x": 0,
+      "y": 3660,
+      "text": "入力欄の下の行",
+      "kind": "title1",
+      "maxW": 2940,
+      "page": "options"
+    }
+  },
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-12-12T16:38:54Z"
+    }
+  ],
+  "order": [
+    "ChipPc.dc.html",
+    "ChipPcOpen.dc.html",
+    "ChipPhone.dc.html",
+    "ChipPhoneOpen.dc.html",
+    "PanelPc.dc.html",
+    "PanelPcOpen.dc.html",
+    "PanelPhone.dc.html",
+    "PanelPhoneOpen.dc.html",
+    "RoleCard.dc.html",
+    "RoleStates.dc.html",
+    "RowPc.dc.html",
+    "RowPcOpen.dc.html",
+    "RowPhone.dc.html",
+    "RowPhoneOpen.dc.html",
+    "Shell.dc.html",
+    "persistent-role-current-phone.dc.html",
+    "persistent-role-current.dc.html"
+  ]
+}

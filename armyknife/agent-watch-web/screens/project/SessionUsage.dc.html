@@ -14,21 +14,35 @@ body{margin:0}
 </style>
 </helmet>
 <div role="group" aria-label="Session usage" style="position: relative; width: 100%; box-sizing: border-box; display: flex; align-items: center; gap: 8px; row-gap: 2px; flex-wrap: wrap; font-family: 'JetBrains Mono', monospace; font-size: {{size}}; line-height: 1.55; color: #8b8b94; white-space: nowrap">
+<sc-if value="{{hasRole}}" hint-placeholder-val="{{ false }}">
+<button type="button" aria-haspopup="dialog" aria-expanded="{{roleOpenStr}}" title="Role" style="display: inline-flex; align-items: center; gap: 5px; margin-left: -4px; padding: 0 4px; border: 0; background: {{roleBg}}; color: #d4d4d8; font-family: inherit; font-size: inherit; line-height: inherit"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M12 17v5"></path><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"></path></svg>{{roleName}}<sc-if value="{{roleAlert}}" hint-placeholder-val="{{ false }}"><span style="color: {{roleAlertColor}}">· {{roleAlertText}}</span></sc-if></button>
+<span aria-hidden="true" style="color: #3f3f46">|</span>
+</sc-if>
 <span title="{{engineTitle}}" style="color: #d4d4d8">{{engine}}</span><span style="color: #d4d4d8">{{model}}</span><span>({{effort}})</span>
 <span aria-hidden="true" style="color: #3f3f46">|</span>
 <span role="meter" aria-label="Context used" aria-valuenow="{{ctx}}" aria-valuemin="0" aria-valuemax="100" style="position: relative; display: inline-block; flex: none; width: 48px; height: 4px; background: #262626"><span style="position: absolute; inset: 0 auto 0 0; width: {{ctx}}%; background: #d4d4d8"></span></span><span>{{tokens}} ({{ctx}}%)</span>
 <span aria-hidden="true" style="color: #3f3f46">|</span>
 <span>{{version}}</span>
+<sc-if value="{{roleOpen}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; z-index: 8; bottom: calc(100% + 8px); left: -4px; width: 360px; white-space: normal"><dc-import name="RoleCard" state="{{role}}" select="{{ false }}" hint-size="360px,200px"></dc-import></div></sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"engine":{"editor":"enum","options":["claude","codex"],"default":"claude"},"phone":{"editor":"boolean","default":false},"$preview":{"width":672,"height":40}}'>
+<script type="text/x-dc" data-dc-script data-props='{"engine":{"editor":"enum","options":["claude","codex"],"default":"claude"},"phone":{"editor":"boolean","default":false},"role":{"editor":"enum","options":["none","synced","pending","delivering","error"],"default":"none"},"roleOpen":{"editor":"boolean","default":false},"$preview":{"width":672,"height":40}}'>
 class Component extends DCLogic {
   renderVals() {
     const phone = this.props.phone ?? false;
     const s = (this.props.engine ?? 'claude') === 'codex'
       ? { engine: 'codex', engineTitle: 'Codex', model: 'gpt-5-codex', effort: 'high', ctx: 19, tokens: '51.2k', version: 'v0.60.0' }
       : { engine: 'claude', engineTitle: 'Claude Code', model: 'Sonnet 5.5', effort: 'medium', ctx: 42, tokens: '84.3k', version: 'v2.4.0' };
-    return { ...s, size: phone ? '11px' : '11.5px' };
+    const role = this.props.role ?? 'none';
+    const roleOpen = this.props.roleOpen ?? false;
+    // A role that is up to date shows only its name; one that is behind, being delivered, or failing says so.
+    const A = { pending: ['update pending', '#fbbf24'], delivering: ['delivering 1/2', '#a1a1aa'], error: ['injection failed', '#f87171'] }[role];
+    return {
+      ...s, size: phone ? '11px' : '11.5px',
+      role, hasRole: role !== 'none', roleName: 'project-manager',
+      roleAlert: Boolean(A), roleAlertText: A ? A[0] : '', roleAlertColor: A ? A[1] : '',
+      roleOpen, roleOpenStr: roleOpen ? 'true' : 'false', roleBg: roleOpen ? '#262626' : 'transparent'
+    };
   }
 }
 </script>

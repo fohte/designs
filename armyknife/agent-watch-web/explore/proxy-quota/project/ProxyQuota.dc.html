@@ -25,7 +25,7 @@ body{margin:0}
 <sc-if value="{{isCur}}" hint-placeholder-val="{{ false }}">
 <div style="display: grid; gap: 6px">
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #d4d4d8">Claude via CLIProxyAPI</span>
-<div style="display: grid; grid-template-columns: max-content 1fr; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #d4d4d8"><span>Remaining total</span><span>5h 124.0% (2/3 accounts) · 7d 151.0% (3/3 accounts)</span></div>
+<div style="display: grid; grid-template-columns: max-content 1fr; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #d4d4d8"><span>Remaining total</span><span>{{curTotal}}</span></div>
 <sc-for list="{{curAccounts}}" as="a" hint-placeholder-count="3">
 <div style="display: grid; gap: 3px; padding-top: 6px; border-top: 1px solid #2a2a2a">
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #d4d4d8">{{a.label}}</span>
@@ -80,7 +80,7 @@ class Component extends DCLogic {
     const option = this.props.option ?? 'a';
     const phone = !!this.props.phone;
     const color = (used) => used >= 95 ? '#f87171' : used >= 80 ? '#fbbf24' : '#d4d4d8';
-    // Direct claude / codex rows stay as they are on screens/; pace = elapsed share of the window in %.
+    // pace = elapsed share of the window, in %.
     const row = (window, used, pace, reset) => {
       const fc = pace < 5 ? null : Math.round(used * 100 / pace);
       const st = fc === null ? null : fc < 100 ? 'on' : fc < 150 ? 'warn' : 'danger';
@@ -98,7 +98,7 @@ class Component extends DCLogic {
       { label: 'home@example.com', state: 'ok', w5: { used: 12, reset: '1h10m', verdict: 'allowed' }, w7: { used: 8, reset: '4d13h', verdict: 'allowed' }, age: 'just now', ageH: 0 },
       { label: 'spare@example.com', state: 'ok', w5: { used: 64, reset: '2h40m', verdict: 'allowed' }, w7: { used: 41, reset: '2d6h', verdict: 'allowed' }, age: '9h ago', ageH: 9 }
     ];
-    // Values older than an hour are marked; newer ones are as good as current.
+    // Stale = last request 1h or more ago; a limited account shows its own flag instead.
     const stale = (a) => a.ageH >= 1 && a.state !== 'limited';
     const prow = (window, w) => ({ window, used: w.used, usedText: w.used + '%', color: color(w.used), reset: w.reset, text: `${window}: ${w.used}% used, resets in ${w.reset}` });
     const accounts = raw.map((a) => {
@@ -117,9 +117,15 @@ class Component extends DCLogic {
       };
     });
     // Pool: remaining = sum of (100 - used) over accounts that have the window; shown as used of their combined quota.
-    const poolRow = (window, key) => {
+    const poolOf = (key) => {
       const has = raw.filter((a) => a[key]);
-      const left = has.reduce((s, a) => s + 100 - a[key].used, 0);
+      return { has, left: has.reduce((s, a) => s + 100 - a[key].used, 0) };
+    };
+    const curTotal = [['5h', 'w5'], ['7d', 'w7']]
+      .map(([w, key]) => { const p = poolOf(key); return `${w} ${p.left.toFixed(1)}% (${p.has.length}/${raw.length} accounts)`; })
+      .join(' · ');
+    const poolRow = (window, key) => {
+      const { has, left } = poolOf(key);
       const used = Math.round(100 - left / has.length);
       return { window, used, usedText: used + '%', color: color(used), reset: '', text: `${window}: ${left}% left across ${has.length} accounts` };
     };
@@ -142,7 +148,7 @@ class Component extends DCLogic {
         { name: 'codex', title: 'Codex', rows: [row('5h', 88, 64, '47m'), row('7d', 35, 40, '4d2h')] }
       ],
       isCur: option === 'current', isA: option === 'a', isB: option === 'b', isC: option === 'c',
-      accounts, curAccounts,
+      accounts, curAccounts, curTotal,
       pool: [poolRow('5h', 'w5'), poolRow('7d', 'w7')],
       nameCol: phone ? '9ch' : '6ch',
       hasStale: staleOnes.length > 0,

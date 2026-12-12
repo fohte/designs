@@ -2611,6 +2611,70 @@
       "h": 379,
       "title": "iPhone · Quota · CLIProxyAPI 経由 · 状態に問題があるアカウント · 開く",
       "page": "components"
+    },
+    "ConversationRolePending.dc.html": {
+      "x": 0,
+      "y": 25310,
+      "w": 1440,
+      "h": 900,
+      "title": "Role · 入力欄の下の行に role を出す。次の hook を待つ間は update pending",
+      "page": "conversation"
+    },
+    "PhoneChatRolePending.dc.html": {
+      "x": 1520,
+      "y": 25310,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 次の hook を待つ role",
+      "page": "conversation"
+    },
+    "ConversationRoleError.dc.html": {
+      "x": 1990,
+      "y": 25310,
+      "w": 1440,
+      "h": 900,
+      "title": "Role · 注入に失敗した。行の role を押すと状態とエラーの中身",
+      "page": "conversation"
+    },
+    "PhoneChatRoleError.dc.html": {
+      "x": 3510,
+      "y": 25310,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 行の role を押すと状態のシート",
+      "page": "conversation"
+    },
+    "ConversationRoleMenu.dc.html": {
+      "x": 3980,
+      "y": 25310,
+      "w": 1440,
+      "h": 900,
+      "title": "Work type · ⋯ の Work type で選ぶ。次の hook から効く",
+      "page": "conversation"
+    },
+    "PhoneChatRoleMenu.dc.html": {
+      "x": 5500,
+      "y": 25310,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · ⋯ に Work type",
+      "page": "conversation"
+    },
+    "PhoneChatRoleSelect.dc.html": {
+      "x": 5970,
+      "y": 25310,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · Work type を押すと選ぶシート",
+      "page": "conversation"
+    },
+    "RoleCard.dc.html": {
+      "x": 0,
+      "y": 13100,
+      "w": 360,
+      "h": 440,
+      "title": "RoleCard · role の状態 (select で work type の一覧も出す)",
+      "page": "components"
     }
   },
   "order": [
@@ -2940,7 +3004,15 @@
     "QuotaProxyTrouble.dc.html",
     "QuotaProxyTroubleOpen.dc.html",
     "PhoneQuotaProxyTrouble.dc.html",
-    "PhoneQuotaProxyTroubleOpen.dc.html"
+    "PhoneQuotaProxyTroubleOpen.dc.html",
+    "RoleCard.dc.html",
+    "ConversationRolePending.dc.html",
+    "PhoneChatRolePending.dc.html",
+    "ConversationRoleError.dc.html",
+    "PhoneChatRoleError.dc.html",
+    "ConversationRoleMenu.dc.html",
+    "PhoneChatRoleMenu.dc.html",
+    "PhoneChatRoleSelect.dc.html"
   ],
   "pages": [
     {
@@ -3495,6 +3567,14 @@
       "kind": "title1",
       "maxW": 1312,
       "page": "components"
+    },
+    "rowRole": {
+      "x": 0,
+      "y": 25010,
+      "text": "Role · 状態は入力欄の下、変えるのは ⋯ から",
+      "kind": "title1",
+      "maxW": 6360,
+      "page": "conversation"
     }
   },
   "v": 3,

@@ -64,8 +64,8 @@ class Component extends DCLogic {
     const open = !!this.props.open;
     // Proxy accounts; w5 null = the account's plan has no 5h window. ageH = hours since its last request.
     const raw = [
-      { label: 'main@example.com', w5: null, w7: { used: 62, reset: '3d1h' }, ageH: 0 },
-      { label: 'sub@example.com', w5: { used: 40, reset: '2h10m' }, w7: { used: 30, reset: '5d2h' }, ageH: 9 }
+      { label: 'main@example.com', w5: null, w7: { used: 62, reset: '3d1h', min: 4380 }, ageH: 0 },
+      { label: 'sub@example.com', w5: { used: 40, reset: '2h10m', min: 130 }, w7: { used: 30, reset: '5d2h', min: 7320 }, ageH: 9 }
     ];
     const meter = (window, used, reset, text) => ({ window, used, color: color(used), reset, text });
     const n = raw.length;
@@ -73,6 +73,8 @@ class Component extends DCLogic {
     // 5h left = what this 5h window still allows: the lower of 5h and 7d left; without a 5h window only 7d applies.
     const left5 = raw.reduce((s, a) => s + Math.min(a.w5 ? 100 - a.w5.used : 100, 100 - a.w7.used), 0);
     const pooled = (left) => Math.round(100 - left / n);
+    // The pool regains quota first when the soonest account window resets; min = minutes until that reset.
+    const soonest = (key) => raw.filter((a) => a[key]).reduce((s, a) => (!s || a[key].min < s.min ? a[key] : s), null).reset;
     const accounts = raw.map((a) => ({
       label: a.label,
       flag: [a.w5 ? '' : 'no 5h limit', a.ageH >= 1 ? a.ageH + 'h ago' : ''].filter(Boolean).join(' · '),
@@ -89,8 +91,8 @@ class Component extends DCLogic {
       proxy, open, chevron: open ? 90 : 0,
       count: n + ' accounts',
       pool: [
-        meter('5h', pooled(left5), '', `5h: ${left5}% usable in this window across ${n} accounts`),
-        meter('7d', pooled(left7), '', `7d: ${left7}% left across ${n} accounts`)
+        meter('5h', pooled(left5), soonest('w5'), `5h: ${left5}% usable in this window across ${n} accounts, next reset in ${soonest('w5')}`),
+        meter('7d', pooled(left7), soonest('w7'), `7d: ${left7}% left across ${n} accounts, next reset in ${soonest('w7')}`)
       ],
       accounts,
       engines: proxy ? [codex] : [claude, codex]

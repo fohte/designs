@@ -15,7 +15,7 @@ body{margin:0}
 </helmet>
 <div style="width: 100%; background: #0f0f0f; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif"><dc-import name="Quota" proxy="{{ true }}" open="{{open}}" phone="{{phone}}" hint-size="100%,300px"></dc-import></div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"open":{"editor":"boolean","default":true},"phone":{"editor":"boolean","default":false},"$preview":{"width":240,"height":300}}'>
+<script type="text/x-dc" data-dc-script data-props='{"open":{"editor":"boolean","default":true},"phone":{"editor":"boolean","default":false},"$preview":{"width":240,"height":267}}'>
 class Component extends DCLogic {
   renderVals() {
     return { open: this.props.open ?? true, phone: this.props.phone ?? false };

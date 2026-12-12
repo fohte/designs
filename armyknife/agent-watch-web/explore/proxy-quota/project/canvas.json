@@ -1,0 +1,17 @@
+{"v":3,"createdOnFiles":{"v":1,"at":"2026-12-12T03:25:12Z"},"title":"CLIProxyAPI のアカウント別クォータ","launch":{"view":"canvas"},"pages":[],"boards":{
+"ProxyQuota.dc.html":{"x":-400,"y":0,"w":240,"h":360,"title":"部品: Proxy quota"},
+"proxy-quota-current.dc.html":{"x":0,"y":0,"w":240,"h":900,"title":"現在: desktop"},
+"proxy-quota-current-phone.dc.html":{"x":320,"y":0,"w":390,"h":844,"title":"現在: phone"},
+"proxy-quota-a.dc.html":{"x":0,"y":1220,"w":240,"h":900,"title":"A: desktop"},
+"proxy-quota-a-phone.dc.html":{"x":320,"y":1220,"w":390,"h":844,"title":"A: phone"},
+"proxy-quota-b.dc.html":{"x":0,"y":2440,"w":240,"h":900,"title":"B: desktop"},
+"proxy-quota-b-phone.dc.html":{"x":320,"y":2440,"w":390,"h":844,"title":"B: phone"},
+"proxy-quota-c.dc.html":{"x":0,"y":3660,"w":240,"h":900,"title":"C: desktop"},
+"proxy-quota-c-phone.dc.html":{"x":320,"y":3660,"w":390,"h":844,"title":"C: phone"}
+},"order":["ProxyQuota.dc.html","proxy-quota-current.dc.html","proxy-quota-current-phone.dc.html","proxy-quota-a.dc.html","proxy-quota-a-phone.dc.html","proxy-quota-b.dc.html","proxy-quota-b-phone.dc.html","proxy-quota-c.dc.html","proxy-quota-c-phone.dc.html"],"notes":{
+"tCur":{"x":0,"y":-300,"text":"現在: 実装済みの表示","kind":"title1","maxW":710},
+"tA":{"x":0,"y":920,"text":"A: アカウントごとに 5h / 7d の行","kind":"title1","maxW":710},
+"tB":{"x":0,"y":2140,"text":"B: 合計の行 + アカウントごとに 1 行の要約","kind":"title1","maxW":710},
+"tC":{"x":0,"y":3360,"text":"C: アカウントごとに 1 本のメーター","kind":"title1","maxW":710},
+"premise":{"x":800,"y":0,"w":360,"fill":"gray","text":"前提 (値は架空)\n- work: 週の上限に達して拒否中。3d1h 後に使える。5h の値なし\n- home: 5h 12% / 7d 8%。直前に使った\n- spare: 5h 64% / 7d 41%。最後に使ったのが 9h 前で、値が古い\n- 直接接続の claude / codex の行は変えない\n- 認証エラーなど上限以外のエラーと、無効にしたアカウントはここでは描いていない"}
+},"designSystems":[{"title":"agent watch","namespace":"agentwatch","artifact":"armyknife/agent-watch-web/design-system","version":null,"copiedAt":"2026-12-12T03:25:12Z"}]}

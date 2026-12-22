@@ -15,14 +15,16 @@ body{margin:0}
 </helmet>
 <article aria-label="Draft" style="position: absolute; inset: 0; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; background: #0f0f0f; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 13px; line-height: 1.55">
 
-<sc-if value="{{many}}" hint-placeholder-val="{{ false }}">
-<div role="tablist" aria-label="Drafts" style="flex: none; display: flex; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid #2a2a2a; background: #0c0c0c">
-<sc-for list="{{docs}}" as="r" hint-placeholder-count="4">
-<button type="button" role="tab" aria-selected="{{r.selectedStr}}" style="flex: none; max-width: {{z.chipMaxW}}; min-height: {{z.chipH}}; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 1px; padding: 0 14px; border: 0; border-right: 1px solid #1a1a1a; border-bottom: 2px solid {{r.underline}}; background: {{r.chipBg}}; color: {{r.chipColor}}; font-family: inherit; text-align: left">
-<span style="display: flex; align-items: center; gap: 6px; font-size: {{z.metaFs}}; font-weight: {{r.chipWeight}}; white-space: nowrap"><span aria-hidden="true" style="width: 6px; height: 6px; background: {{r.stateDot}}"></span>{{r.kind}}</span>
-<span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #a1a1aa">{{r.short}}</span>
-</button>
-</sc-for>
+<sc-if value="{{switchRow}}" hint-placeholder-val="{{ false }}">
+<div style="flex: none; position: relative; z-index: 2; display: flex; border-bottom: 1px solid #2a2a2a; background: #0c0c0c">
+<button type="button" aria-expanded="{{listOpenStr}}" style="flex: 1; min-width: 0; height: 44px; display: flex; align-items: center; gap: 10px; padding: 0 {{z.padX}}; border: 0; background: transparent; color: #fafafa; font-family: inherit; font-size: {{z.btnFs}}; text-align: left"><span style="flex: none; font-family: 'JetBrains Mono', monospace; color: #a1a1aa">{{position}}</span><strong style="flex: none">{{doc.kind}}</strong><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #d4d4d8">{{doc.tabText}}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" stroke-width="2" aria-hidden="true" style="flex: none; margin-left: auto"><path d="m6 9 6 6 6-6"></path></svg></button>
+<button type="button" aria-label="Previous draft" style="flex: none; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-left: 1px solid #2a2a2a; background: transparent; color: #d4d4d8"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+<button type="button" aria-label="Next draft" style="flex: none; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-left: 1px solid #2a2a2a; background: transparent; color: #d4d4d8"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+<sc-if value="{{listOpen}}" hint-placeholder-val="{{ false }}">
+<div role="listbox" aria-label="Drafts" style="position: absolute; top: 45px; left: 0; right: 0; padding: 4px 0; border-bottom: 1px solid #3f3f46; background: #1f1f1f; box-shadow: 0 12px 36px rgb(0 0 0 / 24%)">
+<sc-for list="{{docs}}" as="r" hint-placeholder-count="4"><button type="button" role="option" aria-selected="{{r.selectedStr}}" style="width: 100%; height: {{z.inputH}}; display: flex; align-items: center; gap: 10px; padding: 0 {{z.padX}}; border: 0; background: {{r.rowBg}}; color: #fafafa; font-family: inherit; font-size: {{z.btnFs}}; text-align: left"><span style="flex: none; width: 104px; color: #a1a1aa">{{r.kind}}</span><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{r.tabText}}</span></button></sc-for>
+</div>
+</sc-if>
 </div>
 </sc-if>
 
@@ -30,7 +32,7 @@ body{margin:0}
 <div style="display: flex; align-items: center; gap: 8px; min-width: 0; font-size: {{z.metaFs}}">
 <span style="flex: none; padding: 0 6px; border: 1px solid #3f3f46; color: #fafafa; line-height: 1.6">{{doc.kind}}</span>
 <span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: 'JetBrains Mono', monospace; color: #a1a1aa">{{doc.where}}</span>
-<span style="flex: none; margin-left: auto; display: inline-flex; align-items: center; gap: 6px; color: #8b8b94"><span aria-hidden="true" style="width: 7px; height: 7px; background: {{doc.stateDot}}"></span>{{doc.stateLong}}</span>
+<span style="flex: none; margin-left: auto; display: inline-flex; align-items: center; gap: 6px; color: #8b8b94">{{doc.stateLong}}</span>
 <sc-if value="{{fullBtn}}" hint-placeholder-val="{{ true }}"><button type="button" aria-label="{{fullLabel}}" title="{{fullLabel}}" style="flex: none; width: 28px; height: 28px; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: #a1a1aa">
 <sc-if value="{{wide}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 10 7-7"></path><path d="M20 10h-6V4"></path><path d="m3 21 7-7"></path><path d="M4 14h6v6"></path></svg></sc-if>
 <sc-if value="{{notWide}}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"></path><path d="m21 3-7 7"></path><path d="m3 21 7-7"></path><path d="M9 21H3v-6"></path></svg></sc-if>
@@ -186,18 +188,21 @@ body{margin:0}
 </div>
 <p style="margin: 0; color: #8b8b94; font-size: 11.5px">Keep my version saves yours over the agent’s changes. Use latest and re-edit loads the agent’s file and keeps your edits to copy from.</p>
 </sc-if>
+<sc-if value="{{blocked}}" hint-placeholder-val="{{ false }}">
+<div role="alert" style="display: flex; align-items: flex-start; gap: 8px; padding: 8px 10px; border: 1px solid #3a2f0b; background: #1c1708; font-size: {{z.metaFs}}"><span aria-hidden="true" style="flex: none; width: 7px; height: 7px; margin-top: 6px; background: #fbbf24"></span><div style="min-width: 0"><strong style="display: block; color: #fef3c7">{{blockedTitle}}</strong><span style="color: #d4d4d8">{{blockedNext}}</span></div></div>
+</sc-if>
 <sc-if value="{{cf.notCompare}}" hint-placeholder-val="{{ true }}">
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; opacity: {{busyOpacity}}">
 <button type="button" style="height: {{z.btnH}}; padding: 0 12px; border: 0; background: transparent; color: #d4d4d8; font-family: inherit; font-size: {{z.btnFs}}">Save</button>
 <sc-if value="{{doc.sendBack}}" hint-placeholder-val="{{ true }}"><button type="button" title="Close the editor without approving. The session reads your edits and revises the draft." style="flex: {{z.bFlex}}; height: {{z.btnH}}; padding: 0 12px; margin-left: {{z.backMl}}; border: 1px solid #3f3f46; background: transparent; color: #fafafa; font-family: inherit; font-size: {{z.btnFs}}">Send back</button></sc-if>
-<button type="button" style="flex: {{z.bFlex}}; height: {{z.btnH}}; padding: 0 14px; margin-left: {{primaryMl}}; border: 1px solid #fafafa; background: #fafafa; color: #0a0a0a; font-family: inherit; font-size: {{z.btnFs}}; font-weight: 700">{{doc.primary}}</button>
+<button type="button" style="flex: {{z.bFlex}}; height: {{z.btnH}}; padding: 0 14px; margin-left: {{primaryMl}}; border: 1px solid #fafafa; background: #fafafa; color: #0a0a0a; font-family: inherit; font-size: {{z.btnFs}}; font-weight: 700">{{primaryText}}</button>
 </div>
 <p style="margin: 0; color: #8b8b94; font-size: 11.5px">{{doc.help}}</p>
 </sc-if>
 </footer>
 </article>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"size":{"editor":"enum","options":["desktop","phone"],"default":"desktop"},"draft":{"editor":"int","min":0,"max":4,"default":1},"many":{"editor":"boolean","default":false},"view":{"editor":"enum","options":["preview","edit"],"default":"preview"},"stage":{"editor":"int","min":0,"max":2,"default":0},"wide":{"editor":"boolean","default":false},"details":{"editor":"boolean","default":false},"conflict":{"editor":"enum","options":["none","synced","band","compare","reedit"],"default":"none"},"$preview":{"width":640,"height":852}}'>
+<script type="text/x-dc" data-dc-script data-props='{"size":{"editor":"enum","options":["desktop","phone"],"default":"desktop"},"draft":{"editor":"int","min":0,"max":4,"default":1},"many":{"editor":"boolean","default":false},"view":{"editor":"enum","options":["preview","edit"],"default":"preview"},"stage":{"editor":"int","min":0,"max":2,"default":0},"wide":{"editor":"boolean","default":false},"details":{"editor":"boolean","default":false},"conflict":{"editor":"enum","options":["none","synced","band","compare","reedit"],"default":"none"},"open":{"editor":"boolean","default":false},"issues":{"editor":"boolean","default":false},"state":{"editor":"enum","options":["idle","blocked","creating"],"default":"idle"},"$preview":{"width":640,"height":852}}'>
 class Component extends DCLogic {
   renderVals() {
     // The Review tab of the session status panel, shared by the PC right panel and the iPhone page through StatusBody.
@@ -206,8 +211,10 @@ class Component extends DCLogic {
     const details = this.props.details ?? false;
     // draft: 0 Issue comment, 1 PR draft, 2 Review replies, 3 Draft, 4 Issue (an issue the session edits; never one of several).
     const di = Math.min(4, Math.max(0, this.props.draft ?? 1));
-    // many: the session has the first four drafts open; the first is in the editor, the rest wait in its queue.
-    const many = (this.props.many ?? false) && di < 4;
+    // many: the session has the first four drafts open; one line switches between them. open: its list is open.
+    const issues = this.props.issues ?? false;
+    const state = this.props.state ?? 'idle';
+    const many = issues || ((this.props.many ?? false) && di < 4);
     const preview = (this.props.view ?? 'preview') === 'preview';
     // stage 0: a repo that takes PRs in Japanese. 1 / 2: a repo that takes PRs in English (approve the Japanese draft, then create the PR from the translation).
     const stage = Math.min(2, Math.max(0, this.props.stage ?? 0));
@@ -217,8 +224,6 @@ class Component extends DCLogic {
       ? { padX: '16px', headPadR: '16px', metaFs: '12.5px', titleFs: '16px', titleInputFs: '16px', titleAreaH: '66px', inputH: '44px', segRowH: '48px', segH: '44px', segPadX: '16px', segFs: '14px', btnH: '44px', btnFs: '14px', bFlex: '1 1 auto', backMl: '0', footPadB: 'max(16px, env(safe-area-inset-bottom))', bodyFs: '15px', h4Fs: '16px', editorFs: '16px', diffFs: '12px', replyFs: '16px', checkSize: '20px', chipMaxW: '160px', chipH: '52px', chipH2: '44px', xSize: '44px', fmLabelCol: '84px', addInputW: '96px', addInputFs: '16px', bandBtnFlex: '1 1 100%', choiceFlex: '1 1 100%', copyW: '72px' }
       : { padX: '18px', headPadR: '10px', metaFs: '12px', titleFs: '15px', titleInputFs: '14px', titleAreaH: '36px', inputH: '32px', segRowH: '32px', segH: '26px', segPadX: '12px', segFs: '12px', btnH: '30px', btnFs: '12px', bFlex: '0 0 auto', backMl: 'auto', footPadB: '10px', bodyFs: '14px', h4Fs: '15px', editorFs: '12.5px', diffFs: '11.5px', replyFs: '13px', checkSize: '16px', chipMaxW: '180px', chipH: '46px', chipH2: '28px', xSize: '24px', fmLabelCol: '96px', addInputW: '120px', addInputFs: '12px', bandBtnFlex: '0 0 auto', choiceFlex: '0 0 auto', copyW: '0' };
 
-    const IN = '#fbbf24';
-    const Q = '#71717a';
     const en = stage === 2;
     const D = [
       {
@@ -292,14 +297,11 @@ class Component extends DCLogic {
       }
     ].map((x, i) => {
       const sel = i === di;
-      // Only one draft is in the editor at a time; the others wait in the session's queue.
-      const inEditor = many ? i === 0 : true;
       return {
         ...x,
         titleStatic: !x.fm,
         hasNote: !!x.note,
-        stateDot: inEditor ? IN : Q,
-        stateLong: inEditor ? 'In the editor · 3m' : 'Queued for the editor · ' + (i === 1 ? '2m' : '1m'),
+        stateLong: 'Opened 3m ago',
         blocks: (details && i === 1 ? [...x.blocks, ['h', 'Test'], ['det', '変更したファイル', 'files', false], ['det', '実行したテストのログ', 'log', true]] : x.blocks)
           .map(([t, text, body, open]) => ({ h: t === 'h', p: t === 'p', li: t === 'li', quote: t === 'quote', det: t === 'det', text, body: body ?? '', open: !!open })),
         // The frontmatter has its own fields, so Edit holds only the body; review replies edit the threads file as written.
@@ -332,10 +334,19 @@ class Component extends DCLogic {
           comments: t.comments.map((c) => ({ ...c, initial: c.author.slice(1, 2).toUpperCase(), time: c.iso.slice(0, 10) + ' ' + c.iso.slice(11, 16) }))
         })),
         selectedStr: sel ? 'true' : 'false',
-        underline: sel ? '#fafafa' : 'transparent',
-        chipBg: sel ? '#141414' : 'transparent',
-        chipColor: sel ? '#fafafa' : '#a1a1aa',
-        chipWeight: sel ? 700 : 400
+        rowBg: sel ? '#2a2a2e' : 'transparent',
+        tabText: x.short
+      };
+    });
+    // issues: six drafts of issues that do not exist yet, all for one repository; the second is selected.
+    const N = ['再送の上限を API で受け取る', '設定画面から再送の上限を変えられるようにする', '再送の失敗を配信ログに残す', '再送の上限に達したら担当者へ通知する', '再送の待ち時間を送信先ごとに変える', '再送の設定の説明をドキュメントに足す'].map((title, i) => {
+      const sel = i === 1;
+      return {
+        ...D[4], title, kind: 'New issue', where: 'example/web-app', hasNote: false,
+        primary: 'Create issue', help: 'Create issue creates it on example/web-app right away. Send back returns your edits to the session.',
+        selectedStr: sel ? 'true' : 'false', rowBg: sel ? '#2a2a2e' : 'transparent',
+        stateLong: 'Opened 3m ago',
+        tabText: title
       };
     });
     // conflict: the agent rewrote the open PR draft at 14:20 (removed depends_on, reworded Why). Only the PR draft draws it.
@@ -347,7 +358,7 @@ class Component extends DCLogic {
     const whyL = '再送の上限が 3 回で固定されていて、応答に 10 秒以上かかる送信先では足りない。';
     const yours = cs === 'band';
     const latest = cs === 'synced' || cs === 'reedit';
-    const base = D[di];
+    const base = issues ? N[1] : D[di];
     const doc = cs === 'none' ? base : {
       ...base,
       title: yours ? YT : base.title,
@@ -367,7 +378,15 @@ class Component extends DCLogic {
       z,
       cf,
       many,
-      docs: D.slice(0, 4),
+      docs: issues ? N : D.slice(0, 4),
+      switchRow: many,
+      listOpen: this.props.open ?? false, listOpenStr: this.props.open ? 'true' : 'false',
+      position: issues ? '2 / 6' : (di + 1) + ' / 4',
+      blocked: state === 'blocked',
+      blockedTitle: 'Did not ' + doc.primary.charAt(0).toLowerCase() + doc.primary.slice(1) + ' · the editor in tmux has unsaved input',
+      blockedNext: 'Save or discard it in tmux, then press ' + doc.primary + ' again. Your edits here are kept.',
+      primaryText: state === 'creating' ? 'Creating issue…' : doc.primary,
+      busyOpacity: state === 'creating' ? 0.5 : 1,
       doc,
       desk: !phone,
       size: phone ? 'phone' : 'desktop',
@@ -381,7 +400,7 @@ class Component extends DCLogic {
       hasFm: !!doc.fm && cs !== 'compare',
       isIssue: !!doc.labels,
       // The open suggestions would push the body below the fold on the iPhone.
-      suggestOpen: !phone,
+      suggestOpen: !phone && !(this.props.open ?? false),
       labelQuery: phone ? '' : doc.labelQuery,
       addBorder: phone ? '#3f3f46' : '#fafafa',
       hasStages: di === 1 && stage > 0,

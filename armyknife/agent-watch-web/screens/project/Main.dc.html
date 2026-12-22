@@ -106,18 +106,20 @@ class Component extends DCLogic {
           'Question、Permission、Proposal、To-do の 4 種類です。返事を待っている間は黄色の枠で囲みます。',
           'To-do は見出しの右の ⌃ で、To-do · later の見出しとタイトルだけの 1 行に畳めます。セッションが登録時に後で確かめる印を付けた to-do は、最初から畳んで出し、added folded と添えます。行を押すと開きます。畳んでいない待ちの to-do が 1 つでもあるセッションは Needs action に残します。待ちの to-do が全部畳んであるセッションだけを Needs action とその数から外し、畳んだ to-do がないものとして In progress、Later、Done のどれかに出します。行のプレビューには To-do · later と to-do のタイトルを出し、iPhone では In progress の行に 1 to-do later の形で件数を添えます。',
           'セッションが終わると、サーバーが答えていない to-do と proposal を取り下げます。会話のカードは To-do · withdrawn · session ended 14:32 (Proposal は Proposal · withdrawn · …) の見出しとタイトルだけになり、ボタンを出しません。自分で押した操作ではないので、トーストも Activity も出しません。Resume しても取り下げたものは戻らず、答えるには頼み直します。PC と iPhone で同じ部品を使います。',
+          '回答のないまま終わった質問は、灰色の Question ended · No answer と質問文の 1 行に畳みます。一部だけ回答していたら Question ended · 1 of 2 answered とします。押すと質問と選択肢を開きますが、選択肢は薄くして押せません。',
+          'auto mode が判定せずに止め、Claude が自分で再実行して済んだ操作は、✓ Not reviewed · Retried by Claude とコマンドの灰色の 1 行にします。何もしなくてよいので、ボタンは出しません。押すと理由とコマンドを出します。',
           'セッションが止まらずに決めたことは Decision として灰色の行で出し、あとから OK か Change… で返します。'
         ] },
         { title: '状況パネル', items: [
           'Running、Tasks、Tree、Review、Decisions のタブと、セッションが開いた web UI (crit など) のタブを持ちます。',
           'Tasks はこのセッションの tq タスクを並べ、Make primary で主タスクを変えます。主タスクは会話のヘッダー、Inbox、Board に出します。ほかにもタスクがあるときは、ヘッダーの主タスクの右に +N を出し、押すと Tasks を開きます。iPhone も同じで、+N を押すと状況パネルを全画面で開いて Tasks を選びます。',
           'Tree は親子のセッションを、ほかの一覧と同じ行で並べます。',
-          'Review はセッションがエディタで開いた draft を読んで承認します。上に種類 (PR draft、Issue comment、Review replies、Draft など) と対象 (repo · ブランチや #番号)、エディタに出ているか順番待ちかを出します。draft が複数あれば、その下に draft ごとのタブを並べます。',
+          'Review はセッションがエディタで開いた draft を読んで承認します。上に種類 (PR draft、Issue comment、Review replies、Draft など) と対象 (repo · ブランチや #番号)、開いてからの時間 (Opened 3m ago) を出します。draft が複数あれば、その上に 1 行の切り替えを置き、何件目か (2 / 6)、種類、対象と、前後の draft に移る矢印を出します。まだない issue は対象の代わりにタイトルを出します。行を押すと、その下に全部の draft の一覧を重ねて開き、選ぶと閉じます。件数が増えても、置く高さは 1 行のままです。',
           '本文は 1 列で Preview と Edit を切り替え、開いたときは Preview です。Preview は種類ごとに読める形で出します。PR draft は title、issue は Title、Labels、Assignees、Parent issue、Sub-issues を Body の上の FRONTMATTER の入力欄にし、レビューへの返信はスレッドごとのカード (file:line、コメントされた行に印をつけた diff、レビュアーのコメント、返信の入力欄、Resolve) にします。PC は ⛶ で会話の列を置き換え、Markdown とプレビューを左右に並べて読めます。',
-          '下のボタンは書いてあるとおりにすぐ実行します (Post comment は投稿し、Create PR は PR を作る)。Send back は編集内容をセッションに返して直してもらいます。英語で PR を書く repo の PR draft は、日本語の draft で Approve for translation、訳された英語の draft で Create PR の 2 段で、上に 1 Review · 2 Translate · 3 Create PR の段を出します。',
+          '下のボタンは書いてあるとおりにすぐ実行します (Post comment は投稿し、Create PR は PR を作る)。まだない issue の draft は Create issue ですぐ作ります。作っているあいだはボタンを薄くして Creating issue… にし、作り終えた draft は一覧から消します。tmux のエディタに保存していない入力があるときは何も実行せず、ボタンの上の黄色の枠に Did not create PR · the editor in tmux has unsaved input と、tmux で保存か破棄をしてから押し直すことを出します。パネルでの編集は残します。Send back は編集内容をセッションに返して直してもらいます。英語で PR を書く repo の PR draft は、日本語の draft で Approve for translation、訳された英語の draft で Create PR の 2 段で、上に 1 Review · 2 Translate · 3 Create PR の段を出します。',
           '開いている PR draft をエージェントが書き換えたとき、未保存の編集がなければ、パネルは新しいファイルに自動で切り替わり、見出しの下に Updated to the agent’s latest · 14:20 と小さく出します。未保存の編集があれば、入力は残したまま、パネルの上に黄色の帯で Updated by the agent at 14:20 · your edits are kept と Compare を出します。',
           'Compare でパネルの中身を差分にします。変わった項目ごとに、自分の内容 (Yours、青) と最新 (Latest、黄) を並べ、誰が変えたかを出します。下の Keep my version は自分の内容で上書きし、Use latest and re-edit は最新を読み込んで、上に自分の前の編集を並べて 1 つずつ Copy できるようにします。Back to editing で編集に戻ります。帯を見ずに Create PR を押しても黙って失敗せず、閉じるまで残る Did not create PR · draft was rewritten の toast を出し、その Compare で同じ差分をパネルに開きます。',
-          'draft を開いているあいだ、返信欄の上の帯は crit と同じ黄色の Waiting for your review にし、draft の数とエディタに出ている draft を出します。Open drafts で Review タブを開きます。'
+          'draft を開いているあいだ、返信欄の上の帯は crit と同じ黄色の Waiting for your review にし、draft が 1 件なら種類と対象 (PR draft · feature/retry-limit) を、複数なら件数と種類 (4 drafts · Issue comment, PR draft, …) を出します。全部が同じ repo の新しい issue なら 6 new issues · example/web-app とします。Open drafts で Review タブを開きます。'
         ] },
         { title: 'セッションの行', items: [
           'セッションが並ぶ場所はすべて同じ行 (SessionRow) で描きます。先頭は状態で、種類のアイコン (Needs action)、青い丸 (Working)、灰色の砂時計 (Waiting)、✓ (Done) のどれかです。ナビの Starred、Recent、PM の行も同じ印を使います。',

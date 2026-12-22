@@ -1329,7 +1329,7 @@
       "y": 4500,
       "w": 1440,
       "h": 900,
-      "title": "状況パネル · Review · draft が 4 つ · レビューへの返信のタブ",
+      "title": "状況パネル · Review · draft が 4 つ · レビューへの返信",
       "page": "status-panel"
     },
     "PhoneStatusReviewThreads.dc.html": {
@@ -1337,7 +1337,7 @@
       "y": 4500,
       "w": 390,
       "h": 844,
-      "title": "iPhone · 状況パネル · Review · draft が 4 つ · レビューへの返信のタブ",
+      "title": "iPhone · 状況パネル · Review · draft が 4 つ · レビューへの返信",
       "page": "status-panel"
     },
     "StatusReviewTranslate.dc.html": {
@@ -2779,6 +2779,38 @@
       "h": 240,
       "title": "RetriedCard",
       "page": "components"
+    },
+    "StatusReviewNewIssues.dc.html": {
+      "x": 1990,
+      "y": 5820,
+      "w": 1440,
+      "h": 900,
+      "title": "状況パネル · Review · 新しい issue が 6 件 · 一覧を開いた",
+      "page": "status-panel"
+    },
+    "PhoneStatusReviewNewIssues.dc.html": {
+      "x": 3510,
+      "y": 5820,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 状況パネル · Review · 新しい issue が 6 件 · 一覧を開いた",
+      "page": "status-panel"
+    },
+    "StatusReviewBlocked.dc.html": {
+      "x": 3980,
+      "y": 5820,
+      "w": 1440,
+      "h": 900,
+      "title": "状況パネル · Review · tmux に保存していない入力があり、Create PR を実行しなかった",
+      "page": "status-panel"
+    },
+    "PhoneStatusReviewBlocked.dc.html": {
+      "x": 5500,
+      "y": 5820,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 状況パネル · Review · tmux に保存していない入力があり、Create PR を実行しなかった",
+      "page": "status-panel"
     }
   },
   "order": [
@@ -3129,7 +3161,11 @@
     "PhoneRestartAllNoLive.dc.html",
     "RestartAllIdle.dc.html",
     "PhoneRestartAllIdle.dc.html",
-    "RestartAllDialog.dc.html"
+    "RestartAllDialog.dc.html",
+    "StatusReviewNewIssues.dc.html",
+    "PhoneStatusReviewNewIssues.dc.html",
+    "StatusReviewBlocked.dc.html",
+    "PhoneStatusReviewBlocked.dc.html"
   ],
   "pages": [
     {
@@ -3700,6 +3736,14 @@
       "kind": "title1",
       "maxW": 9870,
       "page": "palette"
+    },
+    "rowReviewMany": {
+      "x": 1990,
+      "y": 5520,
+      "text": "状況パネル · Review · draft が複数あるとき、実行できなかったとき",
+      "kind": "title1",
+      "maxW": 3900,
+      "page": "status-panel"
     }
   },
   "v": 3,

@@ -19,8 +19,8 @@ body{margin:0}
 <article style="border: 1px solid #fbbf24; padding: {{pad}}; display: flex; flex-direction: column; gap: 8px">
 <div style="display: flex; align-items: center; gap: 10px"><h2 style="margin: 0; color: #fbbf24; font-size: 12px; font-weight: 700">Operation denied</h2><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #a1a1aa">Bash</span></div>
 <pre style="margin: 0; padding: 10px 12px; background: #131313; border-radius: 0.45rem; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: #d4d4d8; white-space: pre-wrap">rm -rf ./tmp/cache</pre>
-<div style="font-size: 13px; color: #d4d4d8">作業ディレクトリの外を消す可能性があるため自動では許可しませんでした。</div>
-<sc-if value="{{noVerdict}}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 0; font-size: 12px; color: #a1a1aa">This denial has no classifier verdict and cannot be approved here.</p></sc-if>
+<div style="font-size: 13px; color: #d4d4d8">{{reason}}</div>
+<sc-if value="{{noVerdict}}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 0; font-size: 12px; color: #a1a1aa">Auto mode did not review this call. For example, a hook may have changed another call in the same response. This call was not judged unsafe, and Claude will retry it automatically. No action is needed.</p></sc-if>
 <div style="display: flex; gap: 8px">
 <sc-if value="{{retryable}}" hint-placeholder-val="{{ true }}"><button type="button" style="min-height: {{btnH}}; padding: 0 12px; border: 1px solid #fafafa; background: #fafafa; color: #0a0a0a; font-family: inherit; font-size: 12px; font-weight: 700">Allow and retry</button></sc-if>
 <button type="button" style="min-height: {{btnH}}; padding: 0 12px; border: 1px solid #3f3f46; background: transparent; color: #d4d4d8; font-family: inherit; font-size: 12px">Dismiss</button>
@@ -44,6 +44,7 @@ class Component extends DCLogic {
       isDismissed: dismissed,
       retryable,
       noVerdict: !retryable,
+      reason: retryable ? '作業ディレクトリの外を消す可能性があるため自動では許可しませんでした。' : 'Classifier unavailable',
       fs: phone ? '15px' : '14px',
       pad: phone ? '10px 14px' : '12px 16px',
       btnH: phone ? '44px' : '28px',

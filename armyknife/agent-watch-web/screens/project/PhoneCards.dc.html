@@ -13,7 +13,7 @@
 body{margin:0}
 </style>
 </helmet>
-<div style="width: 390px; height: 4140px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; padding: 40px 16px; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 15px; line-height: 1.55">
+<div style="width: 390px; height: 4670px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; padding: 40px 16px; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 15px; line-height: 1.55">
 
 <div style="font-size: 12.5px; color: #a1a1aa"><strong style="display: block; color: #fafafa; font-size: 13px">Question, answered</strong>The choice sent stays outlined; the others fade. Choices are 48px tall.</div>
 <article style="margin-bottom: 28px; border: 1px solid #fbbf24">
@@ -75,6 +75,12 @@ body{margin:0}
 <article style="color: #d4d4d8">別の方法でキャッシュを消してからテストを流しました。すべて通っています。</article>
 </div>
 
+<div style="font-size: 12.5px; color: #a1a1aa"><strong style="display: block; color: #fafafa; font-size: 13px">Permission denied, retried by Claude</strong>Auto mode did not review the call and Claude retried it. It stays where it happened, as one line; a tap opens the details. The line is 44px tall.</div>
+<div style="margin-bottom: 28px; display: flex; flex-direction: column; gap: 14px">
+<dc-import name="RetriedCard" open="{{ false }}" phone="{{ true }}" hint-size="100%,32px"></dc-import>
+<dc-import name="RetriedCard" open="{{ true }}" phone="{{ true }}" hint-size="100%,240px"></dc-import>
+</div>
+
 <div style="font-size: 12.5px; color: #a1a1aa"><strong style="display: block; color: #fafafa; font-size: 13px">Proposal</strong>Options to choose from. The hint goes under the buttons.</div>
 <article style="margin-bottom: 28px; border: 1px solid #fbbf24; padding: 14px; display: flex; flex-direction: column; gap: 10px">
 <h2 style="margin: 0; color: #fbbf24; font-size: 12.5px; font-weight: 700">Proposal · waiting for your choice</h2>
@@ -128,7 +134,7 @@ body{margin:0}
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":4140}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":4670}}'>
 class Component extends DCLogic {
   renderVals() {
     return {

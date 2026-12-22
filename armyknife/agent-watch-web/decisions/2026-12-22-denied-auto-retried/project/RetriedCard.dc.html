@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Denied call that Claude retried</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 100%; box-sizing: border-box; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: {{fs}}; line-height: 1.55">
+<sc-if value="{{isCurrent}}" hint-placeholder-val="{{ false }}">
+<article style="border: 1px solid #fbbf24; padding: {{pad}}; display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; color: #fbbf24; font-size: 12px; font-weight: 700">Retry approved</h2>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #a1a1aa">Bash</div>
+<pre style="margin: 0; padding: 10px 12px; background: #131313; border-radius: 0.45rem; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: #d4d4d8; white-space: pre-wrap; overflow-wrap: anywhere">pnpm test --filter notify -- retry.test.ts</pre>
+<p style="margin: 0; font-size: 13px; color: #a1a1aa">Classifier unavailable</p>
+<p style="margin: 0; font-size: 13px; color: #a1a1aa">The one-time retry instruction was sent.</p>
+</article>
+</sc-if>
+<sc-if value="{{isRow}}" hint-placeholder-val="{{ true }}">
+<article style="font-size: 12px; color: #d4d4d8; background: #111111">
+<button type="button" aria-expanded="{{openStr}}" style="width: 100%; min-height: {{rowH}}; display: flex; align-items: center; gap: 8px; padding: 8px 12px; border: 0; background: transparent; color: inherit; font-family: inherit; font-size: {{rowFs}}; text-align: left">
+<sc-if value="{{square}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="flex: none; width: 8px; height: 8px; background: #71717a"></span></sc-if>
+<sc-if value="{{check}}" hint-placeholder-val="{{ true }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M20 6 9 17l-5-5"></path></svg></sc-if>
+<span style="flex: none; color: #8b8b94">{{label}}</span>
+<code style="min-width: 0; font-family: 'JetBrains Mono', monospace; color: #d4d4d8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">pnpm test --filter notify -- retry.test.ts</code>
+<span aria-hidden="true" style="flex: none; margin-left: auto; color: #8b8b94">{{chev}}</span>
+</button>
+<sc-if value="{{open}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 4px 12px 14px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; color: #fafafa; font-size: 13px; font-weight: 700">Claude retried this call and it succeeded</h2>
+<p style="margin: 0; font-size: 13px; color: #d4d4d8">Auto mode did not review the first call, so it did not run. It was not judged unsafe. No action is needed.</p>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #a1a1aa">Bash</div>
+<pre style="margin: 0; padding: 10px 12px; background: #131313; border-radius: 0.45rem; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: #d4d4d8; white-space: pre-wrap; overflow-wrap: anywhere">pnpm test --filter notify -- retry.test.ts</pre>
+<p style="margin: 0; font-size: 12px; color: #a1a1aa">Reason: Classifier unavailable</p>
+</div>
+</sc-if>
+</article>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"look":{"editor":"enum","options":["current","denied","notReviewed","short"],"default":"notReviewed"},"open":{"editor":"boolean","default":false},"phone":{"editor":"boolean","default":false},"$preview":{"width":672,"height":60}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const phone = this.props.phone ?? false;
+    const look = this.props.look ?? 'notReviewed';
+    const open = this.props.open ?? false;
+    return {
+      isCurrent: look === 'current', isRow: look !== 'current',
+      square: look === 'denied', check: look !== 'denied',
+      label: { denied: 'Operation denied · Retried by Claude', notReviewed: 'Not reviewed · Retried by Claude', short: 'Retried by Claude' }[look] ?? '',
+      open, openStr: open ? 'true' : 'false', chev: open ? '▾' : '▸',
+      fs: phone ? '15px' : '14px',
+      pad: phone ? '10px 14px' : '12px 16px',
+      rowH: phone ? '44px' : '32px',
+      rowFs: phone ? '13px' : '12px'
+    };
+  }
+}
+</script>
+</body>
+</html>

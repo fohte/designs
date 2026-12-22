@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>A failed command with its output opened</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<main style="position: relative; width: {{w}}; height: 844px; box-sizing: border-box; overflow: hidden; padding: {{pad}}; background: #0a0a0a; color: #d4d4d8; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: {{fs}}; line-height: 1.55">
+<p style="margin: 0 0 14px">再送の処理を直して、テストを流します。</p>
+<div style="display: flex; align-items: center; min-height: {{sumH}}; font-size: {{small}}; color: #a1a1aa"><span>3 tool calls</span><span style="margin-left: auto; color: #8b8b94">‹ Collapse</span></div>
+<ul style="display: grid; grid-template-columns: minmax(0, 1fr); gap: 5px; margin: 6px 0 0; padding: 0 0 0 14px; border-left: 1px solid #3f3f46; list-style: none; color: #a1a1aa; font-size: {{small}}">
+<li style="display: grid; grid-template-columns: 56px minmax(0, 1fr) 16px; align-items: baseline; gap: 12px"><span style="color: #8b8b94">Edit</span><code style="font-family: 'JetBrains Mono', monospace; font-size: {{codeFs}}; color: #d4d4d8">src/notify/retry.ts</code><span role="img" aria-label="Succeeded">✓</span></li>
+<li style="display: grid; grid-template-columns: 56px minmax(0, 1fr) 16px; align-items: baseline; gap: 3px 12px"><span style="color: #8b8b94">Shell</span><div style="min-width: 0"><code style="display: block; padding-left: 2ch; text-indent: -2ch; font-family: 'JetBrains Mono', monospace; font-size: {{codeFs}}; line-height: 19px; overflow-wrap: anywhere; color: #e1e4e8"><span style="color: #b392f0">cargo</span> test <span style="color: #79b8ff">-p</span> service <span style="color: #79b8ff">--test</span> retry</code>
+<div style="margin-top: 2px; overflow-wrap: anywhere"><strong style="color: #f87171">Exit 101</strong><span style="margin-left: 8px">test retry::stops_after_limit ... FAILED</span></div>
+<button type="button" aria-expanded="{{open}}" style="min-height: {{moreH}}; padding: 0; border: 0; background: transparent; color: #a1a1aa; font-family: inherit; font-size: {{small}}; text-decoration: underline; text-decoration-color: #52525b; text-underline-offset: 3px">{{btn}}</button>
+<sc-if value="{{box}}" hint-placeholder-val="{{ false }}"><div tabindex="0" role="region" aria-label="Output" style="position: relative; height: {{boxH}}; box-sizing: border-box; margin: {{outM}}; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: 8px 16px 8px 10px; background: #141414"><sc-for list="{{lines}}" as="l" hint-placeholder-count="3"><div style="flex: none; min-height: 18px; padding-left: 2ch; text-indent: -2ch; font-family: 'JetBrains Mono', monospace; font-size: {{codeFs}}; line-height: 18px; white-space: pre-wrap; overflow-wrap: anywhere; color: #d4d4d8">{{l}}</div></sc-for><span aria-hidden="true" style="position: absolute; right: 3px; bottom: 4px; width: 5px; height: 28px; background: #52525b"></span></div></sc-if>
+<sc-if value="{{tail}}" hint-placeholder-val="{{ false }}"><div style="margin: {{tailM}}"><button type="button" style="min-height: {{moreH}}; padding: 0; border: 0; background: transparent; color: #a1a1aa; font-family: inherit; font-size: {{small}}; text-decoration: underline; text-decoration-color: #52525b; text-underline-offset: 3px">Show all 312 lines</button><sc-for list="{{lines}}" as="l" hint-placeholder-count="3"><div style="min-height: 18px; padding-left: 2ch; text-indent: -2ch; font-family: 'JetBrains Mono', monospace; font-size: {{codeFs}}; line-height: 18px; white-space: pre-wrap; overflow-wrap: anywhere; color: #a1a1aa">{{l}}</div></sc-for></div></sc-if>
+</div><span role="img" aria-label="Failed" style="color: #f87171">✕</span></li>
+<li style="display: grid; grid-template-columns: 56px minmax(0, 1fr) 16px; align-items: baseline; gap: 12px"><span style="color: #8b8b94">Read</span><code style="font-family: 'JetBrains Mono', monospace; font-size: {{codeFs}}; color: #d4d4d8">tests/retry.rs</code><span role="img" aria-label="Succeeded">✓</span></li>
+</ul>
+<p style="margin: 14px 0 0">上限の数え方が 1 回ずれていました。最初の送信を回数に含めないように直します。</p>
+<sc-if value="{{overlay}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; background: rgba(0, 0, 0, 0.72)"></div>
+<section aria-label="Output" style="position: absolute; left: {{ovX}}; right: {{ovX}}; top: {{ovTop}}; bottom: {{ovBottom}}; display: flex; flex-direction: column; border: 1px solid #3f3f46; background: #0f0f0f"><header style="flex: none; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 0 0 14px; border-bottom: 1px solid #2a2a2a; font-size: {{small}}; color: #a1a1aa; white-space: nowrap"><code style="flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-family: 'JetBrains Mono', monospace; font-size: {{codeFs}}; color: #fafafa">cargo test -p service --test retry</code><strong style="flex: none; color: #f87171">Exit 101</strong><span style="flex: none">312 lines</span><button type="button" aria-label="Close output" style="flex: none; width: 44px; height: 44px; margin-left: auto; padding: 0; border: 0; background: transparent; color: #d4d4d8"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></header>
+<div style="position: relative; flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: 10px 18px 12px 14px"><sc-for list="{{lines}}" as="l" hint-placeholder-count="3"><div style="flex: none; min-height: 18px; padding-left: 2ch; text-indent: -2ch; font-family: 'JetBrains Mono', monospace; font-size: {{codeFs}}; line-height: 18px; white-space: pre-wrap; overflow-wrap: anywhere; color: #d4d4d8">{{l}}</div></sc-for><span aria-hidden="true" style="position: absolute; right: 4px; bottom: 6px; width: 5px; height: 90px; background: #52525b"></span></div></section></sc-if>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"look":{"editor":"enum","options":["current","box","tail","overlay"],"default":"box"},"phone":{"editor":"boolean","default":false},"$preview":{"width":760,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const look = this.props.look ?? 'box';
+    const phone = this.props.phone ?? false;
+    const names = ['doubles_the_wait', 'keeps_the_first_wait', 'caps_the_wait', 'skips_client_errors', 'retries_timeouts', 'retries_server_errors', 'records_each_failure', 'stops_after_success', 'reads_limit_from_config', 'uses_default_limit', 'rejects_negative_limit', 'accepts_zero_limit', 'keeps_message_order', 'sends_once_when_disabled', 'resets_between_messages', 'reports_last_error', 'logs_the_target', 'handles_empty_queue', 'handles_closed_queue', 'survives_restart', 'splits_by_target', 'merges_same_target', 'waits_in_parallel', 'cancels_on_shutdown'];
+    const end = ['test retry::stops_after_limit ... FAILED', '', 'failures:', '', '---- retry::stops_after_limit stdout ----', "thread 'retry::stops_after_limit' panicked at tests/retry.rs:48:5:", 'assertion `left == right` failed', '  left: 4', ' right: 3', 'note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace', '', 'failures:', '    retry::stops_after_limit', '', 'test result: FAILED. 40 passed; 1 failed; 0 ignored; finished in 3.21s', '', 'error: test failed, to rerun pass `-p service --test retry`'];
+    const before = look === 'tail' ? 3 : 24;
+    return {
+      w: phone ? '390px' : '760px', pad: phone ? '60px 16px 0' : '28px 44px', fs: phone ? '15px' : '14px', small: phone ? '13px' : '12.5px', codeFs: phone ? '12px' : '11.5px',
+      sumH: phone ? '44px' : '22px', moreH: phone ? '44px' : '24px', boxH: phone ? '280px' : '320px',
+      ovX: phone ? '0px' : '24px', ovTop: phone ? '96px' : '40px', ovBottom: phone ? '0px' : '40px',
+      outM: phone ? '4px -28px 6px -68px' : '4px 0 6px', tailM: phone ? '0 -28px 6px -68px' : '0 0 6px',
+      open: look !== 'current', box: look === 'box', tail: look === 'tail', overlay: look === 'overlay',
+      btn: look === 'box' || look === 'tail' ? 'Hide output' : 'Show output',
+      lines: [...names.slice(-before).map((n) => `test retry::${n} ... ok`), ...end]
+    };
+  }
+}
+</script>
+</body>
+</html>

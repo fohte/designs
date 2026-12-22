@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Review target beside the conversation</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<section aria-label="Review target" style="box-sizing: border-box; width: 100%; height: {{h}}; display: flex; flex-direction: column; background: #0f0f0f; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 13px">
+<div style="flex: none; height: 44px; display: {{bar}}; align-items: center; gap: 4px; padding: 0 {{edge}}; border-bottom: 1px solid #2a2a2a; white-space: nowrap; overflow: hidden"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button type="button" aria-pressed="{{t.on}}" style="height: 44px; padding: 0 10px; border: 0; border-bottom: 2px solid {{t.line}}; background: transparent; color: {{t.fg}}; font: inherit">{{t.name}}</button></sc-for><button type="button" aria-label="Full window" style="flex: none; margin-left: auto; width: 32px; height: 32px; display: grid; place-items: center; border: 0; background: transparent; color: #d4d4d8"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg></button></div>
+<div style="flex: 1; min-height: 0; overflow: hidden"><sc-for list="{{files}}" as="f" hint-placeholder-count="2"><div><div style="display: flex; gap: 12px; padding: 12px {{edge}} 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; white-space: nowrap; overflow: hidden"><strong>{{f.path}}</strong><span style="color: #4ade80">{{f.add}}</span><span style="color: #f87171">{{f.del}}</span></div><sc-for list="{{f.lines}}" as="l" hint-placeholder-count="8"><div style="display: flex; background: {{l.bg}}; font-family: 'JetBrains Mono', monospace; font-size: {{code}}; line-height: 1.75; white-space: pre; overflow: hidden"><span style="flex: none; width: 48px; box-sizing: border-box; padding-right: 12px; color: #71717a; text-align: right">{{l.n}}</span><span style="flex: none; width: 18px; color: {{l.mc}}">{{l.mark}}</span><span style="color: #e1e4e8">{{l.text}}</span></div><sc-if value="{{l.note}}" hint-placeholder-val="{{ false }}"><div style="margin: 8px {{edge}} 10px 48px; padding: 10px 12px; border: 1px solid #3f3f46; background: #1f1f1f; line-height: 1.5"><span style="color: #a1a1aa; font-size: 12px">You · line 15</span><br>{{l.note}}</div></sc-if></sc-for></div></sc-for></div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"h":{"editor":"text","default":"850px"},"phone":{"editor":"boolean","default":false},"$preview":{"width":880,"height":850}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const phone = this.props.phone ?? false;
+    const tab = (name, on) => ({ name, on: String(!!on), line: on ? '#fafafa' : 'transparent', fg: on ? '#fafafa' : '#a1a1aa' });
+    const same = (n, text) => ({ n, text, mark: '', mc: '#a1a1aa', bg: 'transparent' });
+    const add = (n, text, note) => ({ n, text, note, mark: '+', mc: '#4ade80', bg: 'rgb(74 222 128 / 10%)' });
+    const del = (n, text) => ({ n, text, mark: '−', mc: '#f87171', bg: 'rgb(248 113 113 / 10%)' });
+    return {
+      h: this.props.h ?? '850px', bar: 'none', edge: phone ? '12px' : '18px', code: phone ? '11.5px' : '12.5px',
+      tabs: [tab('crit', true), tab('Storybook'), tab('PR draft'), ...(phone ? [] : [tab('design.md')])],
+      files: [
+        { path: 'src/notify/retry.ts', add: '+18', del: '−6', lines: [same(10, 'export async function retry(send, options = {}) {'), del(11, '  const limit = 3;'), add(11, '  const limit = options.limit ?? readLimit();'), same(12, '  for (let i = 0; i < limit; i += 1) {'), same(13, '    const result = await send();'), same(14, '    if (result.ok) return result;'), add(15, '    await sleep(baseDelay * 2 ** i);', '最後の 1 回のあとは待たなくてよさそうです。'), same(16, '  }'), same(17, '  throw new RetryError(limit);'), same(18, '}')] },
+        { path: 'src/config.ts', add: '+14', del: '−5', lines: [same(31, 'export function readLimit() {'), add(32, '  const value = Number(env.RETRY_LIMIT);'), add(33, '  if (!Number.isInteger(value)) return 3;'), add(34, '  return Math.max(1, value);'), del(35, '  return 3;'), same(36, '}')] },
+        { path: 'src/notify/retry.test.ts', add: '+10', del: '−0', lines: [same(40, "describe('retry', () => {"), add(41, "  it('stops at the limit', async () => {"), add(42, '    await expect(retry(fail, { limit: 5 }))'), add(43, '      .rejects.toThrow(RetryError);'), add(44, '    expect(fail).toHaveBeenCalledTimes(5);'), add(45, '  });'), same(46, '});')] }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

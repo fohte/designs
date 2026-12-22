@@ -128,24 +128,8 @@ a{color:#ef4444}
 <sc-if value="{{isTodo}}" hint-placeholder-val="{{ false }}">
 <sc-for list="{{todoItems}}" as="t" hint-placeholder-count="2">
 <sc-if value="{{t.isText}}" hint-placeholder-val="{{ false }}"><article style="flex: none; max-width: 100%; color: #d4d4d8">{{t.text}}</article></sc-if>
-<sc-if value="{{t.isFolded}}" hint-placeholder-val="{{ false }}">
-<div style="flex: none"><dc-import name="TodoCard" form="folded" title="{{t.title}}" added="{{ t.added }}" hint-size="100%,40px"></dc-import></div>
-</sc-if>
 <sc-if value="{{t.isWithdrawn}}" hint-placeholder-val="{{ false }}">
 <div style="flex: none"><dc-import name="WithdrawnCard" kind="{{t.kind}}" form="pc" title="{{t.title}}" hint-size="100%,80px"></dc-import></div>
-</sc-if>
-<sc-if value="{{t.isFull}}" hint-placeholder-val="{{ true }}">
-<article aria-label="User task" style="flex: none; border: 1px solid #2a2a2a; padding: 14px; display: flex; flex-direction: column; gap: 8px">
-<dc-import name="TodoCard" form="header" hint-size="100%,26px"></dc-import>
-<h3 style="margin: 0; font-size: 17px; font-weight: 700">{{t.title}}</h3>
-<div style="font-size: 13px; color: #d4d4d8; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">{{t.detail}}</div>
-<button type="button" style="align-self: flex-start; padding: 0; border: 0; background: transparent; color: #a1a1aa; font-family: inherit; font-size: 12px">Show more</button>
-<textarea aria-label="Comment" rows="2" placeholder="Comment (optional)" style="width: 100%; box-sizing: border-box; padding: 6px 8px; border: 1px solid #3f3f46; background: #141414; color: #fafafa; font-family: inherit; font-size: 13px; resize: none"></textarea>
-<div style="display: flex; gap: 8px">
-<button type="button" style="height: 28px; padding: 0 12px; border: 1px solid #fafafa; background: #fafafa; color: #0a0a0a; font-family: inherit; font-size: 12px; font-weight: 700">Mark done</button>
-<button type="button" style="height: 28px; padding: 0 12px; border: 1px solid #3f3f46; background: transparent; color: #d4d4d8; font-family: inherit; font-size: 12px">Reject</button>
-</div>
-</article>
 </sc-if>
 </sc-for>
 </sc-if>
@@ -232,6 +216,7 @@ a{color:#ef4444}
 <button type="button" style="flex: none; height: 32px; padding: 0 12px; border: 1px solid #3f3f46; background: transparent; color: #fafafa; font-family: inherit; font-size: 12.5px">Cancel restart</button>
 </div>
 </sc-if>
+<sc-if value="{{hasPending}}" hint-placeholder-val="{{ false }}"><div style="flex: none; position: relative; z-index: 5"><dc-import name="Pending" set="{{pending}}" open="{{pendingOpen}}" hint-size="100%,37px"></dc-import></div></sc-if>
 <sc-if value="{{notStarting}}" hint-placeholder-val="{{ true }}"><div style="flex: none"><dc-import name="StatusBand" state="{{bandState}}" label="{{bandLabel}}" detail="{{bandDetail}}" hint-size="100%,58px"></dc-import></div></sc-if>
 
 <div style="flex: none; box-sizing: border-box; width: min(712px, calc(100% - 48px)); margin: 12px auto 6px"><dc-import name="Composer" form="pc" place="conversation" msg="{{composerText}}" placeholder="{{placeholder}}" images="{{composerImages}}" send="{{composerSend}}" hint="↵ Send · ⇧↵ / ⌥↵ New line · Esc Interrupt" hint2="⌥↑ / ⌥↓ My messages" hint-size="100%,110px"></dc-import></div>
@@ -239,7 +224,7 @@ a{color:#ef4444}
 <sc-if value="{{notStarting}}" hint-placeholder-val="{{ true }}"><div style="flex: none; box-sizing: border-box; width: min(712px, calc(100% - 48px)); margin: 0 auto 12px"><dc-import name="SessionUsage" engine="{{engine}}" role="{{role}}" role-open="{{roleOpen}}" hint-size="100%,18px"></dc-import></div></sc-if>
 </section>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"restart":{"editor":"enum","options":["no","idle"],"default":"no"},"variant":{"editor":"enum","options":["question","working","waiting","review","drafts","todo","code","starting"],"default":"question"},"draftsDetail":{"editor":null},"todo":{"editor":"enum","options":["folded","added"],"default":"folded"},"todoNow":{"editor":"boolean","default":true},"todoRunning":{"editor":"boolean","default":false},"withdrawn":{"editor":"boolean","default":false},"panelOpen":{"editor":"boolean","default":false},"prsOpen":{"editor":"boolean","default":false},"ended":{"editor":"enum","options":["no","ended","resuming"],"default":"no"},"stuck":{"editor":"enum","options":["no","closed","open"],"default":"no"},"vibe":{"editor":null},"vibeOpen":{"editor":"boolean","default":false},"ciFailing":{"editor":"boolean","default":false},"menu":{"editor":"enum","options":["closed","open","confirming","later","restart","role"],"default":"closed"},"role":{"editor":"enum","options":["none","synced","pending","delivering","error"],"default":"none"},"roleOpen":{"editor":"boolean","default":false},"done":{"editor":"boolean","default":false},"mergeState":{"editor":"enum","options":["idle","merging","merged","alreadyMerged","queued","failed"],"default":"idle"},"mergeTarget":{"editor":null},"actionLine":{"editor":null},"timeline":{"editor":null},"band":{"editor":null},"bang":{"editor":null},"bangHighlight":{"editor":"boolean","default":false},"vibeEvents":{"editor":null},"webUiLink":{"editor":"boolean","default":false},"draft":{"editor":"boolean","default":false},"composerText":{"editor":"text","default":"上限は 5 回にしてください。待ち時間は 1 秒から倍にしていき、最後に失敗したときだけ"},"composerImages":{"editor":"int","default":0},"h":{"editor":null},"parent":{"editor":"text","default":"通知まわりの改修"},"branch":{"editor":"text","default":"fix-retry-limit"},"tip":{"editor":"enum","options":["","branch"],"default":""},"tipLeft":{"editor":"text","default":"130px"},"$preview":{"width":880,"height":900},"codeState":{"editor":"enum","options":["normal","copied","scrolled","user"],"default":"normal"},"paneBusy":{"editor":"boolean","default":false},"sentImage":{"editor":"enum","options":["none","shown","gone"],"default":"none"},"link":{"editor":"enum","options":["","landed","loading","latest","missing","copy"],"default":""}}'>
+<script type="text/x-dc" data-dc-script data-props='{"restart":{"editor":"enum","options":["no","idle"],"default":"no"},"variant":{"editor":"enum","options":["question","working","waiting","review","drafts","todo","code","starting"],"default":"question"},"draftsDetail":{"editor":null},"pending":{"editor":"enum","options":["","many","todo","later","detailsTodo","detailsProposal"],"default":""},"pendingOpen":{"editor":"int","default":0},"todoRunning":{"editor":"boolean","default":false},"withdrawn":{"editor":"boolean","default":false},"panelOpen":{"editor":"boolean","default":false},"prsOpen":{"editor":"boolean","default":false},"ended":{"editor":"enum","options":["no","ended","resuming"],"default":"no"},"stuck":{"editor":"enum","options":["no","closed","open"],"default":"no"},"vibe":{"editor":null},"vibeOpen":{"editor":"boolean","default":false},"ciFailing":{"editor":"boolean","default":false},"menu":{"editor":"enum","options":["closed","open","confirming","later","restart","role"],"default":"closed"},"role":{"editor":"enum","options":["none","synced","pending","delivering","error"],"default":"none"},"roleOpen":{"editor":"boolean","default":false},"done":{"editor":"boolean","default":false},"mergeState":{"editor":"enum","options":["idle","merging","merged","alreadyMerged","queued","failed"],"default":"idle"},"mergeTarget":{"editor":null},"actionLine":{"editor":null},"timeline":{"editor":null},"band":{"editor":null},"bang":{"editor":null},"bangHighlight":{"editor":"boolean","default":false},"vibeEvents":{"editor":null},"webUiLink":{"editor":"boolean","default":false},"draft":{"editor":"boolean","default":false},"composerText":{"editor":"text","default":"上限は 5 回にしてください。待ち時間は 1 秒から倍にしていき、最後に失敗したときだけ"},"composerImages":{"editor":"int","default":0},"h":{"editor":null},"parent":{"editor":"text","default":"通知まわりの改修"},"branch":{"editor":"text","default":"fix-retry-limit"},"tip":{"editor":"enum","options":["","branch"],"default":""},"tipLeft":{"editor":"text","default":"130px"},"$preview":{"width":880,"height":900},"codeState":{"editor":"enum","options":["normal","copied","scrolled","user"],"default":"normal"},"paneBusy":{"editor":"boolean","default":false},"sentImage":{"editor":"enum","options":["none","shown","gone"],"default":"none"},"link":{"editor":"enum","options":["","landed","loading","latest","missing","copy"],"default":""}}'>
 class Component extends DCLogic {
   // bang: the ! command in the last reply. '' (none) | idle | running | succeeded | failed | timedOut.
   // The server sends each run's result to the session as your message; bangHighlight outlines it (Show output landed there).
@@ -319,21 +304,15 @@ class Component extends DCLogic {
     const codeState = this.props.codeState ?? 'normal';
     const target = { copied: 'ts', user: 'err' }[codeState] ?? '';
     const cb = (k) => ({ hovered: target === k, copied: target === k && (codeState === 'copied' || codeState === 'user'), scrolled: codeState === 'scrolled' && k === 'curl' });
-    // todo: who folded the to-do that can only be checked when the situation comes up. folded: the user, with ⌃; added: the session, marked to check later when it added it.
-    const tLater = { title: '通知の音を実機で確かめる' };
-    const tNow = { title: '設定画面の音の一覧を見る', detail: 'ステージングで設定画面を開き、音の一覧に 5 つ並んでいるか見てください。' };
-    const added = (this.props.todo ?? 'folded') === 'added';
-    // todoNow: false leaves only the folded to-do pending, so the session leaves Needs action for In progress.
+    // pending: the set of proposals, to-dos and child reviews waiting for you, drawn by Pending above the band instead of in the conversation. pendingOpen: the open row.
+    const pending = (this.props.withdrawn ?? false) ? '' : this.props.pending || (variant === 'todo' ? 'todo' : '');
     // withdrawn: the session ended with a to-do and a proposal unanswered, so the server withdrew both.
     const todoItems = (this.props.withdrawn ?? false) ? [
-      { isWithdrawn: true, kind: 'todo', title: tLater.title },
+      { isWithdrawn: true, kind: 'todo', title: '通知の音を実機で確かめる' },
       { isText: true, text: '既定の音は 2 つの案から選んでください。' },
       { isWithdrawn: true, kind: 'proposal', title: '通知の既定の音を決める' }
-    ] : [{ isFolded: true, ...tLater, added }].concat((this.props.todoNow ?? true) ? [
-      { isText: true, text: '音の一覧はステージングでも見られます。こちらは今確かめてください。' },
-      { isFull: true, ...tNow }
-    ] : []);
-    // todoRunning: the session is still working while its only pending to-do is folded, matching its row in In progress.
+    ] : pending === 'todo' ? [{ isText: true, text: '音の一覧はステージングでも見られます。こちらは今確かめてください。' }] : [];
+    // todoRunning: the session is still working while its only pending to-do is put off, matching its row in In progress.
     if (variant === 'todo' && (this.props.todoRunning ?? false)) Object.assign(V, { bandState: 'working', bandLabel: 'Working · 12s', bandDetail: 'Bash  npm test -- notify' });
     // band: the session moved on after the screen's messages, e.g. it resumed when what it waited for was done.
     if (this.props.band) Object.assign(V, { bandState: this.props.band.state, bandLabel: this.props.band.label ?? '', bandDetail: this.props.band.detail ?? '' });
@@ -432,6 +411,7 @@ class Component extends DCLogic {
       isWorking: w,
       isTodo: variant === 'todo',
       todoItems,
+      pending, hasPending: pending !== '', pendingOpen: Number(this.props.pendingOpen ?? 0),
       hasTasks: w,
       hasTask: !!V.taskId,
       // answered: Later until was set during the question, and its stop message answered it, so nothing is chosen and every choice fades.

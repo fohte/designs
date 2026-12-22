@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>PC and iPhone side by side</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1680px; height: 940px; box-sizing: border-box; padding: 30px; display: flex; gap: 40px; background: #3a3a3f; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif">
+<sc-for list="{{scenes}}" as="s" hint-placeholder-count="3">
+<section style="flex: none; width: {{s.w}}; display: flex; flex-direction: column; gap: 10px"><h2 style="margin: 0; font-size: 16px; line-height: 24px">{{s.name}}</h2><dc-import name="PileScene" look="{{look}}" phone="{{s.phone}}" open="{{s.open}}" hint-size="{{s.w}},844px"></dc-import></section>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"look":{"editor":"enum","options":["current","one","rows","line"],"default":"current"},"$preview":{"width":1680,"height":940}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const look = this.props.look ?? 'current';
+    const S = {
+      current: [['PC', false, 1], ['iPhone', true, 1]],
+      one: [['PC', false, 1], ['iPhone', true, 1], ['iPhone · 5 件目 (子の crit)', true, 5]],
+      rows: [['PC', false, 1], ['iPhone', true, 1], ['iPhone · すべて閉じたとき', true, 0]],
+      line: [['PC · 開いたとき', false, 1], ['iPhone', true, 0], ['iPhone · 開いたとき', true, 1]]
+    }[look];
+    return { look, scenes: S.map(([name, phone, open]) => ({ name, phone, open, w: phone ? '390px' : '760px' })) };
+  }
+}
+</script>
+</body>
+</html>

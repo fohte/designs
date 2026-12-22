@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Conversation with waiting items</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<main style="position: relative; width: {{w}}; height: 844px; box-sizing: border-box; padding-top: {{safeTop}}; overflow: hidden; display: flex; flex-direction: column; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 15px; line-height: 1.55">
+<header style="flex: none; height: 52px; display: flex; align-items: center; gap: 10px; padding: 0 {{padX}}; border-bottom: 1px solid #2a2a2a"><sc-if value="{{phone}}" hint-placeholder-val="{{ false }}"><button type="button" aria-label="Back to Inbox" style="width: 44px; height: 44px; margin-left: -14px; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: #d4d4d8"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button></sc-if><h1 style="margin: 0; font-size: 14px">通知の再送処理をまとめる</h1></header>
+<div style="flex: 1; min-height: 0; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; padding: 0 {{padX}} 14px">
+<sc-for list="{{talk}}" as="t" hint-placeholder-count="4"><article style="flex: none; align-self: {{t.side}}; max-width: 92%; padding: {{t.pad}}; background: {{t.bg}}; color: {{t.color}}">{{t.text}}</article></sc-for>
+<sc-if value="{{stack}}" hint-placeholder-val="{{ true }}"><sc-for list="{{all}}" as="n" hint-placeholder-count="5"><div style="flex: none"><dc-import name="PileCard" n="{{n}}" phone="{{phone}}" hint-size="100%,240px"></dc-import></div></sc-for></sc-if>
+<sc-if value="{{one}}" hint-placeholder-val="{{ false }}"><div style="flex: none"><dc-import name="PileCard" n="{{open}}" phone="{{phone}}" nav="{{ true }}" hint-size="100%,260px"></dc-import></div></sc-if>
+<sc-if value="{{rows}}" hint-placeholder-val="{{ false }}"><div style="flex: none"><dc-import name="PileList" open="{{open}}" phone="{{phone}}" hint-size="100%,460px"></dc-import></div></sc-if>
+</div>
+<sc-if value="{{line}}" hint-placeholder-val="{{ false }}">
+<div style="position: relative; flex: none; border-top: 1px solid #fbbf24; background: #0f0f0f">
+<button type="button" aria-expanded="{{lineOpenStr}}" style="width: 100%; min-height: {{lineH}}; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 {{padX}}; border: 0; background: transparent; color: #fafafa; font-family: inherit; font-size: 14px; text-align: left; white-space: nowrap"><span aria-hidden="true" style="flex: none; width: 7px; height: 7px; background: #fbbf24"></span><span style="flex: none; color: #fbbf24; font-weight: 700">5 waiting for you</span><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; color: #a1a1aa; font-size: 12.5px">2 proposals · 2 to-dos · 1 review</span><span aria-hidden="true" style="flex: none; color: #a1a1aa">{{lineChev}}</span></button>
+<sc-if value="{{deskPanel}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: {{padX}}; right: {{padX}}; bottom: calc(100% + 8px); box-shadow: 0 12px 36px rgb(0 0 0 / 60%)"><dc-import name="PileList" open="{{open}}" hint-size="100%,460px"></dc-import></div></sc-if>
+</div>
+</sc-if>
+<div style="flex: none; padding: 10px {{compX}} {{compB}}; border-top: 1px solid #2a2a2a; background: #141414"><dc-import name="Composer" form="{{form}}" place="conversation" msg="" placeholder="Message the session" images="{{ 0 }}" rows="{{ 1 }}" send="dim" hint-size="100%,100px"></dc-import></div>
+<sc-if value="{{sheet}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; background: rgba(0, 0, 0, 0.55)">
+<div role="dialog" aria-label="Waiting for you" style="padding: 0 0 34px; background: #0a0a0a; border-top: 1px solid #3f3f46"><div style="height: 44px; display: flex; align-items: center; justify-content: flex-end; padding: 0 4px"><button type="button" aria-label="Close" style="width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: #d4d4d8"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div><dc-import name="PileList" open="{{open}}" phone="{{ true }}" hint-size="100%,520px"></dc-import></div>
+</div>
+</sc-if>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"look":{"editor":"enum","options":["current","one","rows","line"],"default":"current"},"phone":{"editor":"boolean","default":false},"open":{"editor":"int","default":1},"$preview":{"width":760,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const look = this.props.look ?? 'current';
+    const phone = this.props.phone ?? false;
+    // open: 開いている項目の番号。line では 0 が閉じた状態。
+    const open = Number(this.props.open ?? 1);
+    const you = (text) => ({ text, side: 'flex-end', pad: '10px 14px', bg: '#1f1f1f', color: '#fafafa' });
+    const it = (text) => ({ text, side: 'flex-start', pad: '0', bg: 'transparent', color: '#d4d4d8' });
+    return {
+      phone, form: phone ? 'phone' : 'pc', w: phone ? '390px' : '760px', safeTop: phone ? '47px' : '0',
+      padX: phone ? '16px' : '24px', compX: phone ? '10px' : '24px', compB: phone ? '34px' : '16px',
+      stack: look === 'current', all: [1, 2, 3, 4], one: look === 'one', rows: look === 'rows', line: look === 'line',
+      open, lineH: phone ? '44px' : '36px', lineOpenStr: String(open > 0), lineChev: open > 0 ? '▾' : '▴',
+      deskPanel: look === 'line' && !phone && open > 0, sheet: look === 'line' && phone && open > 0,
+      talk: [
+        you('再送処理を 1 か所にまとめてください。残りは子の session に分けて進めてください。'),
+        it('分けました。配信ログの保存期間、監視のしきい値、再送の上限の 3 つを子の session で進めます。'),
+        you('再送の間隔はどうなりますか?'),
+        it('1 回目は 1 秒、2 回目は 2 秒、3 回目は 4 秒あけます。失敗の記録には回数と理由を残します。'),
+        you('わかりました。テストも足してください。'),
+        it('テストを 6 件足しました。すべて通っています。上限の回数だけ決めてください。')
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

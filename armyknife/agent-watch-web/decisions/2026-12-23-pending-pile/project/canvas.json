@@ -1,0 +1,93 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-22T14:13:15Z"
+  },
+  "title": "proposal と to-do が溜まったときの会話画面",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "pending-pile-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1680,
+      "h": 940,
+      "title": "current · すべて開いたまま積む"
+    },
+    "OptionOne.dc.html": {
+      "x": 1760,
+      "y": 0,
+      "w": 1680,
+      "h": 940,
+      "title": "A · 1 件ずつ出す"
+    },
+    "OptionRows.dc.html": {
+      "x": 0,
+      "y": 1060,
+      "w": 1680,
+      "h": 940,
+      "title": "B · 1 行ずつ並べ、1 件だけ開く"
+    },
+    "OptionLine.dc.html": {
+      "x": 1760,
+      "y": 1060,
+      "w": 1680,
+      "h": 940,
+      "title": "C · 入力欄の上の 1 行にまとめる"
+    },
+    "PileBoard.dc.html": {
+      "x": 0,
+      "y": 2240,
+      "w": 1680,
+      "h": 940
+    },
+    "PileScene.dc.html": {
+      "x": 1760,
+      "y": 2240,
+      "w": 760,
+      "h": 844
+    },
+    "PileList.dc.html": {
+      "x": 2600,
+      "y": 2240,
+      "w": 672,
+      "h": 460
+    },
+    "PileCard.dc.html": {
+      "x": 2600,
+      "y": 2780,
+      "w": 672,
+      "h": 260
+    },
+    "Composer.dc.html": {
+      "x": 1760,
+      "y": 3200,
+      "w": 712,
+      "h": 200
+    }
+  },
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-12-22T14:13:15Z"
+    }
+  ],
+  "order": [
+    "pending-pile-current.dc.html",
+    "OptionOne.dc.html",
+    "OptionRows.dc.html",
+    "OptionLine.dc.html",
+    "PileBoard.dc.html",
+    "PileScene.dc.html",
+    "PileList.dc.html",
+    "PileCard.dc.html",
+    "Composer.dc.html"
+  ]
+}

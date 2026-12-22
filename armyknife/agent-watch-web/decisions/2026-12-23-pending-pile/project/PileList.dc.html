@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Waiting rows, one open</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="box-sizing: border-box; width: 100%; border: 1px solid #fbbf24; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 14px; line-height: 1.4">
+<h2 style="margin: 0; padding: 10px {{padX}} 6px; color: #fbbf24; font-size: 12.5px; font-weight: 700">5 waiting for you</h2>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
+<div style="border-top: 1px solid #2a2a2a">
+<button type="button" aria-expanded="{{r.openStr}}" style="width: 100%; min-height: {{rowH}}; box-sizing: border-box; display: flex; align-items: center; gap: 10px; padding: 4px {{padX}}; border: 0; background: transparent; color: #fafafa; font-family: inherit; font-size: 14px; text-align: left">
+<span style="flex: none; width: 60px; color: #a1a1aa; font-size: 12.5px">{{r.kind}}</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: {{dir}}; gap: {{gap}}; white-space: nowrap"><strong style="flex: none; max-width: 100%; overflow: hidden; text-overflow: ellipsis">{{r.title}}</strong><sc-if value="{{r.from}}" hint-placeholder-val="{{ false }}"><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; color: #a1a1aa; font-size: 12.5px">From {{r.from}}</span></sc-if></span>
+<span aria-hidden="true" style="flex: none; color: #a1a1aa">{{r.chev}}</span>
+</button>
+<sc-if value="{{r.open}}" hint-placeholder-val="{{ false }}"><dc-import name="PileCard" n="{{r.n}}" phone="{{phone}}" head="{{ false }}" bare="{{ true }}" hint-size="100%,220px"></dc-import></sc-if>
+</div>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"open":{"editor":"int","default":1},"phone":{"editor":"boolean","default":false},"$preview":{"width":672,"height":460}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const phone = this.props.phone ?? false;
+    const open = Number(this.props.open ?? 1);
+    return {
+      phone, padX: phone ? '14px' : '16px', rowH: phone ? '48px' : '36px', dir: phone ? 'column' : 'row', gap: phone ? '0' : '10px',
+      rows: [
+        ['Proposal', '再送の上限', ''],
+        ['To-do', '通知の音を実機で確認', ''],
+        ['Proposal', '保存期間', '配信ログの保存期間を決める'],
+        ['To-do', 'しきい値の変更を確認', '監視のしきい値を見直す'],
+        ['Review', 'crit のレビュー', '再送の上限を設定に出す']
+      ].map(([kind, title, from], i) => ({ n: i + 1, kind, title, from, open: open === i + 1, openStr: String(open === i + 1), chev: open === i + 1 ? '▾' : '▸' }))
+    };
+  }
+}
+</script>
+</body>
+</html>

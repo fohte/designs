@@ -18,18 +18,11 @@ body{margin:0}
 <div style="flex: 1; min-height: 0; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; padding: 0 16px 12px">
 <article style="flex: none; align-self: flex-end; max-width: 92%"><div style="text-align: right; font-size: 12px; color: #8b8b94">You · 10:02</div><div style="padding: 10px 14px; background: #1f1f1f">再送処理を retry() にまとめて、PR を作ってください。</div></article>
 <article style="flex: none; color: #d4d4d8">再送処理をまとめて PR #2050 を作りました。上限は 3 回です。crit で差分を見てください。</article>
-<sc-if value="{{isCard}}" hint-placeholder-val="{{ false }}">
-<article aria-label="User task" style="flex: none; border: 1px solid #2a2a2a; padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 8px">
-<div style="font-size: 12.5px; font-weight: 700; color: #fbbf24">To-do</div>
-<h3 style="margin: 0; font-size: 16px; font-weight: 700">通知の音を実機で確認</h3>
-<textarea aria-label="Comment" rows="2" style="width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid #fafafa; outline: none; background: #141414; color: #fafafa; font-family: inherit; font-size: 16px; line-height: 24px; resize: none">鳴りましたが、音が小さいです</textarea>
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px"><button type="button" style="min-height: 44px; border: 1px solid #fafafa; background: #fafafa; color: #0a0a0a; font-family: inherit; font-size: 14px; font-weight: 700">Mark done</button><button type="button" style="min-height: 44px; border: 1px solid #3f3f46; background: transparent; color: #d4d4d8; font-family: inherit; font-size: 14px">Reject</button></div>
-</article>
-</sc-if>
 </div>
 <sc-if value="{{composer}}" hint-placeholder-val="{{ true }}">
 <div style="flex: none; padding: 10px 10px 8px; border-top: 1px solid #2a2a2a; background: #141414"><dc-import name="Composer" form="phone" place="conversation" msg="{{text}}" placeholder="Message PR 2050" images="{{images}}" rows="{{rows}}" send="{{send}}" hint-size="100%,110px"></dc-import></div>
 </sc-if>
+<sc-if value="{{isCard}}" hint-placeholder-val="{{ false }}"><div style="flex: none"><dc-import name="Pending" part="list" set="typing" open="{{ 1 }}" phone="{{ true }}" hint-size="100%,260px"></dc-import></div></sc-if>
 </main>
 <div aria-hidden="true" style="height: 336px; box-sizing: border-box; padding: 52px 6px 0; background: #2b2b2e; display: flex; flex-direction: column; gap: 10px">
 <sc-for list="{{keyRows}}" as="r" hint-placeholder-count="4"><div style="height: 44px; display: flex; gap: 6px"><sc-for list="{{r}}" as="k" hint-placeholder-count="5"><span style="flex: 1; background: #4a4a4f"></span></sc-for></div></sc-for>

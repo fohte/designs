@@ -109,7 +109,7 @@
       "x": 1990,
       "y": 300,
       "w": 1440,
-      "h": 3800,
+      "h": 4120,
       "title": "返答を待つカード",
       "page": "conversation"
     },
@@ -374,7 +374,7 @@
       "y": 13240,
       "w": 1440,
       "h": 900,
-      "title": "畳んだ to-do だけのセッションは In progress に出す",
+      "title": "後に回した to-do だけのセッションは In progress に出す",
       "page": "inbox"
     },
     "Later.dc.html": {
@@ -587,7 +587,7 @@
       "x": 3510,
       "y": 300,
       "w": 390,
-      "h": 4670,
+      "h": 5080,
       "page": "conversation"
     },
     "PhoneChat.dc.html": {
@@ -691,7 +691,7 @@
       "y": 10250,
       "w": 390,
       "h": 844,
-      "title": "iPhone · to-do を畳む",
+      "title": "iPhone · 後に回した to-do",
       "page": "conversation"
     },
     "PhoneChatUpdate.dc.html": {
@@ -826,7 +826,7 @@
       "y": 13240,
       "w": 390,
       "h": 844,
-      "title": "iPhone · 畳んだ to-do だけのセッションは In progress に出す",
+      "title": "iPhone · 後に回した to-do だけのセッションは In progress に出す",
       "page": "inbox"
     },
     "PhoneInboxUpdate.dc.html": {
@@ -1236,20 +1236,12 @@
       "title": "ToastStack",
       "page": "components"
     },
-    "TodoCard.dc.html": {
-      "x": 3956,
-      "y": 1620,
-      "w": 672,
-      "h": 40,
-      "title": "TodoCard",
-      "page": "components"
-    },
     "TodoFolded.dc.html": {
       "x": 0,
       "y": 10250,
       "w": 1440,
       "h": 900,
-      "title": "to-do を畳む · セッションが畳んで出した to-do と、⌃ のあるカード",
+      "title": "後に回した to-do · 今の 1 件を 1 行に出し、1 later と添える",
       "page": "conversation"
     },
     "UpdateBand.dc.html": {
@@ -1545,7 +1537,7 @@
       "y": 14510,
       "w": 1440,
       "h": 900,
-      "title": "Markdown の折りたたみ · To-do のカード",
+      "title": "Markdown の折りたたみ · To-do (一覧で開いた行)",
       "page": "conversation"
     },
     "PhoneChatDetailsTodo.dc.html": {
@@ -1553,7 +1545,7 @@
       "y": 14510,
       "w": 390,
       "h": 844,
-      "title": "iPhone · To-do のカード",
+      "title": "iPhone · To-do (一覧で開いた行)",
       "page": "conversation"
     },
     "DetailsProposal.dc.html": {
@@ -1561,7 +1553,7 @@
       "y": 14510,
       "w": 1440,
       "h": 900,
-      "title": "Markdown の折りたたみ · Proposal のカード",
+      "title": "Markdown の折りたたみ · Proposal (一覧で開いた行)",
       "page": "conversation"
     },
     "PhoneChatDetailsProposal.dc.html": {
@@ -1569,7 +1561,7 @@
       "y": 14510,
       "w": 390,
       "h": 844,
-      "title": "iPhone · Proposal のカード",
+      "title": "iPhone · Proposal (一覧で開いた行)",
       "page": "conversation"
     },
     "StatusReviewDetails.dc.html": {
@@ -2843,6 +2835,54 @@
       "h": 844,
       "title": "iPhone · 下へスワイプして閉じる",
       "page": "conversation"
+    },
+    "Pending.dc.html": {
+      "x": 3956,
+      "y": 1620,
+      "w": 760,
+      "h": 40,
+      "title": "Pending",
+      "page": "components"
+    },
+    "PendingCard.dc.html": {
+      "x": 0,
+      "y": 14200,
+      "w": 672,
+      "h": 140,
+      "title": "PendingCard",
+      "page": "components"
+    },
+    "PendingMany.dc.html": {
+      "x": 0,
+      "y": 29030,
+      "w": 1440,
+      "h": 900,
+      "title": "5 件待ち · 返信欄の上の 1 行",
+      "page": "conversation"
+    },
+    "PhoneChatPendingMany.dc.html": {
+      "x": 1520,
+      "y": 29030,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 5 件待ち · 返信欄の上の 1 行",
+      "page": "conversation"
+    },
+    "PendingManyOpen.dc.html": {
+      "x": 1990,
+      "y": 29030,
+      "w": 1440,
+      "h": 900,
+      "title": "5 件待ち · 1 行を押して一覧を開いた",
+      "page": "conversation"
+    },
+    "PhoneChatPendingManyOpen.dc.html": {
+      "x": 3510,
+      "y": 29030,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 一覧は下からのシート",
+      "page": "conversation"
     }
   },
   "order": [
@@ -2926,7 +2966,6 @@
     "ActionItem.dc.html",
     "ToastStack.dc.html",
     "Activity.dc.html",
-    "TodoCard.dc.html",
     "ActionRunning.dc.html",
     "ActionSuccess.dc.html",
     "ActionFailure.dc.html",
@@ -3201,7 +3240,13 @@
     "PhoneKeyboard.dc.html",
     "PhoneKeyboardLong.dc.html",
     "PhoneKeyboardCard.dc.html",
-    "PhoneKeyboardSwipe.dc.html"
+    "PhoneKeyboardSwipe.dc.html",
+    "Pending.dc.html",
+    "PendingCard.dc.html",
+    "PendingMany.dc.html",
+    "PhoneChatPendingMany.dc.html",
+    "PendingManyOpen.dc.html",
+    "PhoneChatPendingManyOpen.dc.html"
   ],
   "pages": [
     {
@@ -3467,7 +3512,7 @@
       "y": 9950,
       "maxW": 2450,
       "page": "conversation",
-      "text": "後で確かめる to-do · タイトルだけの 1 行に畳む"
+      "text": "後で確かめる to-do · 待ちの 1 行に 1 later と添える"
     },
     "rowTodoLater": {
       "kind": "title1",
@@ -3475,7 +3520,7 @@
       "y": 12940,
       "maxW": 2450,
       "page": "inbox",
-      "text": "Inbox · 畳んだ to-do だけのセッションは元の区分に出す"
+      "text": "Inbox · 後に回した to-do だけのセッションは元の区分に出す"
     },
     "rowUpdateBand": {
       "kind": "title1",
@@ -3785,6 +3830,14 @@
       "x": 0,
       "y": 27410,
       "text": "iPhone でキーボードを開いたとき",
+      "kind": "title1",
+      "maxW": 1800,
+      "page": "conversation"
+    },
+    "rowPending": {
+      "x": 0,
+      "y": 28730,
+      "text": "待ちの proposal、to-do、子の review · 返信欄の上の 1 行にまとめ、押すと一覧を開く",
       "kind": "title1",
       "maxW": 1800,
       "page": "conversation"

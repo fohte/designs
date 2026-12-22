@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Restart all dialog</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<section role="alertdialog" aria-modal="true" aria-label="{{head}}" style="width: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: {{gap}}; padding: {{pad}}; border: 1px solid #3f3f46; border-radius: {{radius}}; background: #1f1f1f; box-shadow: 0 12px 36px rgba(0, 0, 0, 0.24); color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: {{fs}}; line-height: 1.5">
+<h2 style="margin: 0; font-size: {{headFs}}; font-weight: 700">{{head}}</h2>
+<p style="margin: 0">{{body}}</p>
+<label style="display: grid; gap: 6px; margin: {{engineMargin}}; color: #a1a1aa; font-size: 13px">Engine
+<select aria-label="Engine" style="width: 100%; height: {{selectH}}; padding: 0 8px; border: 1px solid #3f3f46; border-radius: 0; background: #0a0a0a; color: #fafafa; font-family: inherit; font-size: {{selectFs}}"><option>{{engineLabel}}</option></select>
+</label>
+<sc-if value="{{hasCheck}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<label style="display: flex; align-items: center; gap: 8px; min-height: {{checkH}}; color: {{checkColor}}; font-size: {{checkFs}}"><input type="checkbox" checked="{{on}}" disabled="{{isCodex}}" style="flex: none; width: {{boxPx}}; height: {{boxPx}}; margin: 0; accent-color: #fafafa">Update to the latest model</label>
+<p style="margin: 0 0 0 {{noteIndent}}; color: #a1a1aa; font-size: {{noteFs}}">{{note}}</p>
+</div>
+</sc-if>
+<sc-if value="{{hasTable}}" hint-placeholder-val="{{ false }}">
+<table style="width: 100%; border-collapse: collapse; font-size: {{noteFs}}; text-align: left">
+<caption style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)">What happens to each session</caption>
+<tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="3">
+<tr style="border-top: 1px solid #3f3f46">
+<th scope="row" style="padding: 7px 8px 7px 0; font-weight: 400; color: #a1a1aa; white-space: nowrap; vertical-align: top">{{r.name}}</th>
+<td style="padding: 7px 12px 7px 0; font-family: 'JetBrains Mono', monospace; text-align: right; vertical-align: top">{{r.count}}</td>
+<td style="width: 60%; padding: 7px 0; color: {{r.color}}; vertical-align: top">{{r.effect}}</td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</sc-if>
+<p style="margin: 0; color: #a1a1aa; font-size: 13px">{{summary}}</p>
+<sc-if value="{{isEmpty}}" hint-placeholder-val="{{ false }}"><p style="margin: 0">{{emptyText}}</p></sc-if>
+<div style="{{actionsStyle}}">
+<button type="button" style="min-height: {{btnH}}; padding: 0 10px; border: 1px solid #3f3f46; border-radius: 0; background: #141414; color: #fafafa; font-family: inherit; font-size: {{btnFs}}">Cancel</button>
+<button type="button" disabled="{{blocked}}" style="min-height: {{btnH}}; padding: 0 10px; border: 1px solid {{actBorder}}; border-radius: 0; background: {{actBg}}; color: {{actColor}}; opacity: {{actOpacity}}; font-family: inherit; font-size: {{btnFs}}">{{action}}</button>
+</div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"look":{"editor":"enum","options":["current","note","table"],"default":"table"},"mode":{"editor":"enum","options":["immediate","whenIdle"],"default":"immediate"},"engine":{"editor":"enum","options":["all","claude","codex"],"default":"all"},"latest":{"editor":"boolean","default":false},"empty":{"editor":"boolean","default":false},"phone":{"editor":"boolean","default":false},"$preview":{"width":520,"height":420}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const look = this.props.look ?? 'table';
+    const now = (this.props.mode ?? 'immediate') === 'immediate';
+    const engine = this.props.engine ?? 'all';
+    const phone = this.props.phone ?? false;
+    const isCodex = engine === 'codex';
+    // empty: no live session can be restarted.
+    const empty = this.props.empty ?? false;
+    // The choice does not apply to Codex, so the box shows unchecked and disabled while Codex is selected.
+    const on = look !== 'current' && (this.props.latest ?? false) && !isCodex;
+    const claude = empty || isCodex ? 0 : 9;
+    const codex = empty || engine === 'claude' ? 0 : 3;
+    const stopped = isCodex ? 0 : 8;
+    const live = claude + codex;
+    const onlyStopped = on && live === 0 && stopped > 0;
+    const blocked = live === 0 && !onlyStopped;
+    const restart = now ? 'Restart now' : 'Restart when idle';
+    const table = look === 'table';
+    const rows = [];
+    if (!isCodex) rows.push({ name: 'Running Claude Code', count: claude, effect: claude === 0 ? 'Nothing to restart' : on ? restart + ' on the latest model' : restart + ' on the same model', color: on && claude ? '#fafafa' : '#a1a1aa' });
+    if (engine !== 'claude') rows.push({ name: 'Running Codex', count: codex, effect: codex === 0 ? 'Nothing to restart' : restart + ' on the same model', color: '#a1a1aa' });
+    if (!isCodex) rows.push({ name: 'Stopped Claude Code', count: stopped, effect: on ? 'Stay stopped. Latest model the next time they resume' : 'No change', color: on ? '#fafafa' : '#a1a1aa' });
+    const family = 'Opus stays Opus, and Sonnet stays Sonnet.';
+    const note = isCodex ? 'Not available for Codex. Codex sessions keep their model.'
+      : table ? family
+      : family + ' Stopped sessions stay stopped and switch the next time they resume.' + (engine === 'all' ? ' Codex sessions keep their model.' : '');
+    const rest = '3 excluded · 1 unknown';
+    const danger = now && !onlyStopped;
+    return {
+      head: now ? 'Restart all live sessions now?' : 'Restart all live sessions when idle?',
+      body: now ? 'Immediate restart stops each current turn, background task, and subagent before resuming the same conversation.' : 'Each live session restarts after its current turn, background tasks, and subagents finish.',
+      engineLabel: { all: 'All engines', claude: 'Claude Code', codex: 'Codex' }[engine],
+      hasCheck: look !== 'current', on, isCodex, note, checkColor: isCodex ? '#8b8b94' : '#fafafa',
+      hasTable: table, rows,
+      summary: table ? rest : `${live} to restart · ${on ? stopped + ' stopped to update · ' : ''}${rest}`,
+      isEmpty: live === 0 && !(table && onlyStopped),
+      emptyText: onlyStopped ? `No live sessions can be restarted. Only the ${stopped} stopped sessions will be updated.` : 'No live sessions can be restarted.',
+      blocked,
+      action: onlyStopped ? `Update ${stopped} stopped` : now ? 'Restart all now' : 'Restart all when idle',
+      actBg: danger ? '#f87171' : '#141414', actBorder: danger ? '#f87171' : '#3f3f46', actColor: danger ? '#0a0a0a' : '#fafafa', actOpacity: blocked ? 0.7 : 1,
+      gap: phone ? '12px' : '10px', pad: phone ? '18px 16px 20px' : '16px', radius: phone ? '12px 12px 0 0' : '0',
+      fs: phone ? '14px' : '12px', headFs: phone ? '15px' : '13px', btnH: phone ? '44px' : '32px', btnFs: phone ? '13px' : '12px',
+      engineMargin: phone ? '0' : '2px 0', selectH: phone ? '44px' : '28px', selectFs: phone ? '16px' : '13px',
+      checkH: phone ? '44px' : '20px', checkFs: phone ? '14px' : '13px', boxPx: phone ? '20px' : '14px', noteIndent: phone ? '28px' : '22px', noteFs: phone ? '13px' : '12px',
+      actionsStyle: phone ? 'display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 4px' : 'display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px'
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-22T05:37:32Z"
+  },
+  "title": "Restart all: latest model",
+  "launch": {
+    "view": "canvas",
+    "page": "options"
+  },
+  "pages": [
+    {
+      "id": "options",
+      "name": "案"
+    },
+    {
+      "id": "parts",
+      "name": "部品"
+    }
+  ],
+  "boards": {
+    "restart-all-latest-model-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1160,
+      "h": 960,
+      "title": "現在 PC",
+      "page": "options"
+    },
+    "restart-all-latest-model-current-phone.dc.html": {
+      "x": 1240,
+      "y": 0,
+      "w": 1330,
+      "h": 900,
+      "title": "現在 iPhone",
+      "page": "options"
+    },
+    "NotePc.dc.html": {
+      "x": 0,
+      "y": 1020,
+      "w": 1160,
+      "h": 960,
+      "title": "A 説明文 PC",
+      "page": "options"
+    },
+    "NotePhone.dc.html": {
+      "x": 1240,
+      "y": 1020,
+      "w": 1330,
+      "h": 900,
+      "title": "A 説明文 iPhone",
+      "page": "options"
+    },
+    "TablePc.dc.html": {
+      "x": 0,
+      "y": 2040,
+      "w": 1160,
+      "h": 960,
+      "title": "B 内訳の表 PC",
+      "page": "options"
+    },
+    "TablePhone.dc.html": {
+      "x": 1240,
+      "y": 2040,
+      "w": 1330,
+      "h": 900,
+      "title": "B 内訳の表 iPhone",
+      "page": "options"
+    },
+    "RestartAllDialog.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 520,
+      "h": 420,
+      "title": "RestartAllDialog",
+      "page": "parts"
+    },
+    "StatesPc.dc.html": {
+      "x": 0,
+      "y": 540,
+      "w": 1160,
+      "h": 960,
+      "title": "StatesPc",
+      "page": "parts"
+    },
+    "StatesPhone.dc.html": {
+      "x": 1240,
+      "y": 540,
+      "w": 1330,
+      "h": 900,
+      "title": "StatesPhone",
+      "page": "parts"
+    }
+  },
+  "notes": {
+    "titleOptions": {
+      "x": 0,
+      "y": -300,
+      "text": "Restart all · 最新モデルに更新",
+      "kind": "title1",
+      "maxW": 2570,
+      "page": "options"
+    }
+  },
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-12-22T05:37:32Z"
+    }
+  ],
+  "order": [
+    "restart-all-latest-model-current.dc.html",
+    "restart-all-latest-model-current-phone.dc.html",
+    "NotePc.dc.html",
+    "NotePhone.dc.html",
+    "TablePc.dc.html",
+    "TablePhone.dc.html",
+    "RestartAllDialog.dc.html",
+    "StatesPc.dc.html",
+    "StatesPhone.dc.html"
+  ]
+}

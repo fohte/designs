@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Restart all dialog states, PC</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1160px; height: 960px; box-sizing: border-box; padding: 32px 40px; display: grid; grid-template-columns: 520px 520px; gap: 28px 40px; align-content: start; background: #0a0a0a; color: #a1a1aa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif">
+<sc-for list="{{states}}" as="s" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 13px; font-weight: 700">{{s.label}}</h2>
+<dc-import name="RestartAllDialog" look="{{look}}" engine="{{s.engine}}" latest="{{s.latest}}" empty="{{s.empty}}" hint-size="520px,380px"></dc-import>
+</div>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"look":{"editor":"enum","options":["current","note","table"],"default":"table"},"$preview":{"width":1160,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const look = this.props.look ?? 'table';
+    const states = look === 'current' ? [
+      { label: '開いたとき', engine: 'all', latest: false, empty: false },
+      { label: '起動中の対象が 0 件 (実行できない)', engine: 'all', latest: false, empty: true }
+    ] : [
+      { label: '開いたとき (チェックはオフ)', engine: 'all', latest: false, empty: false },
+      { label: 'チェックをオン', engine: 'all', latest: true, empty: false },
+      { label: 'Engine で Codex を選んだ', engine: 'codex', latest: true, empty: false },
+      { label: 'オンで、起動中の対象が 0 件', engine: 'all', latest: true, empty: true }
+    ];
+    return { look, states };
+  }
+}
+</script>
+</body>
+</html>

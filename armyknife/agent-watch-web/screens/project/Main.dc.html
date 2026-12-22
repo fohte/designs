@@ -13,15 +13,15 @@
 body{margin:0}
 </style>
 </helmet>
-<div style="width: 1440px; height: 7700px; box-sizing: border-box; padding: 72px 96px; display: flex; flex-direction: column; gap: 40px; background: #0a0a0a; color: #d4d4d8; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 15px; line-height: 1.7">
+<div style="width: 1440px; height: 5300px; box-sizing: border-box; padding: 72px 96px; display: flex; flex-direction: column; gap: 40px; background: #0a0a0a; color: #d4d4d8; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 15px; line-height: 1.7">
 <header>
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; color: #fafafa"><span style="margin-right: 10px; color: #ef4444">&gt;</span>agent watch</div>
 <h1 style="margin: 12px 0 0; font-size: 32px; font-weight: 700; color: #fafafa">いまの画面の仕様</h1>
 <p style="margin: 8px 0 0; color: #a1a1aa">Claude Code と Codex のセッションを見張り、返事を待っているものに答えるための画面です。この canvas は fohte/armyknife の agent-watch-web のいまのコードに合わせて描いています。</p>
 </header>
-<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 40px">
+<div style="columns: 3; column-gap: 40px">
 <sc-for list="{{sections}}" as="s" hint-placeholder-count="10">
-<section style="display: flex; flex-direction: column; gap: 8px; padding-top: 16px; border-top: 1px solid #2a2a2a">
+<section style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 32px; padding-top: 16px; border-top: 1px solid #2a2a2a">
 <h2 style="margin: 0; font-size: 17px; font-weight: 700; color: #fafafa">{{s.title}}</h2>
 <sc-for list="{{s.items}}" as="i" hint-placeholder-count="3">
 <p style="margin: 0; font-size: 14px">{{i}}</p>
@@ -31,7 +31,7 @@ body{margin:0}
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7700}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5300}}'>
 class Component extends DCLogic {
   renderVals() {
     return {
@@ -129,7 +129,10 @@ class Component extends DCLogic {
         { title: 'Board と ⌘K', items: [
           'Board はプロジェクトごとの列で、手が要るプロジェクトを先に並べます。',
           '⌘K はセッション、tq タスク (#)、プロジェクト (@)、コマンド (>) を探して開きます。',
-          'コマンドの Close this session は開いている会話を閉じ、Done 以外では確認を出します。Close all done は Done だけを確認なしで閉じます。'
+          'コマンドの Close this session は開いている会話を閉じ、Done 以外では確認を出します。Close all done は Done だけを確認なしで閉じます。',
+          'コマンドの Restart all sessions now と Restart all sessions when idle は、確認ダイアログ (iPhone は下からのシート) を出します。Engine で対象を絞り、起動中の Claude Code と Codex、停止中の Claude Code の件数と、それぞれに起きることを表に出します。',
+          'Update to the latest model (既定はオフ) をオンにすると、Claude Code のセッションを同じ系統の最新モデルに更新します。起動中のセッションは再起動したときに変わります。停止中のセッションは起動せず、次に再開したときに変わります。Engine が Codex のときは選べず、Codex のモデルは変わりません。別の Engine に戻すと、元のオン / オフに戻ります。',
+          '起動中の対象が 0 件のときは実行できません。Update to the latest model がオンで停止中の対象があれば、ボタンが Update 8 stopped に変わり、停止中のセッションだけを更新します。'
         ] },
         { title: '新しいセッション', items: [
           'ナビの + か c で会話の列 (iPhone は全画面) に開きます。⌘K の New session は同じ入力と一覧をダイアログに出します。ディレクトリを選んで ↵ を押すと (iPhone は行を押すと)、そのディレクトリが入った + の画面に移って書きます。PC では Tab を押すと ⌘K の中で同じ箱に書いて始められます。',

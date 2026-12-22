@@ -1,0 +1,107 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-22T14:10:43Z"
+  },
+  "title": "iPhone でキーボードを開いたときの会話画面",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "phone-keyboard-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1310,
+      "h": 940,
+      "title": "current · 帯と使用量が残り、会話が見えない"
+    },
+    "OptionClear.dc.html": {
+      "x": 1390,
+      "y": 0,
+      "w": 1310,
+      "h": 940,
+      "title": "A · 会話と入力欄だけを残す"
+    },
+    "OptionSlim.dc.html": {
+      "x": 0,
+      "y": 1060,
+      "w": 1310,
+      "h": 940,
+      "title": "B · ヘッダーを 1 行にして残す"
+    },
+    "OptionSheet.dc.html": {
+      "x": 1390,
+      "y": 1060,
+      "w": 1310,
+      "h": 940,
+      "title": "C · 入力欄を全面に広げる"
+    },
+    "KbBoard.dc.html": {
+      "x": 0,
+      "y": 2240,
+      "w": 1310,
+      "h": 940
+    },
+    "KbPhone.dc.html": {
+      "x": 1390,
+      "y": 2240,
+      "w": 390,
+      "h": 844
+    },
+    "Composer.dc.html": {
+      "x": 1860,
+      "y": 2240,
+      "w": 712,
+      "h": 200
+    },
+    "SessionUsage.dc.html": {
+      "x": 1860,
+      "y": 2520,
+      "w": 672,
+      "h": 40
+    },
+    "StatusBand.dc.html": {
+      "x": 1860,
+      "y": 2640,
+      "w": 760,
+      "h": 60
+    },
+    "MergeBand.dc.html": {
+      "x": 1860,
+      "y": 2780,
+      "w": 760,
+      "h": 60
+    },
+    "RoleCard.dc.html": {
+      "x": 2700,
+      "y": 2240,
+      "w": 360,
+      "h": 440
+    }
+  },
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-12-22T14:10:43Z"
+    }
+  ],
+  "order": [
+    "phone-keyboard-current.dc.html",
+    "OptionClear.dc.html",
+    "OptionSlim.dc.html",
+    "OptionSheet.dc.html",
+    "KbBoard.dc.html",
+    "KbPhone.dc.html",
+    "Composer.dc.html",
+    "SessionUsage.dc.html",
+    "StatusBand.dc.html",
+    "MergeBand.dc.html",
+    "RoleCard.dc.html"
+  ]
+}

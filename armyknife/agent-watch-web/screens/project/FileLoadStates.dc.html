@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Files still loading or failed to load</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 2140px; height: 1090px; box-sizing: border-box; padding: 30px; display: flex; flex-direction: column; gap: 30px; background: #3a3a3f; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif"><sc-for list="{{rows}}" as="r" hint-placeholder-count="2"><div style="flex: none; height: 500px; display: flex; gap: 30px"><sc-for list="{{r.views}}" as="v" hint-placeholder-count="4"><section style="flex: none; width: {{v.w}}; display: flex; flex-direction: column; gap: 10px"><h2 style="margin: 0; font-size: 16px; line-height: 24px">{{v.name}}</h2><dc-import name="FileView" kind="{{r.kind}}" form="{{v.form}}" phone="{{v.phone}}" h="{{v.h}}" hint-size="100%,466px"></dc-import></section></sc-for></div></sc-for></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2140,"height":1090}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const views = (state) => [
+      { name: `${state} · PC の抜粋`, form: 'inline', phone: false, w: '620px', h: '242px' },
+      { name: `${state} · PC の全体`, form: 'overlay', phone: false, w: '620px', h: '466px' },
+      { name: `${state} · iPhone の抜粋`, form: 'inline', phone: true, w: '358px', h: '254px' },
+      { name: `${state} · iPhone の全体`, form: 'overlay', phone: true, w: '390px', h: '466px' }
+    ];
+    return { rows: [{ kind: 'loading', views: views('取得中') }, { kind: 'failed', views: views('取得に失敗') }] };
+  }
+}
+</script>
+</body>
+</html>

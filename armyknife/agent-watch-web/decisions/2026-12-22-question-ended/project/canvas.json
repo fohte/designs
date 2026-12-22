@@ -1,0 +1,27 @@
+{
+  "v": 3,
+  "createdOnFiles": { "v": 1, "at": "2026-12-22T11:00:00Z" },
+  "title": "回答のないまま終わった質問",
+  "launch": { "view": "canvas" },
+  "pages": [],
+  "boards": {
+    "question-ended-current.dc.html": { "x": 0, "y": 0, "w": 1200, "h": 1240, "title": "current · 黄色いまま残る" },
+    "OptionCard.dc.html": { "x": 1280, "y": 0, "w": 1200, "h": 1240, "title": "A · 灰色のカード、選択肢は畳む" },
+    "OptionRow.dc.html": { "x": 0, "y": 1360, "w": 1200, "h": 1240, "title": "B · 1 行に畳む" },
+    "OptionFull.dc.html": { "x": 1280, "y": 1360, "w": 1200, "h": 1240, "title": "C · 灰色のカード、選択肢も残す" },
+    "EndedSheet.dc.html": { "x": 0, "y": 2720, "w": 1200, "h": 1240, "title": "EndedSheet (部品)" },
+    "EndedQuestion.dc.html": { "x": 1280, "y": 2720, "w": 672, "h": 240, "title": "EndedQuestion (部品)" }
+  },
+  "order": [
+    "question-ended-current.dc.html",
+    "OptionCard.dc.html",
+    "OptionRow.dc.html",
+    "OptionFull.dc.html",
+    "EndedSheet.dc.html",
+    "EndedQuestion.dc.html"
+  ],
+  "notes": {},
+  "designSystems": [
+    { "title": "agent watch", "namespace": "agentwatch", "artifact": "armyknife/agent-watch-web/design-system", "version": null, "copiedAt": "2026-12-22T11:00:00Z" }
+  ]
+}

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Ended questions in the conversation</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1200px; height: 1240px; box-sizing: border-box; padding: 24px; display: flex; flex-direction: column; gap: 24px; overflow: hidden; background: #1a1a1a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif">
+<sc-for list="{{scenes}}" as="s" hint-placeholder-count="2">
+<section>
+<h2 style="margin: 0 0 8px; color: #a1a1aa; font-size: 13px">{{s.title}}</h2>
+<div style="display: flex; gap: 40px; align-items: flex-start">
+<sc-for list="{{cols}}" as="c" hint-placeholder-count="2">
+<div style="flex: none; width: {{c.w}}; box-sizing: border-box; padding: {{c.pad}}; display: flex; flex-direction: column; gap: 14px; background: #0a0a0a; font-size: {{c.fs}}; line-height: 1.55">
+<p style="margin: 0">配信ログを消す処理を足します。先に確認させてください。</p>
+<dc-import name="EndedQuestion" look="{{look}}" open="{{s.open}}" partial="{{s.partial}}" phone="{{c.phone}}" hint-size="100%,200px"></dc-import>
+<p style="margin: 0">回答がなかったので、{{s.next}}で進めます。</p>
+</div>
+</sc-for>
+</div>
+</section>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"look":{"editor":"enum","options":["current","card","row","full"],"default":"card"},"$preview":{"width":1200,"height":1240}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const look = this.props.look ?? 'card';
+    const scenes = [{ title: '回答のないまま終わった', open: false, partial: false, next: '保存期間は 30 日' }];
+    if (look === 'row') scenes.push({ title: '行を押して開いたところ', open: true, partial: false, next: '保存期間は 30 日' });
+    scenes.push({ title: '質問が 2 つあり、1 つだけ回答していた', open: false, partial: true, next: '削除は毎日 3 時' });
+    return {
+      look, scenes,
+      cols: [{ w: '720px', pad: '20px 24px', fs: '14px', phone: false }, { w: '390px', pad: '16px 14px', fs: '15px', phone: true }]
+    };
+  }
+}
+</script>
+</body>
+</html>

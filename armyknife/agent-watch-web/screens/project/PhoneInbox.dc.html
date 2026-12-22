@@ -190,7 +190,7 @@ class Component extends DCLogic {
       doneCount: filtered ? 0 : 3, closeAllOpacity: filtered ? 0.5 : 1,
       sheetRowMenu: sheet === 'rowMenu', sheetLater: sheet === 'later', sheetClose: sheet === 'close', sheetSaveView: sheet === 'saveView',
       target: { state: 'Review', dot: '#fbbf24', round: false, color: '#fbbf24', title: '配信チェックの PR を確認する' },
-      // todoLater: a running session whose pending to-dos are all folded, counted in In progress instead of Needs action.
+      // todoLater: a running session whose pending to-dos are all put off, counted in In progress instead of Needs action.
       todoLater: this.props.todoLater ?? false, workingCount: wait ? 3 : (this.props.todoLater ?? false) || later === 'resumed' ? 6 : 5,
       failed, navAria: failed ? 'Open navigation, Activity has a failure' : 'Open navigation'
     };

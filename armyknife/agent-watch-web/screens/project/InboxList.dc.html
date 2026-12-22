@@ -163,7 +163,7 @@ class Component extends DCLogic {
       { status: 'Working', title: '配信メトリクスを追加する', age: '30s', role: 'development', engine: 'codex', taskRef: 'P3 #2055', taskTitle: '監視を整える', repo: 'example/observability', vibe: 'on' },
       { status: 'Working', title: 'リクエストの遅延を計測する', age: '1m', role: 'research', engine: 'claude', taskRef: '', repo: 'example/service' }
     ];
-    // todoLater: a running session whose pending to-dos are all folded. It stays out of Needs action and its count, and its row in In progress names the folded to-do. Open in the conversation beside it.
+    // todoLater: a running session whose pending to-dos are all put off. It stays out of Needs action and its count, and its row in In progress names the to-do. Open in the conversation beside it.
     const todoLater = this.props.todoLater ?? false;
     // In progress shows its first 2 rows; the rest fold into "N more".
     if (todoLater) working.splice(1, 1);

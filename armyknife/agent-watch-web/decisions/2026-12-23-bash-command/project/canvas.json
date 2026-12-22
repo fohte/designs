@@ -1,0 +1,57 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-22T16:50:57Z"
+  },
+  "title": "ツール呼び出しの Bash コマンドを全文で出す",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "bash-command-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1250,
+      "h": 940,
+      "title": "current · 1 行に切る"
+    },
+    "OptionColumn.dc.html": {
+      "x": 1330,
+      "y": 0,
+      "w": 1250,
+      "h": 940,
+      "title": "A · 今の列の中で折り返す"
+    },
+    "OptionBlock.dc.html": {
+      "x": 2660,
+      "y": 0,
+      "w": 1250,
+      "h": 940,
+      "title": "B · ツール名の下に背景付きで置く"
+    },
+    "ToolList.dc.html": {
+      "x": 0,
+      "y": 1060,
+      "w": 760,
+      "h": 844
+    }
+  },
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-12-22T16:50:57Z"
+    }
+  ],
+  "order": [
+    "bash-command-current.dc.html",
+    "OptionColumn.dc.html",
+    "OptionBlock.dc.html",
+    "ToolList.dc.html"
+  ]
+}

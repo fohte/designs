@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>One long list, desktop</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1440px; height: 900px; position: relative; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 14px; line-height: 1.45">
+<header style="flex: none; height: 52px; display: flex; align-items: center; gap: 12px; padding: 0 20px; border-bottom: 1px solid #2a2a2a"><sc-if value="{{list}}" hint-placeholder-val="{{ true }}"><span style="flex: none; font: 700 13px 'JetBrains Mono', monospace"><span style="color: #ff6b6b">&gt;</span> agent watch</span></sc-if><sc-if value="{{talk}}" hint-placeholder-val="{{ false }}"><button type="button" style="height: 32px; padding: 0 12px; border: 1px solid #3f3f46; background: #0a0a0a; color: #fafafa; font: inherit; font-size: 13px; white-space: nowrap">← List <strong style="color: #fbbf24">{{left}}</strong></button><button type="button" aria-label="Star" style="border: 0; background: transparent; color: {{starC}}; font-size: 16px">{{star}}</button><strong>{{title}}</strong><span style="color: #a1a1aa; font-size: 12.5px">{{sub}}</span></sc-if><span style="flex: 1"></span><sc-if value="{{review}}" hint-placeholder-val="{{ false }}"><span style="color: #a1a1aa; font-size: 12.5px">Review · 再送の上限を設定に出す</span><button type="button" style="height: 32px; padding: 0 12px; border: 1px solid #3f3f46; background: #0a0a0a; color: #fafafa; font: inherit; font-size: 13px; white-space: nowrap">Send back</button><button type="button" style="height: 32px; padding: 0 14px; border: 1px solid #fafafa; background: #fafafa; color: #0a0a0a; font: inherit; font-size: 13px; font-weight: 700; white-space: nowrap">Approve and next</button></sc-if><button type="button" style="height: 32px; padding: 0 12px; border: 1px solid #3f3f46; background: #0a0a0a; color: #fafafa; font: inherit; font-size: 13px; white-space: nowrap; color: #a1a1aa">Search <kbd style="margin-left: 8px; font: 11px 'JetBrains Mono', monospace">⌘K</kbd></button><button type="button" aria-label="New session" style="height: 32px; padding: 0 12px; border: 1px solid #3f3f46; background: #0a0a0a; color: #fafafa; font: inherit; font-size: 13px; white-space: nowrap; width: 32px; padding: 0; font-size: 18px">+</button><button type="button" aria-label="Usage and activity" style="height: 32px; padding: 0 12px; border: 1px solid #3f3f46; background: #0a0a0a; color: #fafafa; font: inherit; font-size: 13px; white-space: nowrap; width: 32px; padding: 0">···</button></header>
+<sc-if value="{{list}}" hint-placeholder-val="{{ true }}"><main style="flex: 1; min-height: 0; overflow: hidden"><div style="width: 1240px; margin: 0 auto; padding-top: 24px">
+<sc-if value="{{stamp}}" hint-placeholder-val="{{ true }}"><div style="display: flex; align-items: baseline; gap: 12px"><h1 style="margin: 0; font-size: 20px">Needs you <span style="color: #fbbf24">5</span></h1><span style="color: #a1a1aa; font-size: 12.5px">starred first</span></div>
+<sc-for list="{{done}}" as="d" hint-placeholder-count="1"><div style="display: flex; align-items: center; gap: 12px; height: 40px; border-bottom: 1px solid #1f1f1f; color: #a1a1aa; font-size: 13px"><span>✓</span><span>{{d.title}}</span><strong style="color: #d4d4d8">{{d.answer}}</strong><button type="button" style="margin-left: auto; border: 0; background: transparent; color: #a1a1aa; font: inherit; text-decoration: underline">Undo</button></div></sc-for>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="5"><div style="display: flex; align-items: center; gap: 20px; padding: 13px 0; border-bottom: 1px solid #2a2a2a"><div style="flex: 1; min-width: 0"><div style="display: flex; gap: 8px; color: #a1a1aa; font-size: 12.5px"><span style="color: #fbbf24">{{r.star}}</span><span>{{r.kind}}</span><span>{{r.from}}</span></div><strong style="display: block; margin-top: 2px; font-size: 15px">{{r.title}}</strong><div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #d4d4d8; font-size: 13px">{{r.detail}}</div></div><div style="flex: none; display: flex; gap: 8px"><sc-for list="{{r.acts}}" as="a" hint-placeholder-count="2"><button type="button" style="height: 32px; padding: 0 12px; border: 1px solid #3f3f46; background: #0a0a0a; color: #fafafa; font: inherit; font-size: 13px; white-space: nowrap; background: {{a.bg}}; color: {{a.fg}}">{{a.label}}</button></sc-for><button type="button" style="height: 32px; padding: 0 12px; border: 1px solid #3f3f46; background: #0a0a0a; color: #fafafa; font: inherit; font-size: 13px; white-space: nowrap; border-color: transparent; color: #a1a1aa">Not now</button></div></div></sc-for><div style="display: flex; gap: 18px; padding-top: 12px; color: #a1a1aa; font-size: 12.5px"><a href="#" style="color: inherit">Set aside 12</a><a href="#" style="color: inherit">Older than 7 days 42</a></div><div style="height: 30px"></div></sc-if>
+<sc-if value="{{move}}" hint-placeholder-val="{{ false }}"><button type="button" aria-expanded="false" style="height: 32px; padding: 0 12px; border: 1px solid #3f3f46; background: #0a0a0a; color: #fafafa; font: inherit; font-size: 13px; white-space: nowrap; width: 100%; height: 40px; margin-bottom: 28px; text-align: left">▸ Needs you <strong style="color: #fbbf24">5</strong></button></sc-if>
+<div style="display: flex; align-items: center; gap: 8px; margin-bottom: 18px"><h1 style="margin: 0 12px 0 0; font-size: 20px">Sessions</h1><input aria-label="Find a session" placeholder="Title, request, or tq ID" style="box-sizing: border-box; width: 360px; height: 32px; padding: 0 12px; border: 1px solid #3f3f46; border-radius: 0; background: #0a0a0a; color: #fafafa; font: inherit"><button type="button" aria-pressed="false" style="height: 32px; padding: 0 12px; border: 1px solid #3f3f46; background: #0a0a0a; color: #fafafa; font: inherit; font-size: 13px; white-space: nowrap"><span style="color: #fbbf24">★</span> Starred only</button></div><dc-import name="LaMap" form="two" hint-size="100%,600px"></dc-import></div></main></sc-if>
+<sc-if value="{{arrive}}" hint-placeholder-val="{{ false }}"><button type="button" style="flex: none; width: 100%; height: 40px; display: flex; align-items: center; gap: 10px; padding: 0 20px; border: 0; border-bottom: 1px solid #fbbf24; background: #1f1f1f; color: #fafafa; font: inherit; font-size: 13px; text-align: left"><span style="width: 7px; height: 7px; background: #fbbf24"></span><strong>統合テストの失敗を直す</strong><span style="color: #d4d4d8">原因は時刻のずれでした。テストの側を直してよいですか?</span><span style="margin-left: auto; text-decoration: underline">Open</span></button></sc-if>
+<sc-if value="{{talk}}" hint-placeholder-val="{{ false }}"><main style="flex: 1; min-height: 0; display: flex"><div style="flex: {{talkFlex}}; min-width: 0; border-right: 1px solid #2a2a2a"><dc-import name="LaTalk" session="{{session}}" h="{{talkH}}" hint-size="100%,848px"></dc-import></div><sc-if value="{{review}}" hint-placeholder-val="{{ false }}"><div style="flex: 1; min-width: 0"><dc-import name="LaTarget" h="848px" hint-size="100%,848px"></dc-import></div></sc-if></main></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"scene":{"editor":"enum","options":["stamp","review","move","arrive"],"default":"stamp"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const scene = this.props.scene ?? 'stamp';
+    const arrive = scene === 'arrive', review = scene === 'review';
+    const b = (label, main) => ({ label, bg: main ? '#fafafa' : '#0a0a0a', fg: main ? '#0a0a0a' : '#fafafa' });
+    return {
+      talkH: arrive ? '808px' : '848px',       stamp: scene === 'stamp', move: scene === 'move', review, arrive, list: scene === 'stamp' || scene === 'move', talk: review || arrive, session: arrive ? 'log' : 'retry', talkFlex: arrive ? '1' : '0 0 560px', left: arrive ? '6' : '5',
+      star: arrive ? '☆' : '★', starC: arrive ? '#a1a1aa' : '#fbbf24', title: arrive ? '配信ログの保存期間を決める' : '通知まわりの改修', sub: arrive ? 'example/service · tq-2051' : 'example/service · tq-2048',
+      done: [{ title: 'ログの出力先を変えますか?', answer: '変えない' }],
+      rows: [
+        { star: '★', kind: 'Proposal', from: 'example/service · 通知まわりの改修', title: '再送を何回で止めますか?', detail: '4 回目以降で届いたのは、失敗した 100 件中 6 件でした。', acts: [b('3 回で止める'), b('5 回まで続ける')] },
+        { star: '★', kind: 'Review', from: 'example/service · 通知まわりの改修', title: '再送の上限を設定に出す', detail: '3 files · +42 −11 · CI passed', acts: [b('Open diff', true)] },
+        { star: '★', kind: 'To-do', from: 'example/forecast · 特徴量を増やす', title: '誤差が下がった設定で提出する', detail: '提出の画面を開き、run-12 の結果を選んで送ってください。', acts: [b('Mark done'), b('Reject')] },
+        { star: '', kind: 'Proposal', from: 'example/service · 配信ログの保存期間を決める', title: '集計の表を何日残しますか?', detail: '四半期ごとの集計には 90 日分あれば足ります。', acts: [b('30 日'), b('90 日')] },
+        { star: '', kind: 'To-do', from: 'example/observability · 監視のしきい値を見直す', title: 'しきい値の変更を確認する', detail: '新しいしきい値で、通知が多すぎないかを見てください。', acts: [b('Mark done'), b('Reject')] }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

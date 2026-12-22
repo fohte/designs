@@ -1,0 +1,726 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-22T17:08:23Z"
+  },
+  "title": "画面全体の構成",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [
+    {
+      "id": "plans",
+      "name": "案"
+    },
+    {
+      "id": "parts",
+      "name": "部品"
+    }
+  ],
+  "boards": {
+    "screen-layout-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "今の画面 (PC)",
+      "page": "plans"
+    },
+    "screen-layout-phone-current.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "今の画面 (iPhone)",
+      "page": "plans"
+    },
+    "MainOneStamp.dc.html": {
+      "x": 0,
+      "y": 1300,
+      "w": 1440,
+      "h": 900,
+      "title": "PC · Inbox を片付ける",
+      "page": "plans"
+    },
+    "PhoneOneStamp.dc.html": {
+      "x": 0,
+      "y": 2320,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · Inbox を片付ける",
+      "page": "plans"
+    },
+    "MainOneReview.dc.html": {
+      "x": 1520,
+      "y": 1300,
+      "w": 1440,
+      "h": 900,
+      "title": "PC · 会話とレビュー対象を並べる",
+      "page": "plans"
+    },
+    "PhoneOneReview.dc.html": {
+      "x": 1520,
+      "y": 2320,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 会話とレビュー対象を並べる",
+      "page": "plans"
+    },
+    "MainOneMove.dc.html": {
+      "x": 3040,
+      "y": 1300,
+      "w": 1440,
+      "h": 900,
+      "title": "PC · リポジトリと Tree から移る",
+      "page": "plans"
+    },
+    "PhoneOneMove.dc.html": {
+      "x": 3040,
+      "y": 2320,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · リポジトリと Tree から移る",
+      "page": "plans"
+    },
+    "MainOneArrive.dc.html": {
+      "x": 4560,
+      "y": 1300,
+      "w": 1440,
+      "h": 900,
+      "title": "PC · 待っていた返事が来たとき",
+      "page": "plans"
+    },
+    "PhoneOneArrive.dc.html": {
+      "x": 4560,
+      "y": 2320,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 待っていた返事が来たとき",
+      "page": "plans"
+    },
+    "MainSheetStamp.dc.html": {
+      "x": 0,
+      "y": 3660,
+      "w": 1440,
+      "h": 900,
+      "title": "PC · Inbox を片付ける",
+      "page": "plans"
+    },
+    "PhoneSheetStamp.dc.html": {
+      "x": 0,
+      "y": 4680,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · Inbox を片付ける",
+      "page": "plans"
+    },
+    "MainSheetReview.dc.html": {
+      "x": 1520,
+      "y": 3660,
+      "w": 1440,
+      "h": 900,
+      "title": "PC · 会話とレビュー対象を並べる",
+      "page": "plans"
+    },
+    "PhoneSheetReview.dc.html": {
+      "x": 1520,
+      "y": 4680,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 会話とレビュー対象を並べる",
+      "page": "plans"
+    },
+    "MainSheetMove.dc.html": {
+      "x": 3040,
+      "y": 3660,
+      "w": 1440,
+      "h": 900,
+      "title": "PC · リポジトリと Tree から移る",
+      "page": "plans"
+    },
+    "PhoneSheetMove.dc.html": {
+      "x": 3040,
+      "y": 4680,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · リポジトリと Tree から移る",
+      "page": "plans"
+    },
+    "MainSheetArrive.dc.html": {
+      "x": 4560,
+      "y": 3660,
+      "w": 1440,
+      "h": 900,
+      "title": "PC · 待っていた返事が来たとき",
+      "page": "plans"
+    },
+    "PhoneSheetArrive.dc.html": {
+      "x": 4560,
+      "y": 4680,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 待っていた返事が来たとき",
+      "page": "plans"
+    },
+    "MainDockStamp.dc.html": {
+      "x": 0,
+      "y": 6020,
+      "w": 1440,
+      "h": 900,
+      "title": "PC · Inbox を片付ける",
+      "page": "plans"
+    },
+    "PhoneDockStamp.dc.html": {
+      "x": 0,
+      "y": 7040,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · Inbox を片付ける",
+      "page": "plans"
+    },
+    "MainDockReview.dc.html": {
+      "x": 1520,
+      "y": 6020,
+      "w": 1440,
+      "h": 900,
+      "title": "PC · 会話とレビュー対象を並べる",
+      "page": "plans"
+    },
+    "PhoneDockReview.dc.html": {
+      "x": 1520,
+      "y": 7040,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 会話とレビュー対象を並べる",
+      "page": "plans"
+    },
+    "MainDockMove.dc.html": {
+      "x": 3040,
+      "y": 6020,
+      "w": 1440,
+      "h": 900,
+      "title": "PC · リポジトリと Tree から移る",
+      "page": "plans"
+    },
+    "PhoneDockMove.dc.html": {
+      "x": 3040,
+      "y": 7040,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · リポジトリと Tree から移る",
+      "page": "plans"
+    },
+    "MainDockArrive.dc.html": {
+      "x": 4560,
+      "y": 6020,
+      "w": 1440,
+      "h": 900,
+      "title": "PC · 待っていた返事が来たとき",
+      "page": "plans"
+    },
+    "PhoneDockArrive.dc.html": {
+      "x": 4560,
+      "y": 7040,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 待っていた返事が来たとき",
+      "page": "plans"
+    },
+    "ActionItem.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 360,
+      "h": 110,
+      "title": "ActionItem",
+      "page": "parts"
+    },
+    "ActivityButton.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 224,
+      "h": 44,
+      "title": "ActivityButton",
+      "page": "parts"
+    },
+    "CloseChecks.dc.html": {
+      "x": 3040,
+      "y": 0,
+      "w": 408,
+      "h": 170,
+      "title": "CloseChecks",
+      "page": "parts"
+    },
+    "CodeBlock.dc.html": {
+      "x": 4560,
+      "y": 0,
+      "w": 672,
+      "h": 160,
+      "title": "CodeBlock",
+      "page": "parts"
+    },
+    "Composer.dc.html": {
+      "x": 6080,
+      "y": 0,
+      "w": 712,
+      "h": 200,
+      "title": "Composer",
+      "page": "parts"
+    },
+    "ConfirmDialog.dc.html": {
+      "x": 7600,
+      "y": 0,
+      "w": 380,
+      "h": 200,
+      "title": "ConfirmDialog",
+      "page": "parts"
+    },
+    "ConflictDiff.dc.html": {
+      "x": 0,
+      "y": 1000,
+      "w": 600,
+      "h": 420,
+      "title": "ConflictDiff",
+      "page": "parts"
+    },
+    "Conversation.dc.html": {
+      "x": 1520,
+      "y": 1000,
+      "w": 880,
+      "h": 900,
+      "title": "Conversation",
+      "page": "parts"
+    },
+    "DetailsPlace.dc.html": {
+      "x": 3040,
+      "y": 1000,
+      "w": 672,
+      "h": 420,
+      "title": "DetailsPlace",
+      "page": "parts"
+    },
+    "DockPc.dc.html": {
+      "x": 4560,
+      "y": 1000,
+      "w": 1440,
+      "h": 900,
+      "title": "DockPc",
+      "page": "parts"
+    },
+    "DraftReview.dc.html": {
+      "x": 6080,
+      "y": 1000,
+      "w": 640,
+      "h": 852,
+      "title": "DraftReview",
+      "page": "parts"
+    },
+    "LaItem.dc.html": {
+      "x": 7600,
+      "y": 1000,
+      "w": 560,
+      "h": 460,
+      "title": "LaItem",
+      "page": "parts"
+    },
+    "LaMap.dc.html": {
+      "x": 0,
+      "y": 2000,
+      "w": 1300,
+      "h": 420,
+      "title": "LaMap",
+      "page": "parts"
+    },
+    "LaTalk.dc.html": {
+      "x": 1520,
+      "y": 2000,
+      "w": 560,
+      "h": 780,
+      "title": "LaTalk",
+      "page": "parts"
+    },
+    "LaTarget.dc.html": {
+      "x": 3040,
+      "y": 2000,
+      "w": 880,
+      "h": 850,
+      "title": "LaTarget",
+      "page": "parts"
+    },
+    "LaterGroup.dc.html": {
+      "x": 4560,
+      "y": 2000,
+      "w": 440,
+      "h": 200,
+      "title": "LaterGroup",
+      "page": "parts"
+    },
+    "LaterMenu.dc.html": {
+      "x": 6080,
+      "y": 2000,
+      "w": 280,
+      "h": 250,
+      "title": "LaterMenu",
+      "page": "parts"
+    },
+    "LinkThread.dc.html": {
+      "x": 7600,
+      "y": 2000,
+      "w": 740,
+      "h": 560,
+      "title": "LinkThread",
+      "page": "parts"
+    },
+    "MdDetails.dc.html": {
+      "x": 0,
+      "y": 3000,
+      "w": 672,
+      "h": 200,
+      "title": "MdDetails",
+      "page": "parts"
+    },
+    "MergeBand.dc.html": {
+      "x": 1520,
+      "y": 3000,
+      "w": 760,
+      "h": 60,
+      "title": "MergeBand",
+      "page": "parts"
+    },
+    "MergeButton.dc.html": {
+      "x": 3040,
+      "y": 3000,
+      "w": 160,
+      "h": 44,
+      "title": "MergeButton",
+      "page": "parts"
+    },
+    "Nav.dc.html": {
+      "x": 4560,
+      "y": 3000,
+      "w": 240,
+      "h": 900,
+      "title": "Nav",
+      "page": "parts"
+    },
+    "OnePc.dc.html": {
+      "x": 6080,
+      "y": 3000,
+      "w": 1440,
+      "h": 900,
+      "title": "OnePc",
+      "page": "parts"
+    },
+    "PaneSnapshot.dc.html": {
+      "x": 7600,
+      "y": 3000,
+      "w": 672,
+      "h": 380,
+      "title": "PaneSnapshot",
+      "page": "parts"
+    },
+    "Pending.dc.html": {
+      "x": 0,
+      "y": 4000,
+      "w": 760,
+      "h": 40,
+      "title": "Pending",
+      "page": "parts"
+    },
+    "PendingCard.dc.html": {
+      "x": 1520,
+      "y": 4000,
+      "w": 672,
+      "h": 140,
+      "title": "PendingCard",
+      "page": "parts"
+    },
+    "PhoneLaterSheet.dc.html": {
+      "x": 3040,
+      "y": 4000,
+      "w": 390,
+      "h": 420,
+      "title": "PhoneLaterSheet",
+      "page": "parts"
+    },
+    "PhoneRowMenu.dc.html": {
+      "x": 4560,
+      "y": 4000,
+      "w": 390,
+      "h": 250,
+      "title": "PhoneRowMenu",
+      "page": "parts"
+    },
+    "PhoneSaveViewSheet.dc.html": {
+      "x": 6080,
+      "y": 4000,
+      "w": 390,
+      "h": 300,
+      "title": "PhoneSaveViewSheet",
+      "page": "parts"
+    },
+    "PlanPhone.dc.html": {
+      "x": 7600,
+      "y": 4000,
+      "w": 390,
+      "h": 844,
+      "title": "PlanPhone",
+      "page": "parts"
+    },
+    "PrButton.dc.html": {
+      "x": 0,
+      "y": 5000,
+      "w": 44,
+      "h": 44,
+      "title": "PrButton",
+      "page": "parts"
+    },
+    "Quota.dc.html": {
+      "x": 1520,
+      "y": 5000,
+      "w": 240,
+      "h": 140,
+      "title": "Quota",
+      "page": "parts"
+    },
+    "RoleCard.dc.html": {
+      "x": 3040,
+      "y": 5000,
+      "w": 360,
+      "h": 440,
+      "title": "RoleCard",
+      "page": "parts"
+    },
+    "SentImage.dc.html": {
+      "x": 4560,
+      "y": 5000,
+      "w": 560,
+      "h": 350,
+      "title": "SentImage",
+      "page": "parts"
+    },
+    "SessionRow.dc.html": {
+      "x": 6080,
+      "y": 5000,
+      "w": 460,
+      "h": 76,
+      "title": "SessionRow",
+      "page": "parts"
+    },
+    "SessionUsage.dc.html": {
+      "x": 7600,
+      "y": 5000,
+      "w": 672,
+      "h": 40,
+      "title": "SessionUsage",
+      "page": "parts"
+    },
+    "SheetPc.dc.html": {
+      "x": 0,
+      "y": 6000,
+      "w": 1440,
+      "h": 900,
+      "title": "SheetPc",
+      "page": "parts"
+    },
+    "SortControl.dc.html": {
+      "x": 1520,
+      "y": 6000,
+      "w": 240,
+      "h": 44,
+      "title": "SortControl",
+      "page": "parts"
+    },
+    "SortMenu.dc.html": {
+      "x": 3040,
+      "y": 6000,
+      "w": 390,
+      "h": 300,
+      "title": "SortMenu",
+      "page": "parts"
+    },
+    "StatusBand.dc.html": {
+      "x": 4560,
+      "y": 6000,
+      "w": 760,
+      "h": 60,
+      "title": "StatusBand",
+      "page": "parts"
+    },
+    "StatusBody.dc.html": {
+      "x": 6080,
+      "y": 6000,
+      "w": 640,
+      "h": 852,
+      "title": "StatusBody",
+      "page": "parts"
+    },
+    "StatusPanel.dc.html": {
+      "x": 7600,
+      "y": 6000,
+      "w": 640,
+      "h": 900,
+      "title": "StatusPanel",
+      "page": "parts"
+    },
+    "StatusTabs.dc.html": {
+      "x": 0,
+      "y": 7000,
+      "w": 640,
+      "h": 49,
+      "title": "StatusTabs",
+      "page": "parts"
+    },
+    "StuckBand.dc.html": {
+      "x": 1520,
+      "y": 7000,
+      "w": 760,
+      "h": 90,
+      "title": "StuckBand",
+      "page": "parts"
+    },
+    "UpdateBand.dc.html": {
+      "x": 3040,
+      "y": 7000,
+      "w": 760,
+      "h": 40,
+      "title": "UpdateBand",
+      "page": "parts"
+    },
+    "UserMessage.dc.html": {
+      "x": 4560,
+      "y": 7000,
+      "w": 640,
+      "h": 120,
+      "title": "UserMessage",
+      "page": "parts"
+    },
+    "WaitRule.dc.html": {
+      "x": 6080,
+      "y": 7000,
+      "w": 672,
+      "h": 40,
+      "title": "WaitRule",
+      "page": "parts"
+    },
+    "WithdrawnCard.dc.html": {
+      "x": 7600,
+      "y": 7000,
+      "w": 672,
+      "h": 80,
+      "title": "WithdrawnCard",
+      "page": "parts"
+    }
+  },
+  "order": [
+    "screen-layout-current.dc.html",
+    "screen-layout-phone-current.dc.html",
+    "MainOneStamp.dc.html",
+    "PhoneOneStamp.dc.html",
+    "MainOneReview.dc.html",
+    "PhoneOneReview.dc.html",
+    "MainOneMove.dc.html",
+    "PhoneOneMove.dc.html",
+    "MainOneArrive.dc.html",
+    "PhoneOneArrive.dc.html",
+    "MainSheetStamp.dc.html",
+    "PhoneSheetStamp.dc.html",
+    "MainSheetReview.dc.html",
+    "PhoneSheetReview.dc.html",
+    "MainSheetMove.dc.html",
+    "PhoneSheetMove.dc.html",
+    "MainSheetArrive.dc.html",
+    "PhoneSheetArrive.dc.html",
+    "MainDockStamp.dc.html",
+    "PhoneDockStamp.dc.html",
+    "MainDockReview.dc.html",
+    "PhoneDockReview.dc.html",
+    "MainDockMove.dc.html",
+    "PhoneDockMove.dc.html",
+    "MainDockArrive.dc.html",
+    "PhoneDockArrive.dc.html",
+    "ActionItem.dc.html",
+    "ActivityButton.dc.html",
+    "CloseChecks.dc.html",
+    "CodeBlock.dc.html",
+    "Composer.dc.html",
+    "ConfirmDialog.dc.html",
+    "ConflictDiff.dc.html",
+    "Conversation.dc.html",
+    "DetailsPlace.dc.html",
+    "DockPc.dc.html",
+    "DraftReview.dc.html",
+    "LaItem.dc.html",
+    "LaMap.dc.html",
+    "LaTalk.dc.html",
+    "LaTarget.dc.html",
+    "LaterGroup.dc.html",
+    "LaterMenu.dc.html",
+    "LinkThread.dc.html",
+    "MdDetails.dc.html",
+    "MergeBand.dc.html",
+    "MergeButton.dc.html",
+    "Nav.dc.html",
+    "OnePc.dc.html",
+    "PaneSnapshot.dc.html",
+    "Pending.dc.html",
+    "PendingCard.dc.html",
+    "PhoneLaterSheet.dc.html",
+    "PhoneRowMenu.dc.html",
+    "PhoneSaveViewSheet.dc.html",
+    "PlanPhone.dc.html",
+    "PrButton.dc.html",
+    "Quota.dc.html",
+    "RoleCard.dc.html",
+    "SentImage.dc.html",
+    "SessionRow.dc.html",
+    "SessionUsage.dc.html",
+    "SheetPc.dc.html",
+    "SortControl.dc.html",
+    "SortMenu.dc.html",
+    "StatusBand.dc.html",
+    "StatusBody.dc.html",
+    "StatusPanel.dc.html",
+    "StatusTabs.dc.html",
+    "StuckBand.dc.html",
+    "UpdateBand.dc.html",
+    "UserMessage.dc.html",
+    "WaitRule.dc.html",
+    "WithdrawnCard.dc.html"
+  ],
+  "notes": {
+    "one": {
+      "x": 0,
+      "y": 1020,
+      "text": "1 件ずつ出す",
+      "kind": "title1",
+      "maxW": 6000,
+      "page": "plans"
+    },
+    "sheet": {
+      "x": 0,
+      "y": 3380,
+      "text": "1 枚の一覧に全部並べる",
+      "kind": "title1",
+      "maxW": 6000,
+      "page": "plans"
+    },
+    "dock": {
+      "x": 0,
+      "y": 5740,
+      "text": "作業画面の下に次の 1 件を出す",
+      "kind": "title1",
+      "maxW": 6000,
+      "page": "plans"
+    }
+  },
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-11-15T10:37:15Z"
+    }
+  ]
+}

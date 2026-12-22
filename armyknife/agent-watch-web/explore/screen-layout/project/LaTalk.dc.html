@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Conversation</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<section aria-label="Conversation" style="box-sizing: border-box; width: 100%; height: {{h}}; display: flex; flex-direction: column; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: {{fs}}; line-height: 1.55">
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 16px; overflow: hidden; padding: 20px {{pad}}"><sc-for list="{{talk}}" as="m" hint-placeholder-count="5"><div style="align-self: {{m.side}}; max-width: {{m.max}}; padding: {{m.pad}}; background: {{m.bg}}; color: {{m.fg}}; font-size: {{m.fs}}">{{m.text}}</div></sc-for></div>
+<div style="flex: none; padding: 0 {{pad}} {{bottom}}"><div style="display: flex; align-items: center; gap: 10px; border: 1px solid #3f3f46; padding: 8px 8px 8px 14px"><input aria-label="Message the session" placeholder="Message the session" style="flex: 1; min-width: 0; height: 36px; padding: 0; border: 0; background: transparent; color: #fafafa; font: inherit; font-size: {{inFs}}"><button type="button" aria-label="Send" style="flex: none; width: {{send}}; height: {{send}}; display: grid; place-items: center; border: 0; background: #71717a; color: #0a0a0a"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button></div></div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"h":{"editor":"text","default":"780px"},"session":{"editor":"enum","options":["retry","log"],"default":"retry"},"phone":{"editor":"boolean","default":false},"$preview":{"width":560,"height":780}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const phone = this.props.phone ?? false;
+    const you = (text) => ({ text, side: 'flex-end', max: '82%', pad: '10px 14px', bg: '#1f1f1f', fg: '#fafafa', fs: 'inherit' });
+    const it = (text) => ({ text, side: 'stretch', max: '100%', pad: '0', bg: 'transparent', fg: '#d4d4d8', fs: 'inherit' });
+    const tool = (text) => ({ ...it(text), fg: '#a1a1aa', fs: '12.5px' });
+    const talks = {
+      retry: [you('通知の再送処理を見直して。失敗したら何回か再試行したい。'), it('再送を 1 か所にまとめました。待ち時間は 2 秒から始めて、失敗するたびに倍にします。'), tool('Edit retry.ts · Read ×3 · Bash ×2 ›'), you('上限は設定で変えられるようにして。'), it('RETRY_LIMIT で変えられるようにしました。値が無いときは 3 回です。差分を見て、問題なければ Approve してください。'), tool('Edit config.ts, retry.ts, retry.test.ts ›')],
+      log: [you('配信ログを何日残すか決めたい。容量も調べて。'), it('直近 30 日の量から見積もります。集計に使う列だけを残す場合も比べます。'), tool('Read ×6 · Bash ×3 ›'), it('30 日なら今の 1.2 倍、90 日なら 3.1 倍になります。四半期ごとの集計に生のログは使っていませんでした。'), you('集計の表だけ 90 日、生のログは 30 日にできる?'), it('できます。消す処理を 2 つに分けて、先に生のログの方から入れます。'), tool('Edit retention.ts · Bash ×1 ›')]
+    };
+    return { h: this.props.h ?? '780px', talk: talks[this.props.session ?? 'retry'], fs: phone ? '15px' : '14px', inFs: phone ? '16px' : '14px', send: phone ? '44px' : '32px', pad: phone ? '16px' : 'max(24px, calc((100% - 712px) / 2))', bottom: phone ? '24px' : '20px' };
+  }
+}
+</script>
+</body>
+</html>

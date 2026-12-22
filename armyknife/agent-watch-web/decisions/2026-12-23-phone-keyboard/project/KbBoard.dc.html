@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Keyboard scenes side by side</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1310px; height: 940px; box-sizing: border-box; padding: 30px; display: flex; gap: 40px; background: #3a3a3f; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif">
+<sc-for list="{{scenes}}" as="s" hint-placeholder-count="3">
+<section style="width: 390px; display: flex; flex-direction: column; gap: 10px"><h2 style="margin: 0; font-size: 16px; line-height: 24px">{{s.name}}</h2><dc-import name="KbPhone" mode="{{mode}}" scene="{{s.id}}" hint-size="390px,844px"></dc-import></section>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["current","clear","slim","sheet"],"default":"current"},"$preview":{"width":1310,"height":940}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      mode: this.props.mode ?? 'current',
+      scenes: [
+        { id: 'short', name: '短い返信' },
+        { id: 'long', name: '長い返信と画像' },
+        { id: 'card', name: 'To-do のコメント' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

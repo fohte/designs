@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Phone with the keyboard open</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; overflow: hidden; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 15px; line-height: 1.55">
+<main style="height: 508px; box-sizing: border-box; padding-top: 47px; display: flex; flex-direction: column; overflow: hidden">
+<sc-if value="{{fullHeader}}" hint-placeholder-val="{{ true }}">
+<header style="flex: none; display: grid; grid-template-columns: auto 1fr auto; align-items: center; column-gap: 6px; padding: 0 8px 6px 0; border-bottom: 1px solid #2a2a2a">
+<div style="grid-column: 1 / -1; min-height: 24px; display: flex; align-items: center; gap: 6px; padding: 0 0 0 14px; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #a1a1aa; white-space: nowrap"><span>notification-service</span><span aria-hidden="true" style="color: #71717a">⑂</span><span>feature/retry-limit</span><span aria-hidden="true" style="color: #71717a">·</span><span>#2050</span></div>
+<button type="button" aria-label="Back to Inbox" style="width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: #d4d4d8"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+<h1 style="margin: 0; min-width: 0; font-size: 13px; font-weight: 700; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">通知の再送処理をまとめる</h1>
+<div style="display: flex; gap: 8px"><button type="button" aria-label="Open session status panel" style="width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 1px solid #3f3f46; background: transparent; color: #60a5fa"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M15 3v18"></path></svg></button><button type="button" aria-label="More actions" style="width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 1px solid #3f3f46; background: transparent; color: #fafafa"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg></button></div>
+</header>
+</sc-if>
+<sc-if value="{{slimHeader}}" hint-placeholder-val="{{ false }}">
+<header style="flex: none; height: 44px; display: flex; align-items: center; border-bottom: 1px solid #2a2a2a">
+<button type="button" aria-label="Back to Inbox" style="flex: none; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: #d4d4d8"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3"><h1 style="margin: 0; font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">通知の再送処理をまとめる</h1><span style="display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: #fbbf24; white-space: nowrap"><span aria-hidden="true" style="flex: none; width: 7px; height: 7px; background: #fbbf24"></span>Waiting for your review<span style="color: #a1a1aa">· 1 ready to merge</span></span></div>
+<button type="button" aria-label="Close keyboard" style="flex: none; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: #d4d4d8"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+</header>
+</sc-if>
+
+<sc-if value="{{talk}}" hint-placeholder-val="{{ true }}">
+<div style="flex: 1; min-height: 0; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; padding: 0 16px 12px">
+<article style="flex: none; align-self: flex-end; max-width: 92%"><div style="text-align: right; font-size: 12px; color: #8b8b94">You · 10:02</div><div style="padding: 10px 14px; background: #1f1f1f">再送処理を retry() にまとめて、PR を作ってください。</div></article>
+<article style="flex: none; color: #d4d4d8">再送処理をまとめて PR #2050 を作りました。上限は 3 回です。crit で差分を見てください。</article>
+<sc-if value="{{isCard}}" hint-placeholder-val="{{ false }}">
+<article aria-label="User task" style="flex: none; border: 1px solid #2a2a2a; padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 12.5px; font-weight: 700; color: #fbbf24">To-do</div>
+<h3 style="margin: 0; font-size: 16px; font-weight: 700">通知の音を実機で確認</h3>
+<textarea aria-label="Comment" rows="2" style="width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid #fafafa; outline: none; background: #141414; color: #fafafa; font-family: inherit; font-size: 16px; line-height: 24px; resize: none">鳴りましたが、音が小さいです</textarea>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px"><button type="button" style="min-height: 44px; border: 1px solid #fafafa; background: #fafafa; color: #0a0a0a; font-family: inherit; font-size: 14px; font-weight: 700">Mark done</button><button type="button" style="min-height: 44px; border: 1px solid #3f3f46; background: transparent; color: #d4d4d8; font-family: inherit; font-size: 14px">Reject</button></div>
+</article>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{bands}}" hint-placeholder-val="{{ true }}">
+<div style="flex: 0 1 auto; min-height: 0; overflow: hidden"><dc-import name="MergeBand" phone="{{ true }}" hint-size="100%,66px"></dc-import></div>
+<div style="flex: none"><dc-import name="StatusBand" state="crit" phone="{{ true }}" detail="crit · PR #2050 · 4m" hint-size="100%,112px"></dc-import></div>
+</sc-if>
+<sc-if value="{{composer}}" hint-placeholder-val="{{ true }}">
+<div style="flex: none; padding: 10px 10px 8px; border-top: 1px solid #2a2a2a; background: #141414"><dc-import name="Composer" form="phone" place="conversation" msg="{{text}}" placeholder="Message PR 2050" images="{{images}}" rows="{{rows}}" send="{{send}}" hint-size="100%,110px"></dc-import></div>
+</sc-if>
+<sc-if value="{{bands}}" hint-placeholder-val="{{ true }}">
+<div style="flex: none; padding: 0 14px 24px; background: #141414"><dc-import name="SessionUsage" engine="claude" phone="{{ true }}" role="synced" hint-size="100%,36px"></dc-import></div>
+</sc-if>
+
+<sc-if value="{{sheet}}" hint-placeholder-val="{{ false }}">
+<form aria-label="Message" style="flex: 1; min-height: 0; margin: 0; display: flex; flex-direction: column; background: #141414">
+<div style="flex: none; height: 52px; display: flex; align-items: center; gap: 8px; padding: 0 8px 0 0; border-bottom: 1px solid #2a2a2a">
+<button type="button" aria-label="Close the editor" style="flex: none; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: #d4d4d8"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+<h1 style="flex: 1; min-width: 0; margin: 0; font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{sheetTitle}}</h1>
+<sc-if value="{{sheetMsg}}" hint-placeholder-val="{{ true }}"><button type="button" aria-label="Attach files" style="flex: none; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; background: #2a2a2e; color: #d4d4d8"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></button><button type="submit" aria-label="Send message" style="flex: none; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; background: #fafafa; color: #0a0a0a"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg></button></sc-if>
+</div>
+<div style="flex: none; margin: 10px 14px 0; padding: 8px 10px; background: #1f1f1f; color: #a1a1aa; font-size: 13px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">{{quote}}</div>
+<textarea aria-label="Message" value="{{text}}" style="flex: 1; min-height: 0; box-sizing: border-box; padding: 10px 14px; border: 0; outline: none; background: transparent; color: #fafafa; font-family: inherit; font-size: 16px; line-height: 24px; resize: none"></textarea>
+<sc-if value="{{sheetImage}}" hint-placeholder-val="{{ false }}"><div style="flex: none; padding: 0 14px 10px"><svg width="56" height="56" viewBox="0 0 64 64" role="img" aria-label="screenshot-1.png"><rect width="64" height="64" fill="#27272a"></rect><rect x="8" y="10" width="48" height="5" fill="#71717a"></rect><rect x="8" y="22" width="34" height="4" fill="#52525b"></rect><rect x="8" y="44" width="20" height="9" fill="#a1a1aa"></rect></svg></div></sc-if>
+<sc-if value="{{sheetCard}}" hint-placeholder-val="{{ false }}"><div style="flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 14px 10px"><button type="button" style="min-height: 44px; border: 1px solid #fafafa; background: #fafafa; color: #0a0a0a; font-family: inherit; font-size: 14px; font-weight: 700">Mark done</button><button type="button" style="min-height: 44px; border: 1px solid #3f3f46; background: transparent; color: #d4d4d8; font-family: inherit; font-size: 14px">Reject</button></div></sc-if>
+</form>
+</sc-if>
+</main>
+<div aria-hidden="true" style="height: 336px; box-sizing: border-box; padding: 52px 6px 0; background: #2b2b2e; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{keyRows}}" as="r" hint-placeholder-count="4"><div style="height: 44px; display: flex; gap: 6px"><sc-for list="{{r}}" as="k" hint-placeholder-count="5"><span style="flex: 1; background: #4a4a4f"></span></sc-for></div></sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["current","clear","slim","sheet"],"default":"current"},"scene":{"editor":"enum","options":["short","long","card"],"default":"short"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const mode = this.props.mode ?? 'current';
+    const scene = this.props.scene ?? 'short';
+    const cur = mode === 'current', sheet = mode === 'sheet';
+    const card = scene === 'card', long = scene === 'long';
+    const text = card ? (sheet ? '鳴りましたが、音が小さいです' : '') : long
+      ? '差分を見ました。次の 3 点を直してください。\n1. 上限を設定から読む\n2. 失敗の記録に回数を入れる\n3. 画像のとおり、一覧の文言を短くする\n直したら、もう一度 crit で見せてください。'
+      : '上限は 5 回にしてください';
+    return {
+      fullHeader: cur, slimHeader: mode === 'slim', bands: cur,
+      talk: !sheet, isCard: card,
+      composer: !sheet && (cur || !card),
+      text, images: long ? 1 : 0,
+      // 今の入力欄は 240px で頭打ちになり、3 行分しか見えない。
+      rows: long ? (cur ? 3 : 5) : 1,
+      send: card ? 'dim' : 'on',
+      sheet, sheetMsg: !card, sheetCard: card, sheetImage: long,
+      sheetTitle: card ? 'To-do · 通知の音を実機で確認' : '通知の再送処理をまとめる',
+      quote: card ? '次の通知が届いたときに、音が鳴るかを確かめてください。' : '再送処理をまとめて PR #2050 を作りました。上限は 3 回です。crit で差分を見てください。',
+      keyRows: Array.from({ length: 5 }, () => [1, 2, 3, 4, 5])
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "v": 3,
+  "createdOnFiles": { "v": 1, "at": "2026-12-22T08:00:00Z" },
+  "title": "agent が再実行で解決した判定なしの拒否",
+  "launch": { "view": "canvas" },
+  "pages": [],
+  "boards": {
+    "denied-auto-retried-current.dc.html": { "x": 0, "y": 0, "w": 1240, "h": 760, "title": "current · 今の表示" },
+    "OptionDenied.dc.html": { "x": 1320, "y": 0, "w": 1240, "h": 760, "title": "A · Operation denied · Retried by Claude" },
+    "OptionNotReviewed.dc.html": { "x": 0, "y": 880, "w": 1240, "h": 760, "title": "B · ✓ Not reviewed · Retried by Claude" },
+    "OptionShort.dc.html": { "x": 1320, "y": 880, "w": 1240, "h": 760, "title": "C · ✓ Retried by Claude" },
+    "RetriedSheet.dc.html": { "x": 0, "y": 1760, "w": 1240, "h": 760, "title": "RetriedSheet (部品)" },
+    "RetriedCard.dc.html": { "x": 1320, "y": 1760, "w": 672, "h": 60, "title": "RetriedCard (部品)" },
+    "DeniedCard.dc.html": { "x": 1320, "y": 1940, "w": 672, "h": 200, "title": "DeniedCard (部品)" }
+  },
+  "order": [
+    "denied-auto-retried-current.dc.html",
+    "OptionDenied.dc.html",
+    "OptionNotReviewed.dc.html",
+    "OptionShort.dc.html",
+    "RetriedSheet.dc.html",
+    "RetriedCard.dc.html",
+    "DeniedCard.dc.html"
+  ],
+  "notes": {},
+  "designSystems": [
+    { "title": "agent watch", "namespace": "agentwatch", "artifact": "armyknife/agent-watch-web/design-system", "version": null, "copiedAt": "2026-12-22T08:00:00Z" }
+  ]
+}

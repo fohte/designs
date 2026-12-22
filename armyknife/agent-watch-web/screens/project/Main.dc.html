@@ -114,7 +114,7 @@ class Component extends DCLogic {
         { title: '返事を待つカード', items: [
           'Question と Permission は会話の中に出し、返事を待っている間は黄色の枠で囲みます。Proposal、To-do、子セッションの crit レビューは、待っている間は会話に出さず、返信欄の上の 1 行にまとめます。',
           '1 行には 5 waiting for you · 2 proposals · 2 to-dos · 1 review の形で件数を出し、1 件だけなら種類とタイトルを出します。子セッションの Proposal、To-do、crit レビューも合わせて数えます。帯 (Working、Review in crit など) があるときは、その上に置きます。',
-          '1 行を押すと一覧を開きます。PC は 1 行の上に重ねて開き (高さは 620px まで。中でスクロールします)、もう一度押すか Esc で閉じます。iPhone は下からのシートで開き、× で閉じます。開く行は 1 つだけで、最初は一番古いものを開きます。答えた項目は一覧から消え、次の項目を開きます。最後の 1 件に答えると一覧を閉じ、1 行も消します。子セッションの項目には From と子のタイトルを添え、押すとその会話へ移ります。答えた Proposal と To-do のカードは、登録したセッションの会話に登録した時点の位置で出します。',
+          '1 行を押すと一覧を開きます。PC は 1 行の上に重ねて開き (高さは 620px まで。中でスクロールします)、もう一度押すか Esc で閉じます。iPhone は下からのシートで開き、× で閉じます。開く行は 1 つだけで、最初は一番古いものを開きます。答えた項目は一覧から消え、次の項目を開きます。最後の 1 件に答えると一覧を閉じ、1 行も消します。子セッションの項目には From と子のタイトルを添え、押すとその会話へ移ります。子セッションの crit レビューの Review in crit は、子の会話へ移って crit のタブを開きます。親へはタイトルの前の「親のタイトル ›」で戻ります。答えた Proposal と To-do のカードは、登録したセッションの会話に登録した時点の位置で出します。',
           'To-do は Later で後に回せます。セッションが登録時に後で確かめる印を付けた to-do は最初から後に回し、later · set by the session と添えます。後に回したものは一覧の最後に並べ、件数は 1 later と分けて数えます。Later をもう一度押すと戻ります。後に回していない to-do が 1 つでもあるセッションは Needs action に残します。待ちの to-do を全部後に回したセッションだけを Needs action とその数から外し、In progress、Later、Done のどれかに出します。このとき 1 行は灰色の To-do · later とタイトルにします。Inbox の行のプレビューには To-do · later と to-do のタイトルを出し、iPhone では In progress の行に 1 to-do later の形で件数を添えます。',
           'セッションが終わると、サーバーが答えていない to-do と proposal を取り下げます。会話のカードは To-do · withdrawn · session ended 14:32 (Proposal は Proposal · withdrawn · …) の見出しとタイトルだけになり、ボタンを出しません。自分で押した操作ではないので、トーストも Activity も出しません。Resume しても取り下げたものは戻らず、答えるには頼み直します。PC と iPhone で同じ部品を使います。',
           '回答のないまま終わった質問は、灰色の Question ended · No answer と質問文の 1 行に畳みます。一部だけ回答していたら Question ended · 1 of 2 answered とします。押すと質問と選択肢を開きますが、選択肢は薄くして押せません。',
@@ -124,11 +124,13 @@ class Component extends DCLogic {
         { title: 'タブと情報の列', items: [
           'セッションが web UI (crit、Storybook、canvas など) や draft を開いているあいだだけ、ヘッダーの下にタブの行を出します。先頭はいつも Conversation で、web UI は 1 つにつき 1 つ、draft はまとめて 1 つのタブにします。draft のタブの名前は、1 件なら種類 (PR draft、Issue comment など)、複数なら Drafts 4、全部が新しい issue なら Issues 6 です。何も開いていなければタブの行を出しません。',
           'タブを選ぶと、会話、返信欄の上の帯、返信欄の場所がタブの中身に替わります。ヘッダー、タブの行、情報の列は残ります。情報の列を閉じると、中身が右端まで広がります。Conversation に戻ると、書きかけの返信と読んでいた位置がそのまま残っています。',
+          'web UI のタブの上の行には URL と、ブラウザの新しいタブで開く ↗ だけを置きます。会話へ戻るには Conversation のタブを押します。タブを閉じるボタンはなく、セッションが web UI の登録を外すか draft を閉じると、タブも消えます。消えたタブを見ていたときは Conversation に戻します。',
+          'タブは ⌥1、⌥2… で左から順に選びます。⌥1 はいつも Conversation です。返信を書いている途中でも効き、文字は入れません。タブにマウスを載せるとキーを出します。crit などの web UI の中をクリックしたあとは、キーが web UI に届くのでタブを押して戻ります。タブの行にフォーカスがあるときは ← / → でも移れます。',
           '情報の列には、上から Pull requests、Decisions、Running、Tasks、Tree を並べ、細い線だけで区切ります。中身のない区分は出しません。区分を切り替えるタブは持たず、縦にスクロールして全部を見ます。',
           'Decisions、Running、完了したタスクは、行を押すとその場で開きます。Decision は理由と OK、Change…、会話の中の位置へ移る Show in conversation を、Running のコマンドは出力を出します。開く行は 1 つだけです。',
           'iPhone では題名を押すと、同じ情報を下からのシートで開きます。× か下へのスワイプで閉じます。どのタブを見ているときも開けます。行の高さは 44px です。',
           'Tasks はこのセッションの tq タスクを並べ、Make primary で主タスクを変えます。主タスクは会話のヘッダー、Inbox、Board に出します。ほかにもタスクがあるときは、ヘッダーの主タスクの右に +N を出します。押すと情報の列 (iPhone は情報のシート) を開き、Tasks の位置まで送ります。',
-          'Tree は親子のセッションを字下げで並べます。1 行に、状態の色の印、タイトル、最後に動いてからの時間だけを出し、今のセッションを太字にします。',
+          'Tree は親子のセッションを字下げで並べます。1 行に、状態の色の印、タイトル、最後に動いてからの時間だけを出し、今のセッションを太字にします。子のある行の先頭の ▾ / ▸ で子を畳み、数は畳んだ分も含めます。Tree にフォーカスがあるときは j / k で行を移り、← で畳むか親へ、→ で開くか子へ移り、↵ でその会話を開きます。',
           'draft のタブでは、セッションがエディタで開いた draft を読んで承認します。上に種類 (PR draft、Issue comment、Review replies、Draft など) と対象 (repo · ブランチや #番号)、開いてからの時間 (Opened 3m ago) を出します。draft が複数あれば、その上に 1 行の切り替えを置き、何件目か (2 / 6)、種類、対象と、前後の draft に移る矢印を出します。まだない issue は対象の代わりにタイトルを出します。行を押すと、その下に全部の draft の一覧を重ねて開き、選ぶと閉じます。件数が増えても、置く高さは 1 行のままです。',
           '本文は Preview と Edit を切り替え、開いたときは Preview です。Preview は種類ごとに読める形で出します。PR draft は title、issue は Title、Labels、Assignees、Parent issue、Sub-issues を Body の上の FRONTMATTER の入力欄にし、レビューへの返信はスレッドごとのカード (file:line、コメントされた行に印をつけた diff、レビュアーのコメント、返信の入力欄、Resolve) にします。PC の Edit は Markdown の右にプレビューを並べます。iPhone は 1 列で切り替えます。',
           '下のボタンは書いてあるとおりにすぐ実行します (Post comment は投稿し、Create PR は PR を作る)。まだない issue の draft は Create issue ですぐ作ります。作っているあいだはボタンを薄くして Creating issue… にし、作り終えた draft は一覧から消します。tmux のエディタに保存していない入力があるときは何も実行せず、ボタンの上の黄色の枠に Did not create PR · the editor in tmux has unsaved input と、tmux で保存か破棄をしてから押し直すことを出します。タブでの編集は残します。Send back は編集内容をセッションに返して直してもらいます。英語で PR を書く repo の PR draft は、日本語の draft で Approve for translation、訳された英語の draft で Create PR の 2 段で、上に 1 Review · 2 Translate · 3 Create PR の段を出します。',

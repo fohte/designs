@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ToolCommand: a Bash command in full, with why it failed or was denied</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="display: grid; min-width: 0; grid-template-columns: 56px minmax(0, 1fr) 16px; align-items: baseline; gap: 3px 12px; color: #a1a1aa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: {{fs}}; line-height: 1.55"><span style="color: #8b8b94">Shell</span><div style="min-width: 0"><code style="display: block; font-family: 'JetBrains Mono', monospace; font-size: {{codeFs}}; line-height: 19px; white-space: pre-wrap; overflow-wrap: anywhere"><sc-for list="{{lines}}" as="l" hint-placeholder-count="2"><div style="padding-left: 2ch; text-indent: -2ch"><sc-for list="{{l}}" as="s" hint-placeholder-count="2"><span style="color: {{s.c}}">{{s.t}}</span></sc-for></div></sc-for></code>
+<sc-if value="{{more}}" hint-placeholder-val="{{ false }}"><button type="button" aria-expanded="false" style="min-height: {{moreH}}; padding: 0; border: 0; background: transparent; color: #a1a1aa; font-family: inherit; font-size: {{fs}}; text-decoration: underline; text-decoration-color: #52525b; text-underline-offset: 3px">{{more}}</button></sc-if>
+<sc-if value="{{why}}" hint-placeholder-val="{{ false }}"><div style="margin-top: 2px; overflow-wrap: anywhere"><strong style="color: {{color}}">{{why}}</strong><span style="margin-left: 8px">{{detail}}</span></div></sc-if>
+<sc-if value="{{output}}" hint-placeholder-val="{{ false }}"><button type="button" aria-expanded="false" style="min-height: {{moreH}}; padding: 0; border: 0; background: transparent; color: #a1a1aa; font-family: inherit; font-size: {{fs}}; text-decoration: underline; text-decoration-color: #52525b; text-underline-offset: 3px">Show output</button></sc-if></div><span role="img" aria-label="{{label}}" style="color: {{color}}">{{mark}}</span></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"kind":{"editor":"enum","options":["ok","long","failed","denied","timeout"],"default":"failed"},"phone":{"editor":"boolean","default":false},"$preview":{"width":600,"height":90}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const kind = this.props.kind ?? 'failed';
+    const phone = this.props.phone ?? false;
+    // CodeBlock の bash と同じ色。
+    const S = '#9ecbff', F = '#b392f0', C = '#79b8ff', P = '#e1e4e8', K = '#f97583';
+    const ln = (...xs) => xs.map(([t, c]) => ({ t, c: c ?? P }));
+    const V = {
+      ok: { lines: [ln(['rg', F], [' '], ['-n', C], [' '], ["'retry|sleep'", S], [' src '], ['|', K], [' '], ['head', F], [' '], ['-40', C])] },
+      long: {
+        lines: [
+          ln(['cat', F], [' > ', K], ['tests/fixtures/retry.json '], ['<<', K], ["'EOF'", S]), ln(['{', S]), ln(['  "limit": 3,', S]), ln(['  "waits_ms": [2000, 4000, 8000],', S]), ln(['  "targets": [', S]),
+          ln(['    { "id": "mail", "retryable": [500, 502, 503] },', S]), ln(['    { "id": "chat", "retryable": [429, 500] },', S]), ln(['    { "id": "push", "retryable": [500] }', S])
+        ], more: 'Show all 34 lines'
+      },
+      failed: { lines: [ln(['cargo', F], [' test '], ['-p', C], [' service '], ['--test', C], [' retry '], ['2>&1', K], [' '], ['|', K], [' '], ['tail', F], [' '], ['-n', C], [' '], ['40', C])], why: 'Exit 101', detail: 'test retry::stops_after_limit ... FAILED', output: true },
+      denied: { lines: [ln(['rm', F], [' '], ['-rf', C], [' target/tmp'])], why: 'Denied by hook', detail: 'rm -rf is not allowed. Use git clean -fdx <path> instead.' },
+      timeout: { lines: [ln(['curl', F], [' '], ['-N', C], [' https://staging.example.com/events'])], why: 'Timed out', detail: 'after 2m', output: true }
+    }[kind];
+    const denied = kind === 'denied';
+    const good = kind === 'ok' || kind === 'long';
+    return {
+      ...V, more: V.more ?? '', why: V.why ?? '', detail: V.detail ?? '', output: !!V.output,
+      mark: good ? '✓' : denied ? '⊘' : '✕', color: good ? '#a1a1aa' : denied ? '#fbbf24' : '#f87171', label: good ? 'Succeeded' : denied ? 'Denied' : 'Failed',
+      fs: phone ? '13px' : '12.5px', codeFs: phone ? '12px' : '11.5px', moreH: phone ? '44px' : '24px'
+    };
+  }
+}
+</script>
+</body>
+</html>

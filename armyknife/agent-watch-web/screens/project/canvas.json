@@ -2883,6 +2883,118 @@
       "h": 844,
       "title": "iPhone · 一覧は下からのシート",
       "page": "conversation"
+    },
+    "ConversationRefs.dc.html": {
+      "x": 0,
+      "y": 30406,
+      "w": 1440,
+      "h": 900,
+      "page": "conversation",
+      "title": "PC · 参照のリンク"
+    },
+    "PhoneChatRefs.dc.html": {
+      "x": 1520,
+      "y": 30406,
+      "w": 390,
+      "h": 844,
+      "page": "conversation",
+      "title": "iPhone · 参照のリンク"
+    },
+    "ConversationRefsHover.dc.html": {
+      "x": 1990,
+      "y": 30406,
+      "w": 1440,
+      "h": 900,
+      "page": "conversation",
+      "title": "PC · PR にホバーしたとき"
+    },
+    "PhoneChatRefSheet.dc.html": {
+      "x": 3510,
+      "y": 30406,
+      "w": 390,
+      "h": 844,
+      "page": "conversation",
+      "title": "iPhone · PR をタップしたとき"
+    },
+    "RefStates.dc.html": {
+      "x": 3980,
+      "y": 30406,
+      "w": 390,
+      "h": 600,
+      "page": "conversation",
+      "title": "状態のアイコンの一覧"
+    },
+    "RefCards.dc.html": {
+      "x": 4450,
+      "y": 30406,
+      "w": 1680,
+      "h": 940,
+      "page": "conversation",
+      "title": "カードの一覧"
+    },
+    "ConversationFile.dc.html": {
+      "x": 0,
+      "y": 31942,
+      "w": 1440,
+      "h": 900,
+      "page": "conversation",
+      "title": "PC · ファイルを開いたとき"
+    },
+    "PhoneChatFile.dc.html": {
+      "x": 1520,
+      "y": 31942,
+      "w": 390,
+      "h": 844,
+      "page": "conversation",
+      "title": "iPhone · ファイルを開いたとき"
+    },
+    "ConversationFileOpen.dc.html": {
+      "x": 1990,
+      "y": 31942,
+      "w": 1440,
+      "h": 900,
+      "page": "conversation",
+      "title": "PC · 全体を重ねたとき"
+    },
+    "PhoneChatFileOpen.dc.html": {
+      "x": 3510,
+      "y": 31942,
+      "w": 390,
+      "h": 844,
+      "page": "conversation",
+      "title": "iPhone · 全体を重ねたとき"
+    },
+    "FileStates.dc.html": {
+      "x": 3980,
+      "y": 31942,
+      "w": 1680,
+      "h": 560,
+      "page": "conversation",
+      "title": "長いファイル、Markdown、無いとき"
+    },
+    "RefThread.dc.html": {
+      "x": 0,
+      "y": 14460,
+      "w": 740,
+      "h": 560,
+      "page": "components",
+      "title": "RefThread"
+    },
+    "RefCard.dc.html": {
+      "x": 820,
+      "y": 14460,
+      "w": 340,
+      "h": 190,
+      "page": "components",
+      "title": "RefCard"
+    },
+    "FileView.dc.html": {
+      "x": 1240,
+      "y": 14460,
+      "w": 760,
+      "h": 640,
+      "page": "components",
+      "title": "FileView"
     }
   },
   "order": [
@@ -3246,7 +3358,21 @@
     "PendingMany.dc.html",
     "PhoneChatPendingMany.dc.html",
     "PendingManyOpen.dc.html",
-    "PhoneChatPendingManyOpen.dc.html"
+    "PhoneChatPendingManyOpen.dc.html",
+    "ConversationRefs.dc.html",
+    "PhoneChatRefs.dc.html",
+    "ConversationRefsHover.dc.html",
+    "PhoneChatRefSheet.dc.html",
+    "RefStates.dc.html",
+    "RefCards.dc.html",
+    "ConversationFile.dc.html",
+    "PhoneChatFile.dc.html",
+    "ConversationFileOpen.dc.html",
+    "PhoneChatFileOpen.dc.html",
+    "FileStates.dc.html",
+    "RefThread.dc.html",
+    "RefCard.dc.html",
+    "FileView.dc.html"
   ],
   "pages": [
     {
@@ -3838,6 +3964,22 @@
       "x": 0,
       "y": 28730,
       "text": "待ちの proposal、to-do、子の review · 返信欄の上の 1 行にまとめ、押すと一覧を開く",
+      "kind": "title1",
+      "maxW": 1800,
+      "page": "conversation"
+    },
+    "rowRefs": {
+      "x": 0,
+      "y": 30106,
+      "text": "会話の中の参照 · 題名と状態を添えたリンクにし、ホバー (iPhone はタップ) でカードを出す",
+      "kind": "title1",
+      "maxW": 1800,
+      "page": "conversation"
+    },
+    "rowFile": {
+      "x": 0,
+      "y": 31642,
+      "text": "会話の中のファイル · 押すとその場で開き、ヘッダーのアイコンで全体を重ねる",
       "kind": "title1",
       "maxW": 1800,
       "page": "conversation"

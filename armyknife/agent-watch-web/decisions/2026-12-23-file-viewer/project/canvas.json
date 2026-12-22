@@ -1,0 +1,102 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-22T16:45:29Z"
+  },
+  "title": "会話から開いたファイルの表示",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "file-viewer-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1680,
+      "h": 940,
+      "title": "current · 開けない"
+    },
+    "OptionOverlay.dc.html": {
+      "x": 1760,
+      "y": 0,
+      "w": 1680,
+      "h": 940,
+      "title": "A · 会話の上に重ねる"
+    },
+    "OptionFull.dc.html": {
+      "x": 0,
+      "y": 1060,
+      "w": 1680,
+      "h": 940,
+      "title": "B · 画面いっぱいに開く"
+    },
+    "OptionInline.dc.html": {
+      "x": 1760,
+      "y": 1060,
+      "w": 1680,
+      "h": 940,
+      "title": "C · 会話の中で開く"
+    },
+    "FileStates.dc.html": {
+      "x": 0,
+      "y": 2120,
+      "w": 1680,
+      "h": 560,
+      "title": "長いファイル、Markdown、無いとき (全案で共通)"
+    },
+    "FileBoard.dc.html": {
+      "x": 0,
+      "y": 2800,
+      "w": 1680,
+      "h": 940
+    },
+    "FileScene.dc.html": {
+      "x": 1760,
+      "y": 2120,
+      "w": 1190,
+      "h": 844
+    },
+    "FileView.dc.html": {
+      "x": 1760,
+      "y": 3084,
+      "w": 760,
+      "h": 640
+    },
+    "Composer.dc.html": {
+      "x": 2600,
+      "y": 3084,
+      "w": 712,
+      "h": 200
+    },
+    "OptionInlineOpen.dc.html": {
+      "x": 3520,
+      "y": 1060,
+      "w": 1680,
+      "h": 940,
+      "title": "C · アイコンから全体を重ねたとき"
+    }
+  },
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-12-22T16:45:29Z"
+    }
+  ],
+  "order": [
+    "file-viewer-current.dc.html",
+    "OptionOverlay.dc.html",
+    "OptionFull.dc.html",
+    "OptionInline.dc.html",
+    "FileStates.dc.html",
+    "FileBoard.dc.html",
+    "FileScene.dc.html",
+    "FileView.dc.html",
+    "Composer.dc.html",
+    "OptionInlineOpen.dc.html"
+  ]
+}

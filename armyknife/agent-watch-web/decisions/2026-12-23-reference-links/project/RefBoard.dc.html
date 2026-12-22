@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>PC and iPhone side by side</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1680px; height: 940px; box-sizing: border-box; padding: 30px; display: flex; gap: 40px; background: #3a3a3f; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif">
+<sc-for list="{{scenes}}" as="s" hint-placeholder-count="3"><section style="flex: none; width: {{s.w}}; display: flex; flex-direction: column; gap: 10px"><h2 style="margin: 0; font-size: 16px; line-height: 24px">{{s.name}}</h2><dc-import name="RefScene" look="{{look}}" phone="{{s.phone}}" open="{{s.open}}" states="{{s.states}}" hint-size="{{s.w}},844px"></dc-import></section></sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"look":{"editor":"enum","options":["current","icon","title","list","stateIcon","stateText","stateBare","statePlain"],"default":"title"},"$preview":{"width":1680,"height":940}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const look = this.props.look ?? 'title';
+    const st = look.startsWith('state');
+    const S = st ? [['PC', false, false], ['iPhone', true, false], ['状態の一覧', true, false, true]] : look === 'current' ? [['PC', false, false], ['iPhone', true, false]] : [['PC · PR にホバーしたとき', false, true], ['iPhone', true, false], ['iPhone · PR を押したとき', true, true]];
+    return { look, scenes: S.map(([name, phone, open, states]) => ({ name, phone, open, states: !!states, w: phone ? '390px' : '760px' })) };
+  }
+}
+</script>
+</body>
+</html>

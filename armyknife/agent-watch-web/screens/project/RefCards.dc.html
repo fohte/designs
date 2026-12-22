@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Every card</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1680px; height: 940px; box-sizing: border-box; padding: 40px; display: grid; grid-template-columns: repeat(4, 340px); justify-content: space-between; align-content: start; gap: 34px 40px; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif">
+<sc-for list="{{cards}}" as="c" hint-placeholder-count="12"><section style="display: flex; flex-direction: column; gap: 8px"><h2 style="margin: 0; color: #a1a1aa; font-size: 13px; line-height: 20px">{{c.name}}</h2><dc-import name="RefCard" kind="{{c.kind}}" hint-size="340px,190px"></dc-import></section></sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1680,"height":940}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { cards: [['tq', 'tq'], ['GitHub の PR', 'pr'], ['GitHub の Issue', 'issue'], ['ファイル', 'file'], ['セッション', 'session'], ['閉じたセッション', 'closed'], ['proposal · 返事待ち', 'proposal'], ['proposal · 回答済み', 'answered'], ['to-do', 'todo'], ['読み込み中', 'loading'], ['取得に失敗', 'failed'], ['見つからない', 'missing']].map(([name, kind]) => ({ name, kind })) };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Conversation with references</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<main style="position: relative; width: {{w}}; height: 844px; box-sizing: border-box; padding-top: {{safeTop}}; overflow: hidden; display: flex; flex-direction: column; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 15px; line-height: 1.65">
+<header style="flex: none; height: 52px; display: flex; align-items: center; padding: 0 {{padX}}; border-bottom: 1px solid #2a2a2a"><h1 style="margin: 0; font-size: 14px">通知の再送処理をまとめる</h1></header>
+<div style="flex: 1; min-height: 0; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column; gap: 16px; padding: 18px {{padX}}">
+<sc-for list="{{talk}}" as="m" hint-placeholder-count="4"><article style="flex: none; align-self: {{m.side}}; max-width: {{m.max}}; padding: {{m.pad}}; background: {{m.bg}}; color: {{m.color}}; overflow-wrap: anywhere"><sc-for list="{{m.lines}}" as="l" hint-placeholder-count="3"><div style="padding-left: {{l.indent}}; margin-top: {{l.top}}"><sc-for list="{{l.parts}}" as="p" hint-placeholder-count="3"><sc-if value="{{p.t}}" hint-placeholder-val="{{ true }}"><span>{{p.t}}</span></sc-if><sc-if value="{{p.r}}" hint-placeholder-val="{{ false }}"><span style="position: relative"><a href="#" style="{{p.style}}"><sc-if value="{{p.d}}" hint-placeholder-val="{{ false }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right: 4px; color: {{p.dc}}; vertical-align: -2px"><path d="{{p.d}}"></path></svg></sc-if><sc-if value="{{p.id}}" hint-placeholder-val="{{ true }}"><span style="font-family: 'JetBrains Mono', monospace; font-size: 0.9em">{{p.id}}</span></sc-if><sc-if value="{{p.name}}" hint-placeholder-val="{{ false }}"><span style="margin-left: {{p.gap}}">{{p.name}}</span></sc-if><sc-if value="{{p.st}}" hint-placeholder-val="{{ false }}"><span style="margin-left: 7px; color: {{p.stc}}; font-size: 0.82em; font-weight: 700; white-space: nowrap">{{p.st}}</span></sc-if></a><sc-if value="{{p.hover}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; z-index: 5; left: 0; top: calc(100% + 8px); display: block; width: 340px"><dc-import name="RefCard" kind="{{p.kind}}" hint-size="340px,150px"></dc-import></span></sc-if></span></sc-if></sc-for></div></sc-for>
+<sc-if value="{{m.hasList}}" hint-placeholder-val="{{ false }}"><ul aria-label="References" style="list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px solid #2a2a2a"><sc-for list="{{m.list}}" as="r" hint-placeholder-count="4"><li style="border-bottom: 1px solid #1a1a1a"><a href="#" style="min-height: {{rowH}}; display: flex; align-items: center; gap: 9px; color: #d4d4d8; text-decoration: none; font-size: 13px; line-height: 18px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="{{r.d}}"></path></svg><sc-if value="{{r.id}}" hint-placeholder-val="{{ true }}"><span style="flex: none; color: #a1a1aa; font-family: 'JetBrains Mono', monospace; font-size: 12px">{{r.id}}</span></sc-if><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #fafafa">{{r.name}}</span><span style="flex: none; color: {{r.stateColor}}; font-size: 12px">{{r.state}}</span></a></li></sc-for></ul></sc-if></article></sc-for>
+</div>
+<div style="flex: none; padding: 10px {{compX}} {{compB}}; border-top: 1px solid #2a2a2a; background: #141414"><dc-import name="Composer" form="{{form}}" place="conversation" msg="" placeholder="Message the session" images="{{ 0 }}" rows="{{ 1 }}" send="dim" hint-size="100%,100px"></dc-import></div>
+<sc-if value="{{sheet}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; background: rgba(0, 0, 0, 0.55)"><div role="dialog" aria-label="Reference" style="padding: 4px 4px 34px; background: #1f1f1f; border-top: 1px solid #3f3f46"><dc-import name="RefCard" kind="pr" phone="{{ true }}" hint-size="100%,190px"></dc-import></div></div></sc-if>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"look":{"editor":"enum","options":["current","icon","title","list","stateIcon","stateText","stateBare","statePlain"],"default":"title"},"phone":{"editor":"boolean","default":false},"open":{"editor":"boolean","default":false},"states":{"editor":"boolean","default":false},"$preview":{"width":760,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const look = this.props.look ?? 'title';
+    const phone = this.props.phone ?? false;
+    const open = this.props.open ?? false;
+    const I = {
+      tq: 'M21 10.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.5M9 11l3 3L22 4',
+      pr: 'M9 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM21 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM13 6h3a2 2 0 0 1 2 2v7M6 9v12',
+      session: 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',
+      proposal: 'M6 3v12M21 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM18 9a9 9 0 0 1-9 9',
+      todo: 'M3 17l2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8',
+      issue: 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0zM13 12a1 1 0 1 1-2 0 1 1 0 0 1 2 0z',
+      file: 'M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7zM14 2v4a2 2 0 0 0 2 2h4M10 12.5 8 15l2 2.5M14 12.5l2 2.5-2 2.5'
+    };
+    const R = {
+      tq: { kind: 'tq', id: 'tq-2048', name: '再送の上限を設定から渡せるようにする', state: 'To do', s: 'tqTodo' },
+      pr: { kind: 'pr', id: 'example/service#2061', name: '通知の再送処理を retry() にまとめる', s: 'prOpen', state: 'Open', stateColor: '#4ade80' },
+      proposal: { kind: 'proposal', id: 'proposal-4', name: '再送の上限', state: 'Answered', s: 'propDone' },
+      session: { kind: 'session', id: '7c1e4b90-52ad-4f3e-9b06-d8a1f5c23e74', name: '配信ログの保存期間を決める', s: 'sesQuestion', state: 'Question', stateColor: '#fbbf24' },
+      file: { kind: 'file', id: 'src/notify/retry.ts:12-14', name: '', state: '' },
+      todo: { kind: 'todo', id: 'todo-2', name: 'ステージングで再送を試す', s: 'todoWait', state: 'Waiting for you', stateColor: '#fbbf24' }
+    };
+    const LINK = look === 'stateBare' ? 'color: #fafafa; text-decoration: underline dotted #a1a1aa; text-underline-offset: 4px' : look === 'statePlain' ? 'color: #fafafa; text-decoration: none' : 'padding: 0 3px; background: #262626; color: #fafafa; text-decoration: underline dotted #a1a1aa; text-underline-offset: 3px; -webkit-box-decoration-break: clone';
+    const iconic = ['stateIcon', 'stateBare', 'statePlain'].includes(look);
+    const BOX = 'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z';
+    const RING = 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0z';
+    const BUB = I.session;
+    const L6 = 'M9 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0z';
+    const R18 = 'M21 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0z';
+    const [G, Y, E, B, N, V] = ['#4ade80', '#fbbf24', '#f87171', '#60a5fa', '#a1a1aa', '#a371f7'];
+    // 状態ごとの [形, 色, 文字]。形だけでも見分けられるようにする。
+    const S = {
+      tqTodo: [BOX, '#fafafa', 'To do'], tqDone: [BOX + 'M8 12l3 3 5-6', G, 'Completed'], tqNot: [BOX + 'M9 9l6 6M15 9l-6 6', N, 'Not planned'], tqDup: ['M20 8h-8a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2zM4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2', N, 'Duplicate'],
+      prOpen: [I.pr, G, 'Open'], prDraft: [L6 + R18 + 'M6 9v12M18 5.5V6M18 10.5v1', N, 'Draft'], prMerged: [L6 + R18 + 'M6 21V9a9 9 0 0 0 9 9', V, 'Merged'], prClosed: [L6 + R18 + 'M6 9v12M21 3l-6 6M21 9l-6-6M18 12v3', V, 'Closed'],
+      isOpen: [RING + 'M13 12a1 1 0 1 1-2 0 1 1 0 0 1 2 0z', G, 'Open'], isClosed: [RING + 'M8 12l3 3 5-6', V, 'Closed'],
+      sesWork: [BUB + 'M8 10h.01M12 10h.01M16 10h.01', B, 'Working'], sesQuestion: [BUB + 'M10 7.5a2.2 2.2 0 1 1 3 2c-.7.3-1 .7-1 1.2M12 13.5h.01', Y, 'Question'], sesError: [BUB + 'M12 6.5v4M12 13.5h.01', E, 'Error'], sesClosed: [BUB + 'M9.5 7.5l5 5M14.5 7.5l-5 5', N, 'Closed'],
+      propWait: [I.proposal, Y, 'Waiting for you'], propDone: [RING + 'M8 12l3 3 5-6', '#fafafa', 'Answered'], propGone: [RING + 'M5 5l14 14', N, 'Withdrawn'],
+      todoWait: [I.todo, Y, 'Waiting for you'], todoDone: [RING + 'M8 12l3 3 5-6', G, 'Done'], todoGone: [RING + 'M5 5l14 14', N, 'Withdrawn']
+    };
+    const row = (kind, id, name, keys) => keys.map((k) => { const [d, c, st] = S[k]; const ic = iconic; return { parts: [{ r: true, d: ic ? d : I[kind], dc: ic ? c : '#a1a1aa', id, name, gap: id ? '6px' : '0', style: LINK, st: ic ? '' : st, stc: c }, { t: ic ? '  ' + st : '' }], indent: '0', top: '4px' }; });
+    const stateLines = [
+      ...row('tq', 'tq-2048', '再送の上限', ['tqTodo', 'tqDone', 'tqNot', 'tqDup']), ...row('pr', 'example/web#61', '再送', ['prOpen', 'prDraft', 'prMerged', 'prClosed']), ...row('issue', 'example/web#50', '通知漏れ', ['isOpen', 'isClosed']),
+      ...row('session', '', '保存期間を決める', ['sesWork', 'sesQuestion', 'sesError', 'sesClosed']), ...row('proposal', 'proposal-4', '再送の上限', ['propWait', 'propDone', 'propGone']), ...row('todo', 'todo-2', '再送を試す', ['todoWait', 'todoDone', 'todoGone'])
+    ];
+    // named: この返答で最初に出た参照。題名を添えるのは最初の 1 回だけ。
+    const ref = (key, o = {}) => {
+      const r = R[key];
+      if (look === 'current') return key === 'session' ? { r: true, id: r.id, style: LINK } : { t: r.id };
+      const titled = look === 'title' || look.startsWith('state');
+      const named = titled && !o.again && !!r.name;
+      const hideId = named && key === 'session';
+      return { r: true, kind: r.kind, d: look === 'list' ? '' : iconic ? (S[r.s]?.[0] ?? I[r.kind]) : I[r.kind], dc: iconic ? (S[r.s]?.[1] ?? '#a1a1aa') : '#a1a1aa', st: look === 'stateText' ? r.state : '', stc: S[r.s]?.[1] ?? '#a1a1aa', id: hideId ? '' : r.id, name: named ? r.name : '', gap: hideId ? '0' : '6px', style: LINK, hover: !!o.hover && !phone && open };
+    };
+    const t = (s) => ({ t: s });
+    const line = (parts, li) => ({ parts: li ? [t('・'), ...parts] : parts, indent: '0', top: li ? '6px' : '0' });
+    const you = (parts) => ({ lines: [line(parts)], side: 'flex-end', max: '88%', pad: '9px 14px', bg: '#1f1f1f', color: '#fafafa' });
+    const it = (lines, keys) => ({ lines, side: 'stretch', max: '100%', pad: '0', bg: 'transparent', color: '#d4d4d8', hasList: look === 'list', list: keys.map((k) => ({ ...R[k], id: k === 'session' ? '' : R[k].id, d: I[k], stateColor: R[k].stateColor ?? '#a1a1aa' })) });
+    return {
+      phone, form: phone ? 'phone' : 'pc', w: phone ? '390px' : '760px', safeTop: phone ? '47px' : '0', rowH: phone ? '44px' : '30px',
+      padX: phone ? '16px' : '24px', compX: phone ? '10px' : '24px', compB: phone ? '34px' : '16px',
+      sheet: phone && open,
+      talk: this.props.states ? [{ lines: stateLines, side: 'stretch', max: '100%', pad: '0', bg: 'transparent', color: '#a1a1aa', hasList: false, list: [] }] : [
+        you([t('再送まわりの残りを教えて。')]),
+        it([
+          line([t('残りは 3 つです。')]),
+          line([ref('tq'), t(' は回数だけ決まっていません。')], true),
+          line([ref('pr', { hover: true }), t(' は CI が通りました。見てほしいのは '), ref('file'), t(' の待ち時間です。')], true),
+          line([t('保存期間は '), ref('session'), t(' が進めています。')], true)
+        ], ['tq', 'pr', 'session']),
+        you(look === 'current' ? [t('Proposal 4 "再送の上限": chose A (3 回で止める).')] : look === 'title' || look.startsWith('state') ? [ref('proposal'), t(' chose 3 回で止める')] : [ref('proposal'), t(' "再送の上限": chose 3 回で止める')]),
+        it([line([t('3 回で止めるようにして、'), ref('tq'), t(' を進めます。動きの確認は '), ref('todo'), t(' に足しました。')])], ['tq', 'todo'])
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

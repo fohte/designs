@@ -115,7 +115,10 @@ class Component extends DCLogic {
       waitResumed: { icon: 'ok', title: 'Resumed · ' + (a.what ?? ''), line: '' },
       waitFailed: { icon: 'err', title: 'Wait failed · ' + (a.what ?? ''), line: '' },
       // Create PR answered 409: the agent rewrote the draft after the Review panel opened it. Compare opens the diff in the panel.
-      prConflict: { icon: 'err', title: 'Did not create PR · draft was rewritten', line: 'Did not create PR · draft was rewritten', msg: 'The agent rewrote this draft at ' + (a.at ?? '') + ', after you opened it. Your edits are still in the panel. Compare them with the latest, pick one, then create the PR.' }
+      prConflict: { icon: 'err', title: 'Did not create PR · draft was rewritten', line: 'Did not create PR · draft was rewritten', msg: 'The agent rewrote this draft at ' + (a.at ?? '') + ', after you opened it. Your edits are still in the panel. Compare them with the latest, pick one, then create the PR.' },
+      // A draft's button (a.action: Create PR, Post comment, Update issue, Create issue, Post replies) stopped because the file changed after you approved it.
+      // The editor is already closed by then, so there is no draft to compare and Retry would stop again: no buttons.
+      draftChanged: { icon: 'err', title: (a.action ?? 'Create PR') + ' failed', line: (a.action ?? 'Create PR') + ' failed', msg: 'The draft changed after you approved it. Ask the session to open it for review again.' }
     }[a.result];
     const IC = { spin: '#a1a1aa', ok: '#4ade80', done: '#a1a1aa', queue: '#60a5fa', err: '#f87171', timeout: '#f87171' };
     const isCmd = ['running', 'succeeded', 'commandFailed', 'timedOut'].includes(a.result);
@@ -167,7 +170,8 @@ class Component extends DCLogic {
       deleteChanged: { toast: ['again', 'keepPlain'], row: ['again', 'keepPlain'], line: ['again', 'keepPlain'] },
       deleteBlocked: { toast: ['retryMain', 'terminal'], row: ['retryMain', 'terminal', 'keepPlain'], line: ['retryMain'] },
       deleteFailed: { toast: ['retryMain', 'details'], row: ['retryMain'], line: ['retryMain'] },
-      prConflict: { toast: ['compare'], row: ['compare'], line: ['compare'] }
+      prConflict: { toast: ['compare'], row: ['compare'], line: ['compare'] },
+      draftChanged: { toast: [], row: [], line: [] }
     };
     const names = sets[a.result]?.[form] ?? null;
     const btns = names ? names.map((k) => ({
@@ -181,7 +185,7 @@ class Component extends DCLogic {
     const hasTerminal = !!c?.path;
     // A command failure offers only Show output: its full result is already in the conversation, and Retry from a toast could run it twice.
     return {
-      btns, hasBtns: !!names,
+      btns, hasBtns: !!names?.length,
       // A close failure without guard results has nothing more to show in Activity.
       hasDetails: waitFailed || (!hasOpen && (isCmd || !(a.result === 'closeFailed' && !c))),
       hasRetry: !isCmd && !hasOpen, hasOpen,

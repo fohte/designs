@@ -3027,6 +3027,22 @@
       "h": 1090,
       "page": "conversation",
       "title": "ファイルの取得中と取得に失敗"
+    },
+    "StatusReviewChanged.dc.html": {
+      "x": 9950,
+      "y": 7140,
+      "w": 1440,
+      "h": 900,
+      "title": "承認したあとに書き換わっていて、Create PR を実行しなかった",
+      "page": "status-panel"
+    },
+    "PhoneStatusReviewChanged.dc.html": {
+      "x": 11470,
+      "y": 7140,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 承認したあとに書き換わっていて、Create PR を実行しなかった",
+      "page": "status-panel"
     }
   },
   "order": [
@@ -3408,7 +3424,9 @@
     "ToolCommand.dc.html",
     "ConversationUnlisted.dc.html",
     "PhoneChatUnlisted.dc.html",
-    "FileLoadStates.dc.html"
+    "FileLoadStates.dc.html",
+    "StatusReviewChanged.dc.html",
+    "PhoneStatusReviewChanged.dc.html"
   ],
   "pages": [
     {

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>LinkThread: the messages of a conversation opened from a message link</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#ef4444}
+</style>
+</helmet>
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: {{fs}}; line-height: 1.55">
+<div style="position: relative; flex: 1; min-height: 0; overflow: hidden">
+<div aria-live="polite" style="height: 100%; box-sizing: border-box; display: flex; flex-direction: column; justify-content: {{justify}}; gap: 14px; padding: {{pad}}">
+<sc-for list="{{items}}" as="it" hint-placeholder-count="5">
+
+<sc-if value="{{it.isYou}}" hint-placeholder-val="{{ false }}">
+<article style="flex: none; align-self: flex-end; max-width: {{youW}}; display: flex; flex-direction: column; gap: 4px">
+<div style="text-align: right; font-size: 12px; color: #8b8b94">You · {{it.time}}</div>
+<div style="padding: 10px 14px; background: #1f1f1f; color: #fafafa">{{it.text}}</div>
+</article>
+</sc-if>
+
+<sc-if value="{{it.isText}}" hint-placeholder-val="{{ true }}">
+<article style="position: relative; flex: none; max-width: 100%; margin: {{it.margin}}; padding: {{it.padding}}; background: {{it.bg}}; color: #d4d4d8">{{it.text}}
+<sc-if value="{{it.hover}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; top: {{barTop}}; right: 0; display: flex; border: 1px solid #3f3f46; background: #1f1f1f; box-shadow: 0 8px 24px rgb(0 0 0 / 18%)">
+<button type="button" style="height: {{barH}}; display: inline-flex; align-items: center; gap: 6px; padding: 0 {{barPadX}}; border: 0; background: transparent; color: #d4d4d8; font-family: inherit; font-size: {{barFs}}"><svg width="{{barIcon}}" height="{{barIcon}}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>Copy link</button>
+<sc-if value="{{barIconOnly}}" hint-placeholder-val="{{ true }}">
+<button type="button" aria-label="Copy text" title="Copy text" style="width: 24px; height: 24px; display: grid; place-items: center; padding: 0; border: 0; border-left: 1px solid #2a2a2a; background: transparent; color: #d4d4d8"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg></button>
+</sc-if>
+<sc-if value="{{barLabeled}}" hint-placeholder-val="{{ false }}">
+<button type="button" style="height: {{barH}}; display: inline-flex; align-items: center; gap: 6px; padding: 0 {{barPadX}}; border: 0; border-left: 1px solid #2a2a2a; background: transparent; color: #d4d4d8; font-family: inherit; font-size: {{barFs}}"><svg width="{{barIcon}}" height="{{barIcon}}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>Copy text</button>
+</sc-if>
+</div>
+</sc-if>
+</article>
+</sc-if>
+
+<sc-if value="{{it.isTools}}" hint-placeholder-val="{{ false }}">
+<div style="flex: none; margin-top: -8px; display: flex; gap: 6px; font-size: 12.5px; color: #a1a1aa"><span style="min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{it.text}}</span><span aria-hidden="true" style="color: #71717a">›</span></div>
+</sc-if>
+
+<sc-if value="{{it.isTarget}}" hint-placeholder-val="{{ false }}">
+<article aria-label="Linked message" style="flex: none; max-width: 100%; outline: {{it.outline}}; outline-offset: 4px; color: #d4d4d8">
+<p style="margin: 0 0 6px"><strong style="color: #fafafa">ステージングでの計測結果</strong></p>
+<table style="width: 100%; border-collapse: collapse; font-size: 12.5px">
+<thead><tr><th scope="col" style="padding: 4px 8px 4px 0; border-bottom: 1px solid #2a2a2a; color: #a1a1aa; font-weight: 400; text-align: left">試行</th><th scope="col" style="padding: 4px 8px; border-bottom: 1px solid #2a2a2a; color: #a1a1aa; font-weight: 400; text-align: left">今の実装</th><th scope="col" style="padding: 4px 0 4px 8px; border-bottom: 1px solid #2a2a2a; color: #a1a1aa; font-weight: 400; text-align: left">retry()</th></tr></thead>
+<tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="4">
+<tr><td style="padding: 3px 8px 3px 0; border-bottom: 1px solid #1a1a1a; font-family: 'JetBrains Mono', monospace">{{r.n}}</td><td style="padding: 3px 8px; border-bottom: 1px solid #1a1a1a">{{r.cur}}</td><td style="padding: 3px 0 3px 8px; border-bottom: 1px solid #1a1a1a">{{r.nw}}</td></tr>
+</sc-for>
+</tbody>
+</table>
+<p style="margin: 10px 0 0">上限を 3 回にするか 5 回にするかは、通知の遅れをどこまで許せるかで決まります。</p>
+</article>
+</sc-if>
+
+<sc-if value="{{it.isGap}}" hint-placeholder-val="{{ false }}">
+<div role="group" aria-label="34 messages not loaded" style="flex: none; display: flex; flex-direction: column; gap: 8px; padding: 12px 0; border-top: 1px dashed #71717a; border-bottom: 1px dashed #71717a">
+<div style="display: flex; align-items: center; gap: 8px; color: #a1a1aa; font-size: 12.5px">
+<sc-if value="{{it.loading}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: #60a5fa"><path d="M21 12a9 9 0 1 1-6.219-8.56"></path></svg><span style="color: #fafafa">Loading 34 messages…</span></sc-if>
+<sc-if value="{{it.idle}}" hint-placeholder-val="{{ true }}"><span style="color: #fafafa">34 messages not loaded</span><sc-if value="{{gapHint}}" hint-placeholder-val="{{ true }}"><span>· they load when you scroll here</span></sc-if></sc-if>
+</div>
+<sc-if value="{{gapHint}}" hint-placeholder-val="{{ true }}"><div aria-hidden="true" style="align-self: flex-end; width: 46%; height: 30px; background: #1a1a1a"></div></sc-if>
+<div aria-hidden="true" style="width: 82%; height: 10px; background: #1a1a1a"></div>
+<sc-if value="{{gapHint}}" hint-placeholder-val="{{ true }}"><div aria-hidden="true" style="width: 64%; height: 10px; background: #1a1a1a"></div></sc-if>
+</div>
+</sc-if>
+
+</sc-for>
+</div>
+
+<sc-if value="{{missing}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="position: absolute; top: 12px; left: {{ovX}}; right: {{ovX}}; display: flex; align-items: flex-start; gap: 10px; padding: {{ovPad}}; border: 1px solid #3f3f46; background: #1f1f1f; box-shadow: 0 8px 24px rgb(0 0 0 / 18%); font-size: 13px; color: #fafafa">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 3px; color: #d4d4d8"><path d="m18.84 12.25 1.72-1.71h-.02a5.004 5.004 0 0 0-.12-7.07 5.006 5.006 0 0 0-6.95 0l-1.72 1.71"></path><path d="m5.17 11.75-1.71 1.71a5.004 5.004 0 0 0 .12 7.07 5.006 5.006 0 0 0 6.95 0l1.71-1.71"></path><line x1="8" x2="8" y1="2" y2="5"></line><line x1="2" x2="5" y1="8" y2="8"></line><line x1="16" x2="16" y1="19" y2="22"></line><line x1="19" x2="22" y1="16" y2="16"></line></svg>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span>The linked message is no longer in this session</span><span style="color: #a1a1aa; font-size: 12px">Showing the latest messages.</span></div>
+<button type="button" aria-label="Dismiss" style="flex: none; width: {{tap}}; height: {{tap}}; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: #d4d4d8"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+</div>
+</sc-if>
+
+<sc-if value="{{pill}}" hint-placeholder-val="{{ false }}">
+<button type="button" style="position: absolute; bottom: 12px; right: {{pillRight}}; height: {{pillH}}; display: inline-flex; align-items: center; gap: 6px; padding: 0 14px; border: 1px solid #3f3f46; background: #1f1f1f; box-shadow: 0 8px 24px rgb(0 0 0 / 18%); color: #fafafa; font-family: inherit; font-size: 12.5px; white-space: nowrap">Back to latest<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg></button>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"form":{"editor":"enum","options":["pc","phone"],"default":"pc"},"scene":{"editor":"enum","options":["landed","loading","latest","missing","copy"],"default":"landed"},"$preview":{"width":740,"height":560}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const phone = (this.props.form ?? 'pc') === 'phone';
+    // landed: opened from the link, the first 1.5 s. loading: scrolled down into the gap. latest: after Back to latest.
+    // missing: the linked message is gone, so it opens at the latest. copy: the pointer is on a message (PC), or the message was tapped (iPhone; long-press stays text selection).
+    const scene = this.props.scene ?? 'landed';
+    const copyOn = scene === 'copy';
+    const you = (time, text) => ({ isYou: true, time, text });
+    // PC: every reply keeps 12px above its text, so the hover bar fits between it and the message above.
+    const text = (t, extra) => ({ isText: true, text: t, margin: phone ? '0' : '0 -10px', padding: phone ? '0' : '12px 10px 4px', bg: 'transparent', ...extra });
+    const tools = (t) => ({ isTools: true, text: t });
+    // The same look ⌥↑ / ⌥↓ gives the message it jumps to; it fades after 1.5 s.
+    const target = (landed) => ({ isTarget: true, outline: landed ? '2px solid #60a5fa' : 'none' });
+    const before = [you('10:38', '再送の動きをステージングで測って。'), text('まず今の再送の動きをステージングで測ります。'), tools('Read ×3 · Shell ×2')];
+    const after = [you('10:48', '上限は運用と相談する。先にテストを直して。'), text('queue_test.rs の待ち時間を差し替えられるようにします。'), tools('Edit queue_test.rs · Shell ×1')];
+    const latest = [
+      ...(phone ? [] : [text('CI が通りました。続けて retry() の上限を設定から渡せるようにします。'), tools('Edit config.rs · Shell ×1')]),
+      you('11:05', 'retry() のテストも足して。'),
+      text('足しました。失敗が続くと 7 回で止まることを確かめています。'),
+      tools('Edit retry_test.rs · Shell ×1'),
+      you('11:12', 'テストは通った?'),
+      text('通りました。待ち時間はテストの中だけ 1 ミリ秒にしています。'),
+      you('11:30', 'ログの出力もそろえておいて。'),
+      text('試行回数と待ち時間をログに出すようにしました。上限に達したときは、最後に失敗した理由も 1 行で出します。テストは全部通っています。', copyOn ? (phone ? { hover: true, margin: '-8px -10px', padding: '8px 10px', bg: '#141414' } : { hover: true, bg: '#141414' }) : {}),
+      tools('Edit client.rs · Edit queue.rs · Shell ×2'),
+      text('残りは上限の回数だけです。決めてください。')
+    ];
+    // The 34 messages between the linked one and the latest; scrolling into it loads them in place.
+    const gap = (loading) => ({ isGap: true, loading, idle: !loading });
+    const S = {
+      // iPhone: the message fills most of the screen, so the gap shows under it.
+      landed: phone ? { justify: 'flex-end', items: [target(true), ...after, gap(false)] } : { justify: 'center', items: [...before, target(true), ...after, gap(false)] },
+      loading: { justify: 'center', items: [target(false), ...after, gap(true), ...latest] },
+      latest: { justify: 'flex-end', items: latest },
+      missing: { justify: 'flex-end', items: latest },
+      copy: { justify: 'flex-end', items: latest }
+    }[scene];
+    const pcX = 'max(24px, calc((100% - 672px) / 2))';
+    const missing = scene === 'missing';
+    return {
+      fs: phone ? '15px' : '14px',
+      pad: phone ? (missing ? '96px 16px 16px' : '14px 16px 16px') : (missing ? '96px ' + pcX + ' 24px' : '24px ' + pcX),
+      justify: S.justify,
+      items: S.items,
+      youW: phone ? '92%' : '80%',
+      tap: phone ? '44px' : '28px',
+      rows: [
+        { n: '1', cur: '5 秒', nw: '2 秒' },
+        { n: '2', cur: '5 秒', nw: '4 秒' },
+        { n: '3', cur: '5 秒', nw: '8 秒' },
+        { n: '4 以降', cur: '120 回まで続く', nw: '7 回で止まる' }
+      ],
+      // iPhone: tapping elsewhere hides the bar; both buttons carry a label and are 44px tall.
+      // The tapped message's padding grows outward (negative margin), so its text does not move.
+      // The bar's bottom stays 2px above the first line of text.
+      barTop: phone ? '-38px' : '-14px',
+      barH: phone ? '44px' : '24px',
+      barPadX: phone ? '14px' : '10px',
+      barFs: phone ? '14px' : '12px',
+      barIcon: phone ? '16' : '13',
+      barIconOnly: !phone,
+      barLabeled: phone,
+      gapHint: !phone,
+      missing,
+      ovX: phone ? '12px' : pcX,
+      ovPad: phone ? '6px 4px 6px 12px' : '10px 10px 10px 14px',
+      pill: scene === 'landed' || scene === 'loading',
+      pillRight: phone ? '16px' : pcX,
+      pillH: phone ? '44px' : '32px'
+    };
+  }
+}
+</script>
+</body>
+</html>

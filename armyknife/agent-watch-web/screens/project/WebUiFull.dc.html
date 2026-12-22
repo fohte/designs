@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<title>Desktop: a web UI link opened fullscreen</title>
+<title>Session tab: a web UI opened from its link</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -13,8 +13,9 @@
 body{margin:0}
 </style>
 </helmet>
-<div style="width: 1440px; height: 900px; overflow: hidden; background: #0a0a0a">
-<dc-import name="StatusPanel" tab="canvas" full="{{ true }}" hint-size="1440px,900px"></dc-import>
+<div style="width: 1440px; height: 900px; display: flex; overflow: hidden; background: #0a0a0a; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif">
+<div style="flex: none; width: 240px"><dc-import name="Nav" view="inbox" inbox-collapsed="{{ true }}" hint-size="240px,900px"></dc-import></div>
+<div style="flex: 1; min-width: 0"><dc-import name="Conversation" variant="review" tab="canvas" hint-size="100%,900px"></dc-import></div>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>短い情報を見る</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1440px; height: 900px; position: relative; display: flex; overflow: hidden; background: #0a0a0a; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif">
+<div style="flex: none; width: 240px"><dc-import name="Nav" view="inbox" hint-size="240px,900px"></dc-import></div>
+<div style="flex: none; width: 460px"><dc-import name="InboxList" hint-size="460px,900px"></dc-import></div>
+<div style="flex: none; width: 740px"><dc-import name="Conversation" variant="question" info="open" hint-size="100%,900px"></dc-import></div>
+<section role="dialog" aria-label="Session info" style="position: absolute; z-index: 9; top: 42px; right: 24px; width: 440px; height: 470px; box-sizing: border-box; display: flex; flex-direction: column; border: 1px solid #3f3f46; background: #0f0f0f; box-shadow: 0 12px 36px rgb(0 0 0 / 50%)"><dc-import name="StatusTabs" tab="tasks" set="info" hint-size="100%,48px"></dc-import><div style="position: relative; flex: 1; min-height: 0"><dc-import name="StatusBody" tab="tasks" size="desktop" hint-size="100%,420px"></dc-import></div></section></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

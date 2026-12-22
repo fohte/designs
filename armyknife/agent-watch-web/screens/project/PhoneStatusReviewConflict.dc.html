@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<title>Phone status page: Review · Create PR past the band · 409 toast</title>
+<title>Phone session: Create PR past the band · 409 toast</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -13,7 +13,7 @@ body{margin:0}
 </style>
 </helmet>
 <div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #0a0a0a">
-<dc-import name="PhoneStatusPanel" tab="review" draft="{{ 1 }}" view="edit" conflict="band" hint-size="390px,844px"></dc-import>
+<dc-import name="PhoneChat" tab="draft" draft-view="{{ draft }}" hint-size="390px,844px"></dc-import>
 <div style="position: absolute; z-index: 10; left: 12px; right: 12px; bottom: 16px"><dc-import name="ToastStack" items="{{ toasts }}" phone="{{ true }}" hint-size="100%,200px"></dc-import></div>
 </div>
 </x-dc>
@@ -21,6 +21,7 @@ body{margin:0}
 class Component extends DCLogic {
   renderVals() {
     return {
+      draft: { draft: 1, view: 'edit', conflict: 'band' },
       toasts: [{ result: 'prConflict', at: '14:20', session: '通知の再送処理を見直す' }]
     };
   }

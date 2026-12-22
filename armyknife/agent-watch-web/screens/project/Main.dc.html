@@ -38,7 +38,7 @@ class Component extends DCLogic {
       sections: [
         { title: '画面の構成', items: [
           '左からナビ (240px)、Inbox (460px)、会話の 3 列です。列の間の区切りはドラッグで幅を変えられます。',
-          '状況パネルを開くと Inbox がたたまれ、会話 (560px) と状況パネルの 2 列になります。',
+          '会話のヘッダーの右端のボタン (⌘.) でセッションの情報の列 (300px) を会話の右に開閉します。背景色も枠も付けず、会話と同じ面に置きます。開いたときと、Conversation 以外のタブを開いたときは Inbox をたたみ、戻すと Inbox も戻します。',
           '760px 以下では iPhone の配置になり、Inbox と会話を 1 画面ずつ見せます。',
           'サーバーが新しいバージョンで再起動したときだけ、画面の一番上 (iPhone はヘッダーのすぐ下) に全幅の帯で New version v0.4.2 is ready. と Reload、× を出します。自動では再読み込みせず、Reload を押すと再読み込みします。× で閉じると次の更新まで出しません。新しいバージョンのない再起動では何も出しません。'
         ] },
@@ -70,17 +70,17 @@ class Component extends DCLogic {
         ] },
         { title: '会話', items: [
           'メッセージは最大 672px の列に中央寄せで並べます。返事を待つ Question と Permission のカードも会話の中に出します。',
-          'ヘッダーに主の tq タスク、repo、親セッション、PR、ターミナルで開くボタンを置きます。ヘッダーには Merge を置かず、PR のボタンの印でマージの状態を出します (マージ中は青の回転、失敗は赤の ! と赤枠。PC はアイコンの右、iPhone は PR のボタンを置かず状況パネルのボタンの角)。マージ済みでは印を出しません。',
+          'ヘッダーに主の tq タスク、repo、親セッション、PR、ターミナルで開くボタンを置きます。ヘッダーには Merge を置かず、PR のボタンの印でマージの状態を出します (マージ中は青の回転、失敗は赤の ! と赤枠)。マージ済みでは印を出しません。情報の列を開いているあいだは、列の先頭に PR の一覧があるので PR のボタンを出しません。iPhone のヘッダーには PR のボタンも情報のボタンも置かず、題名の右に ⌄ を付けて、題名を押すと情報のシートを下から開きます。',
           'ヘッダーの 1 行目は「repo ⑂ ブランチ」、主の tq タスクの順です。ブランチは worktree で動くセッションにだけあり、ないときは repo だけを出します。ブランチの上にマウスを置くと (iPhone は長押し) worktree のパスを出します。幅が足りないときは、tq タスクの名前を先に縮め (#2048 は最後まで残す)、次にブランチの後ろを … にします。repo は一覧と同じく、入らなければ org を … にします (…/notification-service)。縮めた文字は、上にマウスを置くと全文を出します。',
           '親セッションがあるときは、PC はタイトルの前に「親のタイトル ›」を置き、狭いときは親を先に … で縮めてタイトルを残します。iPhone はタイトルのすぐ上の小さな行に「親のタイトル ›」を置き、タイトルは 2 行を全部使います。親の文字を押すと親の会話へ移ります。親のないセッションには出しません。',
-          'Merge は返信欄の上の帯と、PR の一覧 (PC はポップオーバー、iPhone は状況パネルの先頭) のマージできる各行の 2 か所に出します。帯はマージできる PR があると Ready to merge と Merge を出し、Merging…、Merge failed と Retry に変わります。マージできる PR が複数なら行を重ね、Question や crit の帯とは縦に積みます。終わったセッションでも This session has ended の上に出し、マージ済みでは帯を出しません。一覧のマージできない行には、Merge の代わりにその理由を出します。帯と一覧の行は同じ PR を操作するので、同じ状態を出します。一覧の行は PC と iPhone で同じ部品を使い、iPhone では押せる高さを 44px にします。',
+          'Merge は返信欄の上の帯と、PR の一覧 (PC はポップオーバーと情報の列、iPhone は情報のシートの先頭) のマージできる各行の 2 か所に出します。帯はマージできる PR があると Ready to merge と Merge を出し、Merging…、Merge failed と Retry に変わります。マージできる PR が複数なら行を重ね、Question や crit の帯とは縦に積みます。終わったセッションでも This session has ended の上に出し、マージ済みでは帯を出しません。一覧のマージできない行には、Merge の代わりにその理由を出します。帯と一覧の行は同じ PR を操作するので、同じ状態を出します。一覧の行は PC と iPhone で同じ部品を使い、iPhone では押せる高さを 44px にします。',
           'Done のセッションは PC ではヘッダーの Close、iPhone では ⋯ のメニューの Close ですぐ閉じます。それ以外はヘッダーの ⋯ (iPhone は ⋯ のメニューの一番下) の赤い Close session… から閉じ、Merge と同じ中央の確認ダイアログ (iPhone は下からのシート) を出します。確認の文言は状態ごとに変えます。',
           '終わっていない Claude Code と Codex のセッションは、⋯ のメニューの Restart session… と Restart when idle で再起動できます (PC は Later と Close session… の間、iPhone は Edit title と Close session… の間)。Restart session… は今のターン、background task、subagent を止めるので、確認ダイアログ (iPhone は下からのシート) を出します。Restart when idle は確認を出さず、ターンが終わって background task も subagent も残っていない時点で再起動します。待っている間は返信欄の上に Restarts when idle の帯を出し、Cancel restart で取り消せます。どちらも同じ会話を同じ pane で続けます。',
           'role (work type) のあるセッションは、返信欄の下のモデル名などの行の先頭に、ピンのアイコンと role 名を出します。最新の SKILL.md を注入済みなら名前だけにし、次の hook を待つ間は黄色の update pending、分割で配信中は delivering 1/2、注入に失敗したら赤の injection failed を名前の後ろに足します。role を押すと状態を開き (PC は上向きのポップオーバー、iPhone は下からのシート)、persistent かどうか、SKILL.md のパス、注入したバージョン (sha256 の先頭) と時刻、待っているときは新しいバージョン、失敗したときはエラーの中身を出します。role のないセッションは行に何も出しません。',
           'work type は ⋯ のメニューの Work type で変えます (PC は先頭で、メニューの横に開く。iPhone は Vibe mode の下で、右に今の role を出し、下からのシートを開く)。開いた先の上に状態、下にそのセッションの repo で使える work type を並べ、persistent なものにはピンの印を付けます。選ぶとすぐには変わらず、次の hook から効くので、Applies at the next hook と添えます。Clear role で role を外します。',
-          '返信欄の上に、会話欄の幅いっぱいの帯で今の状態を出します。状態と詳細 (質問の文、実行中のコマンド、タスク名) を 1 行にまとめ、はみ出た詳細は … で切ります。帯を押すと詳細を全部出し、質問と permission では会話の中のカードに戻ります。crit と draft のレビュー待ちだけは 2 行の帯にし、Review in crit で crit を全画面で、Open drafts で状況パネルの Review タブを開きます。止まっているときは帯を出しません。',
+          '返信欄の上に、会話欄の幅いっぱいの帯で今の状態を出します。状態と詳細 (質問の文、実行中のコマンド、タスク名) を 1 行にまとめ、はみ出た詳細は … で切ります。帯を押すと詳細を全部出し、質問と permission では会話の中のカードに戻ります。crit と draft のレビュー待ちだけは 2 行の帯にし、Review in crit で crit のタブを、Open drafts で draft のタブを開きます。止まっているときは帯を出しません。',
           '終わったセッションの Resume から 20 秒たってもエージェントから返事がなければ、This session has ended に戻さず、黄色の枠の帯で Session hasn\'t started と Resumed at <時刻> · no reply after 20 s を出します。止まっている (paused) セッションにメッセージを送って自動で再開したときも、20 秒たって返事がなければ返信欄の代わりに同じ帯を出し、2 行目はメッセージを送った時刻で Sent at <時刻> · no reply after 20 s にします。帯には Show pane、Retry、Close session (PC は Open in terminal も) を置きます。Show pane で帯の中、返信欄の位置に tmux の pane の画面を開き、ボタンを Hide pane にします。会話をスクロールしても画面は動きません。画面は capture-pane の文字を色を付けずに等幅で出し、横に長い行は枠の中で横にスクロールします。サーバーは Show pane で開いたとき、Refresh を押したとき、セッションの状態が変わった通知 (SSE) が届いたときに pane を撮り、撮り続けて流すことはしません。見出しの右に撮った時刻 Updated <時刻> (iPhone は時刻だけ) と Refresh を置きます。Refresh を押すと、新しい画面が届くまで前の画面を残し、ボタンを Refreshing… にします。Retry は止まった pane を閉じて再開をやり直し、終わったセッションでは帯を Resuming… に戻します。Close session は Close と同じ確認を通ります。pane にキーを送る操作は置かず、直すのは端末でします。',
-          'メッセージの中のリンクの URL が登録済みの web UI の URL なら、リンクの後ろに開く先のタブ名のチップ (canvas など) を出します。押すと crit と同じく、そのタブを watch-web の中で全画面で開き、↙ で状況パネルに戻ります。iPhone は web UI だけのページを会話の上に重ねます。ブラウザの新しいタブへは、web UI のヘッダーの URL (iPhone は ↗) からだけ開きます。',
+          'メッセージの中のリンクの URL が登録済みの web UI の URL なら、リンクの後ろに開く先のタブ名のチップ (canvas など) を出します。押すとそのタブを開き、会話の代わりに web UI を出します。iPhone も同じです。ブラウザの新しいタブへは、web UI の上の行の ↗ からだけ開きます。',
           'メッセージの中の参照は、状態のアイコン、ID、題名を並べた点線の下線のリンクにします。背景は付けません。対象は tq-1234、owner/repo#123、セッションの ID、proposal-4、todo-2 (ほかのセッションのものは <セッションの ID>/proposal-4)、ファイルのパスと行 (src/retry.ts:12-14) です。題名は 1 つのメッセージで最初に出たときだけ添えます。セッションは ID の代わりに題名を出し、ファイルには題名も状態も付けません。題名と状態が届くまでと、取得できなかったときは、種類の灰色のアイコンと ID だけのリンクにします。セッションは ID の先頭 8 字、PR か Issue か分からない GitHub の番号は # のアイコンです。対象が存在しないものは、リンクにせず文字のまま残します。バッククォートとコードブロックの中では、アイコンも題名も足さず、点線の下線とホバーだけを付けます。ファイルのパスだけを囲んだバッククォートは、コードの背景を外してファイルのリンクにします。',
           '参照の状態は、アイコンの形と色の両方で表します。GitHub の Merged と Closed は、PR も Issue も紫 (#a371f7) です。状態の名前は aria-label とホバーのカードに出します。',
           '参照にマウスを載せると、題名、状態、詳細のカードを出します。押すと、tq と GitHub はブラウザの新しいタブ、セッションはその会話を開きます (⌘ を押しながらなら隣に開く)。返事を待つ Proposal と To-do は返信欄の上の一覧で開き、終わったものは会話の中のカードまで移ります。iPhone では、タップすると同じカードを下からのシートで出し、カードのボタンで開きます。',
@@ -121,16 +121,20 @@ class Component extends DCLogic {
           'auto mode が判定せずに止め、Claude が自分で再実行して済んだ操作は、✓ Not reviewed · Retried by Claude とコマンドの灰色の 1 行にします。何もしなくてよいので、ボタンは出しません。押すと理由とコマンドを出します。',
           'セッションが止まらずに決めたことは Decision として灰色の行で出し、あとから OK か Change… で返します。'
         ] },
-        { title: '状況パネル', items: [
-          'Running、Tasks、Tree、Review、Decisions のタブと、セッションが開いた web UI (crit など) のタブを持ちます。',
-          'Tasks はこのセッションの tq タスクを並べ、Make primary で主タスクを変えます。主タスクは会話のヘッダー、Inbox、Board に出します。ほかにもタスクがあるときは、ヘッダーの主タスクの右に +N を出し、押すと Tasks を開きます。iPhone も同じで、+N を押すと状況パネルを全画面で開いて Tasks を選びます。',
-          'Tree は親子のセッションを、ほかの一覧と同じ行で並べます。',
-          'Review はセッションがエディタで開いた draft を読んで承認します。上に種類 (PR draft、Issue comment、Review replies、Draft など) と対象 (repo · ブランチや #番号)、開いてからの時間 (Opened 3m ago) を出します。draft が複数あれば、その上に 1 行の切り替えを置き、何件目か (2 / 6)、種類、対象と、前後の draft に移る矢印を出します。まだない issue は対象の代わりにタイトルを出します。行を押すと、その下に全部の draft の一覧を重ねて開き、選ぶと閉じます。件数が増えても、置く高さは 1 行のままです。',
-          '本文は 1 列で Preview と Edit を切り替え、開いたときは Preview です。Preview は種類ごとに読める形で出します。PR draft は title、issue は Title、Labels、Assignees、Parent issue、Sub-issues を Body の上の FRONTMATTER の入力欄にし、レビューへの返信はスレッドごとのカード (file:line、コメントされた行に印をつけた diff、レビュアーのコメント、返信の入力欄、Resolve) にします。PC は ⛶ で会話の列を置き換え、Markdown とプレビューを左右に並べて読めます。',
-          '下のボタンは書いてあるとおりにすぐ実行します (Post comment は投稿し、Create PR は PR を作る)。まだない issue の draft は Create issue ですぐ作ります。作っているあいだはボタンを薄くして Creating issue… にし、作り終えた draft は一覧から消します。tmux のエディタに保存していない入力があるときは何も実行せず、ボタンの上の黄色の枠に Did not create PR · the editor in tmux has unsaved input と、tmux で保存か破棄をしてから押し直すことを出します。パネルでの編集は残します。Send back は編集内容をセッションに返して直してもらいます。英語で PR を書く repo の PR draft は、日本語の draft で Approve for translation、訳された英語の draft で Create PR の 2 段で、上に 1 Review · 2 Translate · 3 Create PR の段を出します。',
-          '開いている PR draft をエージェントが書き換えたとき、未保存の編集がなければ、パネルは新しいファイルに自動で切り替わり、見出しの下に Updated to the agent’s latest · 14:20 と小さく出します。未保存の編集があれば、入力は残したまま、パネルの上に黄色の帯で Updated by the agent at 14:20 · your edits are kept と Compare を出します。',
-          'Compare でパネルの中身を差分にします。変わった項目ごとに、自分の内容 (Yours、青) と最新 (Latest、黄) を並べ、誰が変えたかを出します。下の Keep my version は自分の内容で上書きし、Use latest and re-edit は最新を読み込んで、上に自分の前の編集を並べて 1 つずつ Copy できるようにします。Back to editing で編集に戻ります。帯を見ずに Create PR を押しても黙って失敗せず、閉じるまで残る Did not create PR · draft was rewritten の toast を出し、その Compare で同じ差分をパネルに開きます。',
-          'draft を開いているあいだ、返信欄の上の帯は crit と同じ黄色の Waiting for your review にし、draft が 1 件なら種類と対象 (PR draft · feature/retry-limit) を、複数なら件数と種類 (4 drafts · Issue comment, PR draft, …) を出します。全部が同じ repo の新しい issue なら 6 new issues · example/web-app とします。Open drafts で Review タブを開きます。'
+        { title: 'タブと情報の列', items: [
+          'セッションが web UI (crit、Storybook、canvas など) や draft を開いているあいだだけ、ヘッダーの下にタブの行を出します。先頭はいつも Conversation で、web UI は 1 つにつき 1 つ、draft はまとめて 1 つのタブにします。draft のタブの名前は、1 件なら種類 (PR draft、Issue comment など)、複数なら Drafts 4、全部が新しい issue なら Issues 6 です。何も開いていなければタブの行を出しません。',
+          'タブを選ぶと、会話、返信欄の上の帯、返信欄の場所がタブの中身に替わります。ヘッダー、タブの行、情報の列は残ります。情報の列を閉じると、中身が右端まで広がります。Conversation に戻ると、書きかけの返信と読んでいた位置がそのまま残っています。',
+          '情報の列には、上から Pull requests、Decisions、Running、Tasks、Tree を並べ、細い線だけで区切ります。中身のない区分は出しません。区分を切り替えるタブは持たず、縦にスクロールして全部を見ます。',
+          'Decisions、Running、完了したタスクは、行を押すとその場で開きます。Decision は理由と OK、Change…、会話の中の位置へ移る Show in conversation を、Running のコマンドは出力を出します。開く行は 1 つだけです。',
+          'iPhone では題名を押すと、同じ情報を下からのシートで開きます。× か下へのスワイプで閉じます。どのタブを見ているときも開けます。行の高さは 44px です。',
+          'Tasks はこのセッションの tq タスクを並べ、Make primary で主タスクを変えます。主タスクは会話のヘッダー、Inbox、Board に出します。ほかにもタスクがあるときは、ヘッダーの主タスクの右に +N を出します。押すと情報の列 (iPhone は情報のシート) を開き、Tasks の位置まで送ります。',
+          'Tree は親子のセッションを字下げで並べます。1 行に、状態の色の印、タイトル、最後に動いてからの時間だけを出し、今のセッションを太字にします。',
+          'draft のタブでは、セッションがエディタで開いた draft を読んで承認します。上に種類 (PR draft、Issue comment、Review replies、Draft など) と対象 (repo · ブランチや #番号)、開いてからの時間 (Opened 3m ago) を出します。draft が複数あれば、その上に 1 行の切り替えを置き、何件目か (2 / 6)、種類、対象と、前後の draft に移る矢印を出します。まだない issue は対象の代わりにタイトルを出します。行を押すと、その下に全部の draft の一覧を重ねて開き、選ぶと閉じます。件数が増えても、置く高さは 1 行のままです。',
+          '本文は Preview と Edit を切り替え、開いたときは Preview です。Preview は種類ごとに読める形で出します。PR draft は title、issue は Title、Labels、Assignees、Parent issue、Sub-issues を Body の上の FRONTMATTER の入力欄にし、レビューへの返信はスレッドごとのカード (file:line、コメントされた行に印をつけた diff、レビュアーのコメント、返信の入力欄、Resolve) にします。PC の Edit は Markdown の右にプレビューを並べます。iPhone は 1 列で切り替えます。',
+          '下のボタンは書いてあるとおりにすぐ実行します (Post comment は投稿し、Create PR は PR を作る)。まだない issue の draft は Create issue ですぐ作ります。作っているあいだはボタンを薄くして Creating issue… にし、作り終えた draft は一覧から消します。tmux のエディタに保存していない入力があるときは何も実行せず、ボタンの上の黄色の枠に Did not create PR · the editor in tmux has unsaved input と、tmux で保存か破棄をしてから押し直すことを出します。タブでの編集は残します。Send back は編集内容をセッションに返して直してもらいます。英語で PR を書く repo の PR draft は、日本語の draft で Approve for translation、訳された英語の draft で Create PR の 2 段で、上に 1 Review · 2 Translate · 3 Create PR の段を出します。',
+          '開いている PR draft をエージェントが書き換えたとき、未保存の編集がなければ、タブの中身は新しいファイルに自動で切り替わり、見出しの下に Updated to the agent’s latest · 14:20 と小さく出します。未保存の編集があれば、入力は残したまま、見出しの下に黄色の帯で Updated by the agent at 14:20 · your edits are kept と Compare を出します。',
+          'Compare でタブの中身を差分にします。変わった項目ごとに、自分の内容 (Yours、青) と最新 (Latest、黄) を並べ、誰が変えたかを出します。下の Keep my version は自分の内容で上書きし、Use latest and re-edit は最新を読み込んで、上に自分の前の編集を並べて 1 つずつ Copy できるようにします。Back to editing で編集に戻ります。帯を見ずに Create PR を押しても黙って失敗せず、閉じるまで残る Did not create PR · draft was rewritten の toast を出し、その Compare で同じ差分をタブに開きます。',
+          'draft を開いているあいだ、返信欄の上の帯は crit と同じ黄色の Waiting for your review にし、draft が 1 件なら種類と対象 (PR draft · feature/retry-limit) を、複数なら件数と種類 (4 drafts · Issue comment, PR draft, …) を出します。全部が同じ repo の新しい issue なら 6 new issues · example/web-app とします。Open drafts で draft のタブを開きます。'
         ] },
         { title: 'セッションの行', items: [
           'セッションが並ぶ場所はすべて同じ行 (SessionRow) で描きます。先頭は状態で、種類のアイコン (Needs action)、青い丸 (Working)、灰色の砂時計 (Waiting)、✓ (Done) のどれかです。ナビの Starred、Recent、PM の行も同じ印を使います。',

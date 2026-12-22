@@ -2763,14 +2763,6 @@
       "h": 420,
       "title": "RestartAllDialog",
       "page": "components"
-    },
-    "before/BeforeMain.dc.html": {
-      "x": -1520,
-      "y": 0,
-      "w": 1440,
-      "h": 7700,
-      "title": "変更前 · 仕様のまとめ",
-      "page": "inbox"
     }
   },
   "order": [
@@ -3119,8 +3111,7 @@
     "PhoneRestartAllNoLive.dc.html",
     "RestartAllIdle.dc.html",
     "PhoneRestartAllIdle.dc.html",
-    "RestartAllDialog.dc.html",
-    "before/BeforeMain.dc.html"
+    "RestartAllDialog.dc.html"
   ],
   "pages": [
     {
@@ -3691,20 +3682,6 @@
       "kind": "title1",
       "maxW": 9870,
       "page": "palette"
-    },
-    "diffMain": {
-      "x": -1520,
-      "y": -260,
-      "w": 480,
-      "text": "左が変更前、右が変更後。Board と ⌘K の節の最後に Restart all の項目を 3 つ足した。変更前は最下段の節が切れていたので、節を 3 段に流し込み、全文が入るようにした。",
-      "page": "inbox"
-    },
-    "diffRestartAll": {
-      "x": 9950,
-      "y": 4260,
-      "w": 480,
-      "text": "この行の画面はすべて新規 (変更前の canvas には Restart all の画面がない)。",
-      "page": "palette"
     }
   },
   "v": 3,
@@ -3754,8 +3731,6 @@
     "rowPartsDetails",
     "rowInboxWaiting",
     "rowWithdrawn",
-    "rowPaletteRestartAll",
-    "diffMain",
-    "diffRestartAll"
+    "rowPaletteRestartAll"
   ]
 }

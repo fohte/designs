@@ -43,19 +43,18 @@ body{margin:0}
 </div>
 </section>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["immediate","whenIdle"],"default":"immediate"},"engine":{"editor":"enum","options":["all","claude","codex"],"default":"all"},"latest":{"editor":"boolean","default":false},"empty":{"editor":"boolean","default":false},"phone":{"editor":"boolean","default":false},"$preview":{"width":520,"height":420}}'>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["immediate","whenIdle"],"default":"immediate"},"engine":{"editor":"enum","options":["all","claude","codex"],"default":"all"},"latest":{"editor":"boolean","default":false},"noLive":{"editor":"boolean","default":false},"phone":{"editor":"boolean","default":false},"$preview":{"width":520,"height":420}}'>
 class Component extends DCLogic {
   renderVals() {
     const now = (this.props.mode ?? 'immediate') === 'immediate';
     const engine = this.props.engine ?? 'all';
     const phone = this.props.phone ?? false;
     const isCodex = engine === 'codex';
-    // empty: no live session can be restarted.
-    const empty = this.props.empty ?? false;
+    const noLive = this.props.noLive ?? false;
     // The choice does not apply to Codex, so the box shows unchecked and disabled while Codex is selected.
     const on = (this.props.latest ?? false) && !isCodex;
-    const claude = empty || isCodex ? 0 : 9;
-    const codex = empty || engine === 'claude' ? 0 : 3;
+    const claude = noLive || isCodex ? 0 : 9;
+    const codex = noLive || engine === 'claude' ? 0 : 3;
     const stopped = isCodex ? 0 : 8;
     const live = claude + codex;
     const onlyStopped = on && live === 0 && stopped > 0;

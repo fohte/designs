@@ -389,7 +389,7 @@
       "x": 0,
       "y": 0,
       "w": 1440,
-      "h": 7700,
+      "h": 5300,
       "title": "仕様のまとめ",
       "page": "inbox"
     },
@@ -2675,6 +2675,102 @@
       "h": 440,
       "title": "RoleCard · role の状態 (select で work type の一覧も出す)",
       "page": "components"
+    },
+    "RestartAll.dc.html": {
+      "x": 0,
+      "y": 4260,
+      "w": 1440,
+      "h": 900,
+      "title": "Restart all sessions now · 開いた直後",
+      "page": "palette"
+    },
+    "PhoneRestartAll.dc.html": {
+      "x": 1520,
+      "y": 4260,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · Restart all sessions now · 開いた直後",
+      "page": "palette"
+    },
+    "RestartAllLatest.dc.html": {
+      "x": 1990,
+      "y": 4260,
+      "w": 1440,
+      "h": 900,
+      "title": "Update to the latest model をオン",
+      "page": "palette"
+    },
+    "PhoneRestartAllLatest.dc.html": {
+      "x": 3510,
+      "y": 4260,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · Update to the latest model をオン",
+      "page": "palette"
+    },
+    "RestartAllCodex.dc.html": {
+      "x": 3980,
+      "y": 4260,
+      "w": 1440,
+      "h": 900,
+      "title": "Engine で Codex を選んだ · 更新は選べない",
+      "page": "palette"
+    },
+    "PhoneRestartAllCodex.dc.html": {
+      "x": 5500,
+      "y": 4260,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · Engine で Codex を選んだ · 更新は選べない",
+      "page": "palette"
+    },
+    "RestartAllNoLive.dc.html": {
+      "x": 5970,
+      "y": 4260,
+      "w": 1440,
+      "h": 900,
+      "title": "起動中の対象が 0 件 · 停止中だけを更新",
+      "page": "palette"
+    },
+    "PhoneRestartAllNoLive.dc.html": {
+      "x": 7490,
+      "y": 4260,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 起動中の対象が 0 件 · 停止中だけを更新",
+      "page": "palette"
+    },
+    "RestartAllIdle.dc.html": {
+      "x": 7960,
+      "y": 4260,
+      "w": 1440,
+      "h": 900,
+      "title": "Restart all sessions when idle · 更新をオン",
+      "page": "palette"
+    },
+    "PhoneRestartAllIdle.dc.html": {
+      "x": 9480,
+      "y": 4260,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · Restart all sessions when idle · 更新をオン",
+      "page": "palette"
+    },
+    "RestartAllDialog.dc.html": {
+      "x": 0,
+      "y": 13600,
+      "w": 520,
+      "h": 420,
+      "title": "RestartAllDialog",
+      "page": "components"
+    },
+    "before/BeforeMain.dc.html": {
+      "x": -1520,
+      "y": 0,
+      "w": 1440,
+      "h": 7700,
+      "title": "変更前 · 仕様のまとめ",
+      "page": "inbox"
     }
   },
   "order": [
@@ -3012,7 +3108,19 @@
     "PhoneChatRoleError.dc.html",
     "ConversationRoleMenu.dc.html",
     "PhoneChatRoleMenu.dc.html",
-    "PhoneChatRoleSelect.dc.html"
+    "PhoneChatRoleSelect.dc.html",
+    "RestartAll.dc.html",
+    "PhoneRestartAll.dc.html",
+    "RestartAllLatest.dc.html",
+    "PhoneRestartAllLatest.dc.html",
+    "RestartAllCodex.dc.html",
+    "PhoneRestartAllCodex.dc.html",
+    "RestartAllNoLive.dc.html",
+    "PhoneRestartAllNoLive.dc.html",
+    "RestartAllIdle.dc.html",
+    "PhoneRestartAllIdle.dc.html",
+    "RestartAllDialog.dc.html",
+    "before/BeforeMain.dc.html"
   ],
   "pages": [
     {
@@ -3575,6 +3683,28 @@
       "kind": "title1",
       "maxW": 6360,
       "page": "conversation"
+    },
+    "rowPaletteRestartAll": {
+      "x": 0,
+      "y": 3960,
+      "text": "⌘K · Restart all · 確認ダイアログと最新モデルへの更新",
+      "kind": "title1",
+      "maxW": 9870,
+      "page": "palette"
+    },
+    "diffMain": {
+      "x": -1520,
+      "y": -260,
+      "w": 480,
+      "text": "左が変更前、右が変更後。Board と ⌘K の節の最後に Restart all の項目を 3 つ足した。変更前は最下段の節が切れていたので、節を 3 段に流し込み、全文が入るようにした。",
+      "page": "inbox"
+    },
+    "diffRestartAll": {
+      "x": 9950,
+      "y": 4260,
+      "w": 480,
+      "text": "この行の画面はすべて新規 (変更前の canvas には Restart all の画面がない)。",
+      "page": "palette"
     }
   },
   "v": 3,
@@ -3623,6 +3753,9 @@
     "rowReviewDetails",
     "rowPartsDetails",
     "rowInboxWaiting",
-    "rowWithdrawn"
+    "rowWithdrawn",
+    "rowPaletteRestartAll",
+    "diffMain",
+    "diffRestartAll"
   ]
 }

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Work type icon rows</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+ul{list-style:none;margin:0;padding:0}
+</style>
+</helmet>
+<div style="width: 1250px; height: 820px; box-sizing: border-box; padding: 32px 40px; display: flex; gap: 40px; align-items: flex-start; background: #000; color: #a1a1aa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 13px">
+<section style="width: 460px; flex: none; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 13px; font-weight: 700; color: #a1a1aa">Inbox (PC)</h2>
+<ul style="background: #0c0c0c">
+<sc-for list="{{rows}}" as="s" hint-placeholder-count="8"><li>
+<sc-if value="{{current}}" hint-placeholder-val="{{ false }}"><dc-import name="CurrentRow" s="{{ s }}" density="full" hint-size="100%,76px"></dc-import></sc-if>
+<sc-if value="{{option}}" hint-placeholder-val="{{ true }}"><dc-import name="WtRow" s="{{ s }}" density="full" look="{{look}}" empty="{{empty}}" hint-size="100%,76px"></dc-import></sc-if>
+</li></sc-for>
+</ul>
+</section>
+<section style="width: 240px; flex: none; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 13px; font-weight: 700; color: #a1a1aa">ナビ (PC)</h2>
+<ul style="background: #0f0f0f; padding: 4px 0">
+<sc-for list="{{rows}}" as="s" hint-placeholder-count="8"><li>
+<sc-if value="{{current}}" hint-placeholder-val="{{ false }}"><dc-import name="CurrentRow" s="{{ s }}" density="compact" hint-size="100%,60px"></dc-import></sc-if>
+<sc-if value="{{option}}" hint-placeholder-val="{{ true }}"><dc-import name="WtRow" s="{{ s }}" density="compact" look="{{look}}" empty="{{empty}}" hint-size="100%,60px"></dc-import></sc-if>
+</li></sc-for>
+</ul>
+</section>
+<section style="width: 390px; flex: none; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 13px; font-weight: 700; color: #a1a1aa">iPhone Inbox</h2>
+<ul style="background: #0c0c0c">
+<sc-for list="{{rows}}" as="s" hint-placeholder-count="8"><li>
+<sc-if value="{{current}}" hint-placeholder-val="{{ false }}"><dc-import name="CurrentRow" s="{{ s }}" density="phone" hint-size="100%,86px"></dc-import></sc-if>
+<sc-if value="{{option}}" hint-placeholder-val="{{ true }}"><dc-import name="WtRow" s="{{ s }}" density="phone" look="{{look}}" empty="{{empty}}" hint-size="100%,86px"></dc-import></sc-if>
+</li></sc-for>
+</ul>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"look":{"editor":"enum","options":["current","plain","chip"],"default":"plain"},"empty":{"editor":"enum","options":["collapse","slot"],"default":"collapse"},"$preview":{"width":1250,"height":820}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const look = this.props.look ?? 'plain';
+    // role: what the current row reads. wt: the work type config the new row reads (null: no icon, no fallback).
+    const rows = [
+      { status: 'Question', unread: true, title: '通知の再送処理を見直す', age: '8s', preview: '再試行は 3 回で止めてよいですか?', role: 'development', wt: { name: 'development', icon: 'code', color: '#34d399' }, engine: 'claude', taskRef: 'P1 #2048', taskTitle: '通知の信頼性を上げる', repo: 'example/service' },
+      { status: 'Working', title: '検索の並び順を調べる', age: '2m', preview: 'ランキングの重みを比べています', role: 'research', wt: { name: 'research', icon: 'search', color: '#a78bfa' }, engine: 'codex', taskRef: 'P2 #2051', taskTitle: '検索の改善', repo: 'example/search' },
+      { status: 'Error', unread: true, title: 'ログインの 500 を直す', age: '5m', preview: 'テストが 2 件落ちました', role: 'debug-flow', wt: { name: 'debug-flow', icon: 'debug', color: '#fb923c' }, engine: 'claude', taskRef: 'P1 #2060', taskTitle: 'ログインの障害', repo: 'example/service' },
+      { status: 'Waiting', title: '設定画面のデザイン', age: '12m', preview: 'PR のマージを待っています', role: 'designer', wt: { name: 'designer', icon: 'paintcan', color: '#f472b6' }, engine: 'claude', taskRef: 'P2 #2070', taskTitle: '設定画面', repo: 'example/web' },
+      { status: 'Done', title: '移行の進め方をまとめる', age: '1h', preview: '3 つの PR に分けました', role: 'PM', wt: { name: 'project-manager', icon: 'organization', color: '#38bdf8' }, engine: 'claude', taskRef: 'P1 #2001', taskTitle: 'DB の移行', repo: 'example/service' },
+      { status: 'Todo', title: 'メモを整理する', age: '2h', preview: '残りは 4 件です', role: '', wt: { name: 'fallback', icon: 'ellipsis', color: 'gray' }, engine: 'codex', taskRef: 'P3 #2090', taskTitle: '雑務', repo: 'example/notes' },
+      { status: 'Question', title: 'CI の設定を見る', age: '3h', preview: 'キャッシュの鍵を変えてよいですか?', role: '', wt: null, engine: 'claude', taskRef: 'P2 #2095', taskTitle: 'CI を速くする', repo: 'example/service' },
+      { status: 'Working', title: '問い合わせを振り分ける', age: '4h', preview: '暗い色を設定した例', role: 'research', wt: { name: 'triage', icon: 'search', color: '#3730a3' }, engine: 'claude', taskRef: 'P3 #2099', taskTitle: '問い合わせの整理', repo: 'example/support' }
+    ];
+    return { rows, current: look === 'current', option: look !== 'current', look, empty: this.props.empty ?? 'collapse' };
+  }
+}
+</script>
+</body>
+</html>

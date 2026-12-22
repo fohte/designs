@@ -659,7 +659,7 @@
       "y": 300,
       "w": 390,
       "h": 844,
-      "title": "iPhone · 状況パネルのボタンで開いた · 先頭に PR の一覧",
+      "title": "iPhone · 題名を押した · 情報のシートの先頭に PR の一覧",
       "page": "topbar"
     },
     "PhoneChatResuming.dc.html": {
@@ -683,7 +683,7 @@
       "y": 15640,
       "w": 390,
       "h": 844,
-      "title": "iPhone · tq タスクが 4 件 · 主タスクの右に +3 (押すと状況パネルの Tasks)",
+      "title": "iPhone · tq タスクが 4 件 · 主タスクの右に +3 (押すと情報のシートの Tasks)",
       "page": "topbar"
     },
     "PhoneChatTodoFolded.dc.html": {
@@ -953,23 +953,15 @@
       "y": 300,
       "w": 390,
       "h": 844,
-      "title": "iPhone · 状況パネル · Decisions",
+      "title": "iPhone · 情報のシート · Decision の行を押すと、その場で OK と Change… が出る",
       "page": "status-panel"
-    },
-    "PhoneStatusPanel.dc.html": {
-      "x": 2540,
-      "y": 300,
-      "w": 390,
-      "h": 844,
-      "title": "PhoneStatusPanel",
-      "page": "components"
     },
     "PhoneStatusReview.dc.html": {
       "x": 7490,
       "y": 300,
       "w": 390,
       "h": 844,
-      "title": "iPhone · 状況パネル · Review · PR draft (日本語で PR を書く repo) · Preview",
+      "title": "iPhone · タブ · PR draft (日本語で PR を書く repo) · Preview",
       "page": "status-panel"
     },
     "PhoneStatusReviewPreview.dc.html": {
@@ -977,7 +969,7 @@
       "y": 4500,
       "w": 390,
       "h": 844,
-      "title": "iPhone · 状況パネル · Review · PR draft · Edit",
+      "title": "iPhone · タブ · PR draft · Edit",
       "page": "status-panel"
     },
     "PhoneStatusRunning.dc.html": {
@@ -985,7 +977,7 @@
       "y": 300,
       "w": 390,
       "h": 844,
-      "title": "iPhone · 状況パネル · Running",
+      "title": "iPhone · 情報のシート · Running の行を押すと、その場で出力が開く",
       "page": "status-panel"
     },
     "PhoneStatusTasks.dc.html": {
@@ -993,7 +985,7 @@
       "y": 300,
       "w": 390,
       "h": 844,
-      "title": "iPhone · 状況パネル · Tasks",
+      "title": "iPhone · 情報のシート · 完了したタスクを開いた",
       "page": "status-panel"
     },
     "PhoneStatusTasksMany.dc.html": {
@@ -1001,7 +993,7 @@
       "y": 2940,
       "w": 390,
       "h": 844,
-      "title": "iPhone · 状況パネル · Tasks · 主でないタスクに Make primary",
+      "title": "iPhone · 情報のシート · Tasks · 主でないタスクに Make primary",
       "page": "status-panel"
     },
     "PhoneStatusTree.dc.html": {
@@ -1009,7 +1001,7 @@
       "y": 300,
       "w": 390,
       "h": 844,
-      "title": "iPhone · 状況パネル · Tree",
+      "title": "iPhone · 題名を押した · 何も開いていない",
       "page": "status-panel"
     },
     "PhoneStatusWebUi.dc.html": {
@@ -1017,7 +1009,7 @@
       "y": 300,
       "w": 390,
       "h": 844,
-      "title": "iPhone · 状況パネル · Web UI (crit)",
+      "title": "iPhone · タブ · Web UI (crit)",
       "page": "status-panel"
     },
     "PhoneWebUiFull.dc.html": {
@@ -1025,7 +1017,7 @@
       "y": 1620,
       "w": 390,
       "h": 844,
-      "title": "iPhone · web UI のリンクを押した · web UI だけのページを重ねる",
+      "title": "iPhone · 会話の中の web UI のリンクを押した · そのタブが開く",
       "page": "status-panel"
     },
     "PrButton.dc.html": {
@@ -1140,36 +1132,20 @@
       "title": "返信欄の上の帯 · 状態ごと",
       "page": "conversation"
     },
-    "StatusBody.dc.html": {
-      "x": 3010,
-      "y": 429,
-      "w": 640,
-      "h": 852,
-      "title": "StatusBody",
-      "page": "components"
-    },
     "StatusDecisions.dc.html": {
       "x": 3980,
       "y": 300,
       "w": 1440,
       "h": 900,
-      "title": "状況パネル · Decisions",
+      "title": "情報の列 · Decision の行を押すと、その場で OK と Change… が出る",
       "page": "status-panel"
-    },
-    "StatusPanel.dc.html": {
-      "x": 1820,
-      "y": 300,
-      "w": 640,
-      "h": 900,
-      "title": "StatusPanel",
-      "page": "components"
     },
     "StatusReview.dc.html": {
       "x": 5970,
       "y": 300,
       "w": 1440,
       "h": 900,
-      "title": "状況パネル · Review · PR draft (日本語で PR を書く repo) · Preview",
+      "title": "タブ · PR draft (日本語で PR を書く repo) · Preview",
       "page": "status-panel"
     },
     "StatusReviewPreview.dc.html": {
@@ -1177,7 +1153,7 @@
       "y": 4500,
       "w": 1440,
       "h": 900,
-      "title": "状況パネル · Review · PR draft · Edit",
+      "title": "タブ · PR draft · Edit (Markdown とプレビューを左右に並べる)",
       "page": "status-panel"
     },
     "StatusRunning.dc.html": {
@@ -1185,23 +1161,15 @@
       "y": 300,
       "w": 1440,
       "h": 900,
-      "title": "状況パネル · Running",
+      "title": "情報の列 · Running の行を押すと、その場で出力が開く",
       "page": "status-panel"
-    },
-    "StatusTabs.dc.html": {
-      "x": 3010,
-      "y": 300,
-      "w": 640,
-      "h": 49,
-      "title": "StatusTabs",
-      "page": "components"
     },
     "StatusTasks.dc.html": {
       "x": 9950,
       "y": 300,
       "w": 1440,
       "h": 900,
-      "title": "状況パネル · Tasks",
+      "title": "情報の列 · 完了したタスクを開いた",
       "page": "status-panel"
     },
     "StatusTree.dc.html": {
@@ -1209,7 +1177,7 @@
       "y": 300,
       "w": 1440,
       "h": 900,
-      "title": "状況パネル · Tree",
+      "title": "情報の列 · 何も開いていない",
       "page": "status-panel"
     },
     "StatusWebUi.dc.html": {
@@ -1217,7 +1185,7 @@
       "y": 300,
       "w": 1440,
       "h": 900,
-      "title": "状況パネル · Web UI (crit)",
+      "title": "タブ · Web UI (crit)",
       "page": "status-panel"
     },
     "TaskLinks.dc.html": {
@@ -1225,7 +1193,7 @@
       "y": 7960,
       "w": 1440,
       "h": 900,
-      "title": "1 つのセッションに tq タスクが複数 · +1 で状況パネルの Tasks を開く",
+      "title": "1 つのセッションに tq タスクが複数 · +1 で情報の列の Tasks を開く",
       "page": "inbox"
     },
     "ToastStack.dc.html": {
@@ -1273,7 +1241,7 @@
       "y": 1620,
       "w": 1440,
       "h": 900,
-      "title": "web UI のリンクを押した · web UI を全画面で開く",
+      "title": "会話の中の web UI のリンクを押した · そのタブが開く (情報の列は閉じたまま)",
       "page": "status-panel"
     },
     "WebUiLink.dc.html": {
@@ -1289,7 +1257,7 @@
       "y": 4500,
       "w": 1440,
       "h": 900,
-      "title": "状況パネル · Review · issue へのコメント",
+      "title": "タブ · issue へのコメント",
       "page": "status-panel"
     },
     "PhoneStatusReviewComment.dc.html": {
@@ -1297,7 +1265,7 @@
       "y": 4500,
       "w": 390,
       "h": 844,
-      "title": "iPhone · 状況パネル · Review · issue へのコメント",
+      "title": "iPhone · タブ · issue へのコメント",
       "page": "status-panel"
     },
     "StatusReviewIssue.dc.html": {
@@ -1305,7 +1273,7 @@
       "y": 4500,
       "w": 1440,
       "h": 900,
-      "title": "状況パネル · Review · issue の編集 (frontmatter を入力欄に)",
+      "title": "タブ · issue の編集 (frontmatter を入力欄に)",
       "page": "status-panel"
     },
     "PhoneStatusReviewIssue.dc.html": {
@@ -1313,7 +1281,7 @@
       "y": 4500,
       "w": 390,
       "h": 844,
-      "title": "iPhone · 状況パネル · Review · issue の編集 (frontmatter を入力欄に)",
+      "title": "iPhone · タブ · issue の編集 (frontmatter を入力欄に)",
       "page": "status-panel"
     },
     "StatusReviewThreads.dc.html": {
@@ -1321,7 +1289,7 @@
       "y": 4500,
       "w": 1440,
       "h": 900,
-      "title": "状況パネル · Review · draft が 4 つ · レビューへの返信",
+      "title": "タブ · draft が 4 つ · レビューへの返信",
       "page": "status-panel"
     },
     "PhoneStatusReviewThreads.dc.html": {
@@ -1329,7 +1297,7 @@
       "y": 4500,
       "w": 390,
       "h": 844,
-      "title": "iPhone · 状況パネル · Review · draft が 4 つ · レビューへの返信",
+      "title": "iPhone · タブ · draft が 4 つ · レビューへの返信",
       "page": "status-panel"
     },
     "StatusReviewTranslate.dc.html": {
@@ -1337,7 +1305,7 @@
       "y": 4500,
       "w": 1440,
       "h": 900,
-      "title": "状況パネル · Review · 英語で PR を書く repo · 1 日本語の draft を翻訳へ",
+      "title": "タブ · 英語で PR を書く repo · 1 日本語の draft を翻訳へ",
       "page": "status-panel"
     },
     "PhoneStatusReviewTranslate.dc.html": {
@@ -1345,7 +1313,7 @@
       "y": 4500,
       "w": 390,
       "h": 844,
-      "title": "iPhone · 状況パネル · Review · 英語で PR を書く repo · 1 日本語の draft を翻訳へ",
+      "title": "iPhone · タブ · 英語で PR を書く repo · 1 日本語の draft を翻訳へ",
       "page": "status-panel"
     },
     "StatusReviewEnglish.dc.html": {
@@ -1353,7 +1321,7 @@
       "y": 4500,
       "w": 1440,
       "h": 900,
-      "title": "状況パネル · Review · 英語で PR を書く repo · 2 英語の draft で Create PR",
+      "title": "タブ · 英語で PR を書く repo · 2 英語の draft で Create PR",
       "page": "status-panel"
     },
     "PhoneStatusReviewEnglish.dc.html": {
@@ -1361,7 +1329,7 @@
       "y": 4500,
       "w": 390,
       "h": 844,
-      "title": "iPhone · 状況パネル · Review · 英語で PR を書く repo · 2 英語の draft で Create PR",
+      "title": "iPhone · タブ · 英語で PR を書く repo · 2 英語の draft で Create PR",
       "page": "status-panel"
     },
     "StatusReviewFull.dc.html": {
@@ -1369,7 +1337,7 @@
       "y": 4500,
       "w": 1440,
       "h": 900,
-      "title": "状況パネル · Review · ⛶ で全幅に開いた (会話の列を置き換える)",
+      "title": "タブ · 情報の列を閉じると、タブの中身が右端まで広がる",
       "page": "status-panel"
     },
     "DraftReview.dc.html": {
@@ -1378,14 +1346,6 @@
       "w": 640,
       "h": 852,
       "title": "DraftReview",
-      "page": "components"
-    },
-    "DraftFocus.dc.html": {
-      "x": 4450,
-      "y": 300,
-      "w": 800,
-      "h": 900,
-      "title": "DraftFocus",
       "page": "components"
     },
     "MergeButton.dc.html": {
@@ -1569,7 +1529,7 @@
       "y": 5820,
       "w": 1440,
       "h": 900,
-      "title": "状況パネル · Review · PR draft の Preview の details (閉じたものと開いたもの)",
+      "title": "タブ · PR draft の Preview の details (閉じたものと開いたもの)",
       "page": "status-panel"
     },
     "PhoneStatusReviewDetails.dc.html": {
@@ -1577,7 +1537,7 @@
       "y": 5820,
       "w": 390,
       "h": 844,
-      "title": "iPhone · 状況パネル · Review · PR draft の Preview の details",
+      "title": "iPhone · タブ · PR draft の Preview の details",
       "page": "status-panel"
     },
     "ConversationStuckClosed.dc.html": {
@@ -2153,7 +2113,7 @@
       "y": 18224,
       "w": 480,
       "h": 900,
-      "title": "会話のヘッダー · 状況パネルを開いて会話が 480px · tq タスクの名前から縮み、親はタイトルより先に縮む",
+      "title": "会話のヘッダー · 幅が 480px · tq タスクの名前から縮み、親はタイトルより先に縮む",
       "page": "topbar"
     },
     "LaterUntil.dc.html": {
@@ -2369,7 +2329,7 @@
       "y": 7140,
       "w": 1440,
       "h": 900,
-      "title": "状況パネル · Review · 書き換えられた · 編集していないので最新に切り替わった",
+      "title": "タブ · 書き換えられた · 編集していないので最新に切り替わった",
       "page": "status-panel"
     },
     "PhoneStatusReviewSynced.dc.html": {
@@ -2377,7 +2337,7 @@
       "y": 7140,
       "w": 390,
       "h": 844,
-      "title": "iPhone · 状況パネル · Review · 書き換えられた · 編集していないので最新に切り替わった",
+      "title": "iPhone · タブ · 書き換えられた · 編集していないので最新に切り替わった",
       "page": "status-panel"
     },
     "StatusReviewRewritten.dc.html": {
@@ -2385,7 +2345,7 @@
       "y": 7140,
       "w": 1440,
       "h": 900,
-      "title": "状況パネル · Review · 編集中に書き換えられた · 上に帯を出す",
+      "title": "タブ · 編集中に書き換えられた · 上に帯を出す",
       "page": "status-panel"
     },
     "PhoneStatusReviewRewritten.dc.html": {
@@ -2393,7 +2353,7 @@
       "y": 7140,
       "w": 390,
       "h": 844,
-      "title": "iPhone · 状況パネル · Review · 編集中に書き換えられた · 上に帯を出す",
+      "title": "iPhone · タブ · 編集中に書き換えられた · 上に帯を出す",
       "page": "status-panel"
     },
     "StatusReviewCompare.dc.html": {
@@ -2401,7 +2361,7 @@
       "y": 7140,
       "w": 1440,
       "h": 900,
-      "title": "状況パネル · Review · Compare · パネルの中の差分と選択肢",
+      "title": "タブ · Compare · タブの中の差分と選択肢",
       "page": "status-panel"
     },
     "PhoneStatusReviewCompare.dc.html": {
@@ -2409,7 +2369,7 @@
       "y": 7140,
       "w": 390,
       "h": 844,
-      "title": "iPhone · 状況パネル · Review · Compare · パネルの中の差分と選択肢",
+      "title": "iPhone · タブ · Compare · タブの中の差分と選択肢",
       "page": "status-panel"
     },
     "StatusReviewReedit.dc.html": {
@@ -2417,7 +2377,7 @@
       "y": 7140,
       "w": 1440,
       "h": 900,
-      "title": "状況パネル · Review · Use latest and re-edit の後 · 前の編集を Copy できる",
+      "title": "タブ · Use latest and re-edit の後 · 前の編集を Copy できる",
       "page": "status-panel"
     },
     "PhoneStatusReviewReedit.dc.html": {
@@ -2425,7 +2385,7 @@
       "y": 7140,
       "w": 390,
       "h": 844,
-      "title": "iPhone · 状況パネル · Review · Use latest and re-edit の後 · 前の編集を Copy できる",
+      "title": "iPhone · タブ · Use latest and re-edit の後 · 前の編集を Copy できる",
       "page": "status-panel"
     },
     "StatusReviewConflict.dc.html": {
@@ -2433,7 +2393,7 @@
       "y": 7140,
       "w": 1440,
       "h": 900,
-      "title": "状況パネル · Review · 帯のまま Create PR を押した · 409 の toast と Compare",
+      "title": "タブ · 帯のまま Create PR を押した · 409 の toast と Compare",
       "page": "status-panel"
     },
     "PhoneStatusReviewConflict.dc.html": {
@@ -2441,7 +2401,7 @@
       "y": 7140,
       "w": 390,
       "h": 844,
-      "title": "iPhone · 状況パネル · Review · 帯のまま Create PR を押した · 409 の toast と Compare",
+      "title": "iPhone · タブ · 帯のまま Create PR を押した · 409 の toast と Compare",
       "page": "status-panel"
     },
     "ConflictDiff.dc.html": {
@@ -2777,7 +2737,7 @@
       "y": 5820,
       "w": 1440,
       "h": 900,
-      "title": "状況パネル · Review · 新しい issue が 6 件 · 一覧を開いた",
+      "title": "タブ · 新しい issue が 6 件 · 一覧を開いた",
       "page": "status-panel"
     },
     "PhoneStatusReviewNewIssues.dc.html": {
@@ -2785,7 +2745,7 @@
       "y": 5820,
       "w": 390,
       "h": 844,
-      "title": "iPhone · 状況パネル · Review · 新しい issue が 6 件 · 一覧を開いた",
+      "title": "iPhone · タブ · 新しい issue が 6 件 · 一覧を開いた",
       "page": "status-panel"
     },
     "StatusReviewBlocked.dc.html": {
@@ -2793,7 +2753,7 @@
       "y": 5820,
       "w": 1440,
       "h": 900,
-      "title": "状況パネル · Review · tmux に保存していない入力があり、Create PR を実行しなかった",
+      "title": "タブ · tmux に保存していない入力があり、Create PR を実行しなかった",
       "page": "status-panel"
     },
     "PhoneStatusReviewBlocked.dc.html": {
@@ -2801,7 +2761,7 @@
       "y": 5820,
       "w": 390,
       "h": 844,
-      "title": "iPhone · 状況パネル · Review · tmux に保存していない入力があり、Create PR を実行しなかった",
+      "title": "iPhone · タブ · tmux に保存していない入力があり、Create PR を実行しなかった",
       "page": "status-panel"
     },
     "PhoneKeyboard.dc.html": {
@@ -2883,6 +2843,38 @@
       "h": 844,
       "title": "iPhone · 一覧は下からのシート",
       "page": "conversation"
+    },
+    "SessionInfo.dc.html": {
+      "x": 1820,
+      "y": 300,
+      "w": 300,
+      "h": 900,
+      "page": "components",
+      "title": "SessionInfo"
+    },
+    "PhoneInfoSheet.dc.html": {
+      "x": 2540,
+      "y": 300,
+      "w": 390,
+      "h": 844,
+      "page": "components",
+      "title": "PhoneInfoSheet"
+    },
+    "SessionTabs.dc.html": {
+      "x": 4450,
+      "y": 300,
+      "w": 1200,
+      "h": 40,
+      "page": "components",
+      "title": "SessionTabs"
+    },
+    "SessionTarget.dc.html": {
+      "x": 4450,
+      "y": 460,
+      "w": 900,
+      "h": 800,
+      "page": "components",
+      "title": "SessionTarget"
     }
   },
   "order": [
@@ -2925,8 +2917,6 @@
     "PhoneStatusReview.dc.html",
     "PhoneStatusWebUi.dc.html",
     "PhoneStatusTasks.dc.html",
-    "PhoneStatusPanel.dc.html",
-    "StatusPanel.dc.html",
     "MessageKinds.dc.html",
     "PhoneMessageKinds.dc.html",
     "Cards.dc.html",
@@ -3042,14 +3032,11 @@
     "PhoneRunCommandActivity.dc.html",
     "RunPc.dc.html",
     "RunPhone.dc.html",
-    "StatusBody.dc.html",
-    "StatusTabs.dc.html",
     "StatusReviewPreview.dc.html",
     "PhoneStatusReviewPreview.dc.html",
     "PrButton.dc.html",
     "MergeBand.dc.html",
     "DraftReview.dc.html",
-    "DraftFocus.dc.html",
     "StatusReviewComment.dc.html",
     "PhoneStatusReviewComment.dc.html",
     "StatusReviewIssue.dc.html",
@@ -3246,7 +3233,11 @@
     "PendingMany.dc.html",
     "PhoneChatPendingMany.dc.html",
     "PendingManyOpen.dc.html",
-    "PhoneChatPendingManyOpen.dc.html"
+    "PhoneChatPendingManyOpen.dc.html",
+    "SessionInfo.dc.html",
+    "PhoneInfoSheet.dc.html",
+    "SessionTabs.dc.html",
+    "SessionTarget.dc.html"
   ],
   "pages": [
     {
@@ -3271,7 +3262,7 @@
     },
     {
       "id": "status-panel",
-      "name": "右側のタブ"
+      "name": "タブと情報の列"
     },
     {
       "id": "app",
@@ -3472,7 +3463,7 @@
       "y": 2640,
       "maxW": 1330,
       "page": "status-panel",
-      "text": "状況パネル · Tasks · iPhone で +N から開いたとき"
+      "text": "情報のシート · Tasks · iPhone で +N から開いたとき"
     },
     "rowPhoneTasks": {
       "kind": "title1",
@@ -3480,12 +3471,12 @@
       "y": 15340,
       "maxW": 1330,
       "page": "topbar",
-      "text": "ヘッダー · tq タスクが複数 (iPhone も +N で状況パネルの Tasks) と長いタイトル"
+      "text": "ヘッダー · tq タスクが複数 (iPhone も +N で情報のシートの Tasks) と長いタイトル"
     },
     "rowReviewPreview": {
       "x": 0,
       "y": 4200,
-      "text": "状況パネル · Review · draft を読んで、そのまま投稿や PR の作成をする",
+      "text": "タブ · draft を読んで、そのまま投稿や PR の作成をする",
       "kind": "title1",
       "maxW": 13380,
       "page": "status-panel"
@@ -3501,7 +3492,7 @@
     "rowStatusTabs": {
       "x": 0,
       "y": 0,
-      "text": "状況パネル · タブごと",
+      "text": "右の情報の列と、会話の代わりに中身を出すタブ",
       "kind": "title1",
       "maxW": 11860,
       "page": "status-panel"
@@ -3541,7 +3532,7 @@
     "rowWebUiFull": {
       "x": 0,
       "y": 1320,
-      "text": "web UI のリンクを押したあと · web UI を全画面で開く",
+      "text": "web UI のリンクを押したあと · そのタブを開く",
       "kind": "title1",
       "maxW": 1910,
       "page": "status-panel"
@@ -3589,7 +3580,7 @@
     "rowReviewDetails": {
       "x": 0,
       "y": 5520,
-      "text": "状況パネル · Review · Preview の details",
+      "text": "タブ · Preview の details",
       "kind": "title1",
       "maxW": 1910,
       "page": "status-panel"
@@ -3768,7 +3759,7 @@
       "kind": "title1",
       "maxW": 9870,
       "page": "status-panel",
-      "text": "状況パネル · Review · 開いている PR draft をエージェントが書き換えたとき"
+      "text": "タブ · 開いている PR draft をエージェントが書き換えたとき"
     },
     "rowPartsConflictDiff": {
       "x": 0,
@@ -3776,7 +3767,7 @@
       "kind": "title1",
       "maxW": 1440,
       "page": "components",
-      "text": "PR draft の書き換えの差分 (Compare で Review タブに出す)"
+      "text": "PR draft の書き換えの差分 (Compare で draft のタブに出す)"
     },
     "rowMessageLink": {
       "x": 0,
@@ -3821,7 +3812,7 @@
     "rowReviewMany": {
       "x": 1990,
       "y": 5520,
-      "text": "状況パネル · Review · draft が複数あるとき、実行できなかったとき",
+      "text": "タブ · draft が複数あるとき、実行できなかったとき",
       "kind": "title1",
       "maxW": 3900,
       "page": "status-panel"

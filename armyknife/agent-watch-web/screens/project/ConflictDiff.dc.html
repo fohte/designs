@@ -35,7 +35,7 @@ body{margin:0}
 <script type="text/x-dc" data-dc-script data-props='{"form":{"editor":"enum","options":["desktop","phone"],"default":"desktop"},"$preview":{"width":600,"height":420}}'>
 class Component extends DCLogic {
   renderVals() {
-    // Compare in the Review tab (DraftReview conflict="compare"): what the panel holds (Yours) against the file the agent rewrote (Latest).
+    // Compare in the draft tab (DraftReview conflict="compare"): what the tab holds (Yours) against the file the agent rewrote (Latest).
     // The server knows the revision the panel opened, so each difference says who made it.
     const phone = (this.props.form ?? 'desktop') === 'phone';
     const H = [

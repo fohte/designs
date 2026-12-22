@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Session tabs</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div role="tablist" aria-label="Session views" style="box-sizing: border-box; display: flex; gap: {{gap}}; height: {{h}}; padding: 0 {{pad}}; overflow: hidden; border-bottom: 1px solid #2a2a2a; background: #0a0a0a; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="4"><button type="button" role="tab" aria-selected="{{t.sel}}" style="flex: none; height: 100%; display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; border-bottom: 2px solid {{t.line}}; background: transparent; color: {{t.fg}}; font: inherit; font-size: {{fs}}; font-weight: {{t.w}}; white-space: nowrap">{{t.name}}<span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #fbbf24">{{t.n}}</span></button></sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"on":{"editor":"enum","options":["Conversation","Info","crit","Storybook","PR draft"],"default":"Conversation"},"info":{"editor":"boolean","default":false},"phone":{"editor":"boolean","default":false},"$preview":{"width":1200,"height":40}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const phone = this.props.phone ?? false, on = this.props.on ?? 'Conversation';
+    return {
+      h: phone ? '44px' : '40px', gap: phone ? '20px' : '22px', pad: phone ? '16px' : '24px', fs: phone ? '14px' : '13px',
+      tabs: ['Conversation', ...((this.props.info ?? false) ? ['Info'] : []), 'crit', 'Storybook', 'PR draft'].map((name) => ({ name, n: name === 'crit' ? '3' : '', sel: String(name === on), line: name === on ? '#fafafa' : 'transparent', fg: name === on ? '#fafafa' : '#a1a1aa', w: name === on ? 700 : 400 }))
+    };
+  }
+}
+</script>
+</body>
+</html>

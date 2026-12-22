@@ -10,6 +10,10 @@
   },
   "pages": [
     {
+      "id": "tabs",
+      "name": "セッションをタブにする案"
+    },
+    {
       "id": "plans",
       "name": "案"
     },
@@ -19,6 +23,126 @@
     }
   ],
   "boards": {
+    "TabChat.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "PC · 会話のタブ (3 案で共通)",
+      "page": "tabs"
+    },
+    "TabSide.dc.html": {
+      "x": 0,
+      "y": 1300,
+      "w": 1440,
+      "h": 900,
+      "title": "PC · 右の列が会話に替わる",
+      "page": "tabs"
+    },
+    "TabDock.dc.html": {
+      "x": 1520,
+      "y": 1300,
+      "w": 1440,
+      "h": 900,
+      "title": "PC · 入力欄だけ下に残す",
+      "page": "tabs"
+    },
+    "TabFull.dc.html": {
+      "x": 3040,
+      "y": 1300,
+      "w": 1440,
+      "h": 900,
+      "title": "PC · crit だけにする",
+      "page": "tabs"
+    },
+    "PhoneTabCrit.dc.html": {
+      "x": 4560,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · crit だけ",
+      "page": "tabs"
+    },
+    "PhoneTabDock.dc.html": {
+      "x": 5030,
+      "y": 1300,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 入力欄を残す",
+      "page": "tabs"
+    },
+    "PhoneTitleChat.dc.html": {
+      "x": 0,
+      "y": 2600,
+      "w": 390,
+      "h": 844,
+      "title": "題名から開く · 会話",
+      "page": "tabs"
+    },
+    "PhoneTitleInfo.dc.html": {
+      "x": 470,
+      "y": 2600,
+      "w": 390,
+      "h": 844,
+      "title": "題名から開く · 情報",
+      "page": "tabs"
+    },
+    "PhoneTabInfoChat.dc.html": {
+      "x": 1020,
+      "y": 2600,
+      "w": 390,
+      "h": 844,
+      "title": "Info のタブ · 会話",
+      "page": "tabs"
+    },
+    "PhoneTabInfo.dc.html": {
+      "x": 1490,
+      "y": 2600,
+      "w": 390,
+      "h": 844,
+      "title": "Info のタブ · 情報",
+      "page": "tabs"
+    },
+    "PhoneBarChat.dc.html": {
+      "x": 2040,
+      "y": 2600,
+      "w": 390,
+      "h": 844,
+      "title": "1 行の要約 · 会話",
+      "page": "tabs"
+    },
+    "PhoneBarInfo.dc.html": {
+      "x": 2510,
+      "y": 2600,
+      "w": 390,
+      "h": 844,
+      "title": "1 行の要約 · 情報",
+      "page": "tabs"
+    },
+    "SessionPc.dc.html": {
+      "x": 0,
+      "y": 12000,
+      "w": 880,
+      "h": 900,
+      "title": "SessionPc",
+      "page": "parts"
+    },
+    "SessionInfo.dc.html": {
+      "x": 1520,
+      "y": 12000,
+      "w": 300,
+      "h": 900,
+      "title": "SessionInfo",
+      "page": "parts"
+    },
+    "SessionTabs.dc.html": {
+      "x": 3040,
+      "y": 12000,
+      "w": 1200,
+      "h": 40,
+      "title": "SessionTabs",
+      "page": "parts"
+    },
     "right-pane-current.dc.html": {
       "x": 0,
       "y": 0,
@@ -501,6 +625,21 @@
     }
   },
   "order": [
+    "TabChat.dc.html",
+    "TabSide.dc.html",
+    "TabDock.dc.html",
+    "TabFull.dc.html",
+    "PhoneTabCrit.dc.html",
+    "PhoneTabDock.dc.html",
+    "PhoneTitleChat.dc.html",
+    "PhoneTitleInfo.dc.html",
+    "PhoneTabInfoChat.dc.html",
+    "PhoneTabInfo.dc.html",
+    "PhoneBarChat.dc.html",
+    "PhoneBarInfo.dc.html",
+    "SessionPc.dc.html",
+    "SessionInfo.dc.html",
+    "SessionTabs.dc.html",
     "right-pane-current.dc.html",
     "right-pane-crit-current.dc.html",
     "right-pane-phone-current.dc.html",
@@ -594,6 +733,30 @@
       "kind": "title1",
       "maxW": 3900,
       "page": "plans"
+    },
+    "t1": {
+      "x": 0,
+      "y": -300,
+      "text": "会話のタブ: 細かい情報を会話の右に並べる",
+      "kind": "title1",
+      "maxW": 4400,
+      "page": "tabs"
+    },
+    "t2": {
+      "x": 0,
+      "y": 1000,
+      "text": "crit のタブ: 会話をどう残すか",
+      "kind": "title1",
+      "maxW": 4400,
+      "page": "tabs"
+    },
+    "t3": {
+      "x": 0,
+      "y": 2300,
+      "text": "iPhone: 細かい情報をどこに置くか",
+      "kind": "title1",
+      "maxW": 4400,
+      "page": "tabs"
     }
   },
   "designSystems": [

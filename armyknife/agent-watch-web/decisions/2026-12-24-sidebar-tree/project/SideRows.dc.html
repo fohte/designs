@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>SideRows</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 100%; box-sizing: border-box; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: {{fs}}; line-height: 1.4">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="12">
+<sc-if value="{{r.isHead}}" hint-placeholder-val="{{ false }}"><h2 style="height: {{headH}}; display: flex; align-items: center; margin: {{r.mt}} 0 0; padding: 0 {{padX}}; font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em; color: #8b8b94">{{r.name}}</h2></sc-if>
+<sc-if value="{{r.isItem}}" hint-placeholder-val="{{ true }}">
+<button type="button" aria-current="{{r.current}}" style="position: {{r.pos}}; top: 0; z-index: {{r.z}}; margin-top: {{r.mt}}; width: 100%; height: {{rowH}}; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 {{padX}} 0 {{r.pl}}; border: 0; background: {{r.bg}}; color: {{r.color}}; font-family: inherit; font-size: inherit; font-weight: {{r.weight}}; text-align: left">
+<sc-if value="{{r.hasCaret}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="flex: none; width: 10px; color: #8b8b94; font-size: 11px">{{r.caret}}</span></sc-if>
+<sc-if value="{{r.hasIcon}}" hint-placeholder-val="{{ true }}"><svg width="{{icon}}" height="{{icon}}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: {{r.iconColor}}"><sc-for list="{{r.paths}}" as="p" hint-placeholder-count="2"><path d="{{p.d}}" fill="{{r.fill}}"></path></sc-for></svg></sc-if>
+<span title="{{r.name}}" style="flex: 0 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; {{r.nameStyle}}">{{r.name}}</span>
+<span style="margin-left: auto; flex: none; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 400; color: {{r.metaColor}}">{{r.meta}}</span>
+</button>
+</sc-if>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"part":{"editor":"enum","options":["top","list"],"default":"list"},"phone":{"editor":"boolean","default":false},"view":{"editor":"enum","options":["inbox","board"],"default":"inbox"},"inboxCount":{"editor":"int","default":6},"session":{"editor":"enum","options":["","question","code","review","waiting","working","drafts","todo"],"default":"question"},"ended":{"editor":"boolean","default":false},"wait":{"editor":"boolean","default":false},"long":{"editor":"boolean","default":false},"tree":{"editor":"enum","options":["now","all","line","need"],"default":"now"},"opened":{"editor":"boolean","default":false},"folded":{"editor":"boolean","default":false},"$preview":{"width":280,"height":620}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // part: top is Inbox and Board, list is Starred and the repositories.
+    const part = this.props.part ?? 'list';
+    const phone = this.props.phone ?? false;
+    // session: the open conversation, by the Conversation variant that draws it. ended: that session has ended; its row stays only while it is open.
+    const session = this.props.session ?? 'question';
+    const ended = this.props.ended ?? false;
+    // wait: a starred session and a parent session have stopped to wait on something else.
+    const wait = this.props.wait ?? false;
+    // long: long repository names and titles, to show what a row cuts.
+    const long = this.props.long ?? false;
+    // opened: the first "N delegates" row has been pressed. folded: the first repository is folded; the row of the open conversation stays under its heading.
+    const opened = this.props.opened ?? false, folded = this.props.folded ?? false;
+    const ring = (x, y, r) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`;
+    const I = {
+      inbox: ['M22 12h-6l-2 3h-4l-2-3H2', 'M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z'],
+      board: ['M3 3h18v18H3z', 'M8 7v7', 'M12 7v4', 'M16 7v9'],
+      Question: ['M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719', 'M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3', 'M12 17h.01'],
+      Review: ['M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0', ring(12, 12, 3)],
+      Error: ['m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3', 'M12 9v4', 'M12 17h.01'],
+      Plan: ['M3 5h.01', 'M3 12h.01', 'M3 19h.01', 'M8 5h13', 'M8 12h13', 'M8 19h13'],
+      Proposal: ['M12 13v8', 'M12 3v3', 'M18 6a2 2 0 0 1 1.387.56l2.307 2.22a1 1 0 0 1 0 1.44l-2.307 2.22A2 2 0 0 1 18 13H6a2 2 0 0 1-1.387-.56l-2.306-2.22a1 1 0 0 1 0-1.44l2.306-2.22A2 2 0 0 1 6 6z'],
+      Waiting: ['M5 22h14', 'M5 2h14', 'M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22', 'M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2'],
+      Working: [ring(12, 12, 5)], Done: ['M5 12l5 5L20 7']
+    };
+    const COLOR = { Working: '#60a5fa', Waiting: '#a1a1aa', Done: '#71717a', Error: '#f87171' };
+    const px = phone ? 16 : 14;
+    const mk = (o) => ({
+      isItem: true, isHead: false, mt: '0', pos: 'static', z: 'auto', bg: 'transparent', color: '#d4d4d8', weight: 400, nameStyle: '', fill: 'none',
+      metaColor: '#8b8b94', iconColor: '#a1a1aa', current: 'false', meta: '', pl: px + 'px', hasCaret: o.caret !== undefined, caret: '',
+      hasIcon: !!o.ic, paths: (I[o.ic] ?? []).map((d) => ({ d })), ...o
+    });
+    const head = (name) => ({ isHead: true, isItem: false, name, mt: '12px' });
+    // One session. lv: 0 under a repository, 1 under its parent, -1 in Starred, which has no headings to sit under. kids: a parent, with the ▾ that folds its children.
+    const left = (lv) => (px + (lv < 0 ? 0 : 12 + lv * 14)) + 'px';
+    const ses = (key, st0, name, meta, lv = 0, x = {}) => {
+      const on = !!key && key === session;
+      const st = on && ended ? 'Done' : st0;
+      const unread = !['Working', 'Waiting', 'Done', 'Plan'].includes(st);
+      return mk({
+        ic: st, name, meta, iconColor: COLOR[st] ?? '#fbbf24', fill: st === 'Working' ? 'currentColor' : 'none',
+        caret: x.kids ? '▾' : '', pl: left(lv),
+        ...(unread ? { color: '#fafafa', weight: 700 } : {}), ...(on ? { bg: '#262626', current: 'true' } : {})
+      });
+    };
+    // The heading stays at the top while its sessions scroll under it.
+    const repo = (name, n, open = true) => mk({ name, mt: '8px', pos: 'sticky', z: '1', bg: '#0f0f0f', meta: n ? String(n) : '', metaColor: '#fbbf24', caret: open ? '▾' : '▸', color: '#fafafa', weight: 700, nameStyle: "font-family: 'JetBrains Mono', monospace; font-size: " + (phone ? '14px' : '12.5px') });
+    const more = (n) => mk({ name: n + ' more', color: '#8b8b94', caret: '▸', pl: left(0) });
+    // The open conversation always has its row, even when its group would keep it under "more".
+    const only = (key, ...r) => key === session ? [ses(key, ...r)] : [];
+    // d: a delegate, a session given one piece of work. Those that need nothing from you fold into one row; the open one and those that need an answer keep theirs.
+    const fam = (parent, kids, open = false) => {
+      const row = (k, lv) => ses(k.key ?? '', k.st, k.name, k.meta, lv);
+      const rest = kids.filter((k) => k.d && ['Working', 'Waiting', 'Done'].includes(k.st) && !(k.key && k.key === session));
+      return [parent, ...kids.filter((k) => !rest.includes(k)).map((k) => row(k, 1)),
+        mk({ name: rest.length + (rest.length === 1 ? ' delegate' : ' delegates'), color: '#8b8b94', caret: open ? '▾' : '▸', pl: left(1) }),
+        ...(open ? rest.map((k) => row(k, 2)) : [])];
+    };
+    // tree: which parents start open. now folds delegates into one row; all opens every parent; line only the open conversation's; need also those with a child waiting for you.
+    const tree = this.props.tree ?? 'now';
+    const kin = (name, meta, kids) => {
+      const parent = ses('', 'Working', name, meta, 0, { kids: true });
+      if (tree === 'now') return fam(parent, kids);
+      const open = tree === 'all' || kids.some((k) => k.key && k.key === session) || (tree === 'need' && kids.some((k) => !['Working', 'Waiting', 'Done'].includes(k.st)));
+      return open ? [parent, ...kids.map((k) => ses(k.key ?? '', k.st, k.name, k.meta, 1))] : [{ ...parent, caret: '▸' }];
+    };
+    const on = { bg: '#262626', color: '#fafafa', weight: 700, current: 'true' };
+    const view = this.props.view ?? 'inbox';
+    const rows = part === 'top' ? [
+      mk({ ic: 'inbox', name: 'Inbox', meta: String(this.props.inboxCount ?? 6), metaColor: '#fbbf24', ...(view === 'inbox' ? on : {}) }),
+      mk({ ic: 'board', name: 'Board', ...(view === 'board' ? on : {}) })
+    ] : [
+      head('Starred'),
+      ses('question', 'Question', '通知の再送処理を見直す', '8s', -1),
+      wait ? ses('waiting', 'Waiting', '配信チェックを本番に出す', '6m', -1) : ses('', 'Working', '配信ログの保存期間を決める', '2m', -1),
+      head('Repositories'),
+      repo(long ? 'notification-delivery-and-resend-service' : 'service', 3, !folded),
+      ...(folded ? [...only('question', 'Question', '通知の再送処理を見直す', '8s')] : [
+      ...kin('通知まわりの改修', '12m', [
+        { key: 'question', st: 'Question', name: '通知の再送処理を見直す', meta: '8s' },
+        { d: true, st: 'Error', name: '統合テストの失敗を直す', meta: '4m' },
+        { d: true, key: 'code', st: 'Working', name: '再送のテストが落ちる', meta: '12s' },
+        { d: true, st: 'Working', name: '再送の記録を残す', meta: '30s' },
+        { d: true, st: 'Done', name: '再試行の上限を設定に出す', meta: '1h' }
+      ]),
+      ...kin('配信ログの保存期間を決める', '2m', [
+        { d: true, st: 'Working', name: '古いログを消す処理を足す', meta: '3m' },
+        { d: true, st: 'Working', name: '保存期間を設定に出す', meta: '9m' },
+        { d: true, st: 'Done', name: 'ログの容量を調べる', meta: '2h' },
+        { d: true, st: 'Done', name: '保存期間の案を比べる', meta: '3h' }
+      ]),
+      more(8)]),
+      repo('web-app', 2),
+      ...kin('段階的な公開を進める', '5m', [
+        { d: true, st: 'Question', name: '公開の割合を決める', meta: '5m' },
+        { d: true, st: 'Working', name: '公開の割合を設定に出す', meta: '1m' },
+        { d: true, st: 'Done', name: '配信チェックを足す', meta: '4h' }
+      ]),
+      ses('review', 'Review', '配信チェックの PR を確認する', '2m'),
+      more(5),
+      repo('observability', 1),
+      ses('', 'Proposal', 'アラートの送り先を決める', '12m'),
+      ses('', 'Working', 'ダッシュボードの遅延を調べる', '5m'),
+      repo('handbook', 0, false)
+    ];
+    return { rows, fs: phone ? '15px' : '13px', rowH: phone ? '44px' : '28px', headH: phone ? '32px' : '26px', icon: phone ? '16' : '14', padX: px + 'px' };
+  }
+}
+</script>
+</body>
+</html>

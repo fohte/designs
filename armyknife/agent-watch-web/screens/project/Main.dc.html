@@ -169,7 +169,9 @@ class Component extends DCLogic {
           'コマンドの Close this session は開いている会話を閉じ、Done 以外では確認を出します。Close all done は Done だけを確認なしで閉じます。',
           'コマンドの Restart all sessions now と Restart all sessions when idle は、確認ダイアログ (iPhone は下からのシート) を出します。Engine で対象を絞り、起動中の Claude Code と Codex、停止中の Claude Code の件数と、それぞれに起きることを表に出します。',
           'Update to the latest model (既定はオフ) をオンにすると、Claude Code のセッションを同じ系統の最新モデルに更新します。起動中のセッションは再起動したときに変わります。停止中のセッションは起動せず、次に再開したときに変わります。Engine が Codex のときは選べず、Codex のモデルは変わりません。別の Engine に戻すと、元のオン / オフに戻ります。',
-          '起動中の対象が 0 件のときは実行できません。Update to the latest model がオンで停止中の対象があれば、ボタンが Update 8 stopped に変わり、停止中のセッションだけを更新します。'
+          '起動中の対象が 0 件のときは実行できません。Update to the latest model がオンで停止中の対象があれば、ボタンが Update 8 stopped に変わり、停止中のセッションだけを更新します。',
+          'Restart all の結果はトーストと Activity に出し、会話には出しません。見出しに起きたことと件数を書き、次に再開したときに変わる停止中のセッションは 8 stopped sessions get the latest model the next time they resume. と文で添えます。その下に、失敗の理由を赤で、対象外と状態が分からなかった件数を 3 excluded · 1 unknown と灰色で出します。0 件の項目は出さず、1 件のときは単数形にします。',
+          '見出しは、今すぐの再起動は Restarted 12 sessions、when idle は 12 sessions restart when idle、Update 8 stopped は Updated 8 stopped sessions です。when idle ですぐに再起動した、手の空いていたセッションは 5 idle sessions already restarted. と添えます。失敗があれば Restarted 10 of 12 sessions のように全体の件数も書き、赤い印で閉じるまで残します。Retry と Details は付けません。実行中の見出しは、順に Restarting all sessions、Scheduling restarts、Updating stopped sessions です。'
         ] },
         { title: '新しいセッション', items: [
           'ナビの + か c で会話の列 (iPhone は全画面) に開きます。⌘K の New session は同じ入力と一覧をダイアログに出します。ディレクトリを選んで ↵ を押すと (iPhone は行を押すと)、そのディレクトリが入った + の画面に移って書きます。PC では Tab を押すと ⌘K の中で同じ箱に書いて始められます。',

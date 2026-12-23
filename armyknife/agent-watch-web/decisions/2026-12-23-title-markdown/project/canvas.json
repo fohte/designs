@@ -1,0 +1,58 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-23T11:02:32Z"
+  },
+  "title": "タイトルの中のコードと参照",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "title-markdown-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1114,
+      "h": 900,
+      "title": "今の画面 · タイトルは文字のまま"
+    },
+    "TitleShort.dc.html": {
+      "x": 0,
+      "y": 1020,
+      "w": 1114,
+      "h": 900,
+      "title": "閉じた行は ID まで、開いた行で題名も出して押せる"
+    },
+    "TitleFull.dc.html": {
+      "x": 0,
+      "y": 2040,
+      "w": 1114,
+      "h": 900,
+      "title": "どこでも題名まで出し、開いた行で押せる"
+    },
+    "TitleRefs.dc.html": {
+      "x": 0,
+      "y": 3060,
+      "w": 1114,
+      "h": 980,
+      "title": "タイトルは ID まで、開いた行の下に参照を並べる"
+    }
+  },
+  "order": [
+    "title-markdown-current.dc.html",
+    "TitleShort.dc.html",
+    "TitleFull.dc.html",
+    "TitleRefs.dc.html"
+  ],
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-11-15T10:37:15Z"
+    }
+  ]
+}

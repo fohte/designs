@@ -98,7 +98,7 @@ body{margin:0}
 <div style="font-size: 12.5px; color: #a1a1aa"><strong style="display: block; color: #fafafa; font-size: 13px">To-do, answered</strong>Once answered, the card sits in the conversation. The border follows its state.</div>
 <div style="display: flex; flex-direction: column; gap: 14px">
 <sc-for list="{{todos}}" as="t" hint-placeholder-count="3">
-<article style="border: 1px solid {{t.border}}; padding: 14px"><h2 style="margin: 0 0 4px; color: #a1a1aa; font-size: 12.5px; font-weight: 700">To-do · {{t.state}}</h2><h3 style="margin: 0; font-size: 17px; font-weight: 700">{{t.title}}</h3></article>
+<article style="border: 1px solid {{t.border}}; padding: 14px"><h2 style="margin: 0 0 4px; color: #a1a1aa; font-size: 12.5px; font-weight: 700">To-do · {{t.state}}</h2><h3 style="margin: 0; font-size: 17px; font-weight: 700"><dc-import name="TitleText" text="{{t.title}}" hint-size="100%,24px"></dc-import></h3></article>
 </sc-for>
 </div>
 </div>

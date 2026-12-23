@@ -24,13 +24,14 @@ body{margin:0}
 <sc-if value="{{g.own}}" hint-placeholder-val="{{ false }}"><h3 style="margin: 0; min-height: {{ownH}}; box-sizing: border-box; display: flex; align-items: center; padding: 4px {{padX}}; background: #18181b; color: #a1a1aa; font-size: 12.5px; font-weight: 700">This session</h3></sc-if>
 <sc-for list="{{g.rows}}" as="r" hint-placeholder-count="2">
 <div style="border-top: {{r.edge}}">
-<button type="button" aria-expanded="{{r.openStr}}" style="position: {{r.pos}}; z-index: 1; top: 0; width: 100%; min-height: {{rowH}}; box-sizing: border-box; display: flex; align-items: center; padding: 4px {{padX}}; border: 0; background: #0a0a0a; color: #fafafa; font-family: inherit; font-size: {{rowFs}}; line-height: 1.4; text-align: left">
-<span style="flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 10px">
+<div style="position: {{r.pos}}; z-index: {{r.z}}; top: 0; width: 100%; min-height: {{rowH}}; box-sizing: border-box; display: flex; align-items: center; padding: 4px {{padX}}; background: #0a0a0a; color: #fafafa; font-size: {{rowFs}}; line-height: 1.5">
+<button type="button" aria-expanded="{{r.openStr}}" aria-label="{{r.label}}" style="position: absolute; inset: 0; width: 100%; border: 0; background: transparent"></button>
+<span style="position: relative; pointer-events: none; flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 10px">
 <span style="flex: none; width: 60px; color: #a1a1aa; font-size: 12.5px">{{r.kind}}</span>
-<span style="flex: 1; min-width: 0; display: flex; align-items: {{align}}; flex-direction: {{dir}}; flex-wrap: {{wrap}}; gap: {{gap}}"><strong style="flex: none; max-width: 100%; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: {{r.clamp}}; overflow: hidden; overflow-wrap: anywhere">{{r.title}}</strong><sc-if value="{{r.sub}}" hint-placeholder-val="{{ false }}"><span style="min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #a1a1aa; font-size: 12.5px">{{r.sub}}</span></sc-if></span>
+<span style="flex: 1; min-width: 0; display: flex; align-items: {{align}}; flex-direction: {{dir}}; flex-wrap: {{wrap}}; gap: {{gap}}"><strong style="flex: none; max-width: 100%"><dc-import name="TitleText" text="{{r.title}}" refs="{{r.refs}}" lines="{{r.lines}}" hint-size="100%,24px"></dc-import></strong><sc-if value="{{r.sub}}" hint-placeholder-val="{{ false }}"><span style="min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #a1a1aa; font-size: 12.5px">{{r.sub}}</span></sc-if></span>
 <span aria-hidden="true" style="flex: none; color: #a1a1aa">{{r.chev}}</span>
 </span>
-</button>
+</div>
 <sc-if value="{{r.open}}" hint-placeholder-val="{{ false }}"><dc-import name="PendingCard" item="{{ r.item }}" phone="{{ phone }}" hint-size="100%,300px"></dc-import></sc-if>
 </div>
 </sc-for>
@@ -41,12 +42,12 @@ body{margin:0}
 </sc-if>
 <sc-if value="{{isLine}}" hint-placeholder-val="{{ true }}">
 <div style="border-top: 1px solid {{line}}; background: #0f0f0f">
-<button type="button" aria-expanded="{{openStr}}" style="width: 100%; min-height: {{lineH}}; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 {{linePad}}; border: 0; background: transparent; color: #fafafa; font-family: inherit; font-size: {{lineFs}}; line-height: 1.4; text-align: left; white-space: nowrap"><span aria-hidden="true" style="flex: none; width: 7px; height: 7px; background: {{dot}}"></span><span style="flex: none; color: {{labelColor}}; font-weight: 700">{{label}}</span><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; color: {{detailColor}}; font-size: {{detailFs}}">{{detail}}</span><sc-if value="{{lineFrom}}" hint-placeholder-val="{{ false }}"><span style="flex: 1 1 0; min-width: 0; max-width: max-content; overflow: hidden; text-overflow: ellipsis; color: #a1a1aa; font-size: 12.5px">From {{lineFrom}}</span></sc-if><sc-if value="{{laterCount}}" hint-placeholder-val="{{ false }}"><span style="flex: none; color: #a1a1aa; font-size: 12.5px">· {{laterCount}}</span></sc-if><span style="flex: none; margin-left: auto; color: #a1a1aa; font-size: 12.5px">{{toggle}} <span aria-hidden="true">{{chev}}</span></span></button>
+<button type="button" aria-expanded="{{openStr}}" style="width: 100%; min-height: {{lineH}}; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 {{linePad}}; border: 0; background: transparent; color: #fafafa; font-family: inherit; font-size: {{lineFs}}; line-height: 1.4; text-align: left; white-space: nowrap"><span aria-hidden="true" style="flex: none; width: 7px; height: 7px; background: {{dot}}"></span><span style="flex: none; color: {{labelColor}}; font-weight: 700">{{label}}</span><span style="min-width: 0; overflow: hidden; color: {{detailColor}}; font-size: {{detailFs}}"><dc-import name="TitleText" text="{{detail}}" refs="still" lines="{{ 1 }}" hint-size="100%,20px"></dc-import></span><sc-if value="{{lineFrom}}" hint-placeholder-val="{{ false }}"><span style="flex: 1 1 0; min-width: 0; max-width: max-content; overflow: hidden; text-overflow: ellipsis; color: #a1a1aa; font-size: 12.5px">From {{lineFrom}}</span></sc-if><sc-if value="{{laterCount}}" hint-placeholder-val="{{ false }}"><span style="flex: none; color: #a1a1aa; font-size: 12.5px">· {{laterCount}}</span></sc-if><span style="flex: none; margin-left: auto; color: #a1a1aa; font-size: 12.5px">{{toggle}} <span aria-hidden="true">{{chev}}</span></span></button>
 </div>
 </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"part":{"editor":"enum","options":["line","list","stack"],"default":"line"},"set":{"editor":"enum","options":["many","todo","later","review","typing","detailsTodo","detailsProposal","long","longOne","child","childLater"],"default":"many"},"open":{"editor":"int","default":0},"shown":{"editor":"boolean","default":false},"phone":{"editor":"boolean","default":false},"$preview":{"width":760,"height":40}}'>
+<script type="text/x-dc" data-dc-script data-props='{"part":{"editor":"enum","options":["line","list","stack"],"default":"line"},"set":{"editor":"enum","options":["many","todo","later","review","typing","detailsTodo","detailsProposal","long","longOne","marks","marksOne","child","childLater"],"default":"many"},"open":{"editor":"int","default":0},"shown":{"editor":"boolean","default":false},"phone":{"editor":"boolean","default":false},"$preview":{"width":760,"height":40}}'>
 class Component extends DCLogic {
   items() {
     // later: put off by you, or marked by the session when it added the to-do (bySession). Those sort last and are counted apart.
@@ -61,6 +62,15 @@ class Component extends DCLogic {
       { kind: 'Proposal', title: '配信ログを消すまでの日数と、集計だけを残す期間', from: '配信ログの保存期間を決めて、集計だけを別の場所に残し、古いログを毎晩まとめて消す仕組みを作る', detail: '日数を決めてください。' },
       { kind: 'To-do', title: '夜の削除が終わったかを確認', from: '配信ログの保存期間を決めて、集計だけを別の場所に残し、古いログを毎晩まとめて消す仕組みを作る', detail: '翌朝に件数を見てください。', later: true, bySession: true },
       { kind: 'To-do', title: 'しきい値の変更を確認', from: '監視のしきい値を見直す', detail: '通知が多すぎないかを見てください。', later: true }
+    ];
+    // タイトルにコードと参照が入った項目。
+    const marks = [
+      { kind: 'Proposal', title: '`retry()` の上限を https://github.com/example/service/pull/2061 に入れるか、tq-2048 に分けるか', detail: '失敗が続いたときに止める回数を、どちらの変更に含めるかを決めてください。', options: [
+        { label: '同じ PR に入れる', recommended: true, desc: '一度に確かめられる。' },
+        { label: '別のタスクに分ける', desc: '先に再送だけを出せる。' }
+      ] },
+      { kind: 'To-do', title: 'https://github.com/example/service/pull/2061 を merge してから `bun run deploy` を実行し、通知が 1 件届くことを確かめる', detail: '届いた件数を書いてください。' },
+      { kind: 'To-do', title: 'ステージングで `NOTIFY_LIMIT` を 3 にする', detail: '変えたら、送信先を一時的に止めて確かめてください。' }
     ];
     const child = { kind: 'To-do', title: 'しきい値の変更を確認', from: '監視のしきい値を見直す', detail: '新しいしきい値で通知が多すぎないかを見てください。' };
     return {
@@ -79,6 +89,8 @@ class Component extends DCLogic {
       review: [{ kind: 'Review', title: 'crit のレビュー', from: '再送の上限を設定に出す', detail: '4 分前から待っています。' }],
       long,
       longOne: [long[1]],
+      marks,
+      marksOne: [marks[1]],
       child: [child],
       childLater: [later, child],
       typing: [{ ...later, later: false, comment: '鳴りましたが、音が小さいです' }],
@@ -134,7 +146,7 @@ class Component extends DCLogic {
         rows: g.items.map((item, j) => {
           const o = open === sorted.indexOf(item) + 1;
           // A closed row shows up to two lines of its title; the open row shows all of it.
-          return { item, edge: j || g.from || groups.length > 1 ? '1px solid #2a2a2a' : '0', clamp: o ? 'none' : '2', pos: o ? 'sticky' : 'static', kind: item.kind, title: item.title, sub: item.later ? 'later' + (item.bySession ? ' · set by the session' : '') : '', open: o, openStr: String(o), chev: o ? '▾' : '▸' };
+          return { item, edge: j || g.from || groups.length > 1 ? '1px solid #2a2a2a' : '0', lines: o ? 0 : 2, refs: o ? 'link' : 'still', pos: o ? 'sticky' : 'relative', z: o ? 1 : 0, label: item.kind + ' ' + item.title, kind: item.kind, title: item.title, sub: item.later ? 'later' + (item.bySession ? ' · set by the session' : '') : '', open: o, openStr: String(o), chev: o ? '▾' : '▸' };
         })
       }))
     };

@@ -1497,7 +1497,7 @@
       "y": 14510,
       "w": 1440,
       "h": 900,
-      "title": "Markdown の折りたたみ · To-do (一覧で開いた行)",
+      "title": "Markdown の折りたたみ · To-do (中身を開いた)",
       "page": "conversation"
     },
     "PhoneChatDetailsTodo.dc.html": {
@@ -1505,7 +1505,7 @@
       "y": 14510,
       "w": 390,
       "h": 844,
-      "title": "iPhone · To-do (一覧で開いた行)",
+      "title": "iPhone · To-do (中身を開いた)",
       "page": "conversation"
     },
     "DetailsProposal.dc.html": {
@@ -1513,7 +1513,7 @@
       "y": 14510,
       "w": 1440,
       "h": 900,
-      "title": "Markdown の折りたたみ · Proposal (一覧で開いた行)",
+      "title": "Markdown の折りたたみ · Proposal (中身を開いた)",
       "page": "conversation"
     },
     "PhoneChatDetailsProposal.dc.html": {
@@ -1521,7 +1521,7 @@
       "y": 14510,
       "w": 390,
       "h": 844,
-      "title": "iPhone · Proposal (一覧で開いた行)",
+      "title": "iPhone · Proposal (中身を開いた)",
       "page": "conversation"
     },
     "StatusReviewDetails.dc.html": {
@@ -2817,7 +2817,7 @@
       "y": 29030,
       "w": 1440,
       "h": 900,
-      "title": "5 件待ち · 最初から行だけ並べる",
+      "title": "12 件待ち · 1 行のまま",
       "page": "conversation"
     },
     "PhoneChatPendingMany.dc.html": {
@@ -2825,7 +2825,7 @@
       "y": 29030,
       "w": 390,
       "h": 844,
-      "title": "iPhone · 5 件待ち · 最初から行だけ並べる",
+      "title": "iPhone · 12 件待ち · 1 行のまま",
       "page": "conversation"
     },
     "PendingManyOpen.dc.html": {
@@ -2833,7 +2833,7 @@
       "y": 29030,
       "w": 1440,
       "h": 900,
-      "title": "5 件待ち · 行を押して中身を開いた",
+      "title": "12 件待ち · 一覧の 1 件目を押した",
       "page": "conversation"
     },
     "PhoneChatPendingManyOpen.dc.html": {
@@ -2841,7 +2841,7 @@
       "y": 29030,
       "w": 390,
       "h": 844,
-      "title": "iPhone · 行を押して中身を開いた",
+      "title": "iPhone · 一覧の 1 件目を押した",
       "page": "conversation"
     },
     "SessionInfo.dc.html": {
@@ -3048,32 +3048,32 @@
       "x": 3980,
       "y": 29030,
       "w": 1690,
-      "h": 960,
-      "title": "返事待ちの一覧 · 長いタイトルと長いセッション名 (先頭が開いた行)",
+      "h": 1220,
+      "title": "返事待ちの一覧 · 長いタイトルと長いセッション名",
       "page": "conversation"
     },
     "PendingGroups.dc.html": {
       "x": 5750,
       "y": 29030,
       "w": 1860,
-      "h": 1010,
-      "title": "返事待ちの一覧 · セッションごとの枠",
+      "h": 760,
+      "title": "返事待ちの一覧 · 子セッションの項目と later",
       "page": "conversation"
     },
-    "PendingManyFolded.dc.html": {
+    "PendingManyList.dc.html": {
       "x": 7690,
       "y": 29030,
       "w": 1440,
       "h": 900,
-      "title": "5 件待ち · 1 行に折りたたんだ",
+      "title": "12 件待ち · 1 行を押して一覧を開いた",
       "page": "conversation"
     },
-    "PhoneChatPendingManyFolded.dc.html": {
+    "PhoneChatPendingManyList.dc.html": {
       "x": 9210,
       "y": 29030,
       "w": 390,
       "h": 844,
-      "title": "iPhone · 1 行に折りたたんだ",
+      "title": "iPhone · 一覧を開いた",
       "page": "conversation"
     },
     "SideRows.dc.html": {
@@ -3128,13 +3128,13 @@
       "x": 0,
       "y": 34000,
       "w": 1690,
-      "h": 1180,
+      "h": 1420,
       "title": "Proposal と To-do のタイトルの中のコードと参照",
       "page": "conversation"
     },
     "RunStates.dc.html": {
       "x": 0,
-      "y": 35300,
+      "y": 35540,
       "w": 1160,
       "h": 1410,
       "title": "コードブロックと文章の中のコマンドを実行する · 状態の一覧",
@@ -3610,8 +3610,8 @@
     "PhoneStatusReviewChanged.dc.html",
     "PendingLongTitles.dc.html",
     "PendingGroups.dc.html",
-    "PendingManyFolded.dc.html",
-    "PhoneChatPendingManyFolded.dc.html",
+    "PendingManyList.dc.html",
+    "PhoneChatPendingManyList.dc.html",
     "SideRows.dc.html",
     "InboxFilterViews.dc.html",
     "PhoneInboxFilterViews.dc.html",
@@ -4215,7 +4215,7 @@
     "rowPending": {
       "x": 0,
       "y": 28730,
-      "text": "待ちの proposal、to-do、子の review · 返信欄の上の 1 行にまとめ、一覧はその上に出す",
+      "text": "待ちの proposal、to-do、子の review · 何件でも 1 行にまとめ、押すと一覧を開く",
       "kind": "title1",
       "maxW": 1800,
       "page": "conversation"

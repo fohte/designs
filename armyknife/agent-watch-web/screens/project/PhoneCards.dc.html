@@ -88,11 +88,11 @@ body{margin:0}
 <dc-import name="Pending" set="later" phone="{{ true }}" hint-size="100%,37px"></dc-import>
 </div>
 
-<div style="font-size: 12.5px; color: #a1a1aa"><strong style="display: block; color: #fafafa; font-size: 13px">The list above it</strong>The line shows and folds the list, which always sits above it. A conversation starts with the titles only. Pressing one opens its card, one at a time, and pressing it again closes it: here a proposal, a to-do put off, and a child session's review.</div>
+<div style="font-size: 12.5px; color: #a1a1aa"><strong style="display: block; color: #fafafa; font-size: 13px">The list above it</strong>The line opens the titles above it, and pressing a title shows that item in their place. A single item opens straight away: here the titles, a to-do put off, and a child session's review.</div>
 <div style="display: flex; flex-direction: column; gap: 14px">
-<dc-import name="Pending" part="list" open="{{ 1 }}" phone="{{ true }}" hint-size="100%,560px"></dc-import>
-<dc-import name="Pending" part="list" set="later" open="{{ 1 }}" phone="{{ true }}" hint-size="100%,400px"></dc-import>
-<dc-import name="Pending" part="list" set="review" open="{{ 1 }}" phone="{{ true }}" hint-size="100%,360px"></dc-import>
+<dc-import name="Pending" shown="{{ true }}" phone="{{ true }}" hint-size="100%,560px"></dc-import>
+<dc-import name="Pending" set="later" open="{{ 1 }}" phone="{{ true }}" hint-size="100%,400px"></dc-import>
+<dc-import name="Pending" set="review" open="{{ 1 }}" phone="{{ true }}" hint-size="100%,360px"></dc-import>
 </div>
 
 <div style="font-size: 12.5px; color: #a1a1aa"><strong style="display: block; color: #fafafa; font-size: 13px">To-do, answered</strong>Once answered, the card sits in the conversation. The border follows its state.</div>

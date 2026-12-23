@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>One line for everything that waits</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div role="region" aria-label="{{count}}" style="box-sizing: border-box; width: 100%; border-top: 1px solid #fbbf24; background: #0f0f0f; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: {{fs}}; line-height: 1.5">
+<sc-if value="{{listOpen}}" hint-placeholder-val="{{ false }}"><div style="max-height: {{listMax}}; overflow: hidden; border-bottom: 1px solid #2a2a2a">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="5"><button type="button" style="border: 0; background: transparent; font-family: inherit; width: 100%; height: {{rowH}}; box-sizing: border-box; display: flex; align-items: center; gap: 10px; padding: 0 {{pad}} 0 {{indent}}; border-top: {{r.edge}}; color: #fafafa; font-size: {{fs}}; line-height: 1.5; text-align: left"><span style="flex: none; width: 58px; color: #a1a1aa; font-size: 12.5px">{{r.kind}}</span><span style="flex: 1; min-width: 0; display: flex; flex-direction: {{dir}}; align-items: {{align}}; column-gap: 10px"><strong style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%">{{r.title}}</strong><sc-if value="{{r.sub}}" hint-placeholder-val="{{ false }}"><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; color: #a1a1aa; font-size: 12.5px">{{r.sub}}</span></sc-if></span><span aria-hidden="true" style="flex: none; color: #a1a1aa">▸</span></button></sc-for>
+</div></sc-if>
+<sc-if value="{{itemOpen}}" hint-placeholder-val="{{ false }}"><div style="border-bottom: 1px solid #2a2a2a">
+<sc-if value="{{back}}" hint-placeholder-val="{{ false }}"><button type="button" style="border: 0; background: transparent; font-family: inherit; min-height: {{lineH}}; padding: 0 {{pad}} 0 {{indent}}; color: #d4d4d8; font-size: 12.5px"><span aria-hidden="true">←</span> All {{n}}</button></sc-if>
+<div style="display: flex; align-items: baseline; gap: 10px; padding: {{headPad}} {{pad}} 4px {{indent}}"><span style="flex: none; width: 58px; color: #a1a1aa; font-size: 12.5px">{{it.kind}}</span><strong style="flex: 1; min-width: 0">{{it.title}}</strong></div>
+<div style="padding: 0 {{cardR}} 0 {{cardL}}"><dc-import name="PendingCard" item="{{ it }}" phone="{{ phone }}" hint-size="100%,300px"></dc-import></div>
+</div></sc-if>
+<div style="height: {{lineH}}; display: flex; align-items: center; gap: 8px; padding: 0 {{pad}}; white-space: nowrap">
+<span aria-hidden="true" style="flex: none; width: 7px; height: 7px; background: #fbbf24"></span>
+<sc-if value="{{isText}}" hint-placeholder-val="{{ true }}"><span style="flex: none; color: #fbbf24; font-size: {{lineFs}}; font-weight: 700">{{label}}</span><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; color: #fafafa; font-size: {{lineFs}}">{{detail}}</span></sc-if>
+<sc-if value="{{isChips}}" hint-placeholder-val="{{ false }}"><span style="flex: none; color: #fbbf24; font-size: {{lineFs}}; font-weight: 700">{{n}}</span><span style="flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; gap: 6px; overflow: hidden; -webkit-mask-image: {{mask}}; mask-image: {{mask}}"><sc-for list="{{chips}}" as="c" hint-placeholder-count="4"><button type="button" aria-pressed="{{c.on}}" style="flex: none; max-width: 220px; height: {{chipH}}; box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px; padding: 0 9px; border: 1px solid {{c.line}}; background: {{c.bg}}; color: #fafafa; font-family: inherit; font-size: 12.5px"><span style="flex: none; color: #a1a1aa">{{c.kind}}</span><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{c.title}}</span></button></sc-for></span></sc-if>
+<sc-if value="{{pager}}" hint-placeholder-val="{{ false }}"><span style="flex: none; display: inline-flex; align-items: center"><button type="button" aria-label="Previous" style="border: 0; background: transparent; font-family: inherit; width: {{pageW}}; height: {{chipH}}; color: {{prevColor}}; font-size: 16px">‹</button><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #d4d4d8">{{at}} / {{n}}</span><button type="button" aria-label="Next" style="border: 0; background: transparent; font-family: inherit; width: {{pageW}}; height: {{chipH}}; color: #fafafa; font-size: 16px">›</button></span></sc-if>
+<sc-if value="{{hasToggle}}" hint-placeholder-val="{{ true }}"><button type="button" aria-expanded="{{openStr}}" style="border: 0; background: transparent; font-family: inherit; flex: none; height: {{chipH}}; padding: 0 0 0 6px; color: #a1a1aa; font-size: 12.5px">{{toggle}} <span aria-hidden="true">{{chev}}</span></button></sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"look":{"editor":"enum","options":["next","list","chips"],"default":"next"},"set":{"editor":"enum","options":["pile","one"],"default":"pile"},"open":{"editor":"int","default":0},"phone":{"editor":"boolean","default":false},"$preview":{"width":700,"height":40}}'>
+class Component extends DCLogic {
+  items() {
+    // later: put off by you, or marked by the session when it added the to-do (bySession). Those sort last and are counted apart.
+    const now = { kind: 'To-do', title: '設定画面の音の一覧を見る', detail: 'ステージングで設定画面を開き、音の一覧に 5 つ並んでいるか見てください。' };
+    const later = { kind: 'To-do', title: '通知の音を実機で確かめる', detail: '次の通知が届いたときに、音が鳴るかを確かめてください。', later: true };
+    const long = [
+      { kind: 'Proposal', title: '上限まで送り直しても届かなかった通知を、そのまま破棄するか、担当者に知らせて手動で送り直せるようにするか', detail: '応答のない送信先が続いたときの扱いを決めてください。', options: [
+        { label: '記録だけ残して破棄する', recommended: true, desc: '配信ログから後で調べられる。' },
+        { label: '担当者に知らせる', desc: '手動で送り直せる。' }
+      ] },
+      { kind: 'To-do', title: 'ステージングで送信先を一時的に止めて、3 回まで送り直してから諦め、失敗の理由が配信ログに 1 件だけ残ることを確かめる', detail: '終わったら送信先を元に戻してください。' },
+      { kind: 'Proposal', title: '配信ログを消すまでの日数と、集計だけを残す期間', from: '配信ログの保存期間を決めて、集計だけを別の場所に残し、古いログを毎晩まとめて消す仕組みを作る', detail: '日数を決めてください。' },
+      { kind: 'To-do', title: '夜の削除が終わったかを確認', from: '配信ログの保存期間を決めて、集計だけを別の場所に残し、古いログを毎晩まとめて消す仕組みを作る', detail: '翌朝に件数を見てください。', later: true, bySession: true },
+      { kind: 'To-do', title: 'しきい値の変更を確認', from: '監視のしきい値を見直す', detail: '通知が多すぎないかを見てください。', later: true }
+    ];
+    // タイトルにコードと参照が入った項目。
+    const marks = [
+      { kind: 'Proposal', title: '`retry()` の上限を https://github.com/example/service/pull/2061 に入れるか、tq-2048 に分けるか', detail: '失敗が続いたときに止める回数を、どちらの変更に含めるかを決めてください。', options: [
+        { label: '同じ PR に入れる', recommended: true, desc: '一度に確かめられる。' },
+        { label: '別のタスクに分ける', desc: '先に再送だけを出せる。' }
+      ] },
+      { kind: 'To-do', title: 'https://github.com/example/service/pull/2061 を merge してから `bun run deploy` を実行し、通知が 1 件届くことを確かめる', detail: '届いた件数を書いてください。' },
+      { kind: 'To-do', title: 'ステージングで `NOTIFY_LIMIT` を 3 にする', detail: '変えたら、送信先を一時的に止めて確かめてください。' }
+    ];
+    const child = { kind: 'To-do', title: 'しきい値の変更を確認', from: '監視のしきい値を見直す', detail: '新しいしきい値で通知が多すぎないかを見てください。' };
+    const sets = {
+      many: [
+        { kind: 'Proposal', title: '再送の上限', detail: '失敗が続いたときに何回で止めるかを決めてください。', options: [
+          { label: '3 回で止める', recommended: true, desc: '失敗が続くときは早めに諦める。', pro: '送信先に負荷をかけない', con: '応答の遅い送信先には届かないことがある' },
+          { label: '5 回まで続ける', desc: '応答の遅い送信先でも届く。', pro: '届く件数が増える', con: '諦めるまで時間がかかる' }
+        ] },
+        { kind: 'To-do', title: 'ステージングで再送を試す', detail: '送信先を一時的に止めて、3 回まで送り直してから諦めることを確かめてください。' },
+        { kind: 'Proposal', title: '保存期間', from: '配信ログの保存期間を決める', detail: '古いログを消すまでの日数を決めてください。', options: [{ label: '30 日', desc: '直近の調査に足りる。' }, { label: '90 日', desc: '四半期ごとの集計に使える。' }] },
+        { kind: 'To-do', title: 'しきい値の変更を確認', from: '監視のしきい値を見直す', detail: '新しいしきい値で通知が多すぎないかを見てください。' },
+        { kind: 'Review', title: 'crit のレビュー', from: '再送の上限を設定に出す', detail: '4 分前から待っています。' }
+      ],
+      todo: [now, { ...later, bySession: true }],
+      later: [later],
+      review: [{ kind: 'Review', title: 'crit のレビュー', from: '再送の上限を設定に出す', detail: '4 分前から待っています。' }],
+      long,
+      longOne: [long[1]],
+      marks,
+      marksOne: [marks[1]],
+      child: [child],
+      childLater: [later, child],
+      typing: [{ ...later, later: false, comment: '鳴りましたが、音が小さいです' }],
+      detailsTodo: [{ kind: 'To-do', title: 'ステージングで再送を試す', place: 'todo' }],
+      detailsProposal: [{ kind: 'Proposal', title: '再送の上限', place: 'proposal', options: [{ label: '3 回で止める', desc: '失敗が続くときは早めに諦める。' }, { label: '5 回まで続ける', recommended: true, desc: '応答の遅い送信先でも届く。' }] }]
+    };
+    sets.one = [sets.many[0]];
+    // 12 件溜まったとき。
+    const t = (kind, title, from) => ({ kind, title, detail: kind === "Proposal" ? "どうするかを決めてください。" : "終わったら結果を書いてください。", ...(from ? { from } : {}) });
+    sets.pile = [...sets.many.slice(0, 3), t('To-do', '通知の音を実機で確かめる'), t('Proposal', '失敗した通知の一覧をどこに出すか'), t('To-do', '配信チェックを本番で試す', '配信チェックを入れる'), t('To-do', 'しきい値の変更を確認', '監視のしきい値を見直す'), t('Proposal', '夜間の通知をまとめる時刻'), t('To-do', '古い送信先を外してよいか確かめる'), t('Review', 'crit のレビュー', '再送の上限を設定に出す'), t('Proposal', 'ダッシュボードに出す項目'), t('To-do', '集計の数字が前の月と合うか見る', '配信ログの保存期間を決める')];
+    return sets[this.props.set ?? 'many'] ?? [];
+  }
+  renderVals() {
+    // open: 0 は閉じている。-1 は題名の一覧。1 以上は、その番号の項目の中身。
+    const look = this.props.look ?? 'next', phone = this.props.phone ?? false, open = Number(this.props.open ?? 0);
+    const all = this.items(), n = all.length, it = all[Math.max(open, 1) - 1];
+    const chips = look === 'chips' && n > 1, pad = phone ? '14px' : '24px';
+    // 右へ送ったところは、PC では開いた項目の 1 つ前から、iPhone では開いた項目から描く。
+    const from = open > 2 ? open - (phone ? 1 : 2) : 0;
+    return {
+      phone, n, it, at: Math.max(open, 1), pad, indent: phone ? '14px' : '39px', fs: phone ? '15px' : '14px', lineFs: phone ? '14px' : '13px',
+      lineH: phone ? '44px' : '36px', rowH: phone ? '52px' : '36px', listMax: phone ? '286px' : '198px', chipH: phone ? '36px' : '26px', pageW: phone ? '36px' : '28px', headPad: look === 'list' && n > 1 ? '0' : '10px',
+      dir: phone ? 'column' : 'row', align: phone ? 'flex-start' : 'baseline', cardL: phone ? '0' : '23px', cardR: phone ? '0' : '8px',
+      count: n + ' waiting for you', listOpen: open === -1, itemOpen: open > 0, back: look === 'list' && open > 0 && n > 1,
+      isText: !chips, isChips: chips,
+      label: n > 1 || open ? n + ' waiting for you' : it.kind, detail: open ? '' : it.kind && n > 1 ? all[0].kind + ' · ' + all[0].title : it.title,
+      pager: look === 'next' && open > 0 && n > 1, prevColor: open > 1 ? '#fafafa' : '#52525b',
+      hasToggle: !chips || open > 0, toggle: open ? 'Hide' : 'Show', chev: open ? '▾' : '▴', openStr: String(!!open),
+      mask: 'linear-gradient(to right, #000 calc(100% - 28px), transparent)',
+      chips: all.map((i, k) => ({ kind: i.kind, title: i.title, on: String(open === k + 1), line: open === k + 1 ? '#fafafa' : '#3f3f46', bg: open === k + 1 ? '#2a2a2e' : 'transparent' })).slice(from),
+      rows: all.map((i, k) => ({ kind: i.kind, title: i.title, sub: i.from ? 'From ' + i.from : '', edge: k ? '1px solid #2a2a2a' : '0' }))
+    };
+  }
+}
+</script>
+</body>
+</html>

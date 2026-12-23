@@ -13,41 +13,19 @@
 body{margin:0}
 </style>
 </helmet>
-<div style="position: relative; box-sizing: border-box; width: 100%; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 14px; line-height: 1.4">
-<sc-if value="{{showList}}" hint-placeholder-val="{{ false }}">
-<div style="position: relative; padding: {{listPad}}">
-<sc-if value="{{over}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="height: {{rowsH}}"></div></sc-if>
-<div role="region" aria-label="{{head}}" style="position: {{listPos}}; z-index: 5; left: {{listX}}; right: {{listX}}; bottom: 0; box-sizing: border-box; max-height: {{listMax}}; overflow: auto; border: 1px solid {{listLine}}; border-width: {{listEdges}}; background: #0a0a0a; box-shadow: {{shadow}}">
-<sc-for list="{{groups}}" as="g" hint-placeholder-count="4">
-<section aria-label="{{g.name}}" style="border-top: 1px solid {{g.edge}}">
-<sc-if value="{{g.link}}" hint-placeholder-val="{{ false }}"><a href="#" style="min-height: {{groupH}}; box-sizing: border-box; display: flex; align-items: center; gap: 6px; padding: 4px {{padX}}; background: #18181b; color: #d4d4d8; font-size: 12.5px; font-weight: 700; text-decoration: none"><span style="min-width: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere">{{g.name}}</span><span aria-hidden="true" style="flex: none; color: #a1a1aa">↗</span></a></sc-if>
-<sc-if value="{{g.own}}" hint-placeholder-val="{{ false }}"><h3 style="margin: 0; min-height: {{ownH}}; box-sizing: border-box; display: flex; align-items: center; padding: 4px {{padX}}; background: #18181b; color: #a1a1aa; font-size: 12.5px; font-weight: 700">This session</h3></sc-if>
-<sc-for list="{{g.rows}}" as="r" hint-placeholder-count="2">
-<div style="border-top: {{r.edge}}">
-<div style="position: {{r.pos}}; z-index: {{r.z}}; top: 0; width: 100%; min-height: {{rowH}}; box-sizing: border-box; display: flex; align-items: center; padding: 4px {{padX}}; background: #0a0a0a; color: #fafafa; font-size: {{rowFs}}; line-height: 1.5">
-<button type="button" aria-expanded="{{r.openStr}}" aria-label="{{r.label}}" style="position: absolute; inset: 0; width: 100%; border: 0; background: transparent"></button>
-<span style="position: relative; pointer-events: none; flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 10px">
-<span style="flex: none; width: 60px; color: #a1a1aa; font-size: 12.5px">{{r.kind}}</span>
-<span style="flex: 1; min-width: 0; display: flex; align-items: {{align}}; flex-direction: {{dir}}; flex-wrap: {{wrap}}; gap: {{gap}}"><strong style="flex: none; max-width: 100%"><dc-import name="TitleText" text="{{r.title}}" refs="{{r.refs}}" lines="{{r.lines}}" hint-size="100%,24px"></dc-import></strong><sc-if value="{{r.sub}}" hint-placeholder-val="{{ false }}"><span style="min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #a1a1aa; font-size: 12.5px">{{r.sub}}</span></sc-if></span>
-<span aria-hidden="true" style="flex: none; color: #a1a1aa">{{r.chev}}</span>
-</span>
-</div>
-<sc-if value="{{r.open}}" hint-placeholder-val="{{ false }}"><dc-import name="PendingCard" item="{{ r.item }}" phone="{{ phone }}" hint-size="100%,300px"></dc-import></sc-if>
-</div>
-</sc-for>
-</section>
-</sc-for>
-</div>
-</div>
-</sc-if>
-<sc-if value="{{isLine}}" hint-placeholder-val="{{ true }}">
-<div style="border-top: 1px solid {{line}}; background: #0f0f0f">
-<button type="button" aria-expanded="{{openStr}}" style="width: 100%; min-height: {{lineH}}; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 {{linePad}}; border: 0; background: transparent; color: #fafafa; font-family: inherit; font-size: {{lineFs}}; line-height: 1.4; text-align: left; white-space: nowrap"><span aria-hidden="true" style="flex: none; width: 7px; height: 7px; background: {{dot}}"></span><span style="flex: none; color: {{labelColor}}; font-weight: 700">{{label}}</span><span style="min-width: 0; overflow: hidden; color: {{detailColor}}; font-size: {{detailFs}}"><dc-import name="TitleText" text="{{detail}}" refs="still" lines="{{ 1 }}" hint-size="100%,20px"></dc-import></span><sc-if value="{{lineFrom}}" hint-placeholder-val="{{ false }}"><span style="flex: 1 1 0; min-width: 0; max-width: max-content; overflow: hidden; text-overflow: ellipsis; color: #a1a1aa; font-size: 12.5px">From {{lineFrom}}</span></sc-if><sc-if value="{{laterCount}}" hint-placeholder-val="{{ false }}"><span style="flex: none; color: #a1a1aa; font-size: 12.5px">· {{laterCount}}</span></sc-if><span style="flex: none; margin-left: auto; color: #a1a1aa; font-size: 12.5px">{{toggle}} <span aria-hidden="true">{{chev}}</span></span></button>
-</div>
-</sc-if>
+<div role="region" aria-label="{{head}}" style="box-sizing: border-box; width: 100%; border-top: 1px solid {{line}}; background: #0f0f0f; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: {{fs}}; line-height: 1.5">
+<sc-if value="{{listOpen}}" hint-placeholder-val="{{ false }}"><div style="max-height: {{listMax}}; overflow: auto; border-bottom: 1px solid #2a2a2a">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="5"><button type="button" aria-label="{{r.label}}" style="border: 0; background: transparent; font-family: inherit; width: 100%; min-height: {{rowH}}; box-sizing: border-box; display: flex; align-items: center; padding: 6px {{pad}} 6px {{indent}}; border-top: {{r.edge}}; color: #fafafa; font-size: {{fs}}; line-height: 1.5; text-align: left"><span style="flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 10px"><span style="flex: none; width: 58px; color: #a1a1aa; font-size: 12.5px">{{r.kind}}</span><span style="flex: 1; min-width: 0; display: flex; flex-direction: {{dir}}; align-items: {{align}}; column-gap: 10px"><strong style="flex: {{titleFlex}}; min-width: 0; max-width: 100%"><dc-import name="TitleText" text="{{r.title}}" refs="still" lines="{{ 2 }}" hint-size="100%,21px"></dc-import></strong><sc-if value="{{r.sub}}" hint-placeholder-val="{{ false }}"><span style="flex: {{subFlex}}; min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #a1a1aa; font-size: 12.5px">{{r.sub}}</span></sc-if></span><span aria-hidden="true" style="flex: none; color: #a1a1aa">▸</span></span></button></sc-for>
+</div></sc-if>
+<sc-if value="{{itemOpen}}" hint-placeholder-val="{{ false }}"><div style="max-height: {{itemMax}}; display: flex; flex-direction: column; border-bottom: 1px solid #2a2a2a">
+<sc-if value="{{back}}" hint-placeholder-val="{{ false }}"><button type="button" style="border: 0; background: transparent; font-family: inherit; flex: none; align-self: flex-start; min-height: {{lineH}}; padding: 0 {{pad}} 0 {{indent}}; color: #d4d4d8; font-size: 12.5px"><span aria-hidden="true">←</span> All {{n}}</button></sc-if>
+<div style="flex: none; display: flex; align-items: baseline; gap: 10px; padding: {{headPad}} {{pad}} 4px {{indent}}"><span style="flex: none; width: 58px; color: #a1a1aa; font-size: 12.5px">{{it.kind}}</span><span style="flex: 1; min-width: 0"><strong style="display: block"><dc-import name="TitleText" text="{{it.title}}" hint-size="100%,21px"></dc-import></strong><sc-if value="{{it.from}}" hint-placeholder-val="{{ false }}"><a href="#" style="display: flex; align-items: center; gap: 6px; min-height: {{fromH}}; color: #a1a1aa; font-size: 12.5px; text-decoration: none"><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">From {{it.from}}</span><span aria-hidden="true" style="flex: none">↗</span></a></sc-if><sc-if value="{{itLater}}" hint-placeholder-val="{{ false }}"><span style="display: block; color: #a1a1aa; font-size: 12.5px">{{itLater}}</span></sc-if></span></div>
+<div style="flex: 0 1 auto; min-height: 0; overflow: auto; padding: 0 {{cardR}} 0 {{cardL}}"><dc-import name="PendingCard" item="{{ it }}" phone="{{ phone }}" hint-size="100%,300px"></dc-import></div>
+</div></sc-if>
+<button type="button" aria-expanded="{{openStr}}" style="border: 0; background: transparent; font-family: inherit; width: 100%; height: {{lineH}}; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 {{pad}}; color: #fafafa; font-size: {{lineFs}}; line-height: 1.4; text-align: left; white-space: nowrap"><span aria-hidden="true" style="flex: none; width: 7px; height: 7px; background: {{dot}}"></span><span style="flex: none; color: {{labelColor}}; font-weight: 700">{{label}}</span><sc-if value="{{closed}}" hint-placeholder-val="{{ true }}"><sc-if value="{{firstKind}}" hint-placeholder-val="{{ false }}"><span style="flex: none">{{firstKind}} ·</span></sc-if><span style="min-width: 0; overflow: hidden"><dc-import name="TitleText" text="{{first}}" refs="still" lines="{{ 1 }}" hint-size="100%,20px"></dc-import></span><sc-if value="{{lineFrom}}" hint-placeholder-val="{{ false }}"><span style="flex: 1 1 0; min-width: 0; max-width: max-content; overflow: hidden; text-overflow: ellipsis; color: #a1a1aa; font-size: 12.5px">From {{lineFrom}}</span></sc-if></sc-if><sc-if value="{{laterCount}}" hint-placeholder-val="{{ false }}"><span style="flex: none; color: #a1a1aa; font-size: 12.5px">· {{laterCount}}</span></sc-if><span style="flex: none; margin-left: auto; color: #a1a1aa; font-size: 12.5px">{{toggle}} <span aria-hidden="true">{{chev}}</span></span></button>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"part":{"editor":"enum","options":["line","list","stack"],"default":"line"},"set":{"editor":"enum","options":["many","todo","later","review","typing","detailsTodo","detailsProposal","long","longOne","marks","marksOne","child","childLater"],"default":"many"},"open":{"editor":"int","default":0},"shown":{"editor":"boolean","default":false},"phone":{"editor":"boolean","default":false},"$preview":{"width":760,"height":40}}'>
+<script type="text/x-dc" data-dc-script data-props='{"set":{"editor":"enum","options":["many","pile","todo","later","review","typing","detailsTodo","detailsProposal","long","longOne","marks","marksOne","child","childLater"],"default":"many"},"open":{"editor":"int","default":0},"shown":{"editor":"boolean","default":false},"phone":{"editor":"boolean","default":false},"$preview":{"width":760,"height":40}}'>
 class Component extends DCLogic {
   items() {
     // later: put off by you, or marked by the session when it added the to-do (bySession). Those sort last and are counted apart.
@@ -73,7 +51,7 @@ class Component extends DCLogic {
       { kind: 'To-do', title: 'ステージングで `NOTIFY_LIMIT` を 3 にする', detail: '変えたら、送信先を一時的に止めて確かめてください。' }
     ];
     const child = { kind: 'To-do', title: 'しきい値の変更を確認', from: '監視のしきい値を見直す', detail: '新しいしきい値で通知が多すぎないかを見てください。' };
-    return {
+    const sets = {
       many: [
         { kind: 'Proposal', title: '再送の上限', detail: '失敗が続いたときに何回で止めるかを決めてください。', options: [
           { label: '3 回で止める', recommended: true, desc: '失敗が続くときは早めに諦める。', pro: '送信先に負荷をかけない', con: '応答の遅い送信先には届かないことがある' },
@@ -96,59 +74,38 @@ class Component extends DCLogic {
       typing: [{ ...later, later: false, comment: '鳴りましたが、音が小さいです' }],
       detailsTodo: [{ kind: 'To-do', title: 'ステージングで再送を試す', place: 'todo' }],
       detailsProposal: [{ kind: 'Proposal', title: '再送の上限', place: 'proposal', options: [{ label: '3 回で止める', desc: '失敗が続くときは早めに諦める。' }, { label: '5 回まで続ける', recommended: true, desc: '応答の遅い送信先でも届く。' }] }]
-    }[this.props.set ?? 'many'] ?? [];
+    };
+    // pile: 12 件溜まったとき。
+    const t = (kind, title, from) => ({ kind, title, detail: kind === 'Proposal' ? 'どうするかを決めてください。' : kind === 'Review' ? '4 分前から待っています。' : '終わったら結果を書いてください。', ...(from ? { from } : {}) });
+    sets.pile = [...sets.many.slice(0, 3), t('To-do', '通知の音を実機で確かめる'), t('Proposal', '失敗した通知の一覧をどこに出すか'), t('To-do', '配信チェックを本番で試す', '配信チェックを入れる'), t('To-do', 'しきい値の変更を確認', '監視のしきい値を見直す'), t('Proposal', '夜間の通知をまとめる時刻'), t('To-do', '古い送信先を外してよいか確かめる'), t('Review', 'crit のレビュー', '再送の上限を設定に出す'), t('Proposal', 'ダッシュボードに出す項目'), t('To-do', '集計の数字が前の月と合うか見る', '配信ログの保存期間を決める')];
+    return sets[this.props.set ?? 'many'] ?? [];
   }
   renderVals() {
     const phone = this.props.phone ?? false;
-    const part = this.props.part ?? 'line', list = part === 'list', stack = part === 'stack';
-    // The line stays right above the reply input and only shows or folds the list, which always sits above it.
-    // shown: the list with its titles only, taking its room from the conversation. open: the number of the open row; the list then grows up over the conversation, which keeps the size it had with the titles only.
-    // part: list is the list alone. stack puts the list and the line one after the other at full height, for boards without a conversation.
-    const open = Number(this.props.open ?? 0);
-    const shown = stack || (this.props.shown ?? false) || open > 0, over = !list && !stack && open > 0;
+    // The line stays right above the reply input. Closed, it is one line however many items wait; pressing it opens the panel above it, which takes its room from the conversation.
+    // shown: the titles. open: the number of the item shown in place of them. A single item has no titles to choose from, so it opens straight away.
+    // items() is oldest first; what is put off comes last.
     const items = this.items();
     const wait = items.filter((i) => !i.later), later = items.filter((i) => i.later);
-    const count = (kind, one, many) => { const n = wait.filter((i) => i.kind === kind).length; return n ? [n + ' ' + (n === 1 ? one : many)] : []; };
-    const yellow = wait.length > 0;
-    const main = yellow ? wait : later;
-    const several = main.length > 1 || shown;
-    // One group per session. Groups with something waiting come first (this session, then by their oldest item), then the later-only ones. items() is oldest first.
-    const groups = [];
-    for (const i of [...wait, ...later]) {
-      const from = i.from ?? '';
-      const g = groups.find((x) => x.from === from);
-      if (g) g.items.push(i); else groups.push({ from, waits: !i.later, items: [i] });
-    }
-    groups.sort((a, b) => b.waits - a.waits || !!a.from - !!b.from);
-    const sorted = groups.flatMap((g) => g.items);
+    const all = [...wait, ...later], n = all.length, yellow = wait.length > 0, main = yellow ? wait : later;
+    const open = Number(this.props.open ?? 0) || (this.props.shown && n === 1 ? 1 : 0);
+    const itemOpen = open > 0, listOpen = !itemOpen && (this.props.shown ?? false), closed = !itemOpen && !listOpen;
+    const it = all[Math.max(open, 1) - 1], several = main.length > 1 || !closed;
+    const put = (i) => i.later ? 'later' + (i.bySession ? ' · set by the session' : '') : '';
     const head = yellow ? wait.length + ' waiting for you' : later.length + ' for later';
-    const pad = 'max(24px, calc((100% - 712px) / 2))';
-    // The height of the list with its titles only (one line each), kept free under the open list.
-    const rowsH = 'min(40vh, ' + groups.reduce((n, g) => n + (g.from ? (phone ? 45 : 31) : groups.length > 1 ? 31 : 0) + g.items.length * (phone ? 49 : 37), 1) + 'px)';
+    const pad = phone ? '14px' : 'max(24px, calc((100% - 712px) / 2))';
     return {
-      phone, rowsH, isLine: !list, over, showList: list || shown,
+      phone, n, it: { from: '', ...it }, itLater: put(it), head, itemOpen, listOpen, closed, back: itemOpen && n > 1,
       line: yellow ? '#fbbf24' : '#3f3f46', dot: yellow ? '#fbbf24' : '#71717a', labelColor: yellow ? '#fbbf24' : '#d4d4d8',
-      head,
       label: several ? head : main[0].kind + (yellow ? '' : ' · later'),
-      detail: !several ? main[0].title : yellow ? [...count('Proposal', 'proposal', 'proposals'), ...count('To-do', 'to-do', 'to-dos'), ...count('Review', 'review', 'reviews')].join(' · ') : '',
-      lineFrom: several ? '' : main[0].from ?? '',
-      detailColor: several ? '#a1a1aa' : '#fafafa', detailFs: several ? '12.5px' : 'inherit',
+      firstKind: several ? main[0].kind : '', first: main[0].title, lineFrom: main[0].from ?? '',
       laterCount: yellow && later.length ? later.length + ' later' : '',
-      openStr: String(shown), toggle: shown ? 'Hide' : 'Show', chev: shown ? '▾' : '▴',
-      lineH: phone ? '44px' : '36px', lineFs: phone ? '14px' : '13px', linePad: phone ? '12px' : pad,
-      listLine: over && yellow ? '#fbbf24' : '#3f3f46', listPad: list || phone ? '0' : '0 ' + pad,
-      listPos: over ? 'absolute' : 'relative', listX: over && !phone ? pad : '0',
-      listMax: list || stack ? 'none' : !over ? '40vh' : phone ? '480px' : '580px', listEdges: phone ? '1px 0 0' : list ? '1px' : '1px 1px 0', shadow: over ? '0 -12px 36px rgb(0 0 0 / 60%)' : 'none',
-      groupH: phone ? '44px' : '30px', ownH: '30px', padX: phone ? '14px' : '16px', rowH: phone ? '48px' : '36px', rowFs: phone ? '15px' : '14px',
-      dir: phone ? 'column' : 'row', align: phone ? 'flex-start' : 'baseline', gap: phone ? '0' : '0 10px', wrap: phone ? 'nowrap' : 'wrap',
-      groups: groups.map((g) => ({
-        name: g.from || 'This session', link: !!g.from, own: !g.from && groups.length > 1, edge: groups.length > 1 ? '#3f3f46' : '#2a2a2a',
-        rows: g.items.map((item, j) => {
-          const o = open === sorted.indexOf(item) + 1;
-          // A closed row shows up to two lines of its title; the open row shows all of it.
-          return { item, edge: j || g.from || groups.length > 1 ? '1px solid #2a2a2a' : '0', lines: o ? 0 : 2, refs: o ? 'link' : 'still', pos: o ? 'sticky' : 'relative', z: o ? 1 : 0, label: item.kind + ' ' + item.title, kind: item.kind, title: item.title, sub: item.later ? 'later' + (item.bySession ? ' · set by the session' : '') : '', open: o, openStr: String(o), chev: o ? '▾' : '▸' };
-        })
-      }))
+      openStr: String(!closed), toggle: closed ? 'Show' : 'Hide', chev: closed ? '▴' : '▾',
+      pad, indent: phone ? '14px' : 'calc(' + pad + ' + 15px)', cardL: phone ? '0' : 'calc(' + pad + ' - 1px)', cardR: phone ? '0' : 'calc(' + pad + ' - 16px)',
+      fs: phone ? '15px' : '14px', lineFs: phone ? '14px' : '13px', lineH: phone ? '44px' : '36px', rowH: phone ? '52px' : '36px', fromH: phone ? '44px' : '22px',
+      listMax: phone ? '286px' : '198px', itemMax: phone ? '450px' : '580px', headPad: n > 1 ? '0' : '10px',
+      dir: phone ? 'column' : 'row', align: phone ? 'flex-start' : 'baseline', titleFlex: phone ? 'none' : '0 1 auto', subFlex: phone ? 'none' : '1 1 80px',
+      rows: all.map((i, k) => ({ kind: i.kind, title: i.title, label: i.kind + ' ' + i.title, sub: [i.from ? 'From ' + i.from : '', put(i)].filter(Boolean).join(' · '), edge: k ? '1px solid #2a2a2a' : '0' }))
     };
   }
 }

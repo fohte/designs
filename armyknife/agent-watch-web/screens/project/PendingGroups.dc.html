@@ -13,15 +13,15 @@
 body{margin:0}
 </style>
 </helmet>
-<div style="width: 1860px; height: 1010px; box-sizing: border-box; padding: 30px; display: grid; grid-template-columns: repeat(3, 580px); gap: 30px; background: #3a3a3f; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif"><sc-for list="{{views}}" as="v" hint-placeholder-count="6"><section style="width: {{v.w}}; display: flex; flex-direction: column; gap: 10px"><h2 style="margin: 0; font-size: 16px; line-height: 24px">{{v.name}}</h2><div style="background: #0a0a0a"><dc-import name="Pending" part="stack" set="{{v.set}}" open="{{ 1 }}" phone="{{v.phone}}" hint-size="100%,340px"></dc-import></div></section></sc-for></div>
+<div style="width: 1860px; height: 760px; box-sizing: border-box; padding: 30px; display: grid; grid-template-columns: repeat(3, 580px); gap: 30px; background: #3a3a3f; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif"><sc-for list="{{views}}" as="v" hint-placeholder-count="6"><section style="width: {{v.w}}; display: flex; flex-direction: column; gap: 10px"><h2 style="margin: 0; font-size: 16px; line-height: 24px">{{v.name}}</h2><div style="background: #0a0a0a"><dc-import name="Pending" set="{{v.set}}" shown="{{v.shown}}" open="{{v.open}}" phone="{{v.phone}}" hint-size="100%,340px"></dc-import></div></section></sc-for></div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1860,"height":1010}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1860,"height":760}}'>
 class Component extends DCLogic {
   renderVals() {
     const cases = [
-      { set: "todo", name: "このセッションの項目だけ (見出しなし)" },
-      { set: "child", name: "子セッションの 1 件だけ" },
-      { set: "childLater", name: "このセッションは later だけ (最後に置く)" }
+      { set: "many", shown: true, open: 0, name: "子の項目は題名の後ろに From を添える" },
+      { set: "child", shown: true, open: 0, name: "1 件だけのときは一覧を挟まず中身を開く" },
+      { set: "childLater", shown: true, open: 0, name: "later は最後に置く" }
     ];
     return { views: [
       ...cases.map((c) => ({ ...c, w: "580px", phone: false })),

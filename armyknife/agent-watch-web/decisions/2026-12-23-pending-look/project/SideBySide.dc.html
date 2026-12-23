@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>いつも 1 行。題名を横に並べ、押した項目を開く</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1480px; height: 1140px; box-sizing: border-box; padding: 20px; display: grid; grid-template-columns: 700px 700px; gap: 24px 40px; align-content: start; background: #e4e4e7; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif">
+<div><h2 style="margin: 0 0 10px; font-size: 15px; line-height: 20px; font-weight: 700; color: #27272a">1 件</h2><dc-import name="Bottom" look="chips" set="one" open="{{ 0 }}" phone="{{ false }}" h="456px" hint-size="100%,456px"></dc-import></div>
+<div><h2 style="margin: 0 0 10px; font-size: 15px; line-height: 20px; font-weight: 700; color: #27272a">12 件 · 右は横にスクロールする</h2><dc-import name="Bottom" look="chips" set="pile" open="{{ 0 }}" phone="{{ false }}" h="456px" hint-size="100%,456px"></dc-import></div>
+<div><h2 style="margin: 0 0 10px; font-size: 15px; line-height: 20px; font-weight: 700; color: #27272a">12 件 · 1 件目を押した</h2><dc-import name="Bottom" look="chips" set="pile" open="{{ 1 }}" phone="{{ false }}" h="560px" hint-size="100%,560px"></dc-import></div>
+<div><h2 style="margin: 0 0 10px; font-size: 15px; line-height: 20px; font-weight: 700; color: #27272a">12 件 · 横に送って 5 件目を押した</h2><dc-import name="Bottom" look="chips" set="pile" open="{{ 5 }}" phone="{{ false }}" h="560px" hint-size="100%,560px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1480,"height":1140}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

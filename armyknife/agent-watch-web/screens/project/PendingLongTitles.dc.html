@@ -13,9 +13,9 @@
 body{margin:0}
 </style>
 </helmet>
-<div style="width: 1690px; height: 960px; box-sizing: border-box; padding: 30px; display: flex; gap: 30px; background: #3a3a3f; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif"><sc-for list="{{views}}" as="v" hint-placeholder-count="3"><section style="flex: none; width: {{v.w}}; display: flex; flex-direction: column; gap: 10px"><h2 style="margin: 0; font-size: 16px; line-height: 24px">{{v.name}}</h2><div style="background: #0a0a0a"><dc-import name="Pending" part="list" set="long" open="{{ 1 }}" phone="{{v.phone}}" hint-size="100%,560px"></dc-import></div><h2 style="margin: 14px 0 0; font-size: 16px; line-height: 24px">折りたたんだ 1 行 (1 件だけのとき)</h2><dc-import name="Pending" set="longOne" phone="{{v.phone}}" hint-size="100%,40px"></dc-import></section></sc-for></div>
+<div style="width: 1690px; height: 1220px; box-sizing: border-box; padding: 30px; display: flex; gap: 30px; background: #3a3a3f; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif"><sc-for list="{{views}}" as="v" hint-placeholder-count="3"><section style="flex: none; width: {{v.w}}; display: flex; flex-direction: column; gap: 10px"><h2 style="margin: 0; font-size: 16px; line-height: 24px">{{v.name}}</h2><div style="background: #0a0a0a"><dc-import name="Pending" set="long" shown="{{ true }}" phone="{{v.phone}}" hint-size="100%,240px"></dc-import></div><h2 style="margin: 14px 0 0; font-size: 16px; line-height: 24px">先頭の項目を開いたとき</h2><div style="background: #0a0a0a"><dc-import name="Pending" set="long" open="{{ 1 }}" phone="{{v.phone}}" hint-size="100%,440px"></dc-import></div><h2 style="margin: 14px 0 0; font-size: 16px; line-height: 24px">閉じた 1 行 (1 件だけのとき)</h2><dc-import name="Pending" set="longOne" phone="{{v.phone}}" hint-size="100%,40px"></dc-import></section></sc-for></div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1690,"height":960}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1690,"height":1220}}'>
 class Component extends DCLogic {
   renderVals() {
     return { views: [

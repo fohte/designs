@@ -27,7 +27,7 @@ body{margin:0}
 </sc-for>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"part":{"editor":"enum","options":["top","list"],"default":"list"},"phone":{"editor":"boolean","default":false},"view":{"editor":"enum","options":["inbox","board"],"default":"inbox"},"inboxCount":{"editor":"int","default":6},"session":{"editor":"enum","options":["","question","code","review","waiting","working","drafts","todo"],"default":"question"},"ended":{"editor":"boolean","default":false},"wait":{"editor":"boolean","default":false},"long":{"editor":"boolean","default":false},"opened":{"editor":"boolean","default":false},"folded":{"editor":"boolean","default":false},"$preview":{"width":280,"height":620}}'>
+<script type="text/x-dc" data-dc-script data-props='{"part":{"editor":"enum","options":["top","list"],"default":"list"},"phone":{"editor":"boolean","default":false},"view":{"editor":"enum","options":["inbox","board","none"],"default":"inbox"},"inboxCount":{"editor":"int","default":7},"session":{"editor":"enum","options":["","question","code","review","waiting","working","drafts","todo"],"default":"question"},"ended":{"editor":"boolean","default":false},"wait":{"editor":"boolean","default":false},"long":{"editor":"boolean","default":false},"opened":{"editor":"boolean","default":false},"folded":{"editor":"boolean","default":false},"calm":{"editor":"boolean","default":false},"$preview":{"width":280,"height":620}}'>
 class Component extends DCLogic {
   renderVals() {
     // part: top is Inbox and Board, list is Starred and the repositories.
@@ -42,6 +42,8 @@ class Component extends DCLogic {
     const long = this.props.long ?? false;
     // opened: the parent that starts closed has been pressed. folded: the first repository is folded; the row of the open conversation stays under its heading.
     const opened = this.props.opened ?? false, folded = this.props.folded ?? false;
+    // calm: every item in the Inbox is answered, so the sessions that waited are running again.
+    const calm = this.props.calm ?? false, needs = (st) => !['Working', 'Waiting', 'Done'].includes(st);
     const ring = (x, y, r) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`;
     const I = {
       inbox: ['M22 12h-6l-2 3h-4l-2-3H2', 'M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z'],
@@ -67,7 +69,7 @@ class Component extends DCLogic {
     const left = (lv) => (px + (lv < 0 ? 0 : 12 + lv * 14)) + 'px';
     const ses = (key, st0, name, meta, lv = 0, x = {}) => {
       const on = !!key && key === session;
-      const st = on && ended ? 'Done' : st0;
+      const st = on && ended ? 'Done' : calm && needs(st0) ? 'Working' : st0;
       const unread = !['Working', 'Waiting', 'Done', 'Plan'].includes(st);
       return mk({
         ic: st, name, meta, iconColor: COLOR[st] ?? '#fbbf24', fill: st === 'Working' ? 'currentColor' : 'none',
@@ -77,17 +79,17 @@ class Component extends DCLogic {
       });
     };
     // The heading stays at the top while its sessions scroll under it.
-    const repo = (name, n, open = true) => mk({ name, mt: '8px', pos: 'sticky', z: '1', bg: '#0f0f0f', meta: n ? String(n) : '', metaColor: '#fbbf24', caret: open ? '▾' : '▸', color: '#fafafa', weight: 700, nameStyle: "font-family: 'JetBrains Mono', monospace; font-size: " + (phone ? '14px' : '12.5px') });
+    const repo = (name, n, open = true) => mk({ name, mt: '8px', pos: 'sticky', z: '1', bg: '#0f0f0f', meta: n && !calm ? String(n) : '', metaColor: '#fbbf24', caret: open ? '▾' : '▸', color: '#fafafa', weight: 700, nameStyle: "font-family: 'JetBrains Mono', monospace; font-size: " + (phone ? '14px' : '12.5px') });
     // A row drawn only while its conversation is open.
     const only = (key, ...r) => key === session ? [ses(key, ...r)] : [];
     // A parent starts open when the open conversation or a session that needs an answer is under it, and closed otherwise. open: it has been pressed open.
     const fam = (parent, kids, open = false) =>
-      open || kids.some((k) => (k.key && k.key === session) || !['Working', 'Waiting', 'Done'].includes(k.st))
+      open || kids.some((k) => (k.key && k.key === session) || (!calm && needs(k.st)))
         ? [parent, ...kids.map((k) => ses(k.key ?? '', k.st, k.name, k.meta, 1))] : [{ ...parent, caret: '▸' }];
     const on = { bg: '#262626', color: '#fafafa', weight: 700, current: 'true' };
     const view = this.props.view ?? 'inbox';
     const rows = part === 'top' ? [
-      mk({ ic: 'inbox', name: 'Inbox', meta: String(this.props.inboxCount ?? 6), metaColor: '#fbbf24', ...(view === 'inbox' ? on : {}) }),
+      mk({ ic: 'inbox', name: 'Inbox', meta: String((this.props.inboxCount ?? 7) || ''), metaColor: '#fbbf24', ...(view === 'inbox' ? on : {}) }),
       mk({ ic: 'board', name: 'Board', ...(view === 'board' ? on : {}) })
     ] : [
       head('Starred'),

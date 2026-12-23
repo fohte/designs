@@ -14,8 +14,7 @@ body{margin:0}
 </style>
 </helmet>
 <div style="position: relative; width: 1440px; height: 900px; display: flex; overflow: hidden; background: #0a0a0a; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif">
-<div style="flex: none; width: 280px"><dc-import name="Nav" view="inbox" session="review" activity="{{ activity }}" hint-size="280px,900px"></dc-import></div>
-<div style="flex: none; width: 460px; border-right: 1px solid #2a2a2a"><dc-import name="InboxList" filter="none" current="{{ one }}" close="failed" hint-size="460px,900px"></dc-import></div>
+<div style="flex: none; width: 280px"><dc-import name="Nav" view="none" session="review" activity="{{ activity }}" hint-size="280px,900px"></dc-import></div>
 <div style="flex: 1; min-width: 0"><dc-import name="Conversation" variant="review" merge-state="failed" action-line="{{ line }}" hint-size="100%,900px"></dc-import></div>
 <div style="position: absolute; z-index: 10; left: 16px; bottom: 16px; width: 360px"><dc-import name="ToastStack" items="{{ toasts }}" hint-size="100%,300px"></dc-import></div>
 </div>
@@ -26,7 +25,6 @@ class Component extends DCLogic {
     const mergeErr = 'Head branch was updated after you confirmed. Confirm the new head to merge.';
     const closeErr = 'The session did not stop within 10 s.';
     return {
-      one: 1,
       activity: { count: '2', tone: 'failure' },
       line: { result: 'mergeFailed', pr: 2049, reason: mergeErr, time: '12:03' },
       toasts: [

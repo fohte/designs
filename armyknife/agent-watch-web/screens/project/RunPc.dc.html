@@ -14,8 +14,7 @@ body{margin:0}
 </style>
 </helmet>
 <div style="position: relative; width: 1440px; height: 900px; display: flex; overflow: hidden; background: #0a0a0a; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif">
-<div style="flex: none; width: 280px"><dc-import name="Nav" view="inbox" session="review" activity="{{ activity }}" activity-open="{{ open }}" hint-size="280px,900px"></dc-import></div>
-<div style="flex: none; width: 460px; border-right: 1px solid #2a2a2a"><dc-import name="InboxList" filter="none" current="{{ one }}" hint-size="460px,900px"></dc-import></div>
+<div style="flex: none; width: 280px"><dc-import name="Nav" view="none" session="review" activity="{{ activity }}" activity-open="{{ open }}" hint-size="280px,900px"></dc-import></div>
 <div style="flex: 1; min-width: 0"><dc-import name="Conversation" variant="review" bang="{{ bang }}" bang-highlight="{{ highlight }}" action-line="{{ line }}" hint-size="100%,900px"></dc-import></div>
 <sc-if value="{{hasToast}}" hint-placeholder-val="{{ true }}"><div style="position: absolute; z-index: 10; left: 16px; bottom: 16px; width: 360px"><dc-import name="ToastStack" items="{{ toasts }}" hint-size="100%,150px"></dc-import></div></sc-if>
 <sc-if value="{{open}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; z-index: 10; left: 288px; bottom: 148px; width: 400px"><dc-import name="Activity" items="{{ rows }}" hint-size="100%,520px"></dc-import></div></sc-if>
@@ -40,7 +39,7 @@ class Component extends DCLogic {
     const open = state === 'activity';
     const tone = state === 'running' ? 'running' : ['succeeded', 'count'].includes(state) ? 'idle' : 'failure';
     return {
-      one: 1, open,
+      open,
       bang: { activity: 'failed', output: 'failed' }[state] ?? state,
       highlight: state === 'output',
       activity: open ? { count: '2', tone: 'failure' } : { count: tone === 'idle' ? '' : '1', tone },

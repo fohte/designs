@@ -50,7 +50,7 @@ class Component extends DCLogic {
     const at = state === 'views' ? 0 : 2;
     return {
       // state: views is the dialog as / opens it, with nothing typed; kind is after kind: was typed.
-      show: state === 'views' ? 'Show 6 sessions' : 'Show 2 sessions',
+      show: state === 'views' ? 'Show 7 items' : 'Show 2 items',
       isViews: state === 'views', isKind: state === 'kind', typed: state === 'kind' ? 'kind:' : '',
       views: [
         { name: 'web-app のレビュー', count: 3, color: '#fbbf24', bg: '#3f3f46' },
@@ -61,12 +61,12 @@ class Component extends DCLogic {
       ].map(([label, key], i) => ({ label, key, selected: i === at ? 'true' : 'false', line: i === at ? '#fafafa' : 'transparent', color: i === at ? '#fafafa' : '#a1a1aa' })),
       kinds: [
         ['Question', '#fbbf24', 1, true],
+        ['To-do', '#fbbf24', 1, false],
         ['Review', '#fbbf24', 1, true],
         ['Error', '#f87171', 1, false],
-        ['Plan', '#d4d4d8', 1, false],
+        ['Plan', '#fbbf24', 1, false],
         ['Approve', '#fbbf24', 1, false],
-        ['Proposal', '#fbbf24', 1, false],
-        ['Working', '#60a5fa', 5, false]
+        ['Proposal', '#fbbf24', 1, false]
       ].map(([label, color, count, checked]) => ({ label, color, count, checked, unchecked: !checked }))
     };
   }

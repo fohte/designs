@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>InboxItem</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 100%; box-sizing: border-box; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 14px; line-height: 1.55">
+<dc-import name="PendingCard" item="{{ item }}" phone="{{ phone }}" hint-size="100%,300px"></dc-import>
+<div style="padding: 0 {{padX}} 12px"><a href="#" style="min-height: {{linkH}}; display: inline-flex; align-items: center; gap: 6px; color: #d4d4d8; font-size: 13px">Open conversation <span aria-hidden="true">↗</span></a></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"phone":{"editor":"boolean","default":false},"$preview":{"width":712,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const phone = this.props.phone ?? false;
+    return {
+      phone, padX: phone ? '14px' : '16px', linkH: phone ? '44px' : '28px',
+      item: { kind: 'Proposal', title: '再送の上限', detail: '失敗が続いたときに何回で止めるかを決めてください。', options: [
+        { label: '3 回で止める', recommended: true, desc: '失敗が続くときは早めに諦める。', pro: '送信先に負荷をかけない', con: '応答の遅い送信先には届かないことがある' },
+        { label: '5 回まで続ける', desc: '応答の遅い送信先でも届く。', pro: '届く件数が増える', con: '諦めるまで時間がかかる' }
+      ] }
+    };
+  }
+}
+</script>
+</body>
+</html>

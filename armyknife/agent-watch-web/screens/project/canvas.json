@@ -214,7 +214,7 @@
       "y": 6780,
       "w": 1440,
       "h": 900,
-      "title": "Close が失敗 · Inbox の e で、開いていないセッションを閉じた",
+      "title": "Close が失敗 · Inbox の E で、最後の項目のセッションを閉じた",
       "page": "topbar"
     },
     "CloseInbox.dc.html": {
@@ -222,7 +222,7 @@
       "y": 5020,
       "w": 1440,
       "h": 900,
-      "title": "Inbox で Review の行に e",
+      "title": "Inbox で Review の項目に E",
       "page": "topbar"
     },
     "CloseMenu.dc.html": {
@@ -342,7 +342,7 @@
       "y": 7960,
       "w": 1440,
       "h": 900,
-      "title": "Inbox と会話",
+      "title": "Inbox · 項目の一覧と、選んだ項目の中身",
       "page": "inbox"
     },
     "InboxFilter.dc.html": {
@@ -368,22 +368,6 @@
       "h": 900,
       "title": "InboxList",
       "page": "components"
-    },
-    "InboxTodoLater.dc.html": {
-      "x": 0,
-      "y": 13240,
-      "w": 1440,
-      "h": 900,
-      "title": "後に回した to-do だけのセッションは In progress に出す",
-      "page": "inbox"
-    },
-    "Later.dc.html": {
-      "x": 0,
-      "y": 9280,
-      "w": 1440,
-      "h": 900,
-      "title": "Later メニュー (L)",
-      "page": "inbox"
     },
     "Main.dc.html": {
       "x": 0,
@@ -750,7 +734,7 @@
       "page": "topbar"
     },
     "PhoneDrawer.dc.html": {
-      "x": 1990,
+      "x": 2460,
       "y": 7960,
       "w": 390,
       "h": 844,
@@ -789,14 +773,6 @@
       "title": "iPhone · 絞り込んだ状態",
       "page": "inbox"
     },
-    "PhoneInboxLater.dc.html": {
-      "x": 2460,
-      "y": 9280,
-      "w": 390,
-      "h": 844,
-      "title": "iPhone · Later を押したあと",
-      "page": "inbox"
-    },
     "PhoneInboxRowMenu.dc.html": {
       "x": 1990,
       "y": 9280,
@@ -818,15 +794,7 @@
       "y": 9280,
       "w": 390,
       "h": 844,
-      "title": "iPhone · 行の中で左にスワイプ (Later と Close が出る)",
-      "page": "inbox"
-    },
-    "PhoneInboxTodoLater.dc.html": {
-      "x": 1520,
-      "y": 13240,
-      "w": 390,
-      "h": 844,
-      "title": "iPhone · 後に回した to-do だけのセッションは In progress に出す",
+      "title": "iPhone · 行の中で左にスワイプ (Close が出る)",
       "page": "inbox"
     },
     "PhoneInboxUpdate.dc.html": {
@@ -1181,7 +1149,7 @@
       "page": "status-panel"
     },
     "TaskLinks.dc.html": {
-      "x": 2460,
+      "x": 2930,
       "y": 7960,
       "w": 1440,
       "h": 900,
@@ -1369,7 +1337,7 @@
       "y": 14860,
       "w": 1440,
       "h": 900,
-      "title": "Inbox · Project で並べた (区分の中に project ごとの小見出し)",
+      "title": "Inbox · Project で並べた (Starred と Others の中に project ごとの小見出し)",
       "page": "inbox"
     },
     "PhoneInboxSortProject.dc.html": {
@@ -1396,25 +1364,9 @@
       "page": "components",
       "title": "SortMenu"
     },
-    "InboxWaiting.dc.html": {
-      "x": 0,
-      "y": 16480,
-      "w": 1440,
-      "h": 900,
-      "title": "Inbox · 他の作業を待っているセッションは Later の下の Waiting に分ける (先頭を会話で開いている)",
-      "page": "inbox"
-    },
-    "PhoneInboxWaiting.dc.html": {
-      "x": 1520,
-      "y": 16480,
-      "w": 390,
-      "h": 844,
-      "title": "iPhone · Waiting 3 ⌄ を開いた",
-      "page": "inbox"
-    },
     "PhoneDrawerWaiting.dc.html": {
-      "x": 1990,
-      "y": 16480,
+      "x": 5630,
+      "y": 7960,
       "w": 390,
       "h": 844,
       "title": "iPhone · ナビゲーションの待っているセッションにも砂時計",
@@ -1425,7 +1377,7 @@
       "y": 17700,
       "w": 1440,
       "h": 900,
-      "title": "長い repo 名とブランチ名 · Inbox は repo とブランチから … で縮め、ナビは名前の後ろを … にする (Proposal の行の repo にマウスを置いた)",
+      "title": "長い repo 名とタイトル · 1 行目も 2 行目も後ろを … にする (1 行目の項目の 2 行目にマウスを置いた)",
       "page": "inbox"
     },
     "PhoneInboxLongNames.dc.html": {
@@ -2100,36 +2052,20 @@
       "title": "会話のヘッダー · 幅が 480px · tq タスクの名前から縮み、親はタイトルより先に縮む",
       "page": "topbar"
     },
-    "LaterUntil.dc.html": {
+    "ConversationMenuLater.dc.html": {
       "x": 0,
       "y": 23960,
       "w": 1440,
       "h": 900,
-      "title": "Later のメニュー · 6 つ目に Until something else is done… (6 か ↵ で ⌘K を開く)",
+      "title": "会話の ⋯ の Later · 選択肢を横に開く",
       "page": "inbox"
     },
-    "PhoneInboxLaterUntil.dc.html": {
+    "PhoneChatMenuLater.dc.html": {
       "x": 1520,
       "y": 23960,
       "w": 390,
       "h": 844,
-      "title": "iPhone · Later のシート · 6 つ目に Until something else is done…",
-      "page": "inbox"
-    },
-    "ConversationMenuLater.dc.html": {
-      "x": 1990,
-      "y": 23960,
-      "w": 1440,
-      "h": 900,
-      "title": "会話の ⋯ の Later · Inbox の L と同じ選択肢を横に開く",
-      "page": "inbox"
-    },
-    "PhoneChatMenuLater.dc.html": {
-      "x": 3510,
-      "y": 23960,
-      "w": 390,
-      "h": 844,
-      "title": "iPhone · 会話の ⋯ の Later · Inbox のスワイプと同じシート",
+      "title": "iPhone · 会話の ⋯ の Later · 下からのシート",
       "page": "inbox"
     },
     "InboxLaterGroup.dc.html": {
@@ -2233,7 +2169,7 @@
       "y": 22430,
       "w": 390,
       "h": 844,
-      "title": "iPhone · 再開したあとの Inbox (同じ tq task のほかのセッションは Needs action に戻る)",
+      "title": "iPhone · 再開したあとの Inbox (同じ tq task のほかのセッションの項目が戻る)",
       "page": "conversation"
     },
     "ConversationWaitFailed.dc.html": {
@@ -2241,7 +2177,7 @@
       "y": 23750,
       "w": 1440,
       "h": 900,
-      "title": "会話 · PR が merge されずに閉じた · Needs action に赤い行で戻り、トーストは残る",
+      "title": "会話 · PR が merge されずに閉じた · 返事待ちに戻り、トーストは残る",
       "page": "conversation"
     },
     "PhoneChatWaitFailed.dc.html": {
@@ -3069,7 +3005,7 @@
       "page": "components"
     },
     "InboxFilterViews.dc.html": {
-      "x": 7850,
+      "x": 0,
       "y": 9280,
       "w": 1440,
       "h": 900,
@@ -3077,7 +3013,7 @@
       "page": "inbox"
     },
     "PhoneInboxFilterViews.dc.html": {
-      "x": 9370,
+      "x": 2460,
       "y": 9280,
       "w": 390,
       "h": 844,
@@ -3093,7 +3029,7 @@
       "title": "iPhone · tq のタスクをタップしたとき"
     },
     "NavTree.dc.html": {
-      "x": 3980,
+      "x": 4450,
       "y": 7960,
       "w": 1100,
       "h": 980,
@@ -3251,6 +3187,158 @@
       "h": 844,
       "title": "iPhone · 情報のシート · 終わった PR の行を押した",
       "page": "status-panel"
+    },
+    "InboxItemTodo.dc.html": {
+      "x": 0,
+      "y": 26600,
+      "w": 1440,
+      "h": 900,
+      "title": "To-do · ボタンのある項目",
+      "page": "inbox"
+    },
+    "PhoneInboxItemTodo.dc.html": {
+      "x": 1520,
+      "y": 26600,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · To-do",
+      "page": "inbox"
+    },
+    "InboxItemReview.dc.html": {
+      "x": 1990,
+      "y": 26600,
+      "w": 1440,
+      "h": 900,
+      "title": "Review · Review in crit で crit のタブを開く",
+      "page": "inbox"
+    },
+    "PhoneInboxItemReview.dc.html": {
+      "x": 3510,
+      "y": 26600,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · Review",
+      "page": "inbox"
+    },
+    "InboxItemError.dc.html": {
+      "x": 3980,
+      "y": 26600,
+      "w": 1440,
+      "h": 900,
+      "title": "Error · 選択肢がないので、最後の返信を読んで下の欄に書く",
+      "page": "inbox"
+    },
+    "PhoneInboxItemError.dc.html": {
+      "x": 5500,
+      "y": 26600,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · Error",
+      "page": "inbox"
+    },
+    "InboxItemApprove.dc.html": {
+      "x": 5970,
+      "y": 26600,
+      "w": 1440,
+      "h": 900,
+      "title": "Approve · 実行するコマンドを出す",
+      "page": "inbox"
+    },
+    "PhoneInboxItemApprove.dc.html": {
+      "x": 7490,
+      "y": 26600,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · Approve",
+      "page": "inbox"
+    },
+    "InboxItemProposal.dc.html": {
+      "x": 7960,
+      "y": 26600,
+      "w": 1440,
+      "h": 900,
+      "title": "Proposal · 案を選ぶ",
+      "page": "inbox"
+    },
+    "PhoneInboxItemProposal.dc.html": {
+      "x": 9480,
+      "y": 26600,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · Proposal",
+      "page": "inbox"
+    },
+    "PhoneInboxItem.dc.html": {
+      "x": 1990,
+      "y": 7960,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 項目を開いた · ‹ で一覧に戻る",
+      "page": "inbox"
+    },
+    "InboxEmpty.dc.html": {
+      "x": 0,
+      "y": 13240,
+      "w": 1440,
+      "h": 900,
+      "title": "返事を待つ項目がないとき · Starred のセッションの最後の返信を出し、押すと会話を開く",
+      "page": "inbox"
+    },
+    "PhoneInboxEmpty.dc.html": {
+      "x": 1520,
+      "y": 13240,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 返事を待つ項目がないとき",
+      "page": "inbox"
+    },
+    "InboxWaitResumed.dc.html": {
+      "x": 0,
+      "y": 16480,
+      "w": 1440,
+      "h": 900,
+      "title": "待っていた PR が merge された · 同じ tq task のほかのセッションの項目が戻る",
+      "page": "inbox"
+    },
+    "InboxWaitFailed.dc.html": {
+      "x": 1520,
+      "y": 16480,
+      "w": 1440,
+      "h": 900,
+      "title": "PR が merge されずに閉じた · 理由を赤で添えて戻る",
+      "page": "inbox"
+    },
+    "InboxRows.dc.html": {
+      "x": 0,
+      "y": 15580,
+      "w": 460,
+      "h": 560,
+      "title": "InboxRows",
+      "page": "components"
+    },
+    "InboxRow.dc.html": {
+      "x": 540,
+      "y": 15580,
+      "w": 460,
+      "h": 59,
+      "title": "InboxRow",
+      "page": "components"
+    },
+    "ItemPane.dc.html": {
+      "x": 1080,
+      "y": 15580,
+      "w": 700,
+      "h": 900,
+      "title": "ItemPane",
+      "page": "components"
+    },
+    "InboxEmptyPane.dc.html": {
+      "x": 1860,
+      "y": 15580,
+      "w": 700,
+      "h": 260,
+      "title": "InboxEmptyPane",
+      "page": "components"
     }
   },
   "order": [
@@ -3258,7 +3346,6 @@
     "Inbox.dc.html",
     "PhoneInbox.dc.html",
     "PhoneDrawer.dc.html",
-    "Later.dc.html",
     "InboxFilter.dc.html",
     "InboxFiltered.dc.html",
     "TaskLinks.dc.html",
@@ -3371,11 +3458,8 @@
     "CodeCopyUser.dc.html",
     "PhoneChatCodeCopyUser.dc.html",
     "CodeBlock.dc.html",
-    "InboxTodoLater.dc.html",
-    "PhoneInboxTodoLater.dc.html",
     "PhoneInboxSwipe.dc.html",
     "PhoneInboxRowMenu.dc.html",
-    "PhoneInboxLater.dc.html",
     "PhoneInboxClose.dc.html",
     "PhoneInboxFilter.dc.html",
     "PhoneInboxFiltered.dc.html",
@@ -3430,8 +3514,6 @@
     "PhoneInboxSortProject.dc.html",
     "SortControl.dc.html",
     "SortMenu.dc.html",
-    "InboxWaiting.dc.html",
-    "PhoneInboxWaiting.dc.html",
     "PhoneDrawerWaiting.dc.html",
     "InboxLongNames.dc.html",
     "PhoneInboxLongNames.dc.html",
@@ -3519,8 +3601,6 @@
     "HeaderBranchTip.dc.html",
     "PhoneChatBranchPress.dc.html",
     "HeaderNarrow.dc.html",
-    "LaterUntil.dc.html",
-    "PhoneInboxLaterUntil.dc.html",
     "ConversationMenuLater.dc.html",
     "PhoneChatMenuLater.dc.html",
     "InboxLaterGroup.dc.html",
@@ -3660,7 +3740,26 @@
     "StatusPrs.dc.html",
     "PhoneStatusPrs.dc.html",
     "StatusPrsOpen.dc.html",
-    "PhoneStatusPrsOpen.dc.html"
+    "PhoneStatusPrsOpen.dc.html",
+    "InboxItemTodo.dc.html",
+    "PhoneInboxItemTodo.dc.html",
+    "InboxItemReview.dc.html",
+    "PhoneInboxItemReview.dc.html",
+    "InboxItemError.dc.html",
+    "PhoneInboxItemError.dc.html",
+    "InboxItemApprove.dc.html",
+    "PhoneInboxItemApprove.dc.html",
+    "InboxItemProposal.dc.html",
+    "PhoneInboxItemProposal.dc.html",
+    "PhoneInboxItem.dc.html",
+    "InboxEmpty.dc.html",
+    "PhoneInboxEmpty.dc.html",
+    "InboxWaitResumed.dc.html",
+    "InboxWaitFailed.dc.html",
+    "InboxRows.dc.html",
+    "InboxRow.dc.html",
+    "ItemPane.dc.html",
+    "InboxEmptyPane.dc.html"
   ],
   "pages": [
     {
@@ -3795,15 +3894,15 @@
     "rowInboxConversation": {
       "x": 0,
       "y": 7737,
-      "text": "Inbox と会話 · tq タスクが複数のとき",
+      "text": "Inbox、ナビ、tq タスクが複数のとき",
       "kind": "title1",
-      "maxW": 3900,
+      "maxW": 6020,
       "page": "inbox"
     },
     "rowInboxLaterFilter": {
       "x": 0,
       "y": 8980,
-      "text": "Inbox · Later、閉じる、絞り込み · iPhone は行の中のスワイプか長押しと、/ と同じ絞り込みの欄",
+      "text": "Inbox · 閉じる、絞り込み · iPhone は行の中のスワイプか長押しと、/ と同じ絞り込みの欄",
       "kind": "title1",
       "maxW": 7770,
       "page": "inbox"
@@ -3932,9 +4031,9 @@
       "kind": "title1",
       "x": 0,
       "y": 12940,
-      "maxW": 2450,
+      "maxW": 1910,
       "page": "inbox",
-      "text": "Inbox · 後に回した to-do だけのセッションは元の区分に出す"
+      "text": "Inbox · 返事を待つ項目がないとき"
     },
     "rowUpdateBand": {
       "kind": "title1",
@@ -3971,7 +4070,7 @@
     "rowInboxSort": {
       "x": 0,
       "y": 14560,
-      "text": "Inbox · 並び順 · 見出しの右の Sort で選び、区分は変えない",
+      "text": "Inbox · 並び順 · 見出しの右の Sort で選び、Starred が先なのは変えない",
       "kind": "title1",
       "maxW": 3900,
       "page": "inbox"
@@ -3979,15 +4078,15 @@
     "rowInboxWaiting": {
       "x": 0,
       "y": 16180,
-      "text": "Inbox · 他の作業を待っているセッション · Waiting の区分と灰色の砂時計",
+      "text": "Inbox · Later until が終わったあとと、失敗したあと",
       "kind": "title1",
-      "maxW": 2380,
+      "maxW": 2960,
       "page": "inbox"
     },
     "rowLongNames": {
       "x": 0,
       "y": 17400,
-      "text": "Inbox · 長い repo 名とブランチ名 · repo やブランチから … で縮め、タイトルとタスク名を残す",
+      "text": "長い repo 名とタイトル · 入らない分は後ろを … にする",
       "kind": "title1",
       "maxW": 2380,
       "page": "inbox"
@@ -4131,9 +4230,9 @@
     "rowLaterUntil": {
       "x": 0,
       "y": 23660,
-      "text": "Later · 6 つ目の Until something else is done… (Inbox と会話の ⋯ で同じ選択肢)",
+      "text": "Later · 会話の ⋯ からセッションごと後に回す · 6 つ目は Until something else is done…",
       "kind": "title1",
-      "maxW": 3900,
+      "maxW": 1910,
       "page": "inbox"
     },
     "rowLaterGroup": {
@@ -4279,6 +4378,14 @@
       "kind": "title1",
       "maxW": 1910,
       "page": "status-panel"
+    },
+    "rowInboxKinds": {
+      "x": 0,
+      "y": 26300,
+      "text": "Inbox · ほかの種類の項目を開いたとき",
+      "kind": "title1",
+      "maxW": 9870,
+      "page": "inbox"
     }
   },
   "v": 3,

@@ -14,7 +14,7 @@ body{margin:0}
 </style>
 </helmet>
 <div style="width: 1440px; height: 900px; display: flex; overflow: hidden; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 13px; line-height: 1.55">
-<div style="flex: none; width: 280px"><dc-import name="Nav" view="inbox" hint-size="280px,900px"></dc-import></div>
+<div style="flex: none; width: 280px"><dc-import name="Nav" view="inbox" session="" hint-size="280px,900px"></dc-import></div>
 <div style="position: relative; flex: none; width: 460px; border-right: 1px solid #2a2a2a">
 <dc-import name="InboxList" filter="none" hint-size="460px,900px"></dc-import>
 <div style="position: absolute; inset: 0; box-sizing: border-box; padding: 134px 14px; display: flex; justify-content: center">
@@ -48,7 +48,7 @@ body{margin:0}
 </div>
 </div>
 </div>
-<div style="flex: 1; min-width: 0"><dc-import name="Conversation" variant="question" hint-size="100%,900px"></dc-import></div>
+<div style="flex: 1; min-width: 0"><dc-import name="ItemPane" kind="Question" hint-size="100%,900px"></dc-import></div>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["kind","views"],"default":"kind"},"$preview":{"width":1440,"height":900}}'>
@@ -68,12 +68,12 @@ class Component extends DCLogic {
       ].map(([label, key], i) => ({ label, key, selected: i === at ? 'true' : 'false', bg: i === at ? '#3f3f46' : 'transparent', color: i === at ? '#fafafa' : '#d4d4d8' })),
       kinds: [
         ['Question', '#fbbf24', 1, true],
+        ['To-do', '#fbbf24', 1, false],
         ['Review', '#fbbf24', 1, true],
         ['Error', '#f87171', 1, false],
-        ['Plan', '#d4d4d8', 1, false],
+        ['Plan', '#fbbf24', 1, false],
         ['Approve', '#fbbf24', 1, false],
-        ['Proposal', '#fbbf24', 1, false],
-        ['Working', '#60a5fa', 5, false]
+        ['Proposal', '#fbbf24', 1, false]
       ].map(([label, color, count, checked]) => ({ label, color, count, checked: checked ? 'true' : 'false', box: checked ? '#fafafa' : '#71717a', fill: checked ? '#fafafa' : 'transparent', tick: checked ? '✓' : '' }))
     };
   }

@@ -14,7 +14,7 @@ body{margin:0}
 </style>
 </helmet>
 <div style="position: relative; width: 100%; height: {{h}}; overflow: hidden; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 14px; line-height: 1.55">
-<dc-import name="PhoneInbox" activity="{{ activity }}" wait="{{ wait }}" long="{{ long }}" hint-size="100%,844px"></dc-import>
+<dc-import name="PhoneInbox" activity="{{ activity }}" long="{{ long }}" hint-size="100%,844px"></dc-import>
 <div style="position: absolute; inset: 0; background: rgba(0, 0, 0, 0.45)"></div>
 <nav role="dialog" aria-modal="true" aria-label="Navigation" aria-hidden="{{navHidden}}" style="position: absolute; top: 0; bottom: 0; left: 0; width: 320px; max-width: 86%; box-sizing: border-box; display: flex; flex-direction: column; background: #0f0f0f; box-shadow: 8px 0 24px rgba(0, 0, 0, 0.5)">
 <div style="flex: none; height: 52px; display: flex; align-items: center; padding: 0 16px; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700"><span style="margin-right: 7px; color: #ef4444">&gt;</span>agent watch</div>
@@ -45,8 +45,7 @@ class Component extends DCLogic {
     return {
       // h: set where the screen is drawn inside a larger board.
       h: this.props.h ?? '100vh',
-      // The Inbox under the drawer keeps 2 Needs action rows when it shows Waiting.
-      wait, long: this.props.long ?? false, inboxCount: wait ? 2 : 6,
+      wait, long: this.props.long ?? false, inboxCount: this.props.long ? 4 : 7,
       hasActivity: !!activity, activity, activityOpen, activityItems: this.props.activityItems ?? [],
       // The Activity sheet is the only active modal while open; the drawer under it is hidden from assistive technology.
       navHidden: activityOpen ? 'true' : 'false'

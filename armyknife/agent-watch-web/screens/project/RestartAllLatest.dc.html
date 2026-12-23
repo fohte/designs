@@ -13,8 +13,7 @@ body{margin:0}
 </style>
 </helmet>
 <div style="position: relative; width: 1440px; height: 900px; display: flex; overflow: hidden; background: #0a0a0a">
-<div style="flex: none; width: 280px"><dc-import name="Nav" view="inbox" session="code" hint-size="280px,900px"></dc-import></div>
-<div style="flex: none; width: 460px; border-right: 1px solid #2a2a2a"><dc-import name="InboxList" filter="none" current="{{ current }}" hint-size="460px,900px"></dc-import></div>
+<div style="flex: none; width: 280px"><dc-import name="Nav" view="none" session="code" hint-size="280px,900px"></dc-import></div>
 <div style="flex: 1; min-width: 0"><dc-import name="Conversation" variant="code" hint-size="100%,900px"></dc-import></div>
 <div style="position: absolute; inset: 0; display: grid; place-items: center; background: rgba(0, 0, 0, 0.55)">
 <div style="width: 520px"><dc-import name="RestartAllDialog" mode="immediate" engine="all" latest="{{ true }}" no-live="{{ false }}" hint-size="100%,420px"></dc-import></div>
@@ -24,7 +23,7 @@ body{margin:0}
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
 class Component extends DCLogic {
   renderVals() {
-    return { current: 1 };
+    return {};
   }
 }
 </script>

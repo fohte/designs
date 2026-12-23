@@ -14,7 +14,7 @@ body{margin:0}
 </style>
 </helmet>
 <div style="position: relative; width: 1440px; height: 900px; display: flex; overflow: hidden; background: #0a0a0a; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif">
-<div style="flex: none; width: 280px"><dc-import name="Nav" view="inbox" inbox-collapsed="{{ true }}" session="review" activity="{{ activity }}" hint-size="280px,900px"></dc-import></div>
+<div style="flex: none; width: 280px"><dc-import name="Nav" view="none" session="review" activity="{{ activity }}" hint-size="280px,900px"></dc-import></div>
 <div style="flex: 1; min-width: 0"><dc-import name="Conversation" variant="review" panel-open="{{ true }}" merge-state="queued" action-line="{{ line }}" hint-size="100%,900px"></dc-import></div>
 <div style="position: absolute; z-index: 10; left: 16px; bottom: 16px; width: 360px"><dc-import name="ToastStack" items="{{ toasts }}" hint-size="100%,90px"></dc-import></div>
 </div>
@@ -23,7 +23,6 @@ body{margin:0}
 class Component extends DCLogic {
   renderVals() {
     return {
-      one: 1,
       activity: { count: '', tone: 'idle' },
       line: { result: 'queued', pr: 2049, time: '12:03' },
       toasts: [{ result: 'queued', pr: 2049, session: '配信チェックの PR を確認する' }]

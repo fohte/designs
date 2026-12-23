@@ -13,8 +13,7 @@ body{margin:0}
 </style>
 </helmet>
 <div style="position: relative; width: 1440px; height: 900px; display: flex; overflow: hidden; background: #0a0a0a">
-<div style="flex: none; width: 280px"><dc-import name="Nav" view="inbox" session="code" hint-size="280px,900px"></dc-import></div>
-<div style="flex: none; width: 460px; border-right: 1px solid #2a2a2a"><dc-import name="InboxList" filter="none" current="{{ current }}" hint-size="460px,900px"></dc-import></div>
+<div style="flex: none; width: 280px"><dc-import name="Nav" view="none" session="code" hint-size="280px,900px"></dc-import></div>
 <div style="flex: 1; min-width: 0"><dc-import name="Conversation" variant="code" band="{{ band }}" menu="confirming" hint-size="100%,900px"></dc-import></div>
 <div style="position: absolute; inset: 0; display: grid; place-items: center; background: rgba(0, 0, 0, 0.55)">
 <div style="width: 380px"><dc-import name="ConfirmDialog" form="modal" head="Restart this session?" body="Restarting now stops the current turn, background tasks, and subagents, then resumes the same conversation in the same pane. Restart when idle waits for them to finish instead." action="Restart session" session="{{ session }}" hint-size="100%,220px"></dc-import></div>
@@ -25,7 +24,6 @@ body{margin:0}
 class Component extends DCLogic {
   renderVals() {
     return {
-      current: 1,
       band: { state: 'working', label: 'Working · 12s', detail: 'Bash  npm test -- notify' },
       session: { state: 'Working', dot: '#60a5fa', round: true, color: '#60a5fa', title: '再送のテストが落ちる' }
     };

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>全画面: タブの行だけを残す</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 1440px; height: 900px; overflow: hidden; display: flex; flex-direction: column; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif">
+<div style="flex: none; display: flex; align-items: center; gap: 4px; padding-right: 4px; border-bottom: 1px solid #2a2a2a"><div style="flex: 1; min-width: 0; margin-bottom: -1px"><dc-import name="SessionTabs" on="crit" targets="{{targets}}" phone="{{ false }}" hint-size="100%,40px"></dc-import></div><a href="http://127.0.0.1:3000/review/example" target="_blank" rel="noopener noreferrer" aria-label="Open in a new browser tab" title="Open in a new browser tab" style="flex: none; width: 32px; height: 32px; display: grid; place-items: center; color: #a1a1aa"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg></a><button type="button" aria-label="Exit full screen" title="Exit full screen" style="flex: none; width: 32px; height: 32px; box-sizing: border-box; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: #a1a1aa"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3"></path><path d="M21 8h-3a2 2 0 0 1-2-2V3"></path><path d="M3 16h3a2 2 0 0 1 2 2v3"></path><path d="M16 21v-3a2 2 0 0 1 2-2h3"></path></svg></button></div><div style="flex: 1; min-height: 0"><dc-import name="WebUiBody" phone="{{ false }}" hint-size="100%,800px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() { return { targets: [['crit', ''], ['canvas', '']] }; }
+}
+</script>
+</body>
+</html>

@@ -3219,6 +3219,22 @@
       "h": 540,
       "title": "approved を待つときの Later の枠と会話の線",
       "page": "palette"
+    },
+    "WebUiFullScreen.dc.html": {
+      "x": 1990,
+      "y": 1620,
+      "w": 1440,
+      "h": 900,
+      "title": "全画面 · Full screen を押した · URL の行だけを残す",
+      "page": "status-panel"
+    },
+    "PhoneWebUiFullScreen.dc.html": {
+      "x": 3510,
+      "y": 1620,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 全画面 · Full screen を押した · URL の行だけを残す",
+      "page": "status-panel"
     }
   },
   "order": [
@@ -3624,7 +3640,9 @@
     "PhoneRunCommandCount.dc.html",
     "CommandText.dc.html",
     "CommandFrame.dc.html",
-    "RestartAllResult.dc.html"
+    "RestartAllResult.dc.html",
+    "WebUiFullScreen.dc.html",
+    "PhoneWebUiFullScreen.dc.html"
   ],
   "pages": [
     {
@@ -4235,6 +4253,14 @@
       "kind": "title1",
       "maxW": 1800,
       "page": "conversation"
+    },
+    "rowWebUiFullScreen": {
+      "x": 1990,
+      "y": 1320,
+      "text": "web UI のタブ · 全画面",
+      "kind": "title1",
+      "maxW": 1910,
+      "page": "status-panel"
     }
   },
   "v": 3,

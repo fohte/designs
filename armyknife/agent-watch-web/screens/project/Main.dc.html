@@ -143,7 +143,8 @@ class Component extends DCLogic {
         { title: 'タブと情報の列', items: [
           'セッションが web UI (crit、Storybook、canvas など) や draft を開いているあいだだけ、ヘッダーの下にタブの行を出します。先頭はいつも Conversation で、web UI は 1 つにつき 1 つ、draft はまとめて 1 つのタブにします。draft のタブの名前は、1 件なら種類 (PR draft、Issue comment など)、複数なら Drafts 4、全部が新しい issue なら Issues 6 です。何も開いていなければタブの行を出しません。',
           'タブを選ぶと、会話、返信欄の上の帯、返信欄の場所がタブの中身に替わります。ヘッダー、タブの行、情報の列は残ります。情報の列を閉じると、中身が右端まで広がります。Conversation に戻ると、書きかけの返信と読んでいた位置がそのまま残っています。',
-          'web UI のタブの上の行には URL と、ブラウザの新しいタブで開く ↗ だけを置きます。会話へ戻るには Conversation のタブを押します。タブを閉じるボタンはなく、セッションが web UI の登録を外すか draft を閉じると、タブも消えます。消えたタブを見ていたときは Conversation に戻します。',
+          'web UI のタブの上の行には URL と、ブラウザの新しいタブで開く ↗、全画面にする Full screen を置きます。会話へ戻るには Conversation のタブを押します。タブを閉じるボタンはなく、セッションが web UI の登録を外すか draft を閉じると、タブも消えます。消えたタブを見ていたときは Conversation に戻します。',
+          'Full screen を押すと、web UI の上の行だけを一番上に残し、残りの画面いっぱいに web UI を出します。サイドバー、ヘッダー、タブの行、情報の列は隠します。同じ場所のボタンが Exit full screen に変わり、押すと元のタブに戻ります。切り替えても web UI は読み込み直さず、開いていた場所や書きかけの入力を残します。会話や別の web UI へは、全画面を終えてから移ります。全画面のあいだは ⌥1、⌥2… も効きません。見ていた web UI の登録が外れたら、全画面を終えて Conversation に戻します。draft のタブには Full screen を置きません。iPhone も同じです。',
           'タブは ⌥1、⌥2… で左から順に選びます。⌥1 はいつも Conversation です。返信を書いている途中でも効き、文字は入れません。タブにマウスを載せるとキーを出します。crit などの web UI の中をクリックしたあとは、キーが web UI に届くのでタブを押して戻ります。タブの行にフォーカスがあるときは ← / → でも移れます。',
           '情報の列には、上から Pull requests、Decisions、Running、Tasks、Tree を並べ、細い線だけで区切ります。中身のない区分は出しません。区分を切り替えるタブは持たず、縦にスクロールして全部を見ます。',
           'Decisions、Running、完了したタスクは、行を押すとその場で開きます。Decision は理由と OK、Change…、会話の中の位置へ移る Show in conversation を、Running のコマンドは出力を出します。開く行は 1 つだけです。',

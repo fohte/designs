@@ -1,0 +1,82 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-23T07:45:00Z"
+  },
+  "title": "サイドバーで子のセッションをどこまで並べるか",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "session-tree-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 750,
+      "h": 980,
+      "title": "今: 子のセッションも全部並べる"
+    },
+    "TreeDelegates.dc.html": {
+      "x": 830,
+      "y": 0,
+      "w": 1062,
+      "h": 980,
+      "title": "委任先だけを 1 行に畳む"
+    },
+    "TreeParents.dc.html": {
+      "x": 1972,
+      "y": 0,
+      "w": 1062,
+      "h": 980,
+      "title": "子を全部、親の行に畳む"
+    },
+    "Nav.dc.html": {
+      "x": 0,
+      "y": 1160,
+      "w": 280,
+      "h": 900,
+      "title": "Nav"
+    },
+    "SideRows.dc.html": {
+      "x": 360,
+      "y": 1160,
+      "w": 280,
+      "h": 620,
+      "title": "SideRows"
+    },
+    "ActivityButton.dc.html": {
+      "w": 224,
+      "h": 44,
+      "x": 720,
+      "y": 1160,
+      "title": "ActivityButton"
+    },
+    "Quota.dc.html": {
+      "w": 240,
+      "h": 140,
+      "x": 1100,
+      "y": 1160,
+      "title": "Quota"
+    }
+  },
+  "order": [
+    "session-tree-current.dc.html",
+    "TreeDelegates.dc.html",
+    "TreeParents.dc.html",
+    "Nav.dc.html",
+    "SideRows.dc.html",
+    "ActivityButton.dc.html",
+    "Quota.dc.html"
+  ],
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-11-15T10:37:15Z"
+    }
+  ]
+}

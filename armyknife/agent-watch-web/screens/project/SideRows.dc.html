@@ -17,7 +17,7 @@ body{margin:0}
 <sc-for list="{{rows}}" as="r" hint-placeholder-count="12">
 <sc-if value="{{r.isHead}}" hint-placeholder-val="{{ false }}"><h2 style="height: {{headH}}; display: flex; align-items: center; margin: {{r.mt}} 0 0; padding: 0 {{padX}}; font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em; color: #8b8b94">{{r.name}}</h2></sc-if>
 <sc-if value="{{r.isItem}}" hint-placeholder-val="{{ true }}">
-<button type="button" aria-current="{{r.current}}" style="width: 100%; height: {{rowH}}; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 {{padX}} 0 {{r.pl}}; border: 0; background: {{r.bg}}; color: {{r.color}}; font-family: inherit; font-size: inherit; font-weight: {{r.weight}}; text-align: left">
+<button type="button" aria-current="{{r.current}}" style="position: {{r.pos}}; top: 0; z-index: {{r.z}}; margin-top: {{r.mt}}; width: 100%; height: {{rowH}}; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 {{padX}} 0 {{r.pl}}; border: 0; background: {{r.bg}}; color: {{r.color}}; font-family: inherit; font-size: inherit; font-weight: {{r.weight}}; text-align: left">
 <sc-if value="{{r.hasCaret}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="flex: none; width: 10px; color: #8b8b94; font-size: 11px">{{r.caret}}</span></sc-if>
 <sc-if value="{{r.hasIcon}}" hint-placeholder-val="{{ true }}"><svg width="{{icon}}" height="{{icon}}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: {{r.iconColor}}"><sc-for list="{{r.paths}}" as="p" hint-placeholder-count="2"><path d="{{p.d}}" fill="{{r.fill}}"></path></sc-for></svg></sc-if>
 <span title="{{r.name}}" style="flex: 0 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; {{r.nameStyle}}">{{r.name}}</span>
@@ -27,7 +27,7 @@ body{margin:0}
 </sc-for>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"part":{"editor":"enum","options":["top","list"],"default":"list"},"phone":{"editor":"boolean","default":false},"view":{"editor":"enum","options":["inbox","board"],"default":"inbox"},"inboxCount":{"editor":"int","default":6},"session":{"editor":"enum","options":["","question","code","review","waiting","working","drafts","todo"],"default":"question"},"ended":{"editor":"boolean","default":false},"wait":{"editor":"boolean","default":false},"long":{"editor":"boolean","default":false},"$preview":{"width":280,"height":620}}'>
+<script type="text/x-dc" data-dc-script data-props='{"part":{"editor":"enum","options":["top","list"],"default":"list"},"phone":{"editor":"boolean","default":false},"view":{"editor":"enum","options":["inbox","board"],"default":"inbox"},"inboxCount":{"editor":"int","default":6},"session":{"editor":"enum","options":["","question","code","review","waiting","working","drafts","todo"],"default":"question"},"ended":{"editor":"boolean","default":false},"wait":{"editor":"boolean","default":false},"long":{"editor":"boolean","default":false},"opened":{"editor":"boolean","default":false},"folded":{"editor":"boolean","default":false},"$preview":{"width":280,"height":620}}'>
 class Component extends DCLogic {
   renderVals() {
     // part: top is Inbox and Board, list is Starred and the repositories.
@@ -40,6 +40,8 @@ class Component extends DCLogic {
     const wait = this.props.wait ?? false;
     // long: long repository names and titles, to show what a row cuts.
     const long = this.props.long ?? false;
+    // opened: the first "N delegates" row has been pressed. folded: the first repository is folded; the row of the open conversation stays under its heading.
+    const opened = this.props.opened ?? false, folded = this.props.folded ?? false;
     const ring = (x, y, r) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`;
     const I = {
       inbox: ['M22 12h-6l-2 3h-4l-2-3H2', 'M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z'],
@@ -55,26 +57,36 @@ class Component extends DCLogic {
     const COLOR = { Working: '#60a5fa', Waiting: '#a1a1aa', Done: '#71717a', Error: '#f87171' };
     const px = phone ? 16 : 14;
     const mk = (o) => ({
-      isItem: true, isHead: false, mt: '0', bg: 'transparent', color: '#d4d4d8', weight: 400, nameStyle: '', fill: 'none',
+      isItem: true, isHead: false, mt: '0', pos: 'static', z: 'auto', bg: 'transparent', color: '#d4d4d8', weight: 400, nameStyle: '', fill: 'none',
       metaColor: '#8b8b94', iconColor: '#a1a1aa', current: 'false', meta: '', pl: px + 'px', hasCaret: o.caret !== undefined, caret: '',
       hasIcon: !!o.ic, paths: (I[o.ic] ?? []).map((d) => ({ d })), ...o
     });
     const head = (name) => ({ isHead: true, isItem: false, name, mt: '12px' });
-    // One session. lv: depth under its parent. kids: a parent, with the ▾ that folds its children.
+    // One session. lv: 0 under a repository, 1 under its parent, -1 in Starred, which has no headings to sit under. kids: a parent, with the ▾ that folds its children.
+    const left = (lv) => (px + (lv < 0 ? 0 : 12 + lv * 14)) + 'px';
     const ses = (key, st0, name, meta, lv = 0, x = {}) => {
       const on = !!key && key === session;
       const st = on && ended ? 'Done' : st0;
       const unread = !['Working', 'Waiting', 'Done', 'Plan'].includes(st);
       return mk({
         ic: st, name, meta, iconColor: COLOR[st] ?? '#fbbf24', fill: st === 'Working' ? 'currentColor' : 'none',
-        caret: x.kids ? '▾' : '', pl: (px + lv * 18) + 'px',
+        caret: x.kids ? '▾' : '', pl: left(lv),
         ...(unread ? { color: '#fafafa', weight: 700 } : {}), ...(on ? { bg: '#262626', current: 'true' } : {})
       });
     };
-    const repo = (name, n, open = true) => mk({ name, meta: n ? String(n) : '', metaColor: '#fbbf24', caret: open ? '▾' : '▸', color: '#fafafa', weight: 700, nameStyle: "font-family: 'JetBrains Mono', monospace; font-size: " + (phone ? '14px' : '12.5px') });
-    const more = (n) => mk({ name: n + ' more', color: '#8b8b94', caret: '▸' });
+    // The heading stays at the top while its sessions scroll under it.
+    const repo = (name, n, open = true) => mk({ name, mt: '8px', pos: 'sticky', z: '1', bg: '#0f0f0f', meta: n ? String(n) : '', metaColor: '#fbbf24', caret: open ? '▾' : '▸', color: '#fafafa', weight: 700, nameStyle: "font-family: 'JetBrains Mono', monospace; font-size: " + (phone ? '14px' : '12.5px') });
+    const more = (n) => mk({ name: n + ' more', color: '#8b8b94', caret: '▸', pl: left(0) });
     // The open conversation always has its row, even when its group would keep it under "more".
     const only = (key, ...r) => key === session ? [ses(key, ...r)] : [];
+    // d: a delegate, a session given one piece of work. Those that need nothing from you fold into one row; the open one and those that need an answer keep theirs.
+    const fam = (parent, kids, open = false) => {
+      const row = (k, lv) => ses(k.key ?? '', k.st, k.name, k.meta, lv);
+      const rest = kids.filter((k) => k.d && ['Working', 'Waiting', 'Done'].includes(k.st) && !(k.key && k.key === session));
+      return [parent, ...kids.filter((k) => !rest.includes(k)).map((k) => row(k, 1)),
+        mk({ name: rest.length + (rest.length === 1 ? ' delegate' : ' delegates'), color: '#8b8b94', caret: open ? '▾' : '▸', pl: left(1) }),
+        ...(open ? rest.map((k) => row(k, 2)) : [])];
+    };
     const on = { bg: '#262626', color: '#fafafa', weight: 700, current: 'true' };
     const view = this.props.view ?? 'inbox';
     const rows = part === 'top' ? [
@@ -82,20 +94,25 @@ class Component extends DCLogic {
       mk({ ic: 'board', name: 'Board', ...(view === 'board' ? on : {}) })
     ] : [
       head('Starred'),
-      ses('question', 'Question', '通知の再送処理を見直す', '8s'),
-      wait ? ses('waiting', 'Waiting', '配信チェックを本番に出す', '6m') : ses('', 'Working', '配信ログの保存期間を決める', '2m'),
+      ses('question', 'Question', '通知の再送処理を見直す', '8s', -1),
+      wait ? ses('waiting', 'Waiting', '配信チェックを本番に出す', '6m', -1) : ses('', 'Working', '配信ログの保存期間を決める', '2m', -1),
       head('Repositories'),
-      repo(long ? 'notification-delivery-and-resend-service' : 'service', 3),
-      ses('', wait ? 'Waiting' : 'Working', long ? '通知まわりの改修と、再送の上限を設定で変えられるようにする作業' : '通知まわりの改修', wait ? '14m' : '12m', 0, { kids: true }),
-      ses('question', 'Question', '通知の再送処理を見直す', '8s', 1),
-      ...only('code', 'Working', '再送のテストが落ちる', '12s', 1),
-      ses('', 'Done', '再試行の上限を設定に出す', '1h', 1),
-      ses('', 'Error', '統合テストの失敗を直す', '4m'),
+      repo(long ? 'notification-delivery-and-resend-service' : 'service', 3, !folded),
+      ...(folded ? [...only('question', 'Question', '通知の再送処理を見直す', '8s')] : [
+      ...fam(ses('', wait ? 'Waiting' : 'Working', long ? '通知まわりの改修と、再送の上限を設定で変えられるようにする作業' : '通知まわりの改修', wait ? '14m' : '12m', 0, { kids: true }), [
+        { key: 'question', st: 'Question', name: '通知の再送処理を見直す', meta: '8s' },
+        { d: true, st: 'Error', name: '統合テストの失敗を直す', meta: '4m' },
+        { d: true, key: 'code', st: 'Working', name: '再送のテストが落ちる', meta: '12s' },
+        { d: true, st: 'Working', name: '再送の記録を残す', meta: '30s' },
+        { d: true, st: 'Done', name: '再試行の上限を設定に出す', meta: '1h' }
+      ], opened),
       ...only('working', 'Working', '配信メトリクスを追加する', '30s'),
-      more(8),
+      more(8)]),
       repo(long ? 'storefront-web-app' : 'web-app', session === 'review' && ended ? 1 : 2),
-      ses('', 'Plan', '段階的な公開を進める', '5m', 0, { kids: true }),
-      ses('waiting', 'Waiting', '配信チェックを本番に出す', '6m', 1),
+      ...fam(ses('', 'Plan', '段階的な公開を進める', '5m', 0, { kids: true }), [
+        { key: 'waiting', st: 'Waiting', name: '配信チェックを本番に出す', meta: '6m' },
+        { d: true, st: 'Working', name: '公開の割合を設定に出す', meta: '1m' }
+      ]),
       ses('review', 'Review', '配信チェックの PR を確認する', '2m'),
       ...only('drafts', 'Review', '再送の上限を設定で変える', '1m'),
       more(5),

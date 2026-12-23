@@ -14,8 +14,7 @@ body{margin:0}
 </style>
 </helmet>
 <div style="position: relative; width: 1440px; height: 900px; display: flex; overflow: hidden; background: #0a0a0a; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif">
-<div style="flex: none; width: 280px"><dc-import name="Nav" view="inbox" session="" hint-size="280px,900px"></dc-import></div>
-<div style="flex: none; width: 460px; border-right: 1px solid #2a2a2a"><dc-import name="InboxList" filter="none" hint-size="460px,900px"></dc-import></div>
+<div style="flex: none; width: 280px"><dc-import name="Nav" view="none" session="" hint-size="280px,900px"></dc-import></div>
 <div style="flex: 1; min-width: 0"><dc-import name="Conversation" variant="starting" timeline="{{ timeline }}" hint-size="100%,900px"></dc-import></div>
 </div>
 </x-dc>

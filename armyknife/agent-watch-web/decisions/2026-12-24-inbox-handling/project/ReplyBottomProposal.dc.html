@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ReplyBottomProposal</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1580px; height: 740px; display: flex; overflow: hidden; background: #0a0a0a">
+<div style="flex: none; width: 460px; border-right: 1px solid #2a2a2a"><dc-import name="InboxItems" at="{{ 0 }}" h="740px" hint-size="460px,740px"></dc-import></div>
+<div style="flex: none; width: 699px"><dc-import name="ItemPane" kind="Proposal" reply="bottom" h="740px" hint-size="100%,740px"></dc-import></div>
+<div style="flex: none; width: 30px; background: #ececec"></div>
+<div style="flex: none; width: 390px"><dc-import name="ItemPane" phone="{{ true }}" kind="Proposal" reply="bottom" h="740px" hint-size="390px,740px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1580,"height":740}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

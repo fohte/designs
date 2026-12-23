@@ -28,7 +28,7 @@ body{margin:0}
 <script type="text/x-dc" data-dc-script data-props='{"set":{"editor":"enum","options":["many","pile","todo","later","review","typing","detailsTodo","detailsProposal","long","longOne","marks","marksOne","child","childLater"],"default":"many"},"open":{"editor":"int","default":0},"shown":{"editor":"boolean","default":false},"phone":{"editor":"boolean","default":false},"$preview":{"width":760,"height":40}}'>
 class Component extends DCLogic {
   items() {
-    // later: put off by you, or marked by the session when it added the to-do (bySession). Those sort last and are counted apart.
+    // later: marked by the session, when it added the to-do, as something to check later. Those sort last and are counted apart.
     const now = { kind: 'To-do', title: '設定画面の音の一覧を見る', detail: 'ステージングで設定画面を開き、音の一覧に 5 つ並んでいるか見てください。' };
     const later = { kind: 'To-do', title: '通知の音を実機で確かめる', detail: '次の通知が届いたときに、音が鳴るかを確かめてください。', later: true };
     const long = [
@@ -38,7 +38,7 @@ class Component extends DCLogic {
       ] },
       { kind: 'To-do', title: 'ステージングで送信先を一時的に止めて、3 回まで送り直してから諦め、失敗の理由が配信ログに 1 件だけ残ることを確かめる', detail: '終わったら送信先を元に戻してください。' },
       { kind: 'Proposal', title: '配信ログを消すまでの日数と、集計だけを残す期間', from: '配信ログの保存期間を決めて、集計だけを別の場所に残し、古いログを毎晩まとめて消す仕組みを作る', detail: '日数を決めてください。' },
-      { kind: 'To-do', title: '夜の削除が終わったかを確認', from: '配信ログの保存期間を決めて、集計だけを別の場所に残し、古いログを毎晩まとめて消す仕組みを作る', detail: '翌朝に件数を見てください。', later: true, bySession: true },
+      { kind: 'To-do', title: '夜の削除が終わったかを確認', from: '配信ログの保存期間を決めて、集計だけを別の場所に残し、古いログを毎晩まとめて消す仕組みを作る', detail: '翌朝に件数を見てください。', later: true },
       { kind: 'To-do', title: 'しきい値の変更を確認', from: '監視のしきい値を見直す', detail: '通知が多すぎないかを見てください。', later: true }
     ];
     // タイトルにコードと参照が入った項目。
@@ -62,7 +62,7 @@ class Component extends DCLogic {
         { kind: 'To-do', title: 'しきい値の変更を確認', from: '監視のしきい値を見直す', detail: '新しいしきい値で通知が多すぎないかを見てください。' },
         { kind: 'Review', title: 'crit のレビュー', from: '再送の上限を設定に出す', detail: '4 分前から待っています。' }
       ],
-      todo: [now, { ...later, bySession: true }],
+      todo: [now, later],
       later: [later],
       review: [{ kind: 'Review', title: 'crit のレビュー', from: '再送の上限を設定に出す', detail: '4 分前から待っています。' }],
       long,
@@ -91,7 +91,7 @@ class Component extends DCLogic {
     const open = Number(this.props.open ?? 0) || (this.props.shown && n === 1 ? 1 : 0);
     const itemOpen = open > 0, listOpen = !itemOpen && (this.props.shown ?? false), closed = !itemOpen && !listOpen;
     const it = all[Math.max(open, 1) - 1], several = main.length > 1 || !closed;
-    const put = (i) => i.later ? 'later' + (i.bySession ? ' · set by the session' : '') : '';
+    const put = (i) => i.later ? 'later · set by the session' : '';
     const head = yellow ? wait.length + ' waiting for you' : later.length + ' for later';
     const pad = phone ? '14px' : 'max(24px, calc((100% - 712px) / 2))';
     return {

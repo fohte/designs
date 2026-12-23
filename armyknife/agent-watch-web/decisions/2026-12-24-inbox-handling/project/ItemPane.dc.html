@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ItemPane</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<section aria-label="{{it.title}}" style="position: relative; width: 100%; height: {{h}}; box-sizing: border-box; display: flex; flex-direction: column; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: {{fs}}; line-height: 1.55">
+<header style="flex: none; height: 48px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 {{barX}}; border-bottom: 1px solid #2a2a2a; font-size: 13px; color: #a1a1aa">
+<sc-if value="{{phone}}" hint-placeholder-val="{{ false }}"><button type="button" aria-label="Back to Inbox" style="width: 40px; height: 44px; border: 0; background: transparent; color: #fafafa; font-size: 22px">‹</button></sc-if>
+<span>{{it.n}} of 7</span>
+<span style="margin-left: auto; display: flex; gap: 4px"><sc-if value="{{later}}" hint-placeholder-val="{{ false }}"><button type="button" aria-haspopup="menu" aria-expanded="true" style="height: {{btn}}; display: flex; align-items: center; gap: 6px; margin-right: 8px; padding: 0 8px; border: 0; background: #262626; color: #fafafa; font-family: inherit; font-size: 13px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>Later</button></sc-if><button type="button" aria-label="Previous item" style="width: {{btn}}; height: {{btn}}; border: 0; background: transparent; color: #a1a1aa; font-size: 13px">↑</button><button type="button" aria-label="Next item" style="width: {{btn}}; height: {{btn}}; border: 0; background: transparent; color: #a1a1aa; font-size: 13px">↓</button></span>
+</header>
+<sc-if value="{{menuPc}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; top: 42px; right: 18px; z-index: 5; width: 290px"><dc-import name="LaterMenu" title="{{ laterTitle }}" seg="{{ seg }}" until="{{ true }}" shadow="0 12px 32px rgb(0 0 0 / 50%)" hint-size="290px,300px"></dc-import></div></sc-if>
+<sc-if value="{{menuPhone}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; justify-content: flex-end; background: rgba(0, 0, 0, 0.55)"><dc-import name="PhoneLaterSheet" session="{{ target }}" seg="{{ seg }}" until="{{ true }}" hint-size="100%,460px"></dc-import></div></sc-if>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: {{bodyPad}}">
+<div style="max-width: 712px; margin: 0 auto">
+<div style="padding: 0 {{x}} 14px">
+<div style="font-size: 12.5px; color: {{it.color}}">{{it.kind}}</div>
+<h2 style="margin: 2px 0 6px; font-size: 20px; line-height: 1.4">{{it.title}}</h2>
+<div style="font-size: 13px; color: #a1a1aa">{{it.session}} · <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px">example/{{it.repo}}</span> · {{it.age}}</div>
+</div>
+<sc-if value="{{isCard}}" hint-placeholder-val="{{ false }}"><dc-import name="PendingCard" item="{{ it.card }}" phone="{{ phone }}" hint-size="100%,200px"></dc-import></sc-if>
+<sc-if value="{{isQuestion}}" hint-placeholder-val="{{ false }}"><div style="padding: 0 {{x}} 14px">
+<sc-for list="{{choices}}" as="c" hint-placeholder-count="3"><button type="button" style="width: 100%; min-height: {{rowH}}; box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 0 14px; border: 1px solid #2a2a2a; border-bottom-width: {{c.bw}}; background: transparent; color: #fafafa; font-family: inherit; font-size: inherit; text-align: left"><kbd style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #a1a1aa">{{c.key}}</kbd>{{c.label}}</button></sc-for>
+<textarea aria-label="Or enter your own answer" rows="1" placeholder="Or enter your own answer" style="display: block; width: 100%; box-sizing: border-box; margin: 10px 0; padding: 6px 8px; border: 1px solid #3f3f46; background: #141414; color: #fafafa; font-family: inherit; font-size: {{taFs}}; line-height: 1.5; resize: none"></textarea>
+<div style="display: flex; gap: 8px"><button type="button" style="height: {{btnH}}; padding: 0 12px; border: 1px solid #fafafa; background: #fafafa; color: #0a0a0a; font-family: inherit; font-size: 12px; font-weight: 700">Send answers</button><button type="button" style="height: {{btnH}}; padding: 0 12px; border: 1px solid #3f3f46; background: transparent; color: #d4d4d8; font-family: inherit; font-size: 12px">No answer</button></div>
+</div></sc-if>
+<sc-if value="{{isApprove}}" hint-placeholder-val="{{ false }}"><div style="padding: 0 {{x}} 14px">
+<pre style="margin: 0 0 10px; padding: 10px 12px; background: #131313; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #d4d4d8">kubectl rollout restart deploy/service -n staging</pre>
+<div style="display: flex; gap: 8px"><button type="button" style="height: {{btnH}}; padding: 0 12px; border: 1px solid #fafafa; background: #fafafa; color: #0a0a0a; font-family: inherit; font-size: 12px; font-weight: 700">Approve</button><button type="button" style="height: {{btnH}}; padding: 0 12px; border: 1px solid #3f3f46; background: transparent; color: #d4d4d8; font-family: inherit; font-size: 12px">Reject</button></div>
+</div></sc-if>
+<sc-if value="{{free}}" hint-placeholder-val="{{ true }}"><div style="padding: 0 {{x}} 14px">
+<h3 style="margin: 0 0 6px; font-size: 12.5px; font-weight: 700; color: #a1a1aa">Latest reply</h3>
+<p style="margin: 0; color: #d4d4d8">{{it.reply}}</p>
+</div></sc-if>
+<sc-if value="{{boxHere}}" hint-placeholder-val="{{ false }}"><div style="padding: 0 {{x}} 10px"><dc-import name="Composer" form="{{form}}" place="conversation" msg="" placeholder="Reply to this session" images="{{ 0 }}" rows="{{ 2 }}" send="dim" hint="↵ Send · ⇧↵ / ⌥↵ New line" hint-size="100%,110px"></dc-import></div></sc-if>
+<sc-if value="{{goTalk}}" hint-placeholder-val="{{ false }}"><div style="padding: 0 {{x}} 10px"><button type="button" style="width: {{goW}}; height: {{goH}}; padding: 0 14px; border: 1px solid #fafafa; background: #fafafa; color: #0a0a0a; font-family: inherit; font-size: 13px; font-weight: 700">Reply in conversation →</button></div></sc-if>
+<sc-if value="{{link}}" hint-placeholder-val="{{ true }}"><div style="padding: 0 {{x}} 12px"><a href="#" style="min-height: {{linkH}}; display: inline-flex; align-items: center; gap: 6px; color: #d4d4d8; font-size: 13px">Open conversation <span aria-hidden="true">↗</span></a></div></sc-if>
+<sc-if value="{{choice}}" hint-placeholder-val="{{ false }}"><div style="margin: 0 {{x}}; padding-top: 14px; border-top: 1px solid #2a2a2a">
+<h3 style="margin: 0 0 6px; font-size: 12.5px; font-weight: 700; color: #a1a1aa">Latest reply</h3>
+<p style="margin: 0; color: #d4d4d8">{{it.reply}}</p>
+</div></sc-if>
+</div>
+</div>
+<sc-if value="{{boxBottom}}" hint-placeholder-val="{{ false }}"><div style="flex: none; padding: {{botPad}}; border-top: 1px solid #2a2a2a; background: #0a0a0a"><div style="max-width: 680px; margin: 0 auto"><dc-import name="Composer" form="{{form}}" place="conversation" msg="" placeholder="Reply to this session" images="{{ 0 }}" rows="{{ 1 }}" send="dim" hint="↵ Send · ⇧↵ / ⌥↵ New line" hint-size="100%,90px"></dc-import></div></div></sc-if>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"phone":{"editor":"boolean","default":false},"kind":{"editor":"enum","options":["Proposal","To-do","Review","Error","Approve","Question"],"default":"Error"},"reply":{"editor":"enum","options":["here","bottom","talk"],"default":"here"},"later":{"editor":"enum","options":["none","item","session","ask"],"default":"none"},"h":{"editor":null},"$preview":{"width":700,"height":760}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // reply: where a text reply is written. here = only in an item without choices; bottom = under every item; talk = in the conversation.
+    const phone = this.props.phone ?? false, kind = this.props.kind ?? 'Error', reply = this.props.reply ?? 'here';
+    const it = {
+      Proposal: { n: 1, title: '再送の上限', session: '通知の再送処理を見直す', repo: 'service', age: '8s', reply: '再送の処理を 1 か所にまとめ、待ち時間を 1 秒から倍にしていく形にしました。何回で諦めるかだけが決まっていません。', card: { kind, detail: '失敗が続いたときに何回で止めるかを決めてください。', options: [
+        { label: '3 回で止める', recommended: true, desc: '失敗が続くときは早めに諦める。', pro: '送信先に負荷をかけない', con: '応答の遅い送信先には届かないことがある' },
+        { label: '5 回まで続ける', desc: '応答の遅い送信先でも届く。', pro: '届く件数が増える', con: '諦めるまで時間がかかる' }] } },
+      'To-do': { n: 2, title: 'ステージングで再送を試す', session: '通知の再送処理を見直す', repo: 'service', age: '3m', reply: 'ステージングに入れました。', card: { kind, detail: '通知を 1 件送り、失敗したあとに届き直すかを確かめてください。' } },
+      Review: { n: 3, title: 'PR #2049 配信前のチェックを追加する', session: '配信チェックの PR を確認する', repo: 'web-app', age: '2m', reply: '配信前のチェックを 1 か所にまとめて PR を作りました。', card: { kind } },
+      Error: { n: 4, title: 'テストが exit code 101 で終了しました', session: '統合テストの失敗を直す', repo: 'service', age: '4m', reply: '送信先のモックが応答せず、テストが 2 件落ちたままです。モックを直すか、この 2 件を外すかで止まっています。どちらにしますか?' },
+      Approve: { n: 6, title: 'Bash の実行', session: 'ステージングの設定を書き換える', repo: 'service', age: '6m', reply: '設定を書き換えました。反映するために再起動します。' },
+      Question: { n: 1, title: '再試行は 3 回で止めてよいですか?', session: '通知の再送処理を見直す', repo: 'service', age: '8s', reply: '再送の処理を 1 か所にまとめました。上限の回数だけ決めてください。' }
+    }[kind];
+    const free = kind === 'Error';
+    // later: the Later menu is open. item = it puts off this item; session = every item of the session; ask = the menu asks which.
+    const later = this.props.later ?? 'none', laterTitle = later === 'session' ? it.session : it.title;
+    return {
+      later: later !== 'none', menuPc: later !== 'none' && !phone, menuPhone: later !== 'none' && phone, seg: later === 'ask', laterTitle,
+      target: { state: later === 'session' ? '2 items' : kind, dot: '#fbbf24', round: false, color: '#fbbf24', title: laterTitle },
+      phone, form: phone ? 'phone' : 'pc', h: this.props.h ?? '760px', fs: phone ? '15px' : '14px',
+      it: { ...it, kind, color: kind === 'Error' ? '#f87171' : '#fbbf24' },
+      isCard: ['Proposal', 'To-do', 'Review'].includes(kind), isQuestion: kind === 'Question', isApprove: kind === 'Approve',
+      free, choice: !free, boxHere: free && reply === 'here', boxBottom: reply === 'bottom', goTalk: free && reply === 'talk', link: !(free && reply === 'talk'),
+      choices: ['3 回で止める', '5 回まで続ける', '上限を設定ファイルに出す'].map((label, i) => ({ key: i + 1, label, bw: i < 2 ? '0' : '1px' })),
+      barX: phone ? '6px' : '18px', btn: phone ? '40px' : '28px', btnH: phone ? '44px' : '28px', rowH: phone ? '48px' : '40px', taFs: phone ? '16px' : '13px', linkH: phone ? '44px' : '28px',
+      bodyPad: phone ? '16px 0' : '28px 24px', x: phone ? '14px' : '16px', goW: phone ? '100%' : 'auto', goH: phone ? '44px' : '32px', botPad: phone ? '10px' : '12px 24px'
+    };
+  }
+}
+</script>
+</body>
+</html>

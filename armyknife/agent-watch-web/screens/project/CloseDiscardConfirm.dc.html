@@ -14,8 +14,7 @@ body{margin:0}
 </style>
 </helmet>
 <div style="position: relative; width: 1440px; height: 900px; display: flex; overflow: hidden; background: #0a0a0a; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif">
-<div style="flex: none; width: 280px"><dc-import name="Nav" view="inbox" session="review" ended="{{ true }}" activity="{{ activity }}" hint-size="280px,900px"></dc-import></div>
-<div style="flex: none; width: 460px; border-right: 1px solid #2a2a2a"><dc-import name="InboxList" filter="none" current="{{ one }}" hint-size="460px,900px"></dc-import></div>
+<div style="flex: none; width: 280px"><dc-import name="Nav" view="none" session="review" ended="{{ true }}" activity="{{ activity }}" hint-size="280px,900px"></dc-import></div>
 <div style="flex: 1; min-width: 0"><dc-import name="Conversation" variant="review" done="{{ true }}" action-line="{{ line }}" hint-size="100%,900px"></dc-import></div>
 <div style="position: absolute; z-index: 10; left: 16px; bottom: 16px; width: 360px"><dc-import name="ToastStack" items="{{ toasts }}" hint-size="100%,220px"></dc-import></div>
 <div style="position: absolute; z-index: 30; inset: 0; display: grid; place-items: center; background: rgb(0 0 0 / 55%)">
@@ -37,7 +36,7 @@ class Component extends DCLogic {
     const commits = [{ sha: 'a1b2c3d', subject: '再送の上限を設定に出す' }, { sha: 'e4f5a6b', subject: '上限に達したら警告を出す' }];
     const checks = { path, files: changes.map((f) => f.path), branch, merged: false, reason: 'PR #2049 is still open', processes: [] };
     return {
-      one: 1, session, branch, path, changes, commits,
+      session, branch, path, changes, commits,
       activity: { count: '1', tone: 'failure' },
       line: { result: 'closeFailed', checks, time: '12:03' },
       // The toast the dialog was opened from stays underneath.

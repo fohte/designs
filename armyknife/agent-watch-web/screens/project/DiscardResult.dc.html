@@ -17,8 +17,7 @@ body{margin:0}
 
 <sc-if value="{{pc}}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; width: 1440px; height: 900px">
-<div style="flex: none; width: 280px"><dc-import name="Nav" view="inbox" session="review" ended="{{ true }}" activity="{{ activity }}" inbox-count="{{ inboxCount }}" hint-size="280px,900px"></dc-import></div>
-<div style="flex: none; width: 460px; border-right: 1px solid #2a2a2a"><dc-import name="InboxList" filter="none" current="{{ cur }}" removed="{{ removed }}" hint-size="460px,900px"></dc-import></div>
+<div style="flex: none; width: 280px"><dc-import name="Nav" view="none" session="review" ended="{{ true }}" activity="{{ activity }}" inbox-count="{{ inboxCount }}" hint-size="280px,900px"></dc-import></div>
 <div style="flex: 1; min-width: 0"><dc-import name="Conversation" variant="review" done="{{ true }}" ended="{{ ended }}" action-line="{{ line }}" hint-size="100%,900px"></dc-import></div>
 </div>
 <div style="position: absolute; z-index: 10; left: 16px; bottom: 16px; width: 360px"><dc-import name="ToastStack" items="{{ toasts }}" hint-size="100%,220px"></dc-import></div>
@@ -62,9 +61,9 @@ class Component extends DCLogic {
     return {
       pc: !phone, phone, again,
       w: phone ? '390px' : '1440px', h: phone ? '844px' : '900px',
-      // A deleted worktree closes the session: its Inbox row goes and the conversation shows it ended.
-      cur: result === 'deleted' ? -1 : 1, removed: result === 'deleted' ? 1 : -1, ended: result === 'deleted' ? 'ended' : 'no',
-      inboxCount: result === 'deleted' ? 5 : 6,
+      // A deleted worktree closes the session: its item leaves the Inbox and the conversation shows it ended.
+      ended: result === 'deleted' ? 'ended' : 'no',
+      inboxCount: result === 'deleted' ? 6 : 7,
       session, branch, path,
       activity: { count: '1', tone: failed ? 'failure' : result === 'deleting' ? 'running' : 'idle' },
       line: a,

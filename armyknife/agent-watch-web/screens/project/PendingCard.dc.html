@@ -35,7 +35,6 @@ body{margin:0}
 <div style="display: flex; align-items: center; gap: 8px">
 <button type="button" style="flex: {{btnFlex}}; height: {{btnH}}; padding: 0 12px; border: 1px solid #fafafa; background: #fafafa; color: #0a0a0a; font-family: inherit; font-size: {{btnFs}}; font-weight: 700; white-space: nowrap">{{main}}</button>
 <sc-if value="{{sub}}" hint-placeholder-val="{{ true }}"><button type="button" style="flex: {{btnFlex}}; height: {{btnH}}; padding: 0 12px; border: 1px solid #3f3f46; background: transparent; color: #d4d4d8; font-family: inherit; font-size: {{btnFs}}; white-space: nowrap">{{sub}}</button></sc-if>
-<sc-if value="{{isTodo}}" hint-placeholder-val="{{ false }}"><button type="button" aria-pressed="{{laterStr}}" style="flex: {{btnFlex}}; height: {{btnH}}; margin-left: {{laterMl}}; padding: 0 12px; border: 1px solid {{laterLine}}; background: {{laterBg}}; color: #d4d4d8; font-family: inherit; font-size: {{btnFs}}; white-space: nowrap">{{laterMark}}Later</button></sc-if>
 <sc-if value="{{keys}}" hint-placeholder-val="{{ false }}"><span style="margin-left: auto; font-size: 11.5px; color: #8b8b94">1 / 2 to pick · ⌘↵ to send</span></sc-if>
 </div>
 </div>
@@ -44,16 +43,15 @@ body{margin:0}
 class Component extends DCLogic {
   renderVals() {
     const phone = this.props.phone ?? false;
-    // item: an entry of the lists in Pending. place: its text is a Markdown sample drawn by DetailsPlace. later: the to-do is put off, so Later is pressed.
-    const it = { detail: '', place: '', comment: '', options: [], later: false, ...(this.props.item ?? { kind: 'To-do', detail: '次の通知が届いたときに、音が鳴るかを確かめてください。' }) };
+    // item: an entry of the lists in Pending. place: its text is a Markdown sample drawn by DetailsPlace.
+    const it = { detail: '', place: '', comment: '', options: [], ...(this.props.item ?? { kind: 'To-do', detail: '次の通知が届いたときに、音が鳴るかを確かめてください。' }) };
     const proposal = it.kind === 'Proposal', todo = it.kind === 'To-do', review = it.kind === 'Review';
     return {
       it, form: phone ? 'phone' : 'desktop',
-      isProposal: proposal, isTodo: todo, hasComment: !review, keys: proposal && !phone,
+      isProposal: proposal, hasComment: !review, keys: proposal && !phone,
       options: it.options.map((o) => ({ pro: '', con: '', recommended: false, ...o, outline: o.recommended ? '2px solid #fafafa' : 'none', radio: o.recommended ? '5px solid #fafafa' : '1px solid #71717a' })),
       main: proposal ? 'Choose' : todo ? 'Mark done' : 'Review in crit →',
       sub: proposal ? 'Ask for another option' : todo ? 'Reject' : '',
-      laterStr: String(it.later), laterMark: it.later ? '✓ ' : '', laterBg: it.later ? '#262626' : 'transparent', laterLine: it.later ? '#a1a1aa' : '#3f3f46', laterMl: phone ? '0' : 'auto',
       pad: phone ? '2px 14px 14px' : '2px 16px 14px', fs: phone ? '15px' : '14px', detailFs: phone ? '14px' : '13px',
       optPad: phone ? '12px' : '10px', rows: phone || it.comment ? 2 : 1, taPad: phone ? '8px 10px' : '6px 8px', taFs: phone ? '16px' : '13px', taLine: it.comment ? '#fafafa' : '#3f3f46',
       btnH: phone ? '44px' : '28px', btnFs: phone ? '13.5px' : '12px', btnFlex: phone ? '1 1 auto' : 'none'

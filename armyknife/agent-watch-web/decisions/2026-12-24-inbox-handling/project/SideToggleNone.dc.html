@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>SideToggleNone</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1440px; height: 560px; display: flex; flex-direction: column; gap: 30px; overflow: hidden; background: #ececec">
+<div style="flex: none; height: 560px; display: flex; overflow: hidden; background: #0a0a0a"><div style="flex: none; width: 280px"><dc-import name="Nav" view="none" session="working" no-toggle="{{ true }}" inbox-count="{{ 7 }}" h="560px" hint-size="280px,560px"></dc-import></div><div style="flex: 1; min-width: 0"><dc-import name="Conversation" variant="working" h="560px" hint-size="100%,560px"></dc-import></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":560}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

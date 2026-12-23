@@ -1,0 +1,634 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-23T09:38:03Z"
+  },
+  "title": "Inbox でどこに答えるか",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "inbox-handling-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "今: セッションの一覧と会話"
+    },
+    "PhoneCurrent.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 820,
+      "h": 844,
+      "title": "今 · iPhone"
+    },
+    "OpenedFromSide.dc.html": {
+      "x": 2420,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "共通: サイドバーから会話を開いたとき"
+    },
+    "ItemBeside.dc.html": {
+      "x": 0,
+      "y": 1020,
+      "w": 1440,
+      "h": 900,
+      "title": "一覧の右に項目の中身を出す"
+    },
+    "PhoneItemBeside.dc.html": {
+      "x": 1520,
+      "y": 1020,
+      "w": 820,
+      "h": 844,
+      "title": "一覧の右に項目の中身を出す · iPhone"
+    },
+    "TalkBeside.dc.html": {
+      "x": 0,
+      "y": 2040,
+      "w": 1440,
+      "h": 900,
+      "title": "一覧の右に会話を出す"
+    },
+    "PhoneTalkBeside.dc.html": {
+      "x": 1520,
+      "y": 2040,
+      "w": 820,
+      "h": 844,
+      "title": "一覧の右に会話を出す · iPhone"
+    },
+    "ItemInline.dc.html": {
+      "x": 0,
+      "y": 3060,
+      "w": 1440,
+      "h": 900,
+      "title": "一覧の中で開く"
+    },
+    "PhoneItemInline.dc.html": {
+      "x": 1520,
+      "y": 3060,
+      "w": 390,
+      "h": 844,
+      "title": "一覧の中で開く · iPhone"
+    },
+    "ActionItem.dc.html": {
+      "w": 360,
+      "h": 110,
+      "title": "ActionItem",
+      "x": 0,
+      "y": 4200
+    },
+    "ActivityButton.dc.html": {
+      "w": 224,
+      "h": 44,
+      "title": "ActivityButton",
+      "x": 1500,
+      "y": 4200
+    },
+    "CloseChecks.dc.html": {
+      "w": 408,
+      "h": 170,
+      "title": "CloseChecks",
+      "x": 3000,
+      "y": 4200
+    },
+    "CodeBlock.dc.html": {
+      "w": 672,
+      "h": 160,
+      "title": "CodeBlock",
+      "x": 4500,
+      "y": 4200
+    },
+    "Composer.dc.html": {
+      "w": 712,
+      "h": 200,
+      "title": "Composer",
+      "x": 6000,
+      "y": 4200
+    },
+    "ConfirmDialog.dc.html": {
+      "w": 380,
+      "h": 200,
+      "title": "ConfirmDialog",
+      "x": 7500,
+      "y": 4200
+    },
+    "ConflictDiff.dc.html": {
+      "w": 600,
+      "h": 420,
+      "title": "ConflictDiff",
+      "x": 0,
+      "y": 6400
+    },
+    "Conversation.dc.html": {
+      "w": 880,
+      "h": 900,
+      "title": "Conversation",
+      "x": 1500,
+      "y": 6400
+    },
+    "DetailsPlace.dc.html": {
+      "w": 672,
+      "h": 420,
+      "title": "DetailsPlace",
+      "x": 3000,
+      "y": 6400
+    },
+    "DraftReview.dc.html": {
+      "w": 640,
+      "h": 852,
+      "title": "DraftReview",
+      "x": 4500,
+      "y": 6400
+    },
+    "FileView.dc.html": {
+      "w": 760,
+      "h": 640,
+      "title": "FileView",
+      "x": 6000,
+      "y": 6400
+    },
+    "InboxDetail.dc.html": {
+      "w": 700,
+      "h": 900,
+      "title": "InboxDetail",
+      "x": 7500,
+      "y": 6400
+    },
+    "InboxItem.dc.html": {
+      "w": 712,
+      "h": 900,
+      "title": "InboxItem",
+      "x": 0,
+      "y": 8600
+    },
+    "InboxItems.dc.html": {
+      "w": 460,
+      "h": 900,
+      "title": "InboxItems",
+      "x": 1500,
+      "y": 8600
+    },
+    "InboxList.dc.html": {
+      "w": 460,
+      "h": 900,
+      "title": "InboxList",
+      "x": 3000,
+      "y": 8600
+    },
+    "LaterGroup.dc.html": {
+      "w": 440,
+      "h": 200,
+      "title": "LaterGroup",
+      "x": 4500,
+      "y": 8600
+    },
+    "LaterMenu.dc.html": {
+      "w": 280,
+      "h": 250,
+      "title": "LaterMenu",
+      "x": 6000,
+      "y": 8600
+    },
+    "LinkThread.dc.html": {
+      "w": 740,
+      "h": 560,
+      "title": "LinkThread",
+      "x": 7500,
+      "y": 8600
+    },
+    "MdDetails.dc.html": {
+      "w": 672,
+      "h": 200,
+      "title": "MdDetails",
+      "x": 0,
+      "y": 10800
+    },
+    "MergeBand.dc.html": {
+      "w": 760,
+      "h": 60,
+      "title": "MergeBand",
+      "x": 1500,
+      "y": 10800
+    },
+    "MergeButton.dc.html": {
+      "w": 160,
+      "h": 44,
+      "title": "MergeButton",
+      "x": 3000,
+      "y": 10800
+    },
+    "Nav.dc.html": {
+      "w": 280,
+      "h": 900,
+      "title": "Nav",
+      "x": 4500,
+      "y": 10800
+    },
+    "PaneSnapshot.dc.html": {
+      "w": 672,
+      "h": 380,
+      "title": "PaneSnapshot",
+      "x": 6000,
+      "y": 10800
+    },
+    "Pending.dc.html": {
+      "w": 760,
+      "h": 40,
+      "title": "Pending",
+      "x": 7500,
+      "y": 10800
+    },
+    "PendingCard.dc.html": {
+      "w": 672,
+      "h": 140,
+      "title": "PendingCard",
+      "x": 0,
+      "y": 13000
+    },
+    "PhoneChat.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "PhoneChat",
+      "x": 1500,
+      "y": 13000
+    },
+    "PhoneInbox.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "PhoneInbox",
+      "x": 3000,
+      "y": 13000
+    },
+    "PhoneInfoSheet.dc.html": {
+      "w": 390,
+      "h": 844,
+      "title": "PhoneInfoSheet",
+      "x": 4500,
+      "y": 13000
+    },
+    "PhoneLaterSheet.dc.html": {
+      "w": 390,
+      "h": 420,
+      "title": "PhoneLaterSheet",
+      "x": 6000,
+      "y": 13000
+    },
+    "PhoneRowMenu.dc.html": {
+      "w": 390,
+      "h": 250,
+      "title": "PhoneRowMenu",
+      "x": 7500,
+      "y": 13000
+    },
+    "PhoneSaveViewSheet.dc.html": {
+      "w": 390,
+      "h": 300,
+      "title": "PhoneSaveViewSheet",
+      "x": 0,
+      "y": 15200
+    },
+    "PrButton.dc.html": {
+      "w": 44,
+      "h": 44,
+      "title": "PrButton",
+      "x": 1500,
+      "y": 15200
+    },
+    "Quota.dc.html": {
+      "w": 240,
+      "h": 140,
+      "title": "Quota",
+      "x": 3000,
+      "y": 15200
+    },
+    "RefCard.dc.html": {
+      "w": 340,
+      "h": 270,
+      "title": "RefCard",
+      "x": 4500,
+      "y": 15200
+    },
+    "RefThread.dc.html": {
+      "w": 740,
+      "h": 560,
+      "title": "RefThread",
+      "x": 6000,
+      "y": 15200
+    },
+    "RoleCard.dc.html": {
+      "w": 360,
+      "h": 440,
+      "title": "RoleCard",
+      "x": 7500,
+      "y": 15200
+    },
+    "SentImage.dc.html": {
+      "w": 560,
+      "h": 350,
+      "title": "SentImage",
+      "x": 0,
+      "y": 17400
+    },
+    "SessionInfo.dc.html": {
+      "w": 300,
+      "h": 900,
+      "title": "SessionInfo",
+      "x": 1500,
+      "y": 17400
+    },
+    "SessionRow.dc.html": {
+      "w": 460,
+      "h": 76,
+      "title": "SessionRow",
+      "x": 3000,
+      "y": 17400
+    },
+    "SessionTabs.dc.html": {
+      "w": 1200,
+      "h": 40,
+      "title": "SessionTabs",
+      "x": 4500,
+      "y": 17400
+    },
+    "SessionTarget.dc.html": {
+      "w": 900,
+      "h": 800,
+      "title": "SessionTarget",
+      "x": 6000,
+      "y": 17400
+    },
+    "SessionUsage.dc.html": {
+      "w": 672,
+      "h": 40,
+      "title": "SessionUsage",
+      "x": 7500,
+      "y": 17400
+    },
+    "SideRows.dc.html": {
+      "w": 280,
+      "h": 620,
+      "title": "SideRows",
+      "x": 0,
+      "y": 19600
+    },
+    "SortControl.dc.html": {
+      "w": 240,
+      "h": 44,
+      "title": "SortControl",
+      "x": 1500,
+      "y": 19600
+    },
+    "SortMenu.dc.html": {
+      "w": 390,
+      "h": 300,
+      "title": "SortMenu",
+      "x": 3000,
+      "y": 19600
+    },
+    "StatusBand.dc.html": {
+      "w": 760,
+      "h": 60,
+      "title": "StatusBand",
+      "x": 4500,
+      "y": 19600
+    },
+    "StuckBand.dc.html": {
+      "w": 760,
+      "h": 90,
+      "title": "StuckBand",
+      "x": 6000,
+      "y": 19600
+    },
+    "ToastStack.dc.html": {
+      "w": 360,
+      "h": 240,
+      "title": "ToastStack",
+      "x": 7500,
+      "y": 19600
+    },
+    "UpdateBand.dc.html": {
+      "w": 760,
+      "h": 40,
+      "title": "UpdateBand",
+      "x": 0,
+      "y": 21800
+    },
+    "UserMessage.dc.html": {
+      "w": 640,
+      "h": 120,
+      "title": "UserMessage",
+      "x": 1500,
+      "y": 21800
+    },
+    "WaitRule.dc.html": {
+      "w": 672,
+      "h": 40,
+      "title": "WaitRule",
+      "x": 3000,
+      "y": 21800
+    },
+    "WithdrawnCard.dc.html": {
+      "w": 672,
+      "h": 80,
+      "title": "WithdrawnCard",
+      "x": 4500,
+      "y": 21800
+    },
+    "ReplyHere.dc.html": {
+      "x": 0,
+      "y": 22500,
+      "w": 1580,
+      "h": 640,
+      "title": "選択肢のない項目だけに返信欄を出す"
+    },
+    "ReplyBottom.dc.html": {
+      "x": 1700,
+      "y": 22500,
+      "w": 1580,
+      "h": 640,
+      "title": "どの項目にも下に返信欄を置く · Error"
+    },
+    "ReplyBottomProposal.dc.html": {
+      "x": 1700,
+      "y": 23300,
+      "w": 1580,
+      "h": 740,
+      "title": "どの項目にも下に返信欄を置く · Proposal"
+    },
+    "ReplyTalk.dc.html": {
+      "x": 3400,
+      "y": 22500,
+      "w": 1580,
+      "h": 640,
+      "title": "返信は会話へ移って書く"
+    },
+    "ItemKinds.dc.html": {
+      "x": 0,
+      "y": 23300,
+      "w": 1420,
+      "h": 880,
+      "title": "選択肢かボタンで答える項目 · どの案でも同じ"
+    },
+    "ItemPane.dc.html": {
+      "x": 5100,
+      "y": 22500,
+      "w": 700,
+      "h": 760,
+      "title": "ItemPane"
+    },
+    "TitleText.dc.html": {
+      "x": 6000,
+      "y": 22500,
+      "w": 672,
+      "h": 60,
+      "title": "TitleText"
+    },
+    "LaterItem.dc.html": {
+      "x": 0,
+      "y": 24500,
+      "w": 1570,
+      "h": 760,
+      "title": "その項目だけを後に回す"
+    },
+    "LaterSession.dc.html": {
+      "x": 1700,
+      "y": 24500,
+      "w": 1570,
+      "h": 760,
+      "title": "セッションの項目をまとめて後に回す"
+    },
+    "LaterAsk.dc.html": {
+      "x": 3400,
+      "y": 24500,
+      "w": 1570,
+      "h": 760,
+      "title": "押したときに選ぶ"
+    },
+    "EmptyText.dc.html": {
+      "x": 0,
+      "y": 25500,
+      "w": 1580,
+      "h": 640,
+      "title": "何もないことだけを出す"
+    },
+    "EmptyStarred.dc.html": {
+      "x": 1700,
+      "y": 25500,
+      "w": 1580,
+      "h": 640,
+      "title": "Starred のセッションの様子を出す"
+    },
+    "EmptyBack.dc.html": {
+      "x": 3400,
+      "y": 25500,
+      "w": 1580,
+      "h": 640,
+      "title": "直前の会話に戻る"
+    },
+    "SideToggle.dc.html": {
+      "x": 0,
+      "y": 26400,
+      "w": 1440,
+      "h": 1150,
+      "title": "サイドバー全体を開け閉めするボタンにする · 上が開いているとき"
+    },
+    "SideToggleNone.dc.html": {
+      "x": 1600,
+      "y": 26400,
+      "w": 1440,
+      "h": 560,
+      "title": "ボタンをなくす"
+    }
+  },
+  "order": [
+    "ItemBeside.dc.html",
+    "ItemInline.dc.html",
+    "OpenedFromSide.dc.html",
+    "PhoneCurrent.dc.html",
+    "PhoneItemBeside.dc.html",
+    "PhoneItemInline.dc.html",
+    "PhoneTalkBeside.dc.html",
+    "TalkBeside.dc.html",
+    "inbox-handling-current.dc.html",
+    "ActionItem.dc.html",
+    "ActivityButton.dc.html",
+    "CloseChecks.dc.html",
+    "CodeBlock.dc.html",
+    "Composer.dc.html",
+    "ConfirmDialog.dc.html",
+    "ConflictDiff.dc.html",
+    "Conversation.dc.html",
+    "DetailsPlace.dc.html",
+    "DraftReview.dc.html",
+    "FileView.dc.html",
+    "InboxDetail.dc.html",
+    "InboxItem.dc.html",
+    "InboxItems.dc.html",
+    "InboxList.dc.html",
+    "LaterGroup.dc.html",
+    "LaterMenu.dc.html",
+    "LinkThread.dc.html",
+    "MdDetails.dc.html",
+    "MergeBand.dc.html",
+    "MergeButton.dc.html",
+    "Nav.dc.html",
+    "PaneSnapshot.dc.html",
+    "Pending.dc.html",
+    "PendingCard.dc.html",
+    "PhoneChat.dc.html",
+    "PhoneInbox.dc.html",
+    "PhoneInfoSheet.dc.html",
+    "PhoneLaterSheet.dc.html",
+    "PhoneRowMenu.dc.html",
+    "PhoneSaveViewSheet.dc.html",
+    "PrButton.dc.html",
+    "Quota.dc.html",
+    "RefCard.dc.html",
+    "RefThread.dc.html",
+    "RoleCard.dc.html",
+    "SentImage.dc.html",
+    "SessionInfo.dc.html",
+    "SessionRow.dc.html",
+    "SessionTabs.dc.html",
+    "SessionTarget.dc.html",
+    "SessionUsage.dc.html",
+    "SideRows.dc.html",
+    "SortControl.dc.html",
+    "SortMenu.dc.html",
+    "StatusBand.dc.html",
+    "StuckBand.dc.html",
+    "ToastStack.dc.html",
+    "UpdateBand.dc.html",
+    "UserMessage.dc.html",
+    "WaitRule.dc.html",
+    "WithdrawnCard.dc.html",
+    "ReplyHere.dc.html",
+    "ReplyBottom.dc.html",
+    "ReplyBottomProposal.dc.html",
+    "ReplyTalk.dc.html",
+    "ItemKinds.dc.html",
+    "ItemPane.dc.html",
+    "TitleText.dc.html",
+    "LaterItem.dc.html",
+    "LaterSession.dc.html",
+    "LaterAsk.dc.html",
+    "EmptyText.dc.html",
+    "EmptyStarred.dc.html",
+    "EmptyBack.dc.html",
+    "SideToggle.dc.html",
+    "SideToggleNone.dc.html"
+  ],
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-12-23T16:15:49Z"
+    }
+  ]
+}

@@ -1209,7 +1209,7 @@
       "y": 10250,
       "w": 1440,
       "h": 900,
-      "title": "後に回した to-do · 今の 1 件を 1 行に出し、1 later と添える",
+      "title": "後に回した to-do · 一覧の最後に later と添えて並べる",
       "page": "conversation"
     },
     "UpdateBand.dc.html": {
@@ -2817,7 +2817,7 @@
       "y": 29030,
       "w": 1440,
       "h": 900,
-      "title": "5 件待ち · 返信欄の上の 1 行",
+      "title": "5 件待ち · 最初から行だけ並べる",
       "page": "conversation"
     },
     "PhoneChatPendingMany.dc.html": {
@@ -2825,7 +2825,7 @@
       "y": 29030,
       "w": 390,
       "h": 844,
-      "title": "iPhone · 5 件待ち · 返信欄の上の 1 行",
+      "title": "iPhone · 5 件待ち · 最初から行だけ並べる",
       "page": "conversation"
     },
     "PendingManyOpen.dc.html": {
@@ -2833,7 +2833,7 @@
       "y": 29030,
       "w": 1440,
       "h": 900,
-      "title": "5 件待ち · 1 行を押して一覧を開いた",
+      "title": "5 件待ち · 行を押して中身を開いた",
       "page": "conversation"
     },
     "PhoneChatPendingManyOpen.dc.html": {
@@ -2841,7 +2841,7 @@
       "y": 29030,
       "w": 390,
       "h": 844,
-      "title": "iPhone · 一覧は下からのシート",
+      "title": "iPhone · 行を押すと、下からのシート",
       "page": "conversation"
     },
     "SessionInfo.dc.html": {
@@ -3058,6 +3058,22 @@
       "w": 1860,
       "h": 1010,
       "title": "返事待ちの一覧 · セッションごとの枠",
+      "page": "conversation"
+    },
+    "PendingManyFolded.dc.html": {
+      "x": 7690,
+      "y": 29030,
+      "w": 1440,
+      "h": 900,
+      "title": "5 件待ち · 1 行に折りたたんだ",
+      "page": "conversation"
+    },
+    "PhoneChatPendingManyFolded.dc.html": {
+      "x": 9210,
+      "y": 29030,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 1 行に折りたたんだ",
       "page": "conversation"
     }
   },
@@ -3444,7 +3460,9 @@
     "StatusReviewChanged.dc.html",
     "PhoneStatusReviewChanged.dc.html",
     "PendingLongTitles.dc.html",
-    "PendingGroups.dc.html"
+    "PendingGroups.dc.html",
+    "PendingManyFolded.dc.html",
+    "PhoneChatPendingManyFolded.dc.html"
   ],
   "pages": [
     {

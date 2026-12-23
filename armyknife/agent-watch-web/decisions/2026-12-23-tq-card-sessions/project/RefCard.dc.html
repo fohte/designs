@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>What a reference shows on hover</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div role="tooltip" style="width: {{w}}; box-sizing: border-box; border: {{border}}; background: #1f1f1f; color: #fafafa; box-shadow: {{shadow}}; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: {{fs}}; line-height: 1.45">
+<div style="display: flex; align-items: center; gap: 7px; padding: 10px 12px 0; color: #a1a1aa; font-size: 12px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="{{d}}"></path></svg><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: 'JetBrains Mono', monospace">{{ref}}</span><sc-if value="{{side}}" hint-placeholder-val="{{ false }}"><span style="flex: none">{{side}}</span></sc-if></div>
+<sc-if value="{{loading}}" hint-placeholder-val="{{ false }}"><div role="status" aria-label="Loading" style="padding: 9px 12px 12px; display: flex; flex-direction: column; gap: 8px"><span style="width: 78%; height: 13px; background: #3f3f46"></span><span style="width: 46%; height: 10px; background: #2a2a2e"></span></div></sc-if>
+<sc-if value="{{message}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 5px 12px 11px"><strong style="font-size: 14px">{{message}}</strong><div style="color: #a1a1aa">{{messageSub}}</div></div></sc-if>
+<sc-if value="{{title}}" hint-placeholder-val="{{ true }}"><div style="padding: 4px 12px 0; font-size: 14px; font-weight: 700; overflow-wrap: anywhere">{{title}}</div></sc-if>
+<sc-if value="{{state}}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; padding: 2px 12px 0; color: #d4d4d8"><strong style="color: {{stateColor}}">{{state}}</strong><span>{{meta}}</span></div></sc-if>
+<sc-if value="{{hasLabels}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-wrap: wrap; gap: 6px; padding: 7px 12px 0"><sc-for list="{{labels}}" as="l" hint-placeholder-count="2"><span style="padding: 0 6px; border: 1px solid #3f3f46; color: #d4d4d8; font-size: 11.5px; line-height: 18px">{{l}}</span></sc-for></div></sc-if>
+<sc-if value="{{hasOptions}}" hint-placeholder-val="{{ false }}"><ul style="list-style: none; margin: 0; padding: 7px 12px 0; display: flex; flex-direction: column; gap: 3px"><sc-for list="{{options}}" as="o" hint-placeholder-count="2"><li style="display: flex; gap: 8px; color: {{o.color}}; font-weight: {{o.weight}}"><span aria-hidden="true" style="flex: none; width: 12px">{{o.mark}}</span><span style="min-width: 0">{{o.label}}</span></li></sc-for></ul></sc-if>
+<sc-if value="{{detail}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 5px 12px 0; color: #d4d4d8">{{detail}}</p></sc-if>
+<sc-if value="{{hasCode}}" hint-placeholder-val="{{ false }}"><div style="margin-top: 8px; padding: 6px 0; background: #131313; overflow: hidden; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; line-height: 19px"><sc-for list="{{code}}" as="c" hint-placeholder-count="5"><div style="display: flex; gap: 10px; padding: 0 12px; background: {{c.bg}}; white-space: pre"><span style="flex: none; width: 18px; text-align: right; color: #8b8b94">{{c.n}}</span><span style="color: #d4d4d8">{{c.t}}</span></div></sc-for></div></sc-if>
+<sc-if value="{{hasSessions}}" hint-placeholder-val="{{ false }}"><section aria-label="Sessions" style="margin-top: 9px; padding: 7px 12px 0; border-top: 1px solid #3f3f46">
+<div style="color: #a1a1aa">Sessions</div>
+<sc-if value="{{sessionsLoading}}" hint-placeholder-val="{{ false }}"><div role="status" aria-label="Loading sessions" style="height: {{rowH}}; display: flex; align-items: center"><span style="width: 64%; height: 10px; background: #3f3f46"></span></div></sc-if>
+<sc-if value="{{sessionsText}}" hint-placeholder-val="{{ false }}"><div role="status" style="line-height: {{rowH}}; color: #d4d4d8">{{sessionsText}}</div></sc-if>
+<ul style="list-style: none; margin: 0; padding: 0"><sc-for list="{{sessions}}" as="s" hint-placeholder-count="3"><li style="min-height: {{rowH}}; box-sizing: border-box; margin: 0 -12px; padding: {{s.pad}}; border-top: {{s.edge}}; background: {{s.bg}}"><div style="min-height: {{s.lineH}}; display: flex; align-items: center; gap: 7px"><svg role="img" aria-label="{{s.state}}" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; color: {{s.dc}}"><path d="{{s.d}}"></path></svg><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: {{s.color}}; font-family: {{s.font}}">{{s.name}}</span><span style="flex: none; color: #a1a1aa">{{s.age}}</span></div><sc-if value="{{s.reply}}" hint-placeholder-val="{{ false }}"><div style="padding-left: 20px; color: #a1a1aa; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden">{{s.reply}}</div></sc-if></li></sc-for></ul>
+<sc-if value="{{sessionsMore}}" hint-placeholder-val="{{ false }}"><div style="padding-left: 20px; line-height: {{rowH}}; color: #a1a1aa">{{sessionsMore}}</div></sc-if>
+</section></sc-if>
+<sc-if value="{{hint}}" hint-placeholder-val="{{ true }}"><div style="margin-top: 9px; padding: 6px 12px; border-top: 1px solid #3f3f46; color: #a1a1aa">{{hint}}</div></sc-if>
+<sc-if value="{{button}}" hint-placeholder-val="{{ false }}"><div style="padding: 14px 12px 12px"><button type="button" style="width: 100%; min-height: 44px; border: 1px solid #fafafa; background: #fafafa; color: #0a0a0a; font-family: inherit; font-size: 14px; font-weight: 700">{{button}}</button></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"rows":{"editor":"enum","options":["plain","press","reply"],"default":"plain"},"kind":{"editor":"enum","options":["tq","issue","pr","session","closed","proposal","answered","todo","file","loading","failed","missing"],"default":"tq"},"sessions":{"editor":"enum","options":["few","many","loading","failed","none"],"default":"few"},"phone":{"editor":"boolean","default":false},"$preview":{"width":340,"height":270}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const kind = this.props.kind ?? 'tq';
+    const phone = this.props.phone ?? false;
+    const I = {
+      tq: 'M21 10.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.5M9 11l3 3L22 4',
+      pr: 'M9 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM21 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM13 6h3a2 2 0 0 1 2 2v7M6 9v12',
+      issue: 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0zM13 12a1 1 0 1 1-2 0 1 1 0 0 1 2 0z',
+      session: 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',
+      proposal: 'M6 3v12M21 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM18 9a9 9 0 0 1-9 9',
+      todo: 'M3 17l2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8',
+      file: 'M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7zM14 2v4a2 2 0 0 0 2 2h4M10 12.5 8 15l2 2.5M14 12.5l2 2.5-2 2.5'
+    };
+    const opt = (label, on, off) => ({ label, mark: on ? '✓' : '·', color: off ? '#a1a1aa' : '#fafafa', weight: on ? 700 : 400 });
+    const L = (n, t, on) => ({ n, t, bg: on ? '#2a2a2e' : 'transparent' });
+    const K = {
+      tq: { i: 'tq', ref: 'tq-2048', title: '再送の上限を設定から渡せるようにする', state: 'To do', meta: 'P2', labels: ['notify', 'config'], hint: 'Click to open in tq ↗', button: 'Open in tq ↗' },
+      issue: { i: 'issue', ref: 'example/service#2050', side: 'Issue', title: '失敗した通知が届かないまま消える', state: 'Closed', stateColor: '#a371f7', hint: 'Click to open on GitHub ↗', button: 'Open on GitHub ↗' },
+      pr: { i: 'pr', ref: 'example/service#2061', side: 'Pull request', title: '通知の再送処理を retry() にまとめる', state: 'Open', stateColor: '#4ade80', hint: 'Click to open on GitHub ↗', button: 'Open on GitHub ↗' },
+      session: { i: 'session', ref: 'P3 tq-2051', side: 'example/service', title: '配信ログの保存期間を決める', state: 'Question', stateColor: '#fbbf24', meta: '保存は 30 日でよいですか? · 4m', hint: 'Click to open · ⌘-click to open beside', button: 'Open session' },
+      closed: { i: 'session', ref: 'P3 tq-2051', side: 'example/service', title: '配信ログの保存期間を決める', state: 'Closed', stateColor: '#a1a1aa', meta: '2h ago', hint: 'Click to read the conversation', button: 'Read the conversation' },
+      proposal: { i: 'proposal', ref: 'proposal-4', side: 'Proposal', title: '再送の上限', state: 'Waiting for you', stateColor: '#fbbf24', options: [opt('3 回で止める'), opt('5 回まで続ける')], hint: 'Click to answer', button: 'Answer' },
+      answered: { i: 'proposal', ref: 'proposal-4', side: 'Proposal', title: '再送の上限', state: 'Answered', stateColor: '#d4d4d8', meta: '10:12', options: [opt('3 回で止める', true), opt('5 回まで続ける', false, true)], hint: 'Click to go to the card', button: 'Go to the card' },
+      todo: { i: 'todo', ref: 'todo-2', side: 'To-do', title: 'ステージングで再送を試す', state: 'Waiting for you', stateColor: '#fbbf24', detail: '通知を 1 件失敗させて、3 回で止まるかを確かめてください。', hint: 'Click to answer', button: 'Answer' },
+      file: { i: 'file', ref: 'src/notify/retry.ts:12-14', code: [L(10, 'export async function retry(send, limit) {'), L(11, '  for (let i = 1; ; i++) {'), L(12, '    try { return await send() }', true), L(13, '    catch (e) { if (i >= limit) throw e }', true), L(14, '    await sleep(1000 * 2 ** i)', true), L(15, '  }'), L(16, '}')], hint: 'Click to read the file', button: 'Read the file' },
+      loading: { i: 'tq', ref: 'tq-2048', loading: true, hint: 'Click to open in tq ↗', button: 'Open in tq ↗' },
+      failed: { i: 'pr', ref: 'example/service#2061', message: 'Could not load the details', messageSub: phone ? 'The link still works.' : 'Hover again to retry. The link still works.', hint: 'Click to open on GitHub ↗', button: 'Open on GitHub ↗' },
+      missing: { i: 'tq', ref: 'tq-99999', message: 'Not found', messageSub: 'No task has this number.' }
+    }[kind];
+    // tq のカードだけに出す、タスクに関係するセッション。sessions: few | many | loading | failed | none
+    const ses = kind === 'tq' ? (this.props.sessions ?? 'few') : '';
+    const mode = this.props.rows ?? 'plain';
+    const B = I.session;
+    const T = {
+      Working: [B + 'M8 10h.01M12 10h.01M16 10h.01', '#60a5fa'],
+      Question: [B + 'M10 7.5a2.2 2.2 0 1 1 3 2c-.7.3-1 .7-1 1.2M12 13.5h.01', '#fbbf24'],
+      Closed: [B + 'M9.5 7.5l5 5M14.5 7.5l-5 5', '#a1a1aa']
+    };
+    const row = (state, name, age, noTitle) => ({ state, d: T[state][0], dc: T[state][1], name, age, color: state === 'Closed' ? '#a1a1aa' : '#fafafa', font: noTitle ? "'JetBrains Mono', monospace" : 'inherit' });
+    const rows = {
+      few: [row('Question', '再送の上限を決める', '4m'), row('Working', '設定ファイルから再送の上限と待ち時間を読み込む処理を実装する', '12m'), row('Closed', '再送の回数を調べる', '3h')],
+      many: [row('Working', '再送の上限を実装する', '2m'), row('Closed', '設定の読み込みを直す', '1h'), row('Closed', '3f2a91c0', '5h', true), row('Closed', '再送の回数を調べる', '1d'), row('Closed', '通知の設定画面を直す', '2d')]
+    }[ses] ?? [];
+    const R = { '再送の上限を決める': '再試行は 3 回で止めてよいですか?', '設定ファイルから再送の上限と待ち時間を読み込む処理を実装する': '読み込みは動きました。値がないときの扱いを直しています。', '再送の回数を調べる': '失敗の 9 割は 3 回目までに成功していました。', '再送の上限を実装する': '上限の判定を足し、テストを直しています。', '設定の読み込みを直す': '空の設定ファイルで落ちる問題を直しました。' };
+    const shown = (mode === 'reply' ? rows.filter((r) => r.state !== 'Closed').concat(rows.filter((r) => r.state === 'Closed').slice(0, 1)) : rows).map((r, i) => ({ ...r, reply: mode === 'reply' ? (R[r.name] ?? '') : '', pad: mode === 'reply' ? (phone ? '8px 12px' : '5px 12px') : '0 12px', edge: mode !== 'plain' && i ? '1px solid #2a2a2e' : '0', bg: mode !== 'plain' && !phone && i === 0 ? '#2f2f33' : 'transparent', lineH: mode === 'reply' ? '20px' : mode === 'press' ? (phone ? '44px' : '28px') : (phone ? '28px' : '24px') }));
+    return {
+      w: phone ? '100%' : '340px', border: phone ? '0' : '1px solid #3f3f46', shadow: phone ? 'none' : '0 8px 24px rgb(0 0 0 / 45%)', fs: phone ? '14px' : '12.5px',
+      d: I[K.i], ref: K.ref, side: K.side ?? '', title: K.title ?? '', state: K.state ?? '', stateColor: K.stateColor ?? '#fafafa', meta: K.meta ?? '',
+      hasLabels: !!K.labels, labels: K.labels ?? [], hasOptions: !!K.options, options: K.options ?? [], detail: K.detail ?? '', hasCode: !!K.code, code: K.code ?? [],
+      loading: !!K.loading, message: K.message ?? '', messageSub: K.messageSub ?? '',
+      hasSessions: !!ses, sessions: shown, sessionsLoading: ses === 'loading', sessionsText: { failed: 'Could not load the sessions', none: 'No open or recently closed sessions' }[ses] ?? '', sessionsMore: ses === 'many' ? (mode === 'reply' ? '10 more, all closed' : '7 more, all closed') : '', rowH: phone ? '28px' : '24px',
+      hint: phone ? '' : (K.hint ?? ''), button: phone ? (K.button ?? '') : ''
+    };
+  }
+}
+</script>
+</body>
+</html>

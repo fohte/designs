@@ -1,0 +1,58 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-23T09:48:14Z"
+  },
+  "title": "tq のカードに関係するセッションをどう出すか",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "tq-card-sessions-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1240,
+      "h": 480,
+      "title": "今: 行は押せない"
+    },
+    "CardPress.dc.html": {
+      "x": 0,
+      "y": 600,
+      "w": 1240,
+      "h": 480,
+      "title": "行を押して会話を開く"
+    },
+    "CardReply.dc.html": {
+      "x": 0,
+      "y": 1200,
+      "w": 1240,
+      "h": 480,
+      "title": "最後の返答も出し、押して会話を開く"
+    },
+    "RefCard.dc.html": {
+      "x": 1320,
+      "y": 0,
+      "w": 340,
+      "h": 270,
+      "title": "RefCard"
+    }
+  },
+  "order": [
+    "tq-card-sessions-current.dc.html",
+    "CardPress.dc.html",
+    "CardReply.dc.html",
+    "RefCard.dc.html"
+  ],
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-11-15T10:37:15Z"
+    }
+  ]
+}

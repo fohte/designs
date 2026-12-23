@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>行を押して会話を開く</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1240px; height: 480px; box-sizing: border-box; display: flex; align-items: flex-start; gap: 40px; padding: 28px 40px; background: #0a0a0a; color: #a1a1aa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 13px">
+<div style="display: flex; flex-direction: column; gap: 10px"><span>PC</span><dc-import name="RefCard" kind="tq" rows="press" hint-size="340px,280px"></dc-import></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span>PC · セッションが多いとき</span><dc-import name="RefCard" kind="tq" rows="press" sessions="many" hint-size="340px,320px"></dc-import></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span>iPhone (下から出るシート)</span><div style="width: 390px; box-sizing: border-box; padding: 4px 4px 12px; border-top: 1px solid #3f3f46; background: #1f1f1f"><dc-import name="RefCard" kind="tq" rows="press" phone="{{ true }}" hint-size="100%,340px"></dc-import></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1240,"height":480}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

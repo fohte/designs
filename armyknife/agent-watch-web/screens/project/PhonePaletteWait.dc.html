@@ -13,11 +13,11 @@
 body{margin:0}
 </style>
 </helmet>
-<div style="width: 390px; height: 844px; overflow: hidden; background: #0a0a0a"><dc-import name="WaitPalette" form="phone" step="{{step}}" hint-size="390px,844px"></dc-import></div>
+<div style="width: 390px; height: 844px; overflow: hidden; background: #0a0a0a"><dc-import name="WaitPalette" form="phone" step="{{step}}" cond="{{cond}}" menu="{{ menu }}" hint-size="390px,844px"></dc-import></div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"step":{"editor":"enum","options":["open","chosen","noTask"],"default":"open"},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"step":{"editor":"enum","options":["open","chosen","noTask"],"default":"open"},"cond":{"editor":"enum","options":["merged","approved"],"default":"merged"},"menu":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
-  renderVals() { return { step: this.props.step ?? 'open' }; }
+  renderVals() { return { step: this.props.step ?? 'open', cond: this.props.cond ?? 'merged', menu: this.props.menu ?? false }; }
 }
 </script>
 </body>

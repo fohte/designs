@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>下の文の「merged」を押して選ぶ</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1610px; height: 1210px; box-sizing: border-box; padding: 24px 30px; display: grid; grid-template-columns: 680px 390px 390px; gap: 45px; align-items: start; background: #050505; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif"><section style="display: flex; flex-direction: column; gap: 24px"><div><h2 style="margin: 0 0 10px; color: #d4d4d8; font-size: 14px; line-height: 20px; font-weight: 400">PC · 押したところ</h2><div style="height: 530px"><dc-import name="WaitPaletteText" form="pc" step="chosen" cond="merged" menu="{{ true }}" hint-size="100%,530px"></dc-import></div></div><div><h2 style="margin: 0 0 10px; color: #d4d4d8; font-size: 14px; line-height: 20px; font-weight: 400">PC · approved を選んだあと</h2><div style="height: 530px"><dc-import name="WaitPaletteText" form="pc" step="chosen" cond="approved" menu="{{ false }}" hint-size="100%,530px"></dc-import></div></div></section><section><h2 style="margin: 0 0 10px; color: #d4d4d8; font-size: 14px; line-height: 20px; font-weight: 400">iPhone · 押したところ</h2><div style="height: 844px"><dc-import name="WaitPaletteText" form="phone" step="chosen" cond="merged" menu="{{ true }}" hint-size="100%,844px"></dc-import></div></section><section><h2 style="margin: 0 0 10px; color: #d4d4d8; font-size: 14px; line-height: 20px; font-weight: 400">iPhone · approved を選んだあと</h2><div style="height: 844px"><dc-import name="WaitPaletteText" form="phone" step="chosen" cond="approved" menu="{{ false }}" hint-size="100%,844px"></dc-import></div></section></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1610,"height":1210}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

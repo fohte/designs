@@ -18,13 +18,13 @@ body{margin:0}
 <div style="flex: none; width: 460px; border-right: 1px solid #2a2a2a"><dc-import name="InboxList" filter="none" hint-size="460px,900px"></dc-import></div>
 <div style="flex: 1; min-width: 0"><dc-import name="Conversation" variant="question" hint-size="100%,900px"></dc-import></div>
 <div style="position: absolute; inset: 0; display: flex; justify-content: center; align-items: flex-start; padding-top: 96px; box-sizing: border-box; background: rgba(0, 0, 0, 0.58)">
-<div style="width: 680px"><dc-import name="WaitPalette" form="pc" step="{{step}}" hint-size="680px,660px"></dc-import></div>
+<div style="width: 680px"><dc-import name="WaitPalette" form="pc" step="{{step}}" cond="{{cond}}" menu="{{ menu }}" hint-size="680px,660px"></dc-import></div>
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"step":{"editor":"enum","options":["open","chosen","noTask"],"default":"open"},"$preview":{"width":1440,"height":900}}'>
+<script type="text/x-dc" data-dc-script data-props='{"step":{"editor":"enum","options":["open","chosen","noTask"],"default":"open"},"cond":{"editor":"enum","options":["merged","approved"],"default":"merged"},"menu":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":900}}'>
 class Component extends DCLogic {
-  renderVals() { return { step: this.props.step ?? 'open' }; }
+  renderVals() { return { step: this.props.step ?? 'open', cond: this.props.cond ?? 'merged', menu: this.props.menu ?? false }; }
 }
 </script>
 </body>

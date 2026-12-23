@@ -21,9 +21,10 @@ body{margin:0}
 <sc-if value="{{open}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; z-index: 10; left: 288px; bottom: 148px; width: 400px"><dc-import name="Activity" items="{{ rows }}" hint-size="100%,520px"></dc-import></div></sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["running","succeeded","failed","timedOut","output","activity"],"default":"running"},"$preview":{"width":1440,"height":900}}'>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["count","running","succeeded","failed","timedOut","output","activity"],"default":"running"},"$preview":{"width":1440,"height":900}}'>
 class Component extends DCLogic {
   renderVals() {
+    // count: Run was pressed and the 3 seconds are running; nothing has started, so there is no toast and no line.
     // output: Show output was pressed; the toast is gone and the result message is outlined.
     const state = this.props.state ?? 'running';
     const cmd = 'a agent todo add --title "差分を crit で見る"';
@@ -37,14 +38,14 @@ class Component extends DCLogic {
       { result: 'succeeded', cmd: 'a agent todo add --title "ログの保存期間を決める"', session: '配信ログの保存期間を決める', time: '12:01' }
     ];
     const open = state === 'activity';
-    const tone = state === 'running' ? 'running' : state === 'succeeded' ? 'idle' : 'failure';
+    const tone = state === 'running' ? 'running' : ['succeeded', 'count'].includes(state) ? 'idle' : 'failure';
     return {
       one: 1, open,
       bang: { activity: 'failed', output: 'failed' }[state] ?? state,
       highlight: state === 'output',
       activity: open ? { count: '2', tone: 'failure' } : { count: tone === 'idle' ? '' : '1', tone },
-      line: { ...main, time: state === 'running' ? '' : '12:03' },
-      hasToast: !open && state !== 'output', toasts: [main],
+      line: state === 'count' ? null : { ...main, time: state === 'running' ? '' : '12:03' },
+      hasToast: !open && !['output', 'count'].includes(state), toasts: [main],
       rows
     };
   }

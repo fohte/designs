@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>コマンドを主役にした確認を、画面の中央に出す</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 974px; height: 740px; box-sizing: border-box; padding: 24px 32px; display: flex; align-items: flex-start; gap: 40px; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 14px; line-height: 1.7">
+<div style="flex: none; width: 480px; display: flex; flex-direction: column; gap: 12px"><div style="color: #a1a1aa; font-size: 12px; line-height: 18px">PC · 1 行のコマンド</div><section role="dialog" aria-label="Run this command?" style="box-sizing: border-box; padding: 16px; border: 1px solid #3f3f46; background: #1f1f1f; line-height: 1.55; display: flex; flex-direction: column; gap: 10px"><div style="display: flex; align-items: baseline; gap: 8px"><h2 style="margin: 0; flex: 1; font-size: 15px">Run this command?</h2></div><div style="position: relative; max-height: 240px; overflow: hidden; border: 1px solid #262626; background: #131313"><pre style="margin: 0; padding: 10px 12px; white-space: pre-wrap; overflow-wrap: anywhere; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 20px; color: #e1e4e8">cargo test -p notify</pre></div><div style="color: #a1a1aa; font-size: 12.5px">in <code style="font-family: 'JetBrains Mono', monospace; color: #d4d4d8">~/src/example/service</code></div><div style="display: flex; justify-content: flex-end; gap: 8px"><button type="button" style="min-height: 30px; padding: 0 14px; border: 1px solid #3f3f46; background: transparent; color: #fafafa; font-family: inherit; font-size: 12.5px; font-weight: 400">Cancel</button><button type="button" style="min-height: 30px; padding: 0 14px; border: 1px solid #fafafa; background: #fafafa; color: #0a0a0a; font-family: inherit; font-size: 12.5px; font-weight: 700">Run</button></div></section><div style="color: #a1a1aa; font-size: 12px; line-height: 18px">PC · 長いスクリプト</div><section role="dialog" aria-label="Run this command?" style="box-sizing: border-box; padding: 16px; border: 1px solid #3f3f46; background: #1f1f1f; line-height: 1.55; display: flex; flex-direction: column; gap: 10px"><div style="display: flex; align-items: baseline; gap: 8px"><h2 style="margin: 0; flex: 1; font-size: 15px">Run this script?</h2><span style="color: #a1a1aa; font-size: 12px">14 lines</span></div><div style="position: relative; max-height: 240px; overflow: hidden; border: 1px solid #262626; background: #131313"><pre style="margin: 0; padding: 10px 12px; white-space: pre-wrap; overflow-wrap: anywhere; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 20px; color: #e1e4e8">set -euo pipefail
+cd services/notify
+for region in north south; do
+  ./scripts/deploy.sh --region "$region" --env staging
+  ./scripts/smoke.sh --region "$region" --timeout 60
+done
+curl --fail --silent --show-error https://staging.example.com/notify/health --header "Accept: application/json"
+./scripts/report.sh --format markdown > report.md
+wc -l report.md
+tail -n 20 report.md
+./scripts/cleanup.sh --older-than 7d
+git status --short
+git diff --stat
+echo done</pre><div aria-hidden="true" style="position: absolute; right: 3px; top: 4px; width: 4px; height: 130px; border-radius: 2px; background: #71717a"></div></div><div style="color: #a1a1aa; font-size: 12.5px">in <code style="font-family: 'JetBrains Mono', monospace; color: #d4d4d8">~/src/example/service</code></div><div style="display: flex; justify-content: flex-end; gap: 8px"><button type="button" style="min-height: 30px; padding: 0 14px; border: 1px solid #3f3f46; background: transparent; color: #fafafa; font-family: inherit; font-size: 12.5px; font-weight: 400">Cancel</button><button type="button" style="min-height: 30px; padding: 0 14px; border: 1px solid #fafafa; background: #fafafa; color: #0a0a0a; font-family: inherit; font-size: 12.5px; font-weight: 700">Run</button></div></section></div><div style="flex: none; width: 390px; display: flex; flex-direction: column; gap: 12px"><div style="color: #a1a1aa; font-size: 12px; line-height: 18px">iPhone · 長いスクリプト (下から出るシート)</div><section role="dialog" aria-label="Run this command?" style="box-sizing: border-box; padding: 16px 16px 24px; border: 1px solid #3f3f46; background: #1f1f1f; line-height: 1.55; display: flex; flex-direction: column; gap: 10px"><div style="display: flex; align-items: baseline; gap: 8px"><h2 style="margin: 0; flex: 1; font-size: 15px">Run this script?</h2><span style="color: #a1a1aa; font-size: 12px">14 lines</span></div><div style="position: relative; max-height: 240px; overflow: hidden; border: 1px solid #262626; background: #131313"><pre style="margin: 0; padding: 10px 12px; white-space: pre-wrap; overflow-wrap: anywhere; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 20px; color: #e1e4e8">set -euo pipefail
+cd services/notify
+for region in north south; do
+  ./scripts/deploy.sh --region "$region" --env staging
+  ./scripts/smoke.sh --region "$region" --timeout 60
+done
+curl --fail --silent --show-error https://staging.example.com/notify/health --header "Accept: application/json"
+./scripts/report.sh --format markdown > report.md
+wc -l report.md
+tail -n 20 report.md
+./scripts/cleanup.sh --older-than 7d
+git status --short
+git diff --stat
+echo done</pre><div aria-hidden="true" style="position: absolute; right: 3px; top: 4px; width: 4px; height: 130px; border-radius: 2px; background: #71717a"></div></div><div style="color: #a1a1aa; font-size: 12.5px">in <code style="font-family: 'JetBrains Mono', monospace; color: #d4d4d8">~/src/example/service</code></div><div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px"><button type="button" style="min-height: 44px; padding: 0 14px; border: 1px solid #3f3f46; background: transparent; color: #fafafa; font-family: inherit; font-size: 14px; font-weight: 400">Cancel</button><button type="button" style="min-height: 44px; padding: 0 14px; border: 1px solid #fafafa; background: #fafafa; color: #0a0a0a; font-family: inherit; font-size: 14px; font-weight: 700">Run</button></div></section></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":974,"height":740}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

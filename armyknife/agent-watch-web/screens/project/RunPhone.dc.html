@@ -18,9 +18,10 @@ body{margin:0}
 <sc-if value="{{open}}" hint-placeholder-val="{{ false }}"><dc-import name="PhoneDrawer" activity="{{ activity }}" activity-open="{{ open }}" activity-items="{{ rows }}" hint-size="390px,844px"></dc-import></sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["running","succeeded","failed","timedOut","output","activity"],"default":"running"},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["count","running","succeeded","failed","timedOut","output","activity"],"default":"running"},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
   renderVals() {
+    // count: Run was pressed and the 3 seconds are running; nothing has started, so there is no toast and no line.
     // output: Show output was pressed; the toast is gone, so the line at the conversation's end shows and the result message is outlined.
     const state = this.props.state ?? 'running';
     const cmd = 'a agent todo add --title "差分を crit で見る"';
@@ -39,8 +40,8 @@ class Component extends DCLogic {
       bang: state === 'output' ? 'failed' : state,
       highlight: state === 'output',
       activity: { count: '2', tone: 'failure' },
-      line: { ...main, time: state === 'running' ? '' : '12:03' },
-      toasts: open || state === 'output' ? [] : [main],
+      line: state === 'count' ? null : { ...main, time: state === 'running' ? '' : '12:03' },
+      toasts: open || ['output', 'count'].includes(state) ? [] : [main],
       rows
     };
   }

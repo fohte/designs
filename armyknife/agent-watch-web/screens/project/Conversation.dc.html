@@ -62,7 +62,6 @@ a{color:#ef4444}
 <button type="button" style="height: 26px; padding: 0 10px; border: 1px solid #2a2a2a; background: transparent; color: #d4d4d8; font-family: inherit; font-size: 12px">Close</button>
 </sc-if>
 <button type="button" aria-label="Open in terminal" title="Open in terminal" style="width: 28px; height: 26px; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: #71717a"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 11 2-2-2-2"></path><path d="M11 13h4"></path><rect width="18" height="18" x="3" y="3" rx="2" ry="2"></rect></svg></button>
-<sc-if value="{{panelClosed}}" hint-placeholder-val="{{ true }}"><button type="button" aria-label="Open session info" title="Open session info" aria-expanded="false" style="flex: none; min-width: 28px; height: 26px; margin-right: -6px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 0; border: 0; background: transparent; color: #a1a1aa; font-family: inherit; font-size: 12px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M15 3v18"></path><path d="m10 15-3-3 3-3"></path></svg><sc-if value="{{hasTasks}}" hint-placeholder-val="{{ false }}"><span style="color: #60a5fa">2</span></sc-if></button></sc-if>
 </div>
 </div>
 <div style="display: flex; align-items: center; gap: 4px; min-width: 0">
@@ -87,7 +86,7 @@ a{color:#ef4444}
 </sc-if>
 
 <sc-if value="{{hasTabs}}" hint-placeholder-val="{{ false }}"><div style="flex: none"><dc-import name="SessionTabs" on="{{tabOn}}" targets="{{targets}}" hint-size="100%,40px"></dc-import></div></sc-if>
-<div style="flex: 1; min-height: 0; display: flex">
+<div style="flex: 1; min-height: 0; position: relative; display: flex">
 <sc-if value="{{showTarget}}" hint-placeholder-val="{{ false }}"><div style="position: relative; flex: 1; min-width: 0"><dc-import name="SessionTarget" on="{{targetOn}}" draft="{{draftView}}" hint-size="100%,800px"></dc-import></div></sc-if>
 <sc-if value="{{showChat}}" hint-placeholder-val="{{ true }}"><div style="flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column">
 <sc-if value="{{hasLink}}" hint-placeholder-val="{{ false }}"><div style="position: relative; flex: 1; min-height: 0"><dc-import name="LinkThread" form="pc" scene="{{link}}" hint-size="100%,100%"></dc-import></div></sc-if>
@@ -220,7 +219,8 @@ a{color:#ef4444}
 </sc-if>
 <sc-if value="{{notStarting}}" hint-placeholder-val="{{ true }}"><div style="flex: none; box-sizing: border-box; width: min(712px, calc(100% - 48px)); margin: 0 auto 12px"><dc-import name="SessionUsage" engine="{{engine}}" role="{{role}}" role-open="{{roleOpen}}" hint-size="100%,18px"></dc-import></div></sc-if>
 </div></sc-if>
-<sc-if value="{{panelOpen}}" hint-placeholder-val="{{ false }}"><div style="flex: none; box-sizing: border-box; width: 324px; min-height: 0; padding-left: 24px"><dc-import name="SessionInfo" title="{{title}}" pr-groups="{{prGroups}}" pr-done="{{ prDone }}" open="{{infoRow}}" tasks="{{infoTasks}}" hint-size="300px,800px"></dc-import></div></sc-if>
+<sc-if value="{{notStarting}}" hint-placeholder-val="{{ true }}"><div style="flex: none; width: 44px"><dc-import name="SessionInfo" mini="{{ true }}" title="{{title}}" pr-groups="{{prGroups}}" pr-done="{{ prDone }}" open="{{infoRow}}" tasks="{{infoTasks}}" hint-size="44px,800px"></dc-import></div></sc-if>
+<sc-if value="{{panelOpen}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; z-index: 6; top: 0; right: 0; bottom: 0; box-sizing: border-box; width: 340px; background: #0f0f0f; border-left: 1px solid #2a2a2a; box-shadow: -16px 0 40px rgb(0 0 0 / 60%)"><dc-import name="SessionInfo" title="{{title}}" pr-groups="{{prGroups}}" pr-done="{{ prDone }}" open="{{infoRow}}" tasks="{{infoTasks}}" hint-size="339px,800px"></dc-import></div></sc-if>
 </div>
 </section>
 </x-dc>
@@ -413,10 +413,9 @@ class Component extends DCLogic {
       isTodo: variant === 'todo',
       todoItems,
       pending, hasPending: pending !== '', pendingOpen: Number(this.props.pendingOpen ?? 0), pendingShown: this.props.pendingShown ?? false,
-      hasTasks: w,
       // tab: which tab is on, '' = Conversation. A tab's content takes the place of the messages, the band and the composer; the header and the info column stay.
       hasTabs: targets.length > 0, targets, tabOn: tab ? targets[0][0] : 'Conversation', showTarget: !!tab, showChat: !tab, targetOn: tab, draftView,
-      panelOpen, infoRow: this.props.infoRow ?? '', infoTasks: this.props.infoTasks ?? 'one', panelClosed: !panelOpen,
+      panelOpen, infoRow: this.props.infoRow ?? '', infoTasks: this.props.infoTasks ?? 'one',
       // prDone: the session's merged and closed PRs, folded into one row of the info column.
       prDone: this.props.prDone ?? 0,
       hasTask: !!V.taskId,

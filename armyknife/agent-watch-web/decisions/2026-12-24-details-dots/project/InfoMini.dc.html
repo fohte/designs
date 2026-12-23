@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>InfoMini</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 100%; box-sizing: border-box; color: #a1a1aa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 12px; line-height: 1.4">
+<sc-if value="{{side}}" hint-placeholder-val="{{ true }}"><div role="group" aria-label="Session info" style="display: flex; flex-direction: column; align-items: center; padding: 12px 0">
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="5"><button type="button" aria-label="{{g.label}}" aria-haspopup="dialog" style="width: 32px; display: flex; flex-direction: column; align-items: center; gap: 8px; margin-bottom: {{gap}}; padding: 8px 0; border: 0; background: {{g.bg}}; color: #a1a1aa; font: inherit"><sc-if value="{{icon}}" hint-placeholder-val="{{ true }}"><sc-if value="{{g.prs}}" hint-placeholder-val="{{ true }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="18" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><path d="M13 6h3a2 2 0 0 1 2 2v7"></path><path d="M6 9v12"></path></svg></sc-if><sc-if value="{{g.decisions}}" hint-placeholder-val="{{ true }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M12 2.5 21.5 12 12 21.5 2.5 12z"></path></svg></sc-if><sc-if value="{{g.running}}" hint-placeholder-val="{{ true }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="m4 17 6-6-6-6"></path><path d="M12 19h8"></path></svg></sc-if><sc-if value="{{g.tasks}}" hint-placeholder-val="{{ true }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M3 3h18v18H3z"></path><path d="m9 12 2 2 4-4"></path></svg></sc-if><sc-if value="{{g.tree}}" hint-placeholder-val="{{ true }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M21 12h-8"></path><path d="M21 6H8"></path><path d="M21 18h-8"></path><path d="M3 6v4c0 1.1.9 2 2 2h3"></path><path d="M3 10v6c0 1.1.9 2 2 2h3"></path></svg></sc-if></sc-if><sc-if value="{{dots}}" hint-placeholder-val="{{ true }}"><sc-for list="{{g.ds}}" as="d" hint-placeholder-count="2"><span aria-hidden="true" style="flex: none; width: 7px; height: 7px; background: {{d}}"></span></sc-for></sc-if><sc-if value="{{count}}" hint-placeholder-val="{{ false }}"><span style="margin-top: -5px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: {{g.c}}">{{g.n}}</span></sc-if></button></sc-for>
+</div></sc-if>
+<sc-if value="{{line}}" hint-placeholder-val="{{ false }}"><div role="group" aria-label="Session info" style="height: 34px; box-sizing: border-box; display: flex; align-items: center; gap: 4px; padding: 0 16px; border-bottom: 1px solid #2a2a2a">
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="5"><button type="button" aria-haspopup="dialog" style="flex: none; height: 26px; display: flex; align-items: center; gap: 7px; padding: 0 8px; border: 0; background: {{g.bg}}; color: #d4d4d8; font: inherit; white-space: nowrap"><span aria-hidden="true" style="flex: none; width: 7px; height: 7px; background: {{g.c}}"></span>{{g.text}}</button></sc-for>
+</div></sc-if>
+<sc-if value="{{margin}}" hint-placeholder-val="{{ false }}"><div role="group" aria-label="Session info" style="display: flex; flex-direction: column; gap: 5px">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="8"><button type="button" title="{{r.t}}" style="width: 100%; min-height: 22px; display: flex; align-items: center; gap: 8px; margin-top: {{r.mt}}; padding: 0; border: 0; background: transparent; color: {{r.fg}}; font: inherit; text-align: left"><span aria-hidden="true" style="flex: none; width: 7px; height: 7px; background: {{r.c}}"></span><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{r.t}}</span></button></sc-for>
+</div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"form":{"editor":"enum","options":["marks","count","dots","line","margin"],"default":"marks"},"$preview":{"width":44,"height":460}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // The session info kept small: one square per item, in the colors SessionInfo uses for its rows.
+    const form = this.props.form ?? 'marks';
+    const G = '#4ade80', Y = '#fbbf24', B = '#60a5fa', N = '#52525b', W = '#a1a1aa';
+    const open = { marks: 'prs', line: 'prs', count: 'running' }[form];
+    const g = (id, label, n, c, ds, text) => ({ [id]: true, label: label + ' ' + n, n, c, ds, text, bg: id === open ? '#262626' : 'transparent' });
+    const row = (t, c, first) => ({ t, c, mt: first ? '12px' : '0', fg: c === N ? '#a1a1aa' : '#d4d4d8' });
+    return {
+      side: ['marks', 'count', 'dots'].includes(form), line: form === 'line', margin: form === 'margin',
+      icon: form !== 'dots', dots: form !== 'count', count: form === 'count', gap: form === 'marks' ? '10px' : '6px',
+      groups: [
+        g('prs', 'Pull requests', 3, form === 'count' ? W : Y, [Y, G], '2 open PRs'),
+        g('decisions', 'Decisions', 1, Y, [Y], '1 decision'),
+        g('running', 'Running', 2, B, [B, B], '2 running'),
+        g('tasks', 'Tasks', 1, form === 'count' ? W : B, [B], 'tq-2048'),
+        g('tree', 'Tree', 6, form === 'count' ? W : N, [B, Y, B, Y, N], 'Tree 6')
+      ],
+      rows: [row('#2050 再送処理を retry() にまとめる', Y), row('#64 再送キューの上限を設定に出す', G), row('待ち時間を指数的に伸ばす', Y, true), row('再送処理の呼び出し元を探す', B, true), row('cargo test -p service', B), row('tq-2048 通知の信頼性を上げる', B, true), row('通知まわりの改修', B, true), row('再送の記録を残す', B), row('配信チェックの PR を確認する', Y)]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -98,16 +98,10 @@ a{color:#ef4444}
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px">retry-timeline.png</div>
 </article>
 
-<div style="font-size: 12.5px; color: #a1a1aa"><strong style="display: block; color: #fafafa; font-size: 13px">! commands</strong>Commands in a reply run on a button press.</div>
+<div style="font-size: 12.5px; color: #a1a1aa"><strong style="display: block; color: #fafafa; font-size: 13px">Commands</strong>A shell code block, or a command in a sentence, runs from where it is. With ! or $ lines, only those lines run.</div>
 <article style="display: flex; flex-direction: column; gap: 8px; color: #d4d4d8">
-<dc-import name="CodeBlock" code="bang" hint-size="100%,96px"></dc-import>
-<div style="display: flex; align-items: center; gap: 8px; font-size: 12px">
-<button type="button" style="height: 26px; padding: 0 10px; border: 1px solid #3f3f46; background: #1f1f1f; color: #d4d4d8; font-family: inherit; font-size: 12px">Run command 1</button>
-<button type="button" style="height: 26px; padding: 0 10px; border: 1px solid #3f3f46; background: #1f1f1f; color: #d4d4d8; font-family: inherit; font-size: 12px">Run all</button>
-<span style="color: #4ade80">Completed</span>
-<span style="color: #8b8b94">·</span>
-<span style="color: #f87171">Failed</span>
-</div>
+<dc-import name="CodeBlock" code="bang" run="ok" phone="{{ false }}" hint-size="100%,96px"></dc-import>
+<dc-import name="CommandText" phone="{{ false }}" hint-size="100%,50px"></dc-import>
 </article>
 
 <div style="font-size: 12.5px; color: #a1a1aa"><strong style="display: block; color: #fafafa; font-size: 13px">Working</strong>In the band above the reply input while the session runs. Every state of the band: Status band.</div>

@@ -1,0 +1,192 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-23T11:11:41Z"
+  },
+  "title": "コマンドの Run の見せ方",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [
+    {
+      "id": "block",
+      "name": "コードブロック"
+    },
+    {
+      "id": "inline",
+      "name": "文章の中のコード"
+    },
+    {
+      "id": "confirm",
+      "name": "確認"
+    }
+  ],
+  "boards": {
+    "run-command-buttons-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1114,
+      "h": 1100,
+      "page": "block",
+      "title": "今の画面 · ! の付いたコマンドの下にボタンが並ぶ"
+    },
+    "BlockHead.dc.html": {
+      "x": 0,
+      "y": 1220,
+      "w": 1114,
+      "h": 850,
+      "page": "block",
+      "title": "上の帯に Run を置き、まとめて実行する"
+    },
+    "BlockLines.dc.html": {
+      "x": 0,
+      "y": 2190,
+      "w": 1114,
+      "h": 890,
+      "page": "block",
+      "title": "上の帯の Run に加えて、行ごとにも実行できる"
+    },
+    "BlockFoot.dc.html": {
+      "x": 0,
+      "y": 3200,
+      "w": 1114,
+      "h": 1130,
+      "page": "block",
+      "title": "コードの下に Run の行を足す"
+    },
+    "InlineCurrent.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1114,
+      "h": 580,
+      "page": "inline",
+      "title": "今の画面 · ! の付いたコマンドの後ろにボタン"
+    },
+    "InlineIcon.dc.html": {
+      "x": 0,
+      "y": 700,
+      "w": 1114,
+      "h": 400,
+      "page": "inline",
+      "title": "コードの後ろに小さな ▷ を常に出す"
+    },
+    "InlineHover.dc.html": {
+      "x": 0,
+      "y": 1220,
+      "w": 1114,
+      "h": 400,
+      "page": "inline",
+      "title": "カーソルを置いたときだけ ▷ を出す"
+    },
+    "InlineUnder.dc.html": {
+      "x": 0,
+      "y": 1740,
+      "w": 1114,
+      "h": 560,
+      "page": "inline",
+      "title": "点線の下線を付け、押すと Run と Copy を出す"
+    },
+    "InlineLine.dc.html": {
+      "x": 0,
+      "y": 2420,
+      "w": 1114,
+      "h": 560,
+      "page": "inline",
+      "title": "点線の下線だけを付け、枠を重ねて実行する"
+    },
+    "InlineSlot.dc.html": {
+      "x": 0,
+      "y": 3100,
+      "w": 1114,
+      "h": 560,
+      "page": "inline",
+      "title": "▷ の場所を固定し、結果もそこに出す"
+    },
+    "InlineBelow.dc.html": {
+      "x": 0,
+      "y": 3780,
+      "w": 1114,
+      "h": 600,
+      "page": "inline",
+      "title": "文章には何も足さず、メッセージの下にまとめる"
+    },
+    "ConfirmCurrent.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 974,
+      "h": 960,
+      "page": "confirm",
+      "title": "今の画面 · 見出し、説明、作業ディレクトリ、コマンドの順"
+    },
+    "ConfirmCommand.dc.html": {
+      "x": 0,
+      "y": 1080,
+      "w": 974,
+      "h": 740,
+      "page": "confirm",
+      "title": "コマンドを主役にした確認を、画面の中央に出す"
+    },
+    "ConfirmPopover.dc.html": {
+      "x": 0,
+      "y": 1940,
+      "w": 1074,
+      "h": 780,
+      "page": "confirm",
+      "title": "Run のすぐ下に、小さな確認を出す"
+    },
+    "ConfirmSwap.dc.html": {
+      "x": 0,
+      "y": 2840,
+      "w": 1114,
+      "h": 730,
+      "page": "confirm",
+      "title": "Run が Confirm に変わり、もう一度押すと実行する"
+    },
+    "ConfirmPair.dc.html": {
+      "x": 0,
+      "y": 3690,
+      "w": 1114,
+      "h": 730,
+      "page": "confirm",
+      "title": "Run が Cancel と Confirm に変わる"
+    },
+    "ConfirmCount.dc.html": {
+      "x": 0,
+      "y": 4540,
+      "w": 1114,
+      "h": 730,
+      "page": "confirm",
+      "title": "押すと 3 秒数えてから実行し、その間は取り消せる"
+    }
+  },
+  "order": [
+    "run-command-buttons-current.dc.html",
+    "BlockHead.dc.html",
+    "BlockLines.dc.html",
+    "BlockFoot.dc.html",
+    "InlineCurrent.dc.html",
+    "InlineIcon.dc.html",
+    "InlineHover.dc.html",
+    "InlineUnder.dc.html",
+    "InlineLine.dc.html",
+    "InlineSlot.dc.html",
+    "InlineBelow.dc.html",
+    "ConfirmCurrent.dc.html",
+    "ConfirmCommand.dc.html",
+    "ConfirmPopover.dc.html",
+    "ConfirmSwap.dc.html",
+    "ConfirmPair.dc.html",
+    "ConfirmCount.dc.html"
+  ],
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-11-15T10:37:15Z"
+    }
+  ]
+}

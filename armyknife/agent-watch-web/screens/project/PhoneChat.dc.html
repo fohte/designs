@@ -124,8 +124,7 @@ body{margin:0}
 <sc-if value="{{hasBang}}" hint-placeholder-val="{{ false }}">
 <article style="min-width: 0; display: flex; flex-direction: column; gap: 8px; color: #d4d4d8">
 <div>差分を見る to-do を登録しておくなら、次を実行してください。</div>
-<dc-import name="CodeBlock" code="agent" phone="{{ true }}" hint-size="100%,72px"></dc-import>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px"><button type="button" aria-disabled="{{bang.busy}}" style="min-height: 44px; padding: 0 12px; border: 1px solid #3f3f46; background: #1f1f1f; color: #d4d4d8; font-family: inherit; font-size: 12.5px; opacity: {{bang.dim}}">{{bang.label}}</button><sc-if value="{{bang.hasMsg}}" hint-placeholder-val="{{ false }}"><span role="status" style="color: {{bang.msgColor}}">{{bang.msg}}</span></sc-if></div>
+<dc-import name="CodeBlock" code="agent" run="{{bang.run}}" cwd="~/src/example/service" phone="{{ true }}" hint-size="100%,72px"></dc-import>
 </article>
 <sc-if value="{{bang.hasResult}}" hint-placeholder-val="{{ false }}">
 <article style="align-self: flex-end; max-width: 92%; display: flex; flex-direction: column; gap: 4px">
@@ -211,22 +210,21 @@ body{margin:0}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"refs":{"editor":"enum","options":["","refs","hover","file"],"default":""},"tab":{"editor":"enum","options":["","crit","canvas","draft"],"default":""},"draftView":{"editor":null},"infoOpen":{"editor":"boolean","default":false},"infoRow":{"editor":"enum","options":["","decisions","running","tasks"],"default":""},"infoTasks":{"editor":"enum","options":["one","linked","many"],"default":"one"},"$preview":{"width":390,"height":844},"update":{"editor":"boolean","default":false},"draft":{"editor":"boolean","default":false},"composerText":{"editor":"text","default":"上限は 5 回にしてください。待ち時間は 1 秒から倍にしていき、最後に失敗したときだけ"},"composerImages":{"editor":"int","default":0},"composerRows":{"editor":"int","default":1},"state":{"editor":"enum","options":["question","review","todo","code","starting"],"default":"question"},"pending":{"editor":"enum","options":["","many","todo","later","detailsTodo","detailsProposal"],"default":""},"pendingOpen":{"editor":"int","default":0},"pendingFolded":{"editor":"boolean","default":false},"withdrawn":{"editor":"boolean","default":false},"menuOpen":{"editor":"boolean","default":false},"role":{"editor":"enum","options":["none","synced","pending","delivering","error"],"default":"none"},"roleSheet":{"editor":"enum","options":["closed","status","select"],"default":"closed"},"done":{"editor":"boolean","default":false},"unlisted":{"editor":"boolean","default":false},"ended":{"editor":"enum","options":["no","ended","resuming"],"default":"no"},"stuck":{"editor":"enum","options":["no","closed","open"],"default":"no"},"vibe":{"editor":"enum","options":["on","onParent","inherited","off","unavailable"],"default":"inherited"},"vibeOpen":{"editor":"boolean","default":false},"closeConfirm":{"editor":"boolean","default":false},"restartConfirm":{"editor":"boolean","default":false},"restart":{"editor":"enum","options":["no","idle"],"default":"no"},"mergeState":{"editor":"enum","options":["idle","merging","merged","alreadyMerged","queued","failed"],"default":"idle"},"toasts":{"editor":null},"actionLine":{"editor":null},"timeline":{"editor":null},"band":{"editor":null},"laterSheet":{"editor":"boolean","default":false},"bang":{"editor":null},"bangHighlight":{"editor":"boolean","default":false},"vibeEvents":{"editor":null},"webUiLink":{"editor":"boolean","default":false},"tasks":{"editor":"enum","options":["one","many"],"default":"one"},"longTitle":{"editor":"boolean","default":false},"activity":{"editor":null},"codeState":{"editor":"enum","options":["normal","copied","scrolled","user"],"default":"normal"},"paneBusy":{"editor":"boolean","default":false},"sentImage":{"editor":"enum","options":["none","shown","gone"],"default":"none"},"parent":{"editor":"text","default":"通知まわりの改修"},"branch":{"editor":"text","default":"fix-retry-limit"},"tip":{"editor":"enum","options":["","branch"],"default":""},"link":{"editor":"enum","options":["","landed","loading","latest","missing","copy"],"default":""}}'>
 class Component extends DCLogic {
-  // bang: the ! command in the last reply. '' (none) | idle | running | succeeded | failed | timedOut.
+  // bang: the command in the last reply. '' (none) | idle | count (the 3 seconds before it runs) | running | succeeded | failed | timedOut.
   // The server sends each run's result to the session as your message; bangHighlight outlines it (Show output landed there).
   bangVals() {
     const s = this.props.bang ?? '';
     const cmd = 'a agent todo add --title "差分を crit で見る"';
     const where = ' in ~/src/example/service.\n\nCommand:\n$ ' + cmd + '\n\n';
     const B = {
-      idle: { label: 'Run command 1' },
-      running: { label: 'Running…', busy: true },
-      succeeded: { label: 'Succeeded', msg: 'Completed', color: '#4ade80', result: 'Command exited with code 0' + where + 'stdout:\nAdded to-do #3\n\nstderr:\n(empty)' },
-      failed: { label: 'Failed', msg: 'Failed (exit code 1)', color: '#f87171', result: 'Command exited with code 1' + where + 'stdout:\n(empty)\n\nstderr:\nerror: no tq task is linked to this session' },
-      timedOut: { label: 'Failed', msg: 'Timed out', color: '#f87171', result: 'Command timed out after 30 seconds' + where + 'stdout:\n(empty)\n\nstderr:\nwaiting for the tq server to respond…' }
+      idle: {}, count: {}, running: {},
+      succeeded: { result: 'Command exited with code 0' + where + 'stdout:\nAdded to-do #3\n\nstderr:\n(empty)' },
+      failed: { result: 'Command exited with code 1' + where + 'stdout:\n(empty)\n\nstderr:\nerror: no tq task is linked to this session' },
+      timedOut: { result: 'Command timed out after 10 minutes' + where + 'stdout:\n(empty)\n\nstderr:\nwaiting for the tq server to respond…' }
     }[s] ?? null;
     return {
       hasBang: !!B,
-      bang: B ? { label: B.label, busy: B.busy ? 'true' : 'false', dim: B.busy ? '0.5' : '1', hasMsg: !!B.msg, msg: B.msg ?? '', msgColor: B.color ?? '#a1a1aa', hasResult: !!B.result, result: B.result ?? '', outline: this.props.bangHighlight ? '2px solid #60a5fa' : 'none' } : {}
+      bang: B ? { run: { succeeded: 'ok', failed: 'fail', timedOut: 'time' }[s] ?? s, hasResult: !!B.result, result: B.result ?? '', outline: this.props.bangHighlight ? '2px solid #60a5fa' : 'none' } : {}
     };
   }
   renderVals() {

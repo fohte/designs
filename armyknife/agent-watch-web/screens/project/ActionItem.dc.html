@@ -99,11 +99,11 @@ class Component extends DCLogic {
       deleteChanged: { icon: 'err', title: 'Did not delete worktree', line: 'Did not delete worktree', msg: 'Changed after you confirmed: ' + (a.grew ?? '') + '.' },
       deleteBlocked: { icon: 'err', title: 'Did not delete worktree', line: 'Did not delete worktree', msg: 'Running in the worktree: ' + (a.process ?? '') + '. Stop it, then Retry.' },
       deleteFailed: { icon: 'err', title: 'Delete failed', line: 'Delete failed' },
-      // A ! command from a message. The server stops it after 30 s.
+      // A command run from a message. The server stops it after 10 minutes.
       running: { icon: 'spin', title: 'Running command', line: 'Running command…' },
       succeeded: { icon: 'ok', title: 'Ran command', line: 'Ran command' },
       commandFailed: { icon: 'err', title: 'Command failed · exit ' + a.exit, line: 'Command failed (exit ' + a.exit + ')' },
-      timedOut: { icon: 'timeout', title: 'Command timed out', line: 'Command timed out', msg: 'Stopped after 30 s.' },
+      timedOut: { icon: 'timeout', title: 'Command timed out', line: 'Command timed out', msg: 'Stopped after 10 min.' },
       // A session launched from New session. a.session: the first line of its first message; a.repo: where it runs.
       // The line stands under the sent first message on the New session screen, so it names the engine and says you can leave.
       starting: { icon: 'spin', title: 'Starting session', line: 'Starting ' + (a.engine ?? 'session') + (a.repo ? ' in ' + a.repo : '') + '…', lineMsg: 'You can leave this page. We’ll let you know when it starts.' },

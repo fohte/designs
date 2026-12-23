@@ -332,7 +332,7 @@
     "Dialogs.dc.html": {
       "x": 2398,
       "y": 300,
-      "w": 1440,
+      "w": 720,
       "h": 900,
       "title": "確認ダイアログ",
       "page": "topbar"
@@ -746,7 +746,7 @@
       "x": 3918,
       "y": 300,
       "w": 390,
-      "h": 673,
+      "h": 260,
       "page": "topbar"
     },
     "PhoneDrawer.dc.html": {
@@ -849,7 +849,7 @@
       "x": 1520,
       "y": 300,
       "w": 390,
-      "h": 3930,
+      "h": 4000,
       "page": "conversation"
     },
     "PhoneNewSession.dc.html": {
@@ -1065,7 +1065,7 @@
       "y": 13190,
       "w": 1440,
       "h": 900,
-      "title": "Run command · 押すとダイアログを閉じ、トーストで実行中を示す",
+      "title": "Run command · 3 秒たつと実行し、トーストで実行中を示す",
       "page": "conversation"
     },
     "RunCommandSucceeded.dc.html": {
@@ -1081,7 +1081,7 @@
       "y": 13190,
       "w": 1440,
       "h": 900,
-      "title": "Run command · 30 秒で時間切れ",
+      "title": "Run command · 10 分で時間切れ",
       "page": "conversation"
     },
     "RunPc.dc.html": {
@@ -3131,6 +3131,46 @@
       "h": 1180,
       "title": "Proposal と To-do のタイトルの中のコードと参照",
       "page": "conversation"
+    },
+    "RunStates.dc.html": {
+      "x": 0,
+      "y": 35300,
+      "w": 1160,
+      "h": 1410,
+      "title": "コードブロックと文章の中のコマンドを実行する · 状態の一覧",
+      "page": "conversation"
+    },
+    "RunCommandCount.dc.html": {
+      "x": 11940,
+      "y": 13190,
+      "w": 1440,
+      "h": 900,
+      "title": "Run command · 押してから 3 秒は取り消せる",
+      "page": "conversation"
+    },
+    "PhoneRunCommandCount.dc.html": {
+      "x": 13460,
+      "y": 13190,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 押してから 3 秒は取り消せる",
+      "page": "conversation"
+    },
+    "CommandText.dc.html": {
+      "x": 0,
+      "y": 15400,
+      "w": 652,
+      "h": 60,
+      "title": "CommandText",
+      "page": "components"
+    },
+    "CommandFrame.dc.html": {
+      "x": 732,
+      "y": 15400,
+      "w": 400,
+      "h": 44,
+      "title": "CommandFrame",
+      "page": "components"
     }
   },
   "order": [
@@ -3525,7 +3565,12 @@
     "PhoneChatRefTask.dc.html",
     "NavTree.dc.html",
     "TitleText.dc.html",
-    "TitleMarks.dc.html"
+    "TitleMarks.dc.html",
+    "RunStates.dc.html",
+    "RunCommandCount.dc.html",
+    "PhoneRunCommandCount.dc.html",
+    "CommandText.dc.html",
+    "CommandFrame.dc.html"
   ],
   "pages": [
     {
@@ -3567,7 +3612,7 @@
       "y": 2240,
       "w": 420,
       "page": "components",
-      "text": "ConfirmDialog: 確認ダイアログの共通部品。form で形を選ぶ\n- modal: Merge の確認 (確認ダイアログ)、閉じる前の確認 (Close session… を押したあと、Inbox の e、状態ごとの文言)\n- popover: 会話のヘッダーの vibe mode\n- sheet: iPhone の vibe mode、iPhone の閉じる前の確認 (会話の ⋯ と Inbox の行の Close)、iPhone の Merge の確認、iPhone の ! コマンドの確認\n- panel: ! コマンドの確認 (確認ダイアログ)"
+      "text": "ConfirmDialog: 確認ダイアログの共通部品。form で形を選ぶ\n- modal: Merge の確認 (確認ダイアログ)、閉じる前の確認 (Close session… を押したあと、Inbox の e、状態ごとの文言)\n- popover: 会話のヘッダーの vibe mode\n- sheet: iPhone の vibe mode、iPhone の閉じる前の確認 (会話の ⋯ と Inbox の行の Close)、iPhone の Merge の確認"
     },
     "rowActionMore": {
       "x": 0,
@@ -3773,7 +3818,7 @@
       "kind": "title1",
       "x": 0,
       "y": 12890,
-      "maxW": 11860,
+      "maxW": 13850,
       "page": "conversation",
       "text": "Run command · toast で結果を出す"
     },

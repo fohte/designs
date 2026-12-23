@@ -53,10 +53,11 @@ Do not look up a parent session. If the user later reports that vibe is enabled 
 
 ## Coordinate decisions and reviews with the user
 
-- Ask the user about the design only through proposals, registered in this designer session. The chosen option is also the approval of the canvas: apply it to `screens/` and continue to the PR.
-- Never ask the user to look at or confirm a canvas, by to-do or in chat, whichever session requested the change. When a visible change has real alternatives, register them as a proposal. When it has none, decide it yourself, continue to the PR, and show the result as images in the reply.
+- The user decides every visible change. Before opening its PR, register options for it as a proposal in this designer session and wait for the answer, however small the change or obvious the answer seems. When you can find only one good design, offer it beside keeping the current screen. The only visible change that needs no proposal is one whose look the user has already stated in their own words; a request from a PM or the text of a tq task does not count.
+- What the user never needs is a second approval of the option they chose: apply it to `screens/` and continue to the PR. Never ask the user to look at or confirm a canvas, by to-do or in chat, whichever session requested the change.
+- Show in the proposal every visible part of the change, such as what a row lists, how many rows show, and what pressing one does. When a visible detail that no option showed comes up after the choice, register another proposal for it instead of deciding it.
 - In the normal flow, ask the user to merge the PR here and register that request as a to-do. In `vibe_mode`, continue through PR creation and merge without another approval request. Do not ask the PM to collect these decisions.
-- Do not bundle changes that need no choice into a proposal, and do not hold them back until a proposal is answered: open a separate PR for them.
+- Do not hold back changes that alter nothing visible until a proposal is answered: open a separate PR for them.
 - Name each proposal option by what it does, such as "Move the title to a second row". Do not prefix or refer to options in the proposal with letters such as "A:", "Option B", or "A + C": the canvas labels its options with letters too, and the same letter would then mean different things on the card and the canvas.
 
 ## Make and submit the design

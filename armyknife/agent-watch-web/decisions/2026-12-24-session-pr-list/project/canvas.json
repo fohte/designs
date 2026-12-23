@@ -1,0 +1,74 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-24T01:30:00Z"
+  },
+  "title": "PR が多いセッションの情報の列",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "session-pr-list-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1150,
+      "h": 680,
+      "title": "今 · 全部を並べる"
+    },
+    "FoldMerged.dc.html": {
+      "x": 0,
+      "y": 800,
+      "w": 1150,
+      "h": 680,
+      "title": "終わった PR を 1 行に畳む"
+    },
+    "RecentFive.dc.html": {
+      "x": 0,
+      "y": 1600,
+      "w": 1150,
+      "h": 680,
+      "title": "新しい 5 件だけ並べる"
+    },
+    "OwnScroll.dc.html": {
+      "x": 0,
+      "y": 2400,
+      "w": 1150,
+      "h": 680,
+      "title": "一覧の高さを決めて、その中でスクロールする"
+    },
+    "SessionInfo.dc.html": {
+      "x": 0,
+      "y": 3500,
+      "w": 300,
+      "h": 900,
+      "title": "SessionInfo"
+    },
+    "MergeButton.dc.html": {
+      "x": 380,
+      "y": 3500,
+      "w": 160,
+      "h": 44,
+      "title": "MergeButton"
+    }
+  },
+  "order": [
+    "session-pr-list-current.dc.html",
+    "FoldMerged.dc.html",
+    "RecentFive.dc.html",
+    "OwnScroll.dc.html",
+    "SessionInfo.dc.html",
+    "MergeButton.dc.html"
+  ],
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-12-23T12:52:59Z"
+    }
+  ]
+}

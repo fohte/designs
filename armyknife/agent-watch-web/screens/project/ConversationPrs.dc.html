@@ -17,7 +17,7 @@ body{margin:0}
 <sc-for list="{{states}}" as="st" hint-placeholder-count="2">
 <section style="display: flex; flex-direction: column; gap: 6px">
 <h2 style="margin: 0; font-size: 12.5px; font-weight: 700; color: #a1a1aa">{{st.label}}</h2>
-<dc-import name="Conversation" variant="review" prs-open="{{ true }}" ci-failing="{{st.failing}}" hint-size="880px,900px"></dc-import>
+<dc-import name="Conversation" variant="review" panel-open="{{ true }}" ci-failing="{{st.failing}}" hint-size="880px,900px"></dc-import>
 </section>
 </sc-for>
 </div>

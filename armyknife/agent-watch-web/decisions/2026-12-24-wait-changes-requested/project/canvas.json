@@ -1,0 +1,138 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-23T17:29:36Z"
+  },
+  "title": "approve 待ちに changes requested が付いたときの文言",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "wait-changes-requested-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1180,
+      "h": 300,
+      "title": "今の画面 · changes requested が付いても待ち続ける"
+    },
+    "RequestedOn.dc.html": {
+      "x": 0,
+      "y": 420,
+      "w": 1180,
+      "h": 510,
+      "title": "「Changes requested on PR」を先に書く"
+    },
+    "HadChanges.dc.html": {
+      "x": 0,
+      "y": 1050,
+      "w": 1180,
+      "h": 510,
+      "title": "「PR had changes requested」と approve と同じ順に書く"
+    },
+    "NotApproved.dc.html": {
+      "x": 0,
+      "y": 1680,
+      "w": 1180,
+      "h": 510,
+      "title": "「PR was not approved」と結果を書く"
+    },
+    "ActionItem.dc.html": {
+      "x": 0,
+      "y": 2390,
+      "w": 360,
+      "h": 110,
+      "title": "ActionItem"
+    },
+    "CloseChecks.dc.html": {
+      "x": 440,
+      "y": 2390,
+      "w": 408,
+      "h": 170,
+      "title": "CloseChecks"
+    },
+    "SessionRow.dc.html": {
+      "x": 928,
+      "y": 2390,
+      "w": 460,
+      "h": 76,
+      "title": "SessionRow"
+    },
+    "WaitRule.dc.html": {
+      "x": 1468,
+      "y": 2390,
+      "w": 672,
+      "h": 40,
+      "title": "WaitRule"
+    },
+    "ToastStack.dc.html": {
+      "x": 2220,
+      "y": 2390,
+      "w": 360,
+      "h": 240,
+      "title": "ToastStack"
+    },
+    "LaterGroup.dc.html": {
+      "x": 2660,
+      "y": 2390,
+      "w": 440,
+      "h": 200,
+      "title": "LaterGroup"
+    },
+    "MarkCheck.dc.html": {
+      "x": 0,
+      "y": 2750,
+      "w": 1260,
+      "h": 320,
+      "title": "今の印 · 緑の ✓"
+    },
+    "MarkResume.dc.html": {
+      "x": 0,
+      "y": 3190,
+      "w": 1260,
+      "h": 320,
+      "title": "再開したことを灰色の ▷ で示す"
+    },
+    "MarkChanges.dc.html": {
+      "x": 0,
+      "y": 3630,
+      "w": 1260,
+      "h": 320,
+      "title": "changes requested を黄色の ± で示す"
+    },
+    "MarkDot.dc.html": {
+      "x": 0,
+      "y": 4070,
+      "w": 1260,
+      "h": 320,
+      "title": "動き始めたことを青い点で示す"
+    }
+  },
+  "order": [
+    "wait-changes-requested-current.dc.html",
+    "RequestedOn.dc.html",
+    "HadChanges.dc.html",
+    "NotApproved.dc.html",
+    "ActionItem.dc.html",
+    "CloseChecks.dc.html",
+    "SessionRow.dc.html",
+    "WaitRule.dc.html",
+    "ToastStack.dc.html",
+    "LaterGroup.dc.html",
+    "MarkCheck.dc.html",
+    "MarkResume.dc.html",
+    "MarkChanges.dc.html",
+    "MarkDot.dc.html"
+  ],
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-12-23T12:52:59Z"
+    }
+  ]
+}

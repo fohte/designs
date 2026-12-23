@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>MarkChanges</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1260px; height: 320px; box-sizing: border-box; padding: 24px 30px; display: grid; grid-template-columns: 360px 360px 360px; gap: 60px; align-items: start; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif"><section style="display: flex; flex-direction: column; gap: 20px"><div><h2 style="margin: 0 0 8px; color: #a1a1aa; font-size: 13px; font-weight: 400">PC · トースト (上は approve されて再開したとき)</h2><div style="width: 360px"><dc-import name="ToastStack" items="{{ toasts }}" phone="{{ false }}" hint-size="100%,150px"></dc-import></div></div></section><section><h2 style="margin: 0 0 8px; color: #a1a1aa; font-size: 13px; font-weight: 400">PC · Activity</h2><div style="border: 1px solid #2a2a2a; border-top: 0"><sc-for list="{{ toasts }}" as="t" hint-placeholder-count="2"><dc-import name="ActionItem" a="{{ t }}" form="row" hint-size="100%,72px"></dc-import></sc-for></div></section><section style="display: flex; flex-direction: column; gap: 20px"><div><h2 style="margin: 0 0 8px; color: #a1a1aa; font-size: 13px; font-weight: 400">iPhone · トースト (上は approve されて再開したとき)</h2><div style="width: 360px"><dc-import name="ToastStack" items="{{ toasts }}" phone="{{ true }}" hint-size="100%,150px"></dc-import></div></div></section></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1260,"height":320}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { toasts: [
+      { result: 'waitResumed', what: 'PR #2049 was approved', session: '配信チェックの PR を確認する', time: '14:40' },
+      { result: 'waitResumed', mark: 'changes', what: 'PR #2051 was not approved', session: '通知の再送処理を見直す', time: '15:02' }
+    ] };
+  }
+}
+</script>
+</body>
+</html>

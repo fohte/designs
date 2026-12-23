@@ -19,6 +19,7 @@ body{margin:0}
 <div style="position: relative; overflow: hidden; box-sizing: border-box; display: grid; grid-template-columns: 16px 1fr {{closeW}}; column-gap: 10px; align-items: start; padding: 12px {{toastPadR}} 12px 14px; border: 1px solid #3f3f46; background: #1f1f1f; box-shadow: 0 12px 36px rgb(0 0 0 / 30%)">
 <span style="padding-top: 2px; color: {{ic}}">
 <sc-if value="{{spin}}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56"></path></svg></sc-if>
+<sc-if value="{{changesIcon}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"></path><path d="M7 9h10"></path><path d="M7 20h10"></path></svg></sc-if>
 <sc-if value="{{ok}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></sc-if>
 <sc-if value="{{clock}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg></sc-if>
 <sc-if value="{{errIcon}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></svg></sc-if>
@@ -39,6 +40,7 @@ body{margin:0}
 <div style="box-sizing: border-box; display: grid; grid-template-columns: 16px 1fr auto; column-gap: {{gap}}; padding: {{rowPad}}; border-top: 1px solid #2a2a2a; color: #d4d4d8">
 <span style="padding-top: 2px; color: {{ic}}">
 <sc-if value="{{spin}}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56"></path></svg></sc-if>
+<sc-if value="{{changesIcon}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"></path><path d="M7 9h10"></path><path d="M7 20h10"></path></svg></sc-if>
 <sc-if value="{{ok}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></sc-if>
 <sc-if value="{{clock}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg></sc-if>
 <sc-if value="{{errIcon}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></svg></sc-if>
@@ -140,7 +142,8 @@ class Component extends DCLogic {
       // Later until something else is done. a.what: what it waits for, worded for the result ('PR #2051 is merged', 'PR #2051 was merged').
       // The conversation shows these as its own divider, so they have no line form.
       waitSet: { icon: 'queue', title: 'Later until ' + (a.what ?? ''), line: '' },
-      waitResumed: { icon: 'ok', title: 'Resumed · ' + (a.what ?? ''), line: '' },
+      // a.changes: the PR got changes requested. The session resumes, so the toast leaves on its own like the other resumes.
+      waitResumed: { icon: a.changes ? 'changes' : 'ok', title: 'Resumed · ' + (a.what ?? ''), line: '' },
       waitFailed: { icon: 'err', title: 'Wait failed · ' + (a.what ?? ''), line: '' },
       // Create PR answered 409: the agent rewrote the draft after the Review panel opened it. Compare opens the diff in the panel.
       prConflict: { icon: 'err', title: 'Did not create PR · draft was rewritten', line: 'Did not create PR · draft was rewritten', msg: 'The agent rewrote this draft at ' + (a.at ?? '') + ', after you opened it. Your edits are still in the panel. Compare them with the latest, pick one, then create the PR.' },
@@ -148,7 +151,7 @@ class Component extends DCLogic {
       // The approved draft's editor is closed by then, so there is nothing to compare, and Retry would stop again: no buttons. The session may have opened a new draft already, so the message fits both.
       draftChanged: { icon: 'err', title: (a.action ?? 'Create PR') + ' failed', line: (a.action ?? 'Create PR') + ' failed', msg: 'The draft changed after you approved it. Review the latest draft. If it isn’t open, ask the session to open it.' }
     }[a.result];
-    const IC = { spin: '#a1a1aa', ok: '#4ade80', done: '#a1a1aa', queue: '#60a5fa', err: '#f87171', timeout: '#f87171' };
+    const IC = { spin: '#a1a1aa', ok: '#4ade80', changes: '#f87171', done: '#a1a1aa', queue: '#60a5fa', err: '#f87171', timeout: '#f87171' };
     const isCmd = ['running', 'succeeded', 'commandFailed', 'timedOut'].includes(a.result);
     const failed = W.icon === 'err' || W.icon === 'timeout';
     const isLaunch = ['starting', 'started', 'startFailed'].includes(a.result);
@@ -235,7 +238,7 @@ class Component extends DCLogic {
       pathFs: phone ? '11px' : '10.5px',
       isToast: form === 'toast', isRow: form === 'row', isLine: form === 'line',
       spin: W.icon === 'spin', ok: W.icon === 'ok' || W.icon === 'done', queue: W.icon === 'queue', err: failed,
-      clock: W.icon === 'queue' || W.icon === 'timeout', errIcon: W.icon === 'err',
+      clock: W.icon === 'queue' || W.icon === 'timeout', errIcon: W.icon === 'err', changesIcon: W.icon === 'changes',
       ic: IC[W.icon],
       lineColor: failed ? '#f87171' : '#a1a1aa',
       title: W.title, lineText: W.line,
@@ -244,7 +247,7 @@ class Component extends DCLogic {
       msg, hasMsg: !!msg,
       time: a.time ?? '', hasTime: !!a.time,
       // Running toasts stay until they finish; failures stay until dismissed; the rest leave on their own.
-      autoDismiss: W.icon === 'ok' || W.icon === 'done' || W.icon === 'queue',
+      autoDismiss: W.icon === 'ok' || W.icon === 'changes' || W.icon === 'done' || W.icon === 'queue',
       fs: phone ? '14px' : '13px', subFs: phone ? '13px' : '12px',
       btnH: phone ? '44px' : '26px', lineBtnH: phone ? '44px' : '24px', retryW: phone ? '88px' : '0',
       actCols: phone ? ((isCmd || hasOpen) && !waitFailed ? '1fr' : '1fr 1fr') : 'max-content max-content',

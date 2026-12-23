@@ -1,0 +1,58 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-23T12:17:44Z"
+  },
+  "title": "Restart all の結果の見せ方",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "restart-all-result-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1246,
+      "h": 640,
+      "title": "今の画面 · どれも Restarted all sessions と出て、停止中の件数がない"
+    },
+    "ResultSentence.dc.html": {
+      "x": 0,
+      "y": 760,
+      "w": 1246,
+      "h": 720,
+      "title": "見出しに件数を入れ、停止中は文で伝える"
+    },
+    "ResultLine.dc.html": {
+      "x": 0,
+      "y": 1600,
+      "w": 1246,
+      "h": 640,
+      "title": "見出しを出し分け、件数は 1 行に並べる"
+    },
+    "ResultTable.dc.html": {
+      "x": 0,
+      "y": 2360,
+      "w": 1246,
+      "h": 860,
+      "title": "見出しを出し分け、件数は確認ダイアログと同じく縦に並べる"
+    }
+  },
+  "order": [
+    "restart-all-result-current.dc.html",
+    "ResultSentence.dc.html",
+    "ResultLine.dc.html",
+    "ResultTable.dc.html"
+  ],
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-11-15T10:37:15Z"
+    }
+  ]
+}

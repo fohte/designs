@@ -23,7 +23,8 @@ body{margin:0}
 <sc-if value="{{clock}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg></sc-if>
 <sc-if value="{{errIcon}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></svg></sc-if>
 </span>
-<div style="min-width: 0; display: flex; flex-direction: column; gap: 2px"><strong style="color: #fafafa">{{title}}</strong><span style="min-width: 0; color: #a1a1aa; font-family: {{subFont}}; font-size: {{subFs}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{session}}</span>
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 2px"><strong style="color: #fafafa">{{title}}</strong><sc-if value="{{hasSession}}" hint-placeholder-val="{{ true }}"><span style="min-width: 0; color: #a1a1aa; font-family: {{subFont}}; font-size: {{subFs}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{session}}</span></sc-if>
+<sc-for list="{{notes}}" as="n" hint-placeholder-count="0"><span style="color: {{n.color}}; font-size: {{subFs}}; overflow-wrap: anywhere">{{n.text}}</span></sc-for>
 <sc-if value="{{hasMsg}}" hint-placeholder-val="{{ false }}"><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: {{msgWs}}; color: {{msgFg}}; font-family: {{msgFont}}; font-size: {{subFs}}">{{msg}}</span></sc-if>
 <sc-if value="{{toastControls}}" hint-placeholder-val="{{ false }}"><div style="display: grid; grid-template-columns: {{actCols}}; gap: 8px; margin-top: 8px"><sc-if value="{{hasOpen}}" hint-placeholder-val="{{ false }}"><button type="button" style="min-width: {{retryW}}; min-height: {{btnH}}; padding: 0 12px; border: 1px solid #fafafa; background: #fafafa; color: #0a0a0a; font-family: inherit; font-size: {{subFs}}; font-weight: 700; white-space: nowrap">Open</button></sc-if><sc-if value="{{hasKeep}}" hint-placeholder-val="{{ false }}"><button type="button" style="grid-column: 1 / -1; min-height: {{btnH}}; padding: 0 12px; border: 1px solid #fafafa; background: #fafafa; color: #0a0a0a; font-family: inherit; font-size: {{subFs}}; font-weight: 700; white-space: nowrap">Close and keep worktree</button></sc-if><sc-if value="{{hasRetry}}" hint-placeholder-val="{{ true }}"><button type="button" style="min-height: {{btnH}}; padding: 0 12px; border: 1px solid {{retryBorder}}; background: {{retryBg}}; color: {{retryFg}}; font-family: inherit; font-size: {{subFs}}; font-weight: {{retryWeight}}; white-space: nowrap">Retry</button></sc-if><sc-if value="{{hasDetails}}" hint-placeholder-val="{{ true }}"><button type="button" aria-label="{{detailsAria}}" style="min-height: {{btnH}}; padding: 0 12px; border: 1px solid {{detailsBorder}}; background: {{detailsBg}}; color: {{detailsFg}}; font-family: inherit; font-size: {{subFs}}; font-weight: {{detailsWeight}}; white-space: nowrap">{{detailsLabel}}</button></sc-if></div></sc-if>
 <sc-if value="{{hasBtns}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px"><sc-for list="{{btns}}" as="b" hint-placeholder-count="2"><button type="button" aria-label="{{b.aria}}" style="flex: {{b.flex}}; min-height: {{btnH}}; padding: 0 12px; border: 1px solid {{b.border}}; background: {{b.bg}}; color: {{b.fg}}; font-family: inherit; font-size: {{subFs}}; font-weight: {{b.weight}}; white-space: nowrap">{{b.label}}</button></sc-for></div></sc-if>
@@ -42,7 +43,8 @@ body{margin:0}
 <sc-if value="{{clock}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg></sc-if>
 <sc-if value="{{errIcon}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></svg></sc-if>
 </span>
-<div style="min-width: 0; display: flex; flex-direction: column; gap: 2px"><strong style="color: #fafafa">{{title}}</strong><a href="#" style="min-width: 0; color: #a1a1aa; font-family: {{subFont}}; font-size: {{subFs}}; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{session}}</a>
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 2px"><strong style="color: #fafafa">{{title}}</strong><sc-if value="{{hasSession}}" hint-placeholder-val="{{ true }}"><a href="#" style="min-width: 0; color: #a1a1aa; font-family: {{subFont}}; font-size: {{subFs}}; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{session}}</a></sc-if>
+<sc-for list="{{notes}}" as="n" hint-placeholder-count="0"><span style="color: {{n.color}}; font-size: {{subFs}}; overflow-wrap: anywhere">{{n.text}}</span></sc-for>
 <sc-if value="{{hasRowCmd}}" hint-placeholder-val="{{ false }}"><code style="min-width: 0; color: #d4d4d8; font-family: 'JetBrains Mono', monospace; font-size: {{cmdFs}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{cmd}}</code></sc-if>
 <sc-if value="{{hasRowMsg}}" hint-placeholder-val="{{ false }}"><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: {{msgWs}}; color: {{msgFg}}; font-family: {{msgFont}}; font-size: {{subFs}}">{{msg}}</span></sc-if>
 <sc-if value="{{hasChecks}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 4px; margin-top: 6px"><dc-import name="CloseChecks" items="{{ checkItems }}" phone="{{ phone }}" hint-size="100%,150px"></dc-import><code style="overflow-wrap: anywhere; color: #8b8b94; font-family: 'JetBrains Mono', monospace; font-size: {{pathFs}}">{{path}}</code></div></sc-if>
@@ -77,13 +79,39 @@ body{margin:0}
 <script type="text/x-dc" data-dc-script data-props='{"a":{"editor":null},"form":{"editor":"enum","options":["toast","row","line"],"default":"toast"},"phone":{"editor":"boolean","default":false},"$preview":{"width":360,"height":110}}'>
 class Component extends DCLogic {
   renderVals() {
-    // a.result: merging | merged | alreadyMerged | queued | mergeFailed | closing | closed | closeFailed | deleting | deleted | deleteChanged | deleteBlocked | deleteFailed | running | succeeded | commandFailed | timedOut | starting | started | startFailed.
+    // a.result: merging | merged | alreadyMerged | queued | mergeFailed | closing | closed | closeFailed | deleting | deleted | deleteChanged | deleteBlocked | deleteFailed | running | succeeded | commandFailed | timedOut | starting | started | startFailed | restartingAll | restartedAll.
     const a = this.props.a ?? { result: 'mergeFailed', pr: 2049, session: '配信チェックの PR を確認する', reason: 'Head branch was updated after you confirmed. Confirm the new head to merge.', time: '12:03' };
     const form = this.props.form ?? 'toast';
     const phone = this.props.phone ?? false;
     const pr = 'PR #' + a.pr;
+    // Restart all has no session and no line in the conversation.
+    // a.mode: now | idle | stopped (Update N stopped). restarted, scheduled, failed: running sessions; updated: stopped sessions that change when they resume; errors: why each failed.
+    const all = { mode: 'now', restarted: 0, scheduled: 0, failed: 0, updated: 0, excluded: 0, unknown: 0, errors: [], ...a };
+    const isAll = ['restartingAll', 'restartedAll'].includes(a.result);
+    const some = (k, one, many) => k + ' ' + (k === 1 ? one : many);
+    // The heading gives a total only when some failed.
+    const of = (k) => all.failed ? k + ' of ' + (k + all.failed) : String(k);
+    const allTitle = a.result === 'restartingAll'
+      ? { now: 'Restarting all sessions', idle: 'Scheduling restarts', stopped: 'Updating stopped sessions' }[all.mode]
+      : all.mode === 'stopped' ? 'Updated ' + of(all.updated) + ' stopped ' + (all.updated + all.failed === 1 ? 'session' : 'sessions')
+        : all.scheduled ? all.scheduled + (all.failed ? ' of ' + (all.restarted + all.scheduled + all.failed) : '') + (all.scheduled === 1 && !all.failed ? ' session restarts when idle' : ' sessions restart when idle')
+          : 'Restarted ' + of(all.restarted) + (all.restarted + all.failed === 1 ? ' session' : ' sessions');
+    const one = all.updated === 1;
+    const notes = a.result !== 'restartedAll' ? [] : [
+      // Sessions that were already idle restart at once.
+      all.scheduled && all.restarted ? { text: some(all.restarted, 'idle session', 'idle sessions') + ' already restarted.', color: '#d4d4d8' } : null,
+      !all.updated ? null : {
+        text: all.mode === 'stopped' ? (one ? 'It stays stopped and gets the latest model the next time it resumes.' : 'They stay stopped and get the latest model the next time they resume.')
+          : one ? '1 stopped session gets the latest model the next time it resumes.' : all.updated + ' stopped sessions get the latest model the next time they resume.',
+        color: '#d4d4d8'
+      },
+      all.errors.length ? { text: all.errors.join(' · '), color: '#f87171' } : null,
+      all.excluded || all.unknown ? { text: [all.excluded ? all.excluded + ' excluded' : '', all.unknown ? all.unknown + ' unknown' : ''].filter(Boolean).join(' · '), color: '#a1a1aa' } : null
+    ].filter(Boolean);
     // title: toast and Activity. line: the one line in the conversation.
     const W = {
+      restartingAll: { icon: 'spin', title: allTitle, line: '' },
+      restartedAll: { icon: all.failed ? 'err' : 'ok', title: allTitle, line: '' },
       merging: { icon: 'spin', title: 'Merging ' + pr, line: 'Merging ' + pr + '…' },
       merged: { icon: 'ok', title: 'Merged ' + pr, line: 'Merged ' + pr },
       alreadyMerged: { icon: 'done', title: pr + ' was already merged', line: pr + ' was already merged' },
@@ -190,7 +218,7 @@ class Component extends DCLogic {
       hasDetails: waitFailed || (!hasOpen && (isCmd || !(a.result === 'closeFailed' && !c))),
       hasRetry: !isCmd && !hasOpen, hasOpen,
       hasOutputBtn: isCmd && failed,
-      toastControls: (failed && !c && !names) || hasOpen, rowControls: (failed && !c && !names) || hasOpen, lineControls: failed && !isCmd && !c && !names,
+      toastControls: !isAll && ((failed && !c && !names) || hasOpen), rowControls: !isAll && ((failed && !c && !names) || hasOpen), lineControls: failed && !isCmd && !c && !names,
       retryBorder: hasKeep ? '#3f3f46' : '#fafafa', retryBg: hasKeep ? 'transparent' : '#fafafa', retryFg: hasKeep ? '#fafafa' : '#0a0a0a', retryWeight: hasKeep ? 400 : 700,
       rowActDisplay: phone && hasKeep ? 'grid' : 'flex', retrySpan: phone && hasKeep && !hasTerminal ? '1 / -1' : 'auto',
       rows, hasRows: !!c,
@@ -212,6 +240,7 @@ class Component extends DCLogic {
       lineColor: failed ? '#f87171' : '#a1a1aa',
       title: W.title, lineText: W.line,
       session: isCmd && form === 'toast' ? (a.cmd ?? '') : (a.session ?? ''),
+      hasSession: !!(a.session || a.cmd), notes,
       msg, hasMsg: !!msg,
       time: a.time ?? '', hasTime: !!a.time,
       // Running toasts stay until they finish; failures stay until dismissed; the rest leave on their own.

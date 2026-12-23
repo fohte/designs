@@ -15,7 +15,7 @@ body{margin:0}
 </helmet>
 <main role="dialog" aria-modal="true" aria-label="Filter Inbox" style="width: 100%; min-height: 100vh; box-sizing: border-box; display: flex; flex-direction: column; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 15px; line-height: 1.55">
 <div style="display: flex; align-items: center; gap: 4px; padding: 8px 4px 8px 16px">
-<input aria-label="Filter" value="kind:" autocapitalize="off" style="flex: 1; min-width: 0; height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid #a1a1aa; background: #141414; color: #fafafa; font-family: 'JetBrains Mono', monospace; font-size: 16px; outline: none">
+<input aria-label="Filter" value="{{typed}}" placeholder="Filter by project, kind…" autocapitalize="off" style="flex: 1; min-width: 0; height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid #a1a1aa; background: #141414; color: #fafafa; font-family: 'JetBrains Mono', monospace; font-size: 16px; outline: none">
 <button type="button" style="height: 44px; padding: 0 12px; border: 0; background: transparent; color: #d4d4d8; font-family: inherit; font-size: 15px">Cancel</button>
 </div>
 <div role="tablist" aria-label="Field" style="display: flex; gap: 4px; padding: 0 16px; overflow-x: auto; white-space: nowrap; border-bottom: 1px solid #2a2a2a">
@@ -23,24 +23,42 @@ body{margin:0}
 <button type="button" role="tab" aria-selected="{{f.selected}}" style="flex: none; height: 44px; display: inline-flex; align-items: center; gap: 6px; padding: 0 10px; border: 0; border-bottom: 2px solid {{f.line}}; background: transparent; color: {{f.color}}; font-family: inherit; font-size: 14px"><span>{{f.label}}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #8b8b94">{{f.key}}</span></button>
 </sc-for>
 </div>
+<sc-if value="{{isKind}}" hint-placeholder-val="{{ true }}">
 <div role="group" aria-label="Kind" style="display: flex; flex-direction: column">
 <sc-for list="{{kinds}}" as="k" hint-placeholder-count="7">
 <label style="min-height: 48px; box-sizing: border-box; display: grid; grid-template-columns: 20px 1fr auto; align-items: center; gap: 12px; padding: 0 16px; border-bottom: 1px solid #1a1a1a"><sc-if value="{{k.checked}}" hint-placeholder-val="{{ true }}"><input type="checkbox" checked="" style="width: 20px; height: 20px; margin: 0; accent-color: #fafafa"></sc-if><sc-if value="{{k.unchecked}}" hint-placeholder-val="{{ false }}"><input type="checkbox" style="width: 20px; height: 20px; margin: 0; accent-color: #fafafa"></sc-if><span style="color: {{k.color}}">{{k.label}}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: #8b8b94">{{k.count}}</span></label>
 </sc-for>
 </div>
+</sc-if>
+<sc-if value="{{isViews}}" hint-placeholder-val="{{ false }}">
+<ul aria-label="Views" style="margin: 0; padding: 0; list-style: none">
+<sc-for list="{{views}}" as="v" hint-placeholder-count="2">
+<li style="display: flex; align-items: center; border-bottom: 1px solid #1a1a1a"><button type="button" style="flex: 1; min-width: 0; min-height: 48px; display: flex; align-items: center; gap: 12px; padding: 0 4px 0 16px; border: 0; background: transparent; color: #fafafa; font-family: inherit; font-size: 15px; text-align: left"><span style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{v.name}}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: {{v.color}}">{{v.count}}</span></button><button type="button" aria-label="Delete {{v.name}} view" style="flex: none; width: 48px; height: 48px; border: 0; background: transparent; color: #a1a1aa; font-size: 16px">×</button></li>
+</sc-for>
+</ul>
+</sc-if>
 <div style="margin-top: auto; display: flex; flex-direction: column; gap: 10px; padding: 12px 16px max(30px, env(safe-area-inset-bottom)); border-top: 1px solid #2a2a2a">
 <p style="margin: 0; font-size: 12.5px; color: #8b8b94">Type to filter: <code style="font-family: 'JetBrains Mono', monospace; color: #a1a1aa; overflow-wrap: anywhere">project:web-app kind:review,question task:#123 has:decision</code></p>
-<button type="button" style="width: 100%; min-height: 44px; border: 1px solid #fafafa; background: #fafafa; color: #0a0a0a; font-family: inherit; font-size: 13px; font-weight: 700">Show 2 sessions</button>
+<button type="button" style="width: 100%; min-height: 44px; border: 1px solid #fafafa; background: #fafafa; color: #0a0a0a; font-family: inherit; font-size: 13px; font-weight: 700">{{show}}</button>
 </div>
 </main>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["kind","views"],"default":"kind"},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
   renderVals() {
+    const state = this.props.state ?? 'kind';
+    const at = state === 'views' ? 0 : 2;
     return {
+      // state: views is the dialog as / opens it, with nothing typed; kind is after kind: was typed.
+      show: state === 'views' ? 'Show 6 sessions' : 'Show 2 sessions',
+      isViews: state === 'views', isKind: state === 'kind', typed: state === 'kind' ? 'kind:' : '',
+      views: [
+        { name: 'web-app のレビュー', count: 3, color: '#fbbf24', bg: '#3f3f46' },
+        { name: 'Errors', count: 1, color: '#f87171', bg: 'transparent' }
+      ],
       fields: [
-        ['Project', 'project:'], ['Kind', 'kind:'], ['tq task', 'task:'], ['Repository', 'repo:'], ['Engine', 'engine:']
-      ].map(([label, key], i) => ({ label, key, selected: i === 1 ? 'true' : 'false', line: i === 1 ? '#fafafa' : 'transparent', color: i === 1 ? '#fafafa' : '#a1a1aa' })),
+        ['Views', ''], ['Project', 'project:'], ['Kind', 'kind:'], ['tq task', 'task:'], ['Repository', 'repo:'], ['Engine', 'engine:']
+      ].map(([label, key], i) => ({ label, key, selected: i === at ? 'true' : 'false', line: i === at ? '#fafafa' : 'transparent', color: i === at ? '#fafafa' : '#a1a1aa' })),
       kinds: [
         ['Question', '#fbbf24', 1, true],
         ['Review', '#fbbf24', 1, true],

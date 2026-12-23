@@ -350,7 +350,7 @@
       "y": 9280,
       "w": 1440,
       "h": 900,
-      "title": "Inbox の絞り込み (/)",
+      "title": "Inbox の絞り込み · kind: と打ったところ",
       "page": "inbox"
     },
     "InboxFiltered.dc.html": {
@@ -410,9 +410,9 @@
       "page": "conversation"
     },
     "Nav.dc.html": {
-      "x": 0,
+      "x": -40,
       "y": 300,
-      "w": 240,
+      "w": 280,
       "h": 900,
       "title": "Nav",
       "page": "components"
@@ -1441,7 +1441,7 @@
       "y": 17700,
       "w": 1440,
       "h": 900,
-      "title": "長い repo 名とブランチ名 · repo とブランチから … で縮め、タスク名を残す (Proposal の行の repo にマウスを置いた)",
+      "title": "長い repo 名とブランチ名 · Inbox は repo とブランチから … で縮め、ナビは名前の後ろを … にする (Proposal の行の repo にマウスを置いた)",
       "page": "inbox"
     },
     "PhoneInboxLongNames.dc.html": {
@@ -1457,7 +1457,7 @@
       "y": 17700,
       "w": 390,
       "h": 844,
-      "title": "iPhone · ナビゲーション · 長い repo 名とブランチ名 (入れば org も出す)",
+      "title": "iPhone · ナビゲーション · 長い repo 名と題名",
       "page": "inbox"
     },
     "MdDetails.dc.html": {
@@ -3076,6 +3076,30 @@
       "title": "iPhone · 1 行に折りたたんだ",
       "page": "conversation"
     },
+    "SideRows.dc.html": {
+      "x": -400,
+      "y": 300,
+      "w": 280,
+      "h": 620,
+      "title": "SideRows",
+      "page": "components"
+    },
+    "InboxFilterViews.dc.html": {
+      "x": 7850,
+      "y": 9280,
+      "w": 1440,
+      "h": 900,
+      "title": "Inbox の絞り込み · / を押した直後は、保存した絞り込みから選べる",
+      "page": "inbox"
+    },
+    "PhoneInboxFilterViews.dc.html": {
+      "x": 9370,
+      "y": 9280,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 絞り込みの欄を押した直後",
+      "page": "inbox"
+    },
     "PhoneChatRefTask.dc.html": {
       "x": 6210,
       "y": 30406,
@@ -3471,6 +3495,9 @@
     "PendingGroups.dc.html",
     "PendingManyFolded.dc.html",
     "PhoneChatPendingManyFolded.dc.html",
+    "SideRows.dc.html",
+    "InboxFilterViews.dc.html",
+    "PhoneInboxFilterViews.dc.html",
     "PhoneChatRefTask.dc.html"
   ],
   "pages": [

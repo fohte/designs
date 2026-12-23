@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Session info</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<aside aria-label="Session info" style="box-sizing: border-box; width: 100%; height: 100%; padding: {{pd}}; overflow-x: hidden; overflow-y: auto; background: transparent; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: {{fs}}; line-height: 1.5">
+<sc-if value="{{hasPrs}}" hint-placeholder-val="{{ true }}"><section style="padding: 12px 0; border-bottom: 1px solid #2a2a2a"><h2 style="margin: 0; padding: 0 {{px}} 4px; font-size: {{sm}}; font-weight: 700; color: #a1a1aa">Pull requests <span style="font-family: 'JetBrains Mono', monospace; font-weight: 400">{{prCount}}</span></h2>
+<sc-for list="{{prs}}" as="r" hint-placeholder-count="2"><div style="min-height: {{row}}; display: flex; align-items: center; gap: 10px; padding: 0 {{px}}"><span role="img" aria-label="{{r.ci}}" title="{{r.ci}}" style="flex: none; width: 7px; height: 7px; background: {{r.dot}}"></span><a href="#" title="{{r.repo}} #{{r.num}} {{r.title}}" style="flex: 1; min-width: 0; color: inherit; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">#{{r.num}} {{r.title}}</a><sc-if value="{{r.showMerge}}" hint-placeholder-val="{{ false }}"><dc-import name="MergeButton" state="{{r.mergeState}}" num="{{ r.num }}" form="{{mergeForm}}" hint-size="64px,26px"></dc-import></sc-if><sc-if value="{{r.showWhy}}" hint-placeholder-val="{{ true }}"><span style="flex: none; color: #a1a1aa; font-size: {{sm}}">{{r.why}}</span></sc-if></div></sc-for></section></sc-if>
+
+<section style="padding: 12px 0; border-bottom: 1px solid #2a2a2a"><h2 style="margin: 0; padding: 0 {{px}} 4px; font-size: {{sm}}; font-weight: 700; color: #a1a1aa">Decisions <span style="font-family: 'JetBrains Mono', monospace; font-weight: 400; color: #fbbf24">1</span></h2>
+<button type="button" aria-expanded="{{decisionOpenStr}}" style="width: 100%; min-height: {{row}}; display: flex; align-items: center; gap: 10px; padding: 0 {{px}}; border: 0; background: transparent; color: inherit; font: inherit; text-align: left"><span aria-hidden="true" style="flex: none; width: 7px; height: 7px; background: #fbbf24"></span><span style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">待ち時間を指数的に伸ばす</span><span style="flex: none; color: #a1a1aa; font-size: {{sm}}">34m</span></button>
+<sc-if value="{{decisionOpen}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 6px; padding: 4px {{px}} 6px {{inPad}}; color: #d4d4d8; font-size: {{sm}}">
+<div><span style="color: #a1a1aa">Why ·</span> 相手のサーバーが落ちているときに負荷をかけないため。</div>
+<div><span style="color: #a1a1aa">Also considered ·</span> 一定間隔で再試行する</div>
+<div><span style="color: #a1a1aa">Easy to change ·</span> 間隔の計算は 1 か所にまとまっている。</div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px"><button type="button" style="min-height: {{btn}}; border: 1px solid #fafafa; background: #fafafa; color: #0a0a0a; font: inherit; font-weight: 700">OK</button><button type="button" aria-haspopup="dialog" style="min-height: {{btn}}; border: 1px solid #3f3f46; background: transparent; color: #fafafa; font: inherit; font-size: {{sm}}">Change…</button></div>
+<a href="#" style="min-height: {{btn}}; display: flex; align-items: center; color: #a1a1aa">Show in conversation</a>
+</div></sc-if></section>
+
+<section style="padding: 12px 0; border-bottom: 1px solid #2a2a2a"><h2 style="margin: 0; padding: 0 {{px}} 4px; font-size: {{sm}}; font-weight: 700; color: #a1a1aa">Running <span style="font-family: 'JetBrains Mono', monospace; font-weight: 400; color: #60a5fa">2</span></h2>
+<div style="min-height: {{row}}; display: flex; align-items: center; gap: 10px; padding: 0 {{px}}"><span aria-hidden="true" style="flex: none; width: 7px; height: 7px; background: #60a5fa"></span><span title="Explore: 再送処理の呼び出し元を探す" style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">再送処理の呼び出し元を探す</span><span style="flex: none; color: #a1a1aa; font-size: {{sm}}">42s</span></div>
+<button type="button" aria-expanded="{{runningOpenStr}}" style="width: 100%; min-height: {{row}}; display: flex; align-items: center; gap: 10px; padding: 0 {{px}}; border: 0; background: transparent; color: inherit; font: inherit; text-align: left"><span aria-hidden="true" style="flex: none; width: 7px; height: 7px; background: #60a5fa"></span><span style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">cargo test -p service</span><span style="flex: none; color: #a1a1aa; font-size: {{sm}}">1m</span></button>
+<sc-if value="{{runningOpen}}" hint-placeholder-val="{{ false }}"><pre aria-label="Output" style="margin: 4px {{px}} 6px {{inPad}}; padding: 8px 10px; background: #141414; color: #a1a1aa; font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere">running 24 tests
+test retry::stops_after_limit ... ok
+test retry::backs_off ... ok</pre></sc-if></section>
+
+<section style="padding: 12px 0; border-bottom: 1px solid #2a2a2a"><h2 style="margin: 0; padding: 0 {{px}} 4px; font-size: {{sm}}; font-weight: 700; color: #a1a1aa">Tasks <span style="font-family: 'JetBrains Mono', monospace; font-weight: 400">{{taskCount}}</span></h2>
+<sc-for list="{{tasks}}" as="t" hint-placeholder-count="1"><div style="min-height: {{row}}; display: flex; align-items: center; gap: 10px; padding: 0 {{px}}; color: {{t.fg}}"><span aria-hidden="true" style="flex: none; width: 7px; height: 7px; background: {{t.dot}}"></span><a href="#" title="{{t.no}} {{t.title}}" style="flex: 1; min-width: 0; color: inherit; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{t.no}} {{t.title}}</a><sc-if value="{{t.primary}}" hint-placeholder-val="{{ true }}"><span style="flex: none; color: #a1a1aa; font-size: {{sm}}">Primary</span></sc-if><sc-if value="{{t.make}}" hint-placeholder-val="{{ false }}"><button type="button" aria-label="Make {{t.no}} primary" style="flex: none; min-height: {{btn}}; padding: 0; border: 0; background: transparent; color: #a1a1aa; font: inherit; font-size: {{sm}}; text-decoration: underline; text-underline-offset: 2px">Make primary</button></sc-if></div></sc-for>
+<button type="button" aria-expanded="{{tasksOpenStr}}" style="width: 100%; min-height: {{row}}; display: flex; align-items: center; gap: 10px; padding: 0 {{px}} 0 {{inPad}}; border: 0; background: transparent; color: #a1a1aa; font: inherit; text-align: left">{{tasksMore}}</button></section>
+
+<section style="padding: 12px 0"><h2 style="margin: 0; padding: 0 {{px}} 4px; font-size: {{sm}}; font-weight: 700; color: #a1a1aa">Tree <span style="font-family: 'JetBrains Mono', monospace; font-weight: 400">6</span></h2>
+<div role="tree" aria-label="Session tree" tabindex="0"><sc-for list="{{tree}}" as="n" hint-placeholder-count="5"><div role="treeitem" aria-expanded="{{n.expanded}}" aria-selected="{{n.current}}" style="min-height: {{row}}; box-sizing: border-box; display: flex; align-items: center; padding: 0 {{px}} 0 {{n.pad}}; background: {{n.bg}}"><sc-if value="{{n.caret}}" hint-placeholder-val="{{ true }}"><button type="button" tabindex="-1" aria-label="{{n.fold}}" style="flex: none; width: {{caretW}}; height: {{row}}; margin: {{caretM}}; padding: 0; border: 0; background: transparent; color: #a1a1aa; font-size: 15px">{{n.caret}}</button></sc-if><sc-if value="{{n.leaf}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="flex: none; width: 20px"></span></sc-if><a href="#" title="{{n.title}}" tabindex="-1" style="flex: 1; min-width: 0; min-height: {{row}}; display: flex; align-items: center; gap: 10px; color: {{n.fg}}; font-weight: {{n.w}}; text-decoration: none"><span role="img" aria-label="{{n.status}}" title="{{n.status}}" style="flex: none; width: 7px; height: 7px; background: {{n.dot}}"></span><span style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{n.title}}</span><span style="flex: none; color: #a1a1aa; font-size: {{sm}}; font-weight: 400">{{n.age}}</span></a></div></sc-for></div></section>
+</aside>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"title":{"editor":"text","default":"通知の再送処理を見直す"},"phone":{"editor":"boolean","default":false},"open":{"editor":"enum","options":["","decisions","running","tasks"],"default":""},"tasks":{"editor":"enum","options":["one","linked","many"],"default":"one"},"mergeState":{"editor":"enum","options":["idle","merging","merged","alreadyMerged","queued","failed"],"default":"idle"},"prGroups":{"editor":null},"$preview":{"width":300,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // The short facts about a session: the column right of the conversation on the PC, the sheet PhoneInfoSheet on the iPhone. It has no ground or frame of its own, so it reads as part of the session.
+    const phone = this.props.phone ?? false;
+    // open: the row opened in place.
+    const open = this.props.open ?? '';
+    const inset = phone ? 16 : 0;
+    const G = '#4ade80', Y = '#fbbf24', B = '#60a5fa', N = '#52525b';
+    // prGroups: the conversation's own PR list; the iPhone sheet draws the default. mergeState: the merge on #64.
+    const mergeState = this.props.mergeState ?? 'idle';
+    const merged = mergeState === 'merged' || mergeState === 'alreadyMerged';
+    const prs = this.props.prGroups ? this.props.prGroups.flatMap((g) => g.rows) : [
+      { num: 2050, title: '再送処理を retry() にまとめる', repo: 'example/service', dot: Y, ci: 'CI running', showMerge: false, showWhy: true, why: 'CI running' },
+      { num: 64, title: '再送キューの上限を設定に出す', repo: 'example/infra', dot: merged ? N : G, ci: merged ? 'Merged' : 'CI passed', showMerge: true, showWhy: false, why: '', mergeState },
+      { num: 2041, title: '再送のログを整える', repo: 'example/service', dot: N, ci: 'Merged', showMerge: false, showWhy: true, why: 'Merged' }
+    ];
+    const task = (no, title, kind) => ({ no, title, primary: kind === 'primary', make: kind !== 'primary', dot: kind === 'done' ? N : B, fg: kind === 'done' ? '#a1a1aa' : '#fafafa' });
+    // tasks: linked = the session has two open tasks; many = four. Completed ones stay folded until opened.
+    const set = this.props.tasks ?? 'one';
+    const now = {
+      one: [task('#2048', '通知の信頼性を上げる', 'primary')],
+      linked: [task('#2055', '監視を整える', 'primary'), task('#2051', '配信ログを見直す')],
+      many: [task('#2048', '通知の信頼性を上げる', 'primary'), task('#2051', '配信ログを見直す'), task('#2055', '監視を整える'), task('#2057', '送信の失敗を記録する')]
+    }[set];
+    const done = [['#2047', '再送の上限を設定に出す'], ['#2046', '送信キューを分ける'], ['#2043', '失敗時の記録を残す'], ['#2041', '再送のテストを足す']].map(([no, title]) => task(no, title, 'done'));
+    // caret: ▾ = its children show under it, ▸ = folded, none = no children.
+    const node = (depth, dot, status, title, age, current, caret) => ({ caret: caret ?? '', leaf: !caret, expanded: caret ? String(caret === '▾') : undefined, fold: `${caret === '▾' ? 'Collapse' : 'Expand'} ${title}`, pad: inset + depth * 16 + 'px', dot, status, title, age, current: current ? 'true' : 'false', w: current ? 700 : 400, bg: current && phone ? '#262626' : 'transparent', fg: status === 'Done' ? '#a1a1aa' : '#fafafa' });
+    return {
+      caretW: phone ? '44px' : '20px', caretM: phone ? '0 -12px' : '0',
+      pd: phone ? '0 0 24px' : '12px 24px 24px 0', px: inset + 'px', inPad: inset + 17 + 'px', fs: phone ? '15px' : '13px', sm: phone ? '13px' : '12px', row: phone ? '44px' : '30px', btn: phone ? '44px' : '28px',
+      hasPrs: prs.length > 0, prs, prCount: prs.length, mergeForm: phone ? 'phone' : 'row',
+      decisionOpen: open === 'decisions', decisionOpenStr: String(open === 'decisions'),
+      runningOpen: open === 'running', runningOpenStr: String(open === 'running'),
+      tasks: open === 'tasks' ? now.concat(done) : now, taskCount: now.length + 12, tasksOpenStr: String(open === 'tasks'), tasksMore: open === 'tasks' ? 'Show 8 more' : '12 completed ›',
+      tree: [node(0, B, 'Working', '通知まわりの改修', '12m', false, '▾'), node(1, Y, 'Question', this.props.title ?? '通知の再送処理を見直す', '8s', true, '▾'), node(2, B, 'Working', '再送の記録を残す', '1m'), node(1, Y, 'Review', '配信チェックの PR を確認する', '2m', false, '▸'), node(1, N, 'Done', '送信キューを分ける', '2h')]
+    };
+  }
+}
+</script>
+</body>
+</html>

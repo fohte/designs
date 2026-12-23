@@ -89,6 +89,10 @@ body{margin:0}
 <sc-for list="{{doc.assignees}}" as="a" hint-placeholder-count="1"><span style="height: {{z.chipH2}}; box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px; padding: 0 0 0 4px; border: 1px solid #3f3f46; background: #161616; color: #fafafa"><span aria-hidden="true" style="width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center; background: #27272a; font-size: 10.5px; font-weight: 700">{{a.initial}}</span>{{a.name}}<button type="button" aria-label="{{a.remove}}" style="width: {{z.xSize}}; height: 100%; margin-left: -4px; padding: 0; border: 0; background: transparent; color: #a1a1aa; font-size: 14px">×</button></span></sc-for>
 <button type="button" style="height: {{z.chipH2}}; padding: 0 10px; border: 1px dashed #3f3f46; background: transparent; color: #d4d4d8; font-family: inherit; font-size: {{z.metaFs}}">+ Add assignee</button>
 </dd>
+<sc-if value="{{hasMilestone}}" hint-placeholder-val="{{ true }}">
+<dt style="min-height: {{z.chipH2}}; display: flex; align-items: center; color: #8b8b94">Milestone</dt>
+<dd style="margin: 0"><input aria-label="Milestone" placeholder="No milestone" value="{{doc.milestone}}" style="display: block; width: 100%; height: {{z.chipH2}}; box-sizing: border-box; padding: 0 8px; border: 1px solid #3f3f46; background: #0a0a0a; color: #fafafa; font-family: inherit; font-size: {{z.addInputFs}}"></dd>
+</sc-if>
 <dt style="min-height: {{z.chipH2}}; display: flex; align-items: center; color: #8b8b94">Parent issue</dt>
 <dd style="margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px">
 <span style="flex: 1 1 220px; min-width: 0; height: {{z.chipH2}}; box-sizing: border-box; display: flex; align-items: center; gap: 6px; padding: 0 0 0 8px; border: 1px solid #3f3f46; background: #0a0a0a"><a href="#" style="flex: none; color: #93c5fd; font-family: 'JetBrains Mono', monospace; font-size: 11.5px">{{doc.parent.ref}}</a><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #a1a1aa">{{doc.parent.title}}</span><button type="button" aria-label="Clear parent issue" style="flex: none; width: {{z.xSize}}; height: 100%; margin-left: auto; padding: 0; border: 0; background: transparent; color: #a1a1aa; font-size: 14px">×</button></span>
@@ -281,6 +285,8 @@ class Component extends DCLogic {
         labels: [{ name: 'enhancement', remove: 'Remove label enhancement' }, { name: 'settings', remove: 'Remove label settings' }],
         // Add label is drawn open, mid-typing, to show the frontmatter fields are editable.
         labelQuery: 'se',
+        // '' draws the empty input. A new issue's draft cannot carry a milestone, so null leaves the row out.
+        milestone: '配信の見直し',
         labelSuggest: [{ name: 'security', sel: 'true', bg: '#2a2a2e' }, { name: 'server', sel: 'false', bg: 'transparent' }],
         assignees: [{ name: 'hina-k', initial: 'H', remove: 'Remove assignee hina-k' }],
         parent: { ref: 'example/web-app#400', title: '再送の仕組みを見直す' },
@@ -335,7 +341,7 @@ class Component extends DCLogic {
     const N = ['再送の上限を API で受け取る', '設定画面から再送の上限を変えられるようにする', '再送の失敗を配信ログに残す', '再送の上限に達したら担当者へ通知する', '再送の待ち時間を送信先ごとに変える', '再送の設定の説明をドキュメントに足す'].map((title, i) => {
       const sel = i === 1;
       return {
-        ...D[4], title, kind: 'New issue', where: 'example/web-app', hasNote: false,
+        ...D[4], milestone: null, title, kind: 'New issue', where: 'example/web-app', hasNote: false,
         primary: 'Create issue', help: 'Create issue creates it on example/web-app right away. Send back returns your edits to the session.',
         selectedStr: sel ? 'true' : 'false', rowBg: sel ? '#2a2a2e' : 'transparent',
         stateLong: 'Opened 3m ago',
@@ -387,7 +393,7 @@ class Component extends DCLogic {
       // The nested parts lay out after this runs, so it scrolls again once they have.
       bodyScroll: (el) => { if (el && details && phone) [100, 800, 2500].forEach((t) => setTimeout(() => { el.scrollTop = el.scrollHeight; }, t)); },
       hasFm: !!doc.fm && cs !== 'compare',
-      isIssue: !!doc.labels,
+      isIssue: !!doc.labels, hasMilestone: typeof doc.milestone === 'string',
       // The open suggestions would push the body below the fold on the iPhone.
       suggestOpen: !phone && !(this.props.open ?? false),
       labelQuery: phone ? '' : doc.labelQuery,

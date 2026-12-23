@@ -14,7 +14,6 @@ body{margin:0}
 </style>
 </helmet>
 <div style="box-sizing: border-box; width: 100%; padding: {{pad}}; display: flex; flex-direction: column; gap: 10px; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: {{fs}}; line-height: 1.55">
-<sc-if value="{{it.from}}" hint-placeholder-val="{{ false }}"><a href="#" style="align-self: flex-start; max-width: 100%; min-height: {{linkH}}; display: flex; align-items: center; color: #a1a1aa; font-size: 12.5px; text-underline-offset: 2px"><span>From {{it.from}} ↗</span></a></sc-if>
 <sc-if value="{{it.detail}}" hint-placeholder-val="{{ true }}"><div style="font-size: {{detailFs}}; color: #d4d4d8">{{it.detail}}</div></sc-if>
 <sc-if value="{{it.place}}" hint-placeholder-val="{{ false }}"><dc-import name="DetailsPlace" place="{{it.place}}" form="{{form}}" hint-size="100%,260px"></dc-import></sc-if>
 <sc-if value="{{isProposal}}" hint-placeholder-val="{{ true }}">
@@ -46,7 +45,7 @@ class Component extends DCLogic {
   renderVals() {
     const phone = this.props.phone ?? false;
     // item: an entry of the lists in Pending. place: its text is a Markdown sample drawn by DetailsPlace. later: the to-do is put off, so Later is pressed.
-    const it = { from: '', detail: '', place: '', comment: '', options: [], later: false, ...(this.props.item ?? { kind: 'To-do', detail: '次の通知が届いたときに、音が鳴るかを確かめてください。' }) };
+    const it = { detail: '', place: '', comment: '', options: [], later: false, ...(this.props.item ?? { kind: 'To-do', detail: '次の通知が届いたときに、音が鳴るかを確かめてください。' }) };
     const proposal = it.kind === 'Proposal', todo = it.kind === 'To-do', review = it.kind === 'Review';
     return {
       it, form: phone ? 'phone' : 'desktop',
@@ -55,7 +54,7 @@ class Component extends DCLogic {
       main: proposal ? 'Choose' : todo ? 'Mark done' : 'Review in crit →',
       sub: proposal ? 'Ask for another option' : todo ? 'Reject' : '',
       laterStr: String(it.later), laterMark: it.later ? '✓ ' : '', laterBg: it.later ? '#262626' : 'transparent', laterLine: it.later ? '#a1a1aa' : '#3f3f46', laterMl: phone ? '0' : 'auto',
-      pad: phone ? '2px 14px 14px' : '2px 16px 14px', fs: phone ? '15px' : '14px', detailFs: phone ? '14px' : '13px', linkH: phone ? '44px' : '20px',
+      pad: phone ? '2px 14px 14px' : '2px 16px 14px', fs: phone ? '15px' : '14px', detailFs: phone ? '14px' : '13px',
       optPad: phone ? '12px' : '10px', rows: phone || it.comment ? 2 : 1, taPad: phone ? '8px 10px' : '6px 8px', taFs: phone ? '16px' : '13px', taLine: it.comment ? '#fafafa' : '#3f3f46',
       btnH: phone ? '44px' : '28px', btnFs: phone ? '13.5px' : '12px', btnFlex: phone ? '1 1 auto' : 'none'
     };

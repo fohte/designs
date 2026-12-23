@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Awaiting replies grouped by session</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1860px; height: 1010px; box-sizing: border-box; padding: 30px; display: grid; grid-template-columns: repeat(3, 580px); gap: 30px; background: #3a3a3f; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif"><sc-for list="{{views}}" as="v" hint-placeholder-count="6"><section style="width: {{v.w}}; display: flex; flex-direction: column; gap: 10px"><h2 style="margin: 0; font-size: 16px; line-height: 24px">{{v.name}}</h2><dc-import name="Pending" set="{{v.set}}" phone="{{v.phone}}" hint-size="100%,40px"></dc-import><div style="background: #0a0a0a"><dc-import name="Pending" part="list" set="{{v.set}}" open="{{ 1 }}" phone="{{v.phone}}" hint-size="100%,300px"></dc-import></div></section></sc-for></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1860,"height":1010}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const cases = [
+      { set: "todo", name: "このセッションの項目だけ (見出しなし)" },
+      { set: "child", name: "子セッションの 1 件だけ" },
+      { set: "childLater", name: "このセッションは later だけ (最後に置く)" }
+    ];
+    return { views: [
+      ...cases.map((c) => ({ ...c, w: "580px", phone: false })),
+      ...cases.map((c) => ({ ...c, name: "iPhone · " + c.name, w: "390px", phone: true }))
+    ] };
+  }
+}
+</script>
+</body>
+</html>

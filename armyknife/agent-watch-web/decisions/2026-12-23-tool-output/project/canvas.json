@@ -1,0 +1,66 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-22T18:54:24Z"
+  },
+  "title": "失敗したコマンドの出力",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "tool-output-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1250,
+      "h": 940,
+      "title": "今 · 開く前"
+    },
+    "OptionBox.dc.html": {
+      "x": 1330,
+      "y": 0,
+      "w": 1250,
+      "h": 940,
+      "title": "枠の中でスクロールする"
+    },
+    "OptionTail.dc.html": {
+      "x": 2660,
+      "y": 0,
+      "w": 1250,
+      "h": 940,
+      "title": "最後の部分だけ続けて出す"
+    },
+    "OptionOverlay.dc.html": {
+      "x": 3990,
+      "y": 0,
+      "w": 1250,
+      "h": 940,
+      "title": "会話の上に重ねて開く"
+    },
+    "OutputScene.dc.html": {
+      "x": 0,
+      "y": 1060,
+      "w": 760,
+      "h": 844,
+      "title": "OutputScene"
+    }
+  },
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-12-22T18:54:24Z"
+    }
+  ],
+  "order": [
+    "tool-output-current.dc.html",
+    "OptionBox.dc.html",
+    "OptionTail.dc.html",
+    "OptionOverlay.dc.html",
+    "OutputScene.dc.html"
+  ]
+}

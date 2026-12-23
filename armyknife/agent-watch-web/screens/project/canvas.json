@@ -109,7 +109,7 @@
       "x": 1990,
       "y": 300,
       "w": 1440,
-      "h": 4120,
+      "h": 4400,
       "title": "返答を待つカード",
       "page": "conversation"
     },
@@ -405,7 +405,7 @@
       "x": 0,
       "y": 300,
       "w": 1440,
-      "h": 2300,
+      "h": 2640,
       "title": "会話に出るメッセージ",
       "page": "conversation"
     },
@@ -849,7 +849,7 @@
       "x": 1520,
       "y": 300,
       "w": 390,
-      "h": 3640,
+      "h": 3930,
       "page": "conversation"
     },
     "PhoneNewSession.dc.html": {
@@ -1209,7 +1209,7 @@
       "y": 10250,
       "w": 1440,
       "h": 900,
-      "title": "後に回した to-do · 今の 1 件を 1 行に出し、1 later と添える",
+      "title": "後に回した to-do · 一覧の最後に later と添えて並べる",
       "page": "conversation"
     },
     "UpdateBand.dc.html": {
@@ -2817,7 +2817,7 @@
       "y": 29030,
       "w": 1440,
       "h": 900,
-      "title": "5 件待ち · 返信欄の上の 1 行",
+      "title": "5 件待ち · 最初から行だけ並べる",
       "page": "conversation"
     },
     "PhoneChatPendingMany.dc.html": {
@@ -2825,7 +2825,7 @@
       "y": 29030,
       "w": 390,
       "h": 844,
-      "title": "iPhone · 5 件待ち · 返信欄の上の 1 行",
+      "title": "iPhone · 5 件待ち · 最初から行だけ並べる",
       "page": "conversation"
     },
     "PendingManyOpen.dc.html": {
@@ -2833,7 +2833,7 @@
       "y": 29030,
       "w": 1440,
       "h": 900,
-      "title": "5 件待ち · 1 行を押して一覧を開いた",
+      "title": "5 件待ち · 行を押して中身を開いた",
       "page": "conversation"
     },
     "PhoneChatPendingManyOpen.dc.html": {
@@ -2841,7 +2841,7 @@
       "y": 29030,
       "w": 390,
       "h": 844,
-      "title": "iPhone · 一覧は下からのシート",
+      "title": "iPhone · 行を押すと、下からのシート",
       "page": "conversation"
     },
     "SessionInfo.dc.html": {
@@ -3003,6 +3003,78 @@
       "h": 90,
       "page": "components",
       "title": "ToolCommand"
+    },
+    "ConversationUnlisted.dc.html": {
+      "x": 0,
+      "y": 32980,
+      "w": 1440,
+      "h": 900,
+      "title": "一覧に無いセッション · 見出しと ⋯ に ★、Later、Close、Vibe mode を出さない",
+      "page": "conversation"
+    },
+    "PhoneChatUnlisted.dc.html": {
+      "x": 1520,
+      "y": 32980,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 一覧に無いセッション",
+      "page": "conversation"
+    },
+    "FileLoadStates.dc.html": {
+      "x": 5740,
+      "y": 31942,
+      "w": 2140,
+      "h": 1090,
+      "page": "conversation",
+      "title": "ファイルの取得中と取得に失敗"
+    },
+    "StatusReviewChanged.dc.html": {
+      "x": 9950,
+      "y": 7140,
+      "w": 1440,
+      "h": 900,
+      "title": "承認したあとに書き換わっていて、Create PR を実行しなかった",
+      "page": "status-panel"
+    },
+    "PhoneStatusReviewChanged.dc.html": {
+      "x": 11470,
+      "y": 7140,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 承認したあとに書き換わっていて、Create PR を実行しなかった",
+      "page": "status-panel"
+    },
+    "PendingLongTitles.dc.html": {
+      "x": 3980,
+      "y": 29030,
+      "w": 1690,
+      "h": 960,
+      "title": "返事待ちの一覧 · 長いタイトルと長いセッション名 (先頭が開いた行)",
+      "page": "conversation"
+    },
+    "PendingGroups.dc.html": {
+      "x": 5750,
+      "y": 29030,
+      "w": 1860,
+      "h": 1010,
+      "title": "返事待ちの一覧 · セッションごとの枠",
+      "page": "conversation"
+    },
+    "PendingManyFolded.dc.html": {
+      "x": 7690,
+      "y": 29030,
+      "w": 1440,
+      "h": 900,
+      "title": "5 件待ち · 1 行に折りたたんだ",
+      "page": "conversation"
+    },
+    "PhoneChatPendingManyFolded.dc.html": {
+      "x": 9210,
+      "y": 29030,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 1 行に折りたたんだ",
+      "page": "conversation"
     }
   },
   "order": [
@@ -3381,7 +3453,16 @@
     "RefThread.dc.html",
     "RefCard.dc.html",
     "FileView.dc.html",
-    "ToolCommand.dc.html"
+    "ToolCommand.dc.html",
+    "ConversationUnlisted.dc.html",
+    "PhoneChatUnlisted.dc.html",
+    "FileLoadStates.dc.html",
+    "StatusReviewChanged.dc.html",
+    "PhoneStatusReviewChanged.dc.html",
+    "PendingLongTitles.dc.html",
+    "PendingGroups.dc.html",
+    "PendingManyFolded.dc.html",
+    "PhoneChatPendingManyFolded.dc.html"
   ],
   "pages": [
     {

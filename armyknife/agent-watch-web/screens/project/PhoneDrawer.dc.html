@@ -19,7 +19,7 @@ body{margin:0}
 <nav role="dialog" aria-modal="true" aria-label="Navigation" aria-hidden="{{navHidden}}" style="position: absolute; top: 0; bottom: 0; left: 0; width: 320px; max-width: 86%; box-sizing: border-box; display: flex; flex-direction: column; background: #0f0f0f; box-shadow: 8px 0 24px rgba(0, 0, 0, 0.5)">
 <div style="flex: none; height: 52px; display: flex; align-items: center; padding: 0 16px; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700"><span style="margin-right: 7px; color: #ef4444">&gt;</span>agent watch</div>
 <div style="flex: none"><dc-import name="SideRows" part="top" phone="{{ true }}" inbox-count="{{ inboxCount }}" hint-size="100%,88px"></dc-import></div>
-<div style="flex: 1; min-height: 0; overflow-y: auto"><dc-import name="SideRows" phone="{{ true }}" session="" wait="{{ wait }}" long="{{ long }}" opened="{{ opened }}" hint-size="100%,900px"></dc-import></div>
+<div style="flex: 1; min-height: 0; overflow-y: auto"><dc-import name="SideRows" phone="{{ true }}" session="" wait="{{ wait }}" long="{{ long }}" hint-size="100%,900px"></dc-import></div>
 <div style="flex: none; padding: 0 16px 16px">
 <sc-if value="{{hasActivity}}" hint-placeholder-val="{{ false }}">
 <div style="margin: 8px 0 4px"><dc-import name="ActivityButton" activity="{{ activity }}" form="drawer" open="{{ activityOpen }}" hint-size="100%,44px"></dc-import></div>
@@ -34,19 +34,19 @@ body{margin:0}
 </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"activity":{"editor":null},"activityOpen":{"editor":"boolean","default":false},"activityItems":{"editor":null},"wait":{"editor":"boolean","default":false},"long":{"editor":"boolean","default":false},"opened":{"editor":"boolean","default":false},"h":{"editor":null},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"activity":{"editor":null},"activityOpen":{"editor":"boolean","default":false},"activityItems":{"editor":null},"wait":{"editor":"boolean","default":false},"long":{"editor":"boolean","default":false},"h":{"editor":null},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
   renderVals() {
     // activity: { count, tone: 'running' | 'failure' | 'idle' }. Unset shows the idle entry after earlier actions finished.
     const activity = this.props.activity ?? { count: 3, tone: 'idle' };
-    // wait, long, opened: see SideRows.
+    // wait, long: see SideRows.
     const wait = this.props.wait ?? false;
     const activityOpen = this.props.activityOpen ?? false;
     return {
       // h: set where the screen is drawn inside a larger board.
       h: this.props.h ?? '100vh',
       // The Inbox under the drawer keeps 2 Needs action rows when it shows Waiting.
-      wait, long: this.props.long ?? false, opened: this.props.opened ?? false, inboxCount: wait ? 2 : 6,
+      wait, long: this.props.long ?? false, inboxCount: wait ? 2 : 6,
       hasActivity: !!activity, activity, activityOpen, activityItems: this.props.activityItems ?? [],
       // The Activity sheet is the only active modal while open; the drawer under it is hidden from assistive technology.
       navHidden: activityOpen ? 'true' : 'false'

@@ -1,0 +1,90 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-24T01:00:00Z"
+  },
+  "title": "サイドバーの子のセッションを情報の列の Tree と同じ見せ方にする",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "sidebar-tree-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 680,
+      "h": 970,
+      "title": "今の画面: 委任先を 1 行に畳む"
+    },
+    "AllOpen.dc.html": {
+      "x": 760,
+      "y": 0,
+      "w": 680,
+      "h": 970,
+      "title": "親を全部開いておく"
+    },
+    "OpenWhenNeeded.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 680,
+      "h": 970,
+      "title": "開いている会話の親と、返事待ちの子がいる親だけを開いておく"
+    },
+    "OpenLineOnly.dc.html": {
+      "x": 2280,
+      "y": 0,
+      "w": 680,
+      "h": 970,
+      "title": "開いている会話の親だけを開いておく"
+    },
+    "Nav.dc.html": {
+      "x": 0,
+      "y": 1200,
+      "w": 280,
+      "h": 900,
+      "title": "Nav"
+    },
+    "SideRows.dc.html": {
+      "x": 360,
+      "y": 1200,
+      "w": 280,
+      "h": 620,
+      "title": "SideRows"
+    },
+    "ActivityButton.dc.html": {
+      "x": 720,
+      "y": 1200,
+      "w": 224,
+      "h": 44,
+      "title": "ActivityButton"
+    },
+    "Quota.dc.html": {
+      "x": 1024,
+      "y": 1200,
+      "w": 240,
+      "h": 140,
+      "title": "Quota"
+    }
+  },
+  "order": [
+    "sidebar-tree-current.dc.html",
+    "AllOpen.dc.html",
+    "OpenWhenNeeded.dc.html",
+    "OpenLineOnly.dc.html",
+    "Nav.dc.html",
+    "SideRows.dc.html",
+    "ActivityButton.dc.html",
+    "Quota.dc.html"
+  ],
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-12-24T01:00:00Z"
+    }
+  ]
+}

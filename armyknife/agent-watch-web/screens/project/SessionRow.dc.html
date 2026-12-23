@@ -37,7 +37,7 @@ body{margin:0}
 <sc-if value="{{hasWt}}" hint-placeholder-val="{{ true }}"><span role="img" aria-label="{{roleLabel}}" title="{{roleLabel}}" style="display: inline-grid; place-items: center; flex: none; width: {{rolePx}}; height: {{rolePx}}; color: {{wtColor}}"><svg viewBox="{{wtVb}}" fill="currentColor" aria-hidden="true" style="width: {{rolePx}}; height: {{rolePx}}"><path d="{{wtD}}"></path></svg></span></sc-if>
 <sc-if value="{{wtSlot}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="flex: none; width: {{rolePx}}"></span></sc-if>
 <sc-if value="{{hasEngine}}" hint-placeholder-val="{{ true }}"><span title="{{engineName}}" style="font-family: 'JetBrains Mono', monospace; font-size: {{metaSize}}; color: #8b8b94; white-space: nowrap">{{engine}}</span><span>·</span></sc-if>
-<span style="min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis"><sc-if value="{{hasTask}}" hint-placeholder-val="{{ true }}"><span style="font-family: 'JetBrains Mono', monospace; color: #a1a1aa">{{taskRef}}</span> {{taskTitle}}</sc-if><sc-if value="{{noTask}}" hint-placeholder-val="{{ false }}"><span>— No task</span></sc-if></span>
+<span style="flex: 0 1 auto; min-width: 0; display: flex; flex-wrap: wrap; column-gap: 0.3em; height: 1.5em; line-height: 1.5; white-space: nowrap; overflow: hidden"><sc-if value="{{hasTask}}" hint-placeholder-val="{{ true }}"><span style="flex: none; font-family: 'JetBrains Mono', monospace; color: #a1a1aa">{{taskRef}}</span><span style="flex: 1 1 2.5em; min-width: 2.5em; overflow: hidden; text-overflow: ellipsis">{{taskTitle}}</span></sc-if><sc-if value="{{noTask}}" hint-placeholder-val="{{ false }}"><span>— No task</span></sc-if></span>
 </span>
 <sc-if value="{{repoInline}}" hint-placeholder-val="{{ true }}"><span title="{{repo}}" style="display: flex; flex: 1 1 0; max-width: max-content; min-width: 10ch; margin-left: auto; overflow: hidden; font-family: 'JetBrains Mono', monospace"><span style="{{orgStyle}}">{{org}}</span><span style="{{orgStyle}}">/</span><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis">{{repoName}}</span></span></sc-if>
 </span>
@@ -52,7 +52,7 @@ class Component extends DCLogic {
   renderVals() {
     // full: Inbox. phone: the phone Inbox. compact: every other session list (no preview, repo on its own line). compact-phone: compact at the phone's sizes.
     const density = this.props.density ?? 'full';
-    const s = this.props.s ?? { status: 'Question', unread: true, title: '通知の再送処理を見直す', age: '8s', preview: '再試行は 3 回で止めてよいですか?', role: 'development', engine: 'claude', taskRef: 'P1 #2048', taskTitle: '通知の信頼性を上げる', repo: 'example/service' };
+    const s = this.props.s ?? { status: 'Question', unread: true, title: '通知の再送処理を見直す', age: '8s', preview: '再試行は 3 回で止めてよいですか?', role: 'development', engine: 'claude', taskRef: 'P1 tq-2048', taskTitle: '通知の信頼性を上げる', repo: 'example/service' };
     const D = {
       full: { pad: '8px 18px 9px 14px', border: '1px solid #1a1a1a', icon: '14px', top: '2px', title: '13.5px', meta: '11.5px', preview: '12.5px', role: '12.5px' },
       phone: { pad: '10px 16px', border: '1px solid #1a1a1a', icon: '16px', top: '3px', title: '15px', meta: '12.5px', preview: '13.5px', role: '13.5px' },

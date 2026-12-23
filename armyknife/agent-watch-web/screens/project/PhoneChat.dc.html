@@ -354,7 +354,7 @@ class Component extends DCLogic {
       todoItems,
       pending, pendingOpen, pendingShown, hasPending: pending !== '',
       title: this.props.longTitle ? '通知の再送処理を見直して上限を設定ファイルに出し、失敗したときのログも整える' : code ? '再送のテストが落ちる' : todo ? '通知の音を選べるようにする' : '通知の再送処理を見直す',
-      taskId: code ? '#2060' : todo ? '#3101' : '#2048',
+      taskId: code ? 'tq-2060' : todo ? 'tq-3101' : 'tq-2048',
       taskName: todo && !code ? '通知の設定を増やす' : '通知の信頼性を上げる',
       repo, parent, hasParent: !!parent, branch, hasBranch: !!branch,
       // tip branch: the branch was long-pressed and shows the worktree path.

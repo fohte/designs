@@ -80,7 +80,7 @@ body{margin:0}
 </sc-if>
 
 <sc-if value="{{hasSummary}}" hint-placeholder-val="{{ false }}">
-<div style="flex: none; padding: 8px 16px; border-top: 1px solid #2a2a2a; font-size: {{metaFs}}"><div style="color: #fafafa">{{summary}}</div><div style="color: #8b8b94">Saved on tq #2048, so both of its sessions go to Later.</div></div>
+<div style="flex: none; padding: 8px 16px; border-top: 1px solid #2a2a2a; font-size: {{metaFs}}"><div style="color: #fafafa">{{summary}}</div><div style="color: #8b8b94">Saved on tq-2048, so both of its sessions go to Later.</div></div>
 </sc-if>
 
 <sc-if value="{{pcList}}" hint-placeholder-val="{{ true }}">
@@ -100,7 +100,7 @@ body{margin:0}
 class Component extends DCLogic {
   renderVals() {
     const phone = (this.props.form ?? 'pc') === 'phone';
-    // step: open (nothing picked yet); chosen (PR #2051 and tq #58 picked as chips, 再送 typed); noTask (the session has no tq task to save them on).
+    // step: open (nothing picked yet); chosen (PR #2051 and tq-58 picked as chips, 再送 typed); noTask (the session has no tq task to save them on).
     // Space or a tap adds a chip, and Wait saves them all at once.
     const step = this.props.step ?? 'open';
     const chosen = step === 'chosen';
@@ -109,13 +109,13 @@ class Component extends DCLogic {
     const ses = (o) => ({ isSession: true, isOther: false, s: { pad: phone ? '10px 0 10px 16px' : '6px 0 7px 16px', repo, ...o } });
     const oth = (kind, ref, title, sub) => ({ isSession: false, isOther: true, isTask: kind === 'task', isPr: kind === 'pr', isIssue: kind === 'issue', ref, title, sub });
     const I = {
-      t58: oth('task', '#58', '再送キューを作り直す', 'tq task · P1 · subtask of #2048 · waits until it is closed'),
+      t58: oth('task', 'tq-58', '再送キューを作り直す', 'tq task · P1 · subtask of tq-2048 · waits until it is closed'),
       p2051: oth('pr', 'PR #2051', '配信のリトライを直す', 'PR · service · CI running · waits until it is merged'),
       p2047: oth('pr', 'PR #2047', '再送処理を retry() にまとめる', 'PR · service · by this session'),
-      t2050: oth('task', '#2050', '配信チェックを入れる', 'tq task · P2'),
+      t2050: oth('task', 'tq-2050', '配信チェックを入れる', 'tq task · P2'),
       i2039: oth('issue', 'issue #2039', '再送が二重に走る', 'Issue · service · open'),
       // Picking a session waits for its tq task, so the row names that task.
-      child: { ...ses({ status: 'Working', title: '再送キューを作り直す', age: '2m', role: 'development', engine: 'codex', taskRef: 'P1 #58', taskTitle: '再送キューを作り直す' }), note: 'waits for tq #58', noteColor: '#a1a1aa' },
+      child: { ...ses({ status: 'Working', title: '再送キューを作り直す', age: '2m', role: 'development', engine: 'codex', taskRef: 'P1 tq-58', taskTitle: '再送キューを作り直す' }), note: 'waits for tq-58', noteColor: '#a1a1aa' },
       // A session without a tq task has nothing to wait for, so it cannot be picked.
       noTask: { ...ses({ status: 'Plan', title: '配信ログの保存期間を決める', age: '1h', role: 'PM', engine: 'claude', taskRef: '' }), note: 'No tq task', noteColor: '#8b8b94', disabled: true }
     };
@@ -147,7 +147,7 @@ class Component extends DCLogic {
       const on = id === 'all';
       return { label, selected: on ? 'true' : 'false', color: on ? '#fafafa' : '#a1a1aa', weight: on ? 700 : 400, underline: on ? '#fafafa' : 'transparent' };
     });
-    const chips = chosen ? [{ label: 'PR #2051' }, { label: 'tq #58' }] : [];
+    const chips = chosen ? [{ label: 'PR #2051' }, { label: 'tq-58' }] : [];
     const n = chips.length;
     return {
       phone, pcSearch: !phone && !noTask, pcList: !phone && !noTask, phoneList: phone && !noTask, hasList: !noTask, noTask,
@@ -155,7 +155,7 @@ class Component extends DCLogic {
       query: chosen ? '再送' : '',
       chips, groups, scopes,
       hasSummary: chosen,
-      summary: 'Waits until PR #2051 is merged and tq #58 is closed',
+      summary: 'Waits until PR #2051 is merged and tq-58 is closed',
       action: n ? 'Wait for ' + n : 'Wait', disabledStr: n ? 'false' : 'true', actionOpacity: n ? 1 : 0.4,
       h: phone ? '844px' : noTask ? '260px' : '660px', bg: phone ? '#0a0a0a' : '#161616', border: phone ? '0' : '1px solid #3f3f46',
       fs: phone ? '15px' : '13px', subFs: phone ? '14px' : '12.5px', metaFs: phone ? '12.5px' : '11.5px', rowH: phone ? '60px' : '44px',

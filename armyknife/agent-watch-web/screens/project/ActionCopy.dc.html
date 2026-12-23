@@ -40,7 +40,7 @@ class Component extends DCLogic {
   renderVals() {
     const ms = '配信チェックの PR を確認する';
     const cs = 'アラートの送り先を決める';
-    const row = (close) => ({ status: 'Proposal', title: cs, age: '12m', preview: '2 つの案から選んでください。', role: 'designer', engine: 'claude', taskRef: 'P3 #2055', taskTitle: '監視を整える', repo: 'example/observability', close, closeReason: 'The session did not stop within 10 s.' });
+    const row = (close) => ({ status: 'Proposal', title: cs, age: '12m', preview: '2 つの案から選んでください。', role: 'designer', engine: 'claude', taskRef: 'P3 tq-2055', taskTitle: '監視を整える', repo: 'example/observability', close, closeReason: 'The session did not stop within 10 s.' });
     const k = (label, a, extra) => ({ label, a, isMerge: false, hasBand: false, noBand: false, isCloseRow: false, isClosed: false, merge: 'idle', row: null, inConversation: true, notInConversation: false, noLine: '', ...extra });
     const noLine = { inConversation: false, notInConversation: true, noLine: 'Not shown: the closed session leaves the screen.' };
     // Merge results show on the band above the composer, the PR button's mark and the PR list row's Merge.

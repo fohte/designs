@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>InColumn</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1160px; height: 620px; display: flex; flex-direction: column; gap: 20px; overflow: hidden; background: #ececec">
+<div style="width: 1160px; height: 300px; overflow: hidden; background: #0a0a0a"><dc-import name="Conversation" variant="question" toggle="column" panel-open="{{ true }}" hint-size="1160px,900px"></dc-import></div>
+<div style="width: 1160px; height: 300px; overflow: hidden; background: #0a0a0a"><dc-import name="Conversation" variant="question" toggle="column" panel-open="{{ false }}" hint-size="1160px,900px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1160,"height":620}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

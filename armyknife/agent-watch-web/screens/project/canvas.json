@@ -46,7 +46,7 @@
       "y": 13820,
       "w": 1440,
       "h": 900,
-      "title": "確定したあと · マージキューに入った (PR の一覧を開いた状態)",
+      "title": "確定したあと · マージキューに入った (情報の列を開いた状態)",
       "page": "topbar"
     },
     "ActionRunning.dc.html": {
@@ -302,7 +302,7 @@
       "y": 300,
       "w": 1848,
       "h": 970,
-      "title": "セッションのヘッダー · PR のボタンを押したとき",
+      "title": "情報の列の PR の一覧 · Merge できるとき、CI が失敗したとき",
       "page": "topbar"
     },
     "ConversationUpdate.dc.html": {
@@ -1019,14 +1019,6 @@
       "h": 844,
       "title": "iPhone · 会話の中の web UI のリンクを押した · そのタブが開く",
       "page": "status-panel"
-    },
-    "PrButton.dc.html": {
-      "x": 2320,
-      "y": 2240,
-      "w": 44,
-      "h": 44,
-      "title": "PrButton",
-      "page": "components"
     },
     "Quota.dc.html": {
       "x": 540,
@@ -3235,6 +3227,38 @@
       "h": 844,
       "title": "iPhone · 全画面 · Full screen を押した · URL の行だけを残す",
       "page": "status-panel"
+    },
+    "StatusPrs.dc.html": {
+      "x": 11940,
+      "y": 300,
+      "w": 1440,
+      "h": 900,
+      "title": "情報の列 · PR が 48 件 · 終わった PR は 1 行",
+      "page": "status-panel"
+    },
+    "PhoneStatusPrs.dc.html": {
+      "x": 13460,
+      "y": 300,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 情報のシート · PR が 48 件 · 終わった PR は 1 行",
+      "page": "status-panel"
+    },
+    "StatusPrsOpen.dc.html": {
+      "x": 13930,
+      "y": 300,
+      "w": 1440,
+      "h": 900,
+      "title": "情報の列 · 終わった PR の行を押した",
+      "page": "status-panel"
+    },
+    "PhoneStatusPrsOpen.dc.html": {
+      "x": 15450,
+      "y": 300,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 情報のシート · 終わった PR の行を押した",
+      "page": "status-panel"
     }
   },
   "order": [
@@ -3394,7 +3418,6 @@
     "RunPhone.dc.html",
     "StatusReviewPreview.dc.html",
     "PhoneStatusReviewPreview.dc.html",
-    "PrButton.dc.html",
     "MergeBand.dc.html",
     "DraftReview.dc.html",
     "StatusReviewComment.dc.html",
@@ -3642,7 +3665,11 @@
     "CommandFrame.dc.html",
     "RestartAllResult.dc.html",
     "WebUiFullScreen.dc.html",
-    "PhoneWebUiFullScreen.dc.html"
+    "PhoneWebUiFullScreen.dc.html",
+    "StatusPrs.dc.html",
+    "PhoneStatusPrs.dc.html",
+    "StatusPrsOpen.dc.html",
+    "PhoneStatusPrsOpen.dc.html"
   ],
   "pages": [
     {

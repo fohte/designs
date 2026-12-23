@@ -15,7 +15,7 @@ jobs:
         with:
           persist-credentials: false
 
-      # The before/ copies and diff notes exist only for reviewing a design PR (AGENTS.md); this fails until they are removed so the PR is not merged with them.
+      # screens/ holds only the screens the app should have, so before/ copies and diff notes must not be merged.
       - name: Fail when screens keep review-only before copies or diff notes
         run: |
           set -euo pipefail

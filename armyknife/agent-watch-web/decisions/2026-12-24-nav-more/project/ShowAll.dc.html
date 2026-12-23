@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>省略せず、全部並べる</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 992px; height: 540px; box-sizing: border-box; display: flex; align-items: flex-start; gap: 32px; padding: 20px 24px; background: #3a3a3f; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif">
+<section style="flex: none"><h2 style="margin: 0 0 10px; font-size: 14px; line-height: 20px">PC</h2><div style="width: 280px; padding-bottom: 12px; background: #0f0f0f"><dc-import name="SideRows" how="all" all="{{ false }}" phone="{{ false }}" hint-size="100%,360px"></dc-import></div></section>
+<section style="flex: none"><h2 style="margin: 0 0 10px; font-size: 14px; line-height: 20px">PC · 押したあと</h2><div style="width: 280px; padding-bottom: 12px; background: #0f0f0f"><dc-import name="SideRows" how="all" all="{{ true }}" phone="{{ false }}" hint-size="100%,360px"></dc-import></div></section>
+<section style="flex: none"><h2 style="margin: 0 0 10px; font-size: 14px; line-height: 20px">iPhone · 押したあと</h2><div style="width: 320px; padding-bottom: 12px; background: #0f0f0f"><dc-import name="SideRows" how="all" all="{{ true }}" phone="{{ true }}" hint-size="100%,360px"></dc-import></div></section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":992,"height":540}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

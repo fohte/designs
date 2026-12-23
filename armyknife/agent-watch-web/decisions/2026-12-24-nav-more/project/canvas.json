@@ -1,0 +1,66 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-24T02:30:00Z"
+  },
+  "title": "サイドバーの古いセッションをまとめる行",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "nav-more-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 992,
+      "h": 540,
+      "title": "今の画面: ▸ 3 more と ▾ Show less"
+    },
+    "TextOnly.dc.html": {
+      "x": 0,
+      "y": 660,
+      "w": 992,
+      "h": 540,
+      "title": "▸ をやめ、Show 3 more と Show less の文字だけにする"
+    },
+    "ShowAll.dc.html": {
+      "x": 0,
+      "y": 1320,
+      "w": 992,
+      "h": 540,
+      "title": "省略せず、全部並べる"
+    },
+    "AddOnly.dc.html": {
+      "x": 0,
+      "y": 1980,
+      "w": 992,
+      "h": 540,
+      "title": "押すと残りの行を足すだけにし、戻す行を出さない"
+    },
+    "SideRows.dc.html": {
+      "x": 1100,
+      "y": 0,
+      "w": 280,
+      "h": 620,
+      "title": "SideRows"
+    }
+  },
+  "order": [
+    "nav-more-current.dc.html",
+    "TextOnly.dc.html",
+    "ShowAll.dc.html",
+    "AddOnly.dc.html",
+    "SideRows.dc.html"
+  ],
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-12-24T02:30:00Z"
+    }
+  ]
+}

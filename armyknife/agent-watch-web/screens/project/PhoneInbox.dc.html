@@ -147,10 +147,10 @@ class Component extends DCLogic {
     if (wait) rows = rows.slice(0, 2);
     const waits = wait && !filtered ? this.waits() : [];
     // later: open shows the Later list, where each thing waited for gets a frame of the sessions that wait for it and time-based ones follow.
-    // resumed: PR #2051 was merged; the session Later was set on runs again and the other session of tq #2048 is back here.
+    // resumed: PR #2051 was merged; the session Later was set on runs again and the other session of tq-2048 is back here.
     // failed: PR #2051 was closed without merging, so both sessions are back here in red.
     const later = this.props.later ?? 'none';
-    const task = { role: 'development', taskRef: 'P1 #2048', taskTitle: '通知の信頼性を上げる', repo: 'example/service', shift: '0' };
+    const task = { role: 'development', taskRef: 'P1 tq-2048', taskTitle: '通知の信頼性を上げる', repo: 'example/service', shift: '0' };
     const a = { ...task, status: 'Question', title: '通知の再送処理を見直す', engine: 'claude', age: '30m', preview: '再試行は 3 回で止めてよいですか?' };
     const b = { ...task, status: 'Plan', title: '再送のテストを足す', engine: 'codex', age: '40m', preview: '計画を確認してください' };
     // 通知の再送処理を見直す is in Later in these states, so it leaves Needs action.
@@ -161,18 +161,18 @@ class Component extends DCLogic {
       const why = { preview: '! PR #2051 was closed without merging · Wait failed', previewColor: '#f87171', age: '1s', unread: true };
       rows = [{ ...a, ...why, bg: '#2a1414' }, { ...b, ...why, bg: '#1f1212' }, ...rows.slice(0, 2)];
     }
-    const c = { status: 'Review', title: '再送の上限を設定に書く', age: '1h', preview: '設定ファイルの差分を見てください', role: 'development', engine: 'claude', taskRef: 'P2 #2054', taskTitle: '再送の上限を設定に出す', repo: 'example/service' };
+    const c = { status: 'Review', title: '再送の上限を設定に書く', age: '1h', preview: '設定ファイルの差分を見てください', role: 'development', engine: 'claude', taskRef: 'P2 tq-2054', taskTitle: '再送の上限を設定に出す', repo: 'example/service' };
     const laterGroups = later !== 'open' ? [] : [
       { items: [{ kind: 'pr', ref: 'PR #2051', title: '配信のリトライを直す', state: 'Waiting' }], count: '2 sessions', rows: [a, b] },
-      // A session that waits for several things shows in each of their groups: 再送のテストを足す waits for PR #2051 and tq #61,
-      // 再送の上限を設定に書く for tq #61 and issue #2039.
-      { items: [{ kind: 'task', ref: 'tq #61', title: '再送の上限を決める', state: 'Waiting' }], count: '2 sessions', rows: [c, b] },
+      // A session that waits for several things shows in each of their groups: 再送のテストを足す waits for PR #2051 and tq-61,
+      // 再送の上限を設定に書く for tq-61 and issue #2039.
+      { items: [{ kind: 'task', ref: 'tq-61', title: '再送の上限を決める', state: 'Waiting' }], count: '2 sessions', rows: [c, b] },
       { items: [{ kind: 'issue', ref: 'issue #2039', title: '再送が二重に走る', state: 'Waiting' }], count: '1 session', rows: [c] },
-      { items: [{ kind: 'task', ref: 'tq #58', title: '再送キューを作り直す', state: 'Waiting' }], count: '1 session', open: false, rows: [] }
+      { items: [{ kind: 'task', ref: 'tq-58', title: '再送キューを作り直す', state: 'Waiting' }], count: '1 session', open: false, rows: [] }
     ];
     const laterRows = later !== 'open' ? [] : [
       { status: 'Proposal', title: '配信ログの保存期間を決める', age: '2h', preview: '◷ Back at 19:00', role: 'designer', engine: 'claude', taskRef: '', repo: 'example/service' },
-      { status: 'Review', title: 'アラートの文言を直す', age: '3h', preview: '◷ Back tomorrow 9:00', role: '', engine: 'codex', taskRef: 'P3 #2055', taskTitle: '監視を整える', repo: 'example/observability' }
+      { status: 'Review', title: 'アラートの文言を直す', age: '3h', preview: '◷ Back tomorrow 9:00', role: '', engine: 'codex', taskRef: 'P3 tq-2055', taskTitle: '監視を整える', repo: 'example/observability' }
     ];
     rows = order(rows);
     return {
@@ -198,23 +198,23 @@ class Component extends DCLogic {
   rows() {
     // long: sessions with long repo names, to show how a row shrinks them.
     if (this.props.long) return [
-        { status: 'Question', unread: true, title: '通知の再送処理を見直す', age: '8s', preview: '再試行は 3 回で止めてよいですか?', role: 'development', engine: 'claude', taskRef: 'P1 #2048', taskTitle: '通知の信頼性を上げる', repo: 'example/notification-service', vibe: 'inherited' },
-        { status: 'Review', unread: true, title: '配信チェックの PR を確認する', age: '2m', preview: 'PR #2049 を見てください', role: '', engine: 'codex', taskRef: 'P2 #2050', taskTitle: '配信チェックを入れる', repo: 'example/storefront-web-app' },
+        { status: 'Question', unread: true, title: '通知の再送処理を見直す', age: '8s', preview: '再試行は 3 回で止めてよいですか?', role: 'development', engine: 'claude', taskRef: 'P1 tq-2048', taskTitle: '通知の信頼性を上げる', repo: 'example/notification-service', vibe: 'inherited' },
+        { status: 'Review', unread: true, title: '配信チェックの PR を確認する', age: '2m', preview: 'PR #2049 を見てください', role: '', engine: 'codex', taskRef: 'P2 tq-2050', taskTitle: '配信チェックを入れる', repo: 'example/storefront-web-app' },
         { status: 'Error', unread: true, title: 'リンク切れを直す', age: '4m', preview: 'リンクの確認が 3 件失敗しました', role: 'debug-flow', engine: 'claude', taskRef: '', repo: 'example/handbook' },
-        { status: 'Proposal', title: 'アラートの送り先を決める', age: '12m', preview: '2 つの案から選んでください', role: 'designer', engine: 'claude', taskRef: 'P2 #2051', taskTitle: '監視を整える', repo: 'example/observability-pipeline' }
+        { status: 'Proposal', title: 'アラートの送り先を決める', age: '12m', preview: '2 つの案から選んでください', role: 'designer', engine: 'claude', taskRef: 'P2 tq-2051', taskTitle: '監視を整える', repo: 'example/observability-pipeline' }
     ];
     return [
-        { status: 'Question', unread: true, title: '通知の再送処理を見直す', age: '8s', preview: '再試行は 3 回で止めてよいですか?', role: 'development', engine: 'claude', taskRef: 'P1 #2048', taskTitle: '通知の信頼性を上げる', repo: 'example/service', vibe: 'inherited', match: true },
-        { status: 'Review', unread: true, title: '配信チェックの PR を確認する', age: '2m', preview: 'PR #2049 を見てください', role: '', engine: 'codex', taskRef: 'P2 #2050', taskTitle: '配信チェックを入れる', repo: 'example/web-app', match: true },
-        { status: 'Error', unread: true, title: '統合テストの失敗を直す', age: '4m', preview: 'テストが 2 件失敗しました', role: 'debug-flow', engine: 'claude', taskRef: 'P1 #2052', taskTitle: 'テストを安定させる', repo: 'example/service' },
-        { status: 'Proposal', title: 'アラートの送り先を決める', age: '12m', preview: '2 つの案から選んでください', role: 'designer', engine: 'claude', taskRef: 'P2 #2051', taskTitle: '監視を整える', repo: 'example/observability' }
+        { status: 'Question', unread: true, title: '通知の再送処理を見直す', age: '8s', preview: '再試行は 3 回で止めてよいですか?', role: 'development', engine: 'claude', taskRef: 'P1 tq-2048', taskTitle: '通知の信頼性を上げる', repo: 'example/service', vibe: 'inherited', match: true },
+        { status: 'Review', unread: true, title: '配信チェックの PR を確認する', age: '2m', preview: 'PR #2049 を見てください', role: '', engine: 'codex', taskRef: 'P2 tq-2050', taskTitle: '配信チェックを入れる', repo: 'example/web-app', match: true },
+        { status: 'Error', unread: true, title: '統合テストの失敗を直す', age: '4m', preview: 'テストが 2 件失敗しました', role: 'debug-flow', engine: 'claude', taskRef: 'P1 tq-2052', taskTitle: 'テストを安定させる', repo: 'example/service' },
+        { status: 'Proposal', title: 'アラートの送り先を決める', age: '12m', preview: '2 つの案から選んでください', role: 'designer', engine: 'claude', taskRef: 'P2 tq-2051', taskTitle: '監視を整える', repo: 'example/observability' }
     ];
   }
   waits() {
     return [
-        { status: 'Waiting', title: '配信チェックを本番に出す', age: '6m', preview: 'PR #2061 のマージ待ち', role: 'development', engine: 'claude', taskRef: 'P1 #2050', taskTitle: '配信チェックを入れる', repo: 'example/web-app' },
-        { status: 'Waiting', title: '通知まわりの改修', age: '14m', preview: '子セッション 2 件の PR のマージ待ち', role: 'PM', engine: 'claude', taskRef: 'P1 #2048', taskTitle: '通知の信頼性を上げる', repo: 'example/service', vibe: 'on' },
-        { status: 'Waiting', title: '監視の設定を入れ替える', age: '3m', preview: 'CI の結果を待っています', role: 'development', engine: 'claude', taskRef: 'P3 #2055', taskTitle: '監視を整える', repo: 'example/observability' }
+        { status: 'Waiting', title: '配信チェックを本番に出す', age: '6m', preview: 'PR #2061 のマージ待ち', role: 'development', engine: 'claude', taskRef: 'P1 tq-2050', taskTitle: '配信チェックを入れる', repo: 'example/web-app' },
+        { status: 'Waiting', title: '通知まわりの改修', age: '14m', preview: '子セッション 2 件の PR のマージ待ち', role: 'PM', engine: 'claude', taskRef: 'P1 tq-2048', taskTitle: '通知の信頼性を上げる', repo: 'example/service', vibe: 'on' },
+        { status: 'Waiting', title: '監視の設定を入れ替える', age: '3m', preview: 'CI の結果を待っています', role: 'development', engine: 'claude', taskRef: 'P3 tq-2055', taskTitle: '監視を整える', repo: 'example/observability' }
     ];
   }
 }

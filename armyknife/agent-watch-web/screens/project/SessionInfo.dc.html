@@ -63,11 +63,11 @@ class Component extends DCLogic {
     // tasks: linked = the session has two open tasks; many = four. Completed ones stay folded until opened.
     const set = this.props.tasks ?? 'one';
     const now = {
-      one: [task('#2048', '通知の信頼性を上げる', 'primary')],
-      linked: [task('#2055', '監視を整える', 'primary'), task('#2051', '配信ログを見直す')],
-      many: [task('#2048', '通知の信頼性を上げる', 'primary'), task('#2051', '配信ログを見直す'), task('#2055', '監視を整える'), task('#2057', '送信の失敗を記録する')]
+      one: [task('tq-2048', '通知の信頼性を上げる', 'primary')],
+      linked: [task('tq-2055', '監視を整える', 'primary'), task('tq-2051', '配信ログを見直す')],
+      many: [task('tq-2048', '通知の信頼性を上げる', 'primary'), task('tq-2051', '配信ログを見直す'), task('tq-2055', '監視を整える'), task('tq-2057', '送信の失敗を記録する')]
     }[set];
-    const done = [['#2047', '再送の上限を設定に出す'], ['#2046', '送信キューを分ける'], ['#2043', '失敗時の記録を残す'], ['#2041', '再送のテストを足す']].map(([no, title]) => task(no, title, 'done'));
+    const done = [['tq-2047', '再送の上限を設定に出す'], ['tq-2046', '送信キューを分ける'], ['tq-2043', '失敗時の記録を残す'], ['tq-2041', '再送のテストを足す']].map(([no, title]) => task(no, title, 'done'));
     // caret: ▾ = its children show under it, ▸ = folded, none = no children.
     const node = (depth, dot, status, title, age, current, caret) => ({ caret: caret ?? '', leaf: !caret, expanded: caret ? String(caret === '▾') : undefined, fold: `${caret === '▾' ? 'Collapse' : 'Expand'} ${title}`, pad: inset + depth * 16 + 'px', dot, status, title, age, current: current ? 'true' : 'false', w: current ? 700 : 400, bg: current && phone ? '#262626' : 'transparent', fg: status === 'Done' ? '#a1a1aa' : '#fafafa' });
     return {

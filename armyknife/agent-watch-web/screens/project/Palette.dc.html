@@ -80,19 +80,19 @@ class Component extends DCLogic {
       ] }
     ] : tasks ? [
       { title: 'TQ TASKS', items: [
-        it('#', '#2048 通知の信頼性を上げる', 'P1 · 3 sessions'),
-        it('#', '#2050 配信チェックを入れる', 'P2 · 1 session'),
-        it('#', '#2055 監視を整える', 'P3 · 2 sessions')
+        it('#', 'tq-2048 通知の信頼性を上げる', 'P1 · 3 sessions'),
+        it('#', 'tq-2050 配信チェックを入れる', 'P2 · 1 session'),
+        it('#', 'tq-2055 監視を整える', 'P3 · 2 sessions')
       ] }
     ] : [
       { title: 'NEEDS ACTION', items: [
-        ses('Question', true, '通知の再送処理を見直す', '8s', 'development', 'claude', 'P1 #2048', '通知の信頼性を上げる', 'example/service'),
-        ses('Review', true, '配信チェックの PR を確認する', '2m', '', 'codex', 'P2 #2050', '配信チェックを入れる', 'example/web-app'),
-        ses('Error', true, '統合テストの失敗を直す', '4m', 'debug-flow', 'claude', 'P1 #2052', 'テストを安定させる', 'example/service')
+        ses('Question', true, '通知の再送処理を見直す', '8s', 'development', 'claude', 'P1 tq-2048', '通知の信頼性を上げる', 'example/service'),
+        ses('Review', true, '配信チェックの PR を確認する', '2m', '', 'codex', 'P2 tq-2050', '配信チェックを入れる', 'example/web-app'),
+        ses('Error', true, '統合テストの失敗を直す', '4m', 'debug-flow', 'claude', 'P1 tq-2052', 'テストを安定させる', 'example/service')
       ] },
       { title: 'RECENT', items: [
-        ses('Working', false, '配信メトリクスを追加する', '18s', 'development', 'codex', 'P3 #2055', '監視を整える', 'example/observability'),
-        ses('Done', false, '送信キューを分ける', '1h', 'development', 'claude', 'P1 #2048', '通知の信頼性を上げる', 'example/service')
+        ses('Working', false, '配信メトリクスを追加する', '18s', 'development', 'codex', 'P3 tq-2055', '監視を整える', 'example/observability'),
+        ses('Done', false, '送信キューを分ける', '1h', 'development', 'claude', 'P1 tq-2048', '通知の信頼性を上げる', 'example/service')
       ] },
       { title: 'COMMANDS', items: [
         it('+', 'New session', 'Start Claude Code or Codex in a directory'),

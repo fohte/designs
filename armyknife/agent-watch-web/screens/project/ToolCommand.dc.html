@@ -16,13 +16,16 @@ body{margin:0}
 <div style="display: grid; min-width: 0; grid-template-columns: 56px minmax(0, 1fr) 16px; align-items: baseline; gap: 3px 12px; color: #a1a1aa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: {{fs}}; line-height: 1.55"><span style="color: #8b8b94">Shell</span><div style="min-width: 0"><code style="display: block; font-family: 'JetBrains Mono', monospace; font-size: {{codeFs}}; line-height: 19px; white-space: pre-wrap; overflow-wrap: anywhere"><sc-for list="{{lines}}" as="l" hint-placeholder-count="2"><div style="padding-left: 2ch; text-indent: -2ch"><sc-for list="{{l}}" as="s" hint-placeholder-count="2"><span style="color: {{s.c}}">{{s.t}}</span></sc-for></div></sc-for></code>
 <sc-if value="{{more}}" hint-placeholder-val="{{ false }}"><button type="button" aria-expanded="false" style="min-height: {{moreH}}; padding: 0; border: 0; background: transparent; color: #a1a1aa; font-family: inherit; font-size: {{fs}}; text-decoration: underline; text-decoration-color: #52525b; text-underline-offset: 3px">{{more}}</button></sc-if>
 <sc-if value="{{why}}" hint-placeholder-val="{{ false }}"><div style="margin-top: 2px; overflow-wrap: anywhere"><strong style="color: {{color}}">{{why}}</strong><span style="margin-left: 8px">{{detail}}</span></div></sc-if>
-<sc-if value="{{output}}" hint-placeholder-val="{{ false }}"><button type="button" aria-expanded="false" style="min-height: {{moreH}}; padding: 0; border: 0; background: transparent; color: #a1a1aa; font-family: inherit; font-size: {{fs}}; text-decoration: underline; text-decoration-color: #52525b; text-underline-offset: 3px">Show output</button></sc-if></div><span role="img" aria-label="{{label}}" style="color: {{color}}">{{mark}}</span></div>
+<sc-if value="{{output}}" hint-placeholder-val="{{ false }}"><button type="button" aria-expanded="{{opened}}" style="min-height: {{moreH}}; padding: 0; border: 0; background: transparent; color: #a1a1aa; font-family: inherit; font-size: {{fs}}; text-decoration: underline; text-decoration-color: #52525b; text-underline-offset: 3px">{{outputLabel}}</button></sc-if>
+<sc-if value="{{opened}}" hint-placeholder-val="{{ false }}"><div tabindex="0" role="region" aria-label="Output" style="position: relative; max-height: {{boxH}}; box-sizing: border-box; margin: {{outM}}; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: 8px 16px 8px 10px; background: #141414"><sc-for list="{{out}}" as="l" hint-placeholder-count="3"><div style="flex: none; min-height: 18px; padding-left: 2ch; text-indent: -2ch; font-family: 'JetBrains Mono', monospace; font-size: {{codeFs}}; line-height: 18px; white-space: pre-wrap; overflow-wrap: anywhere; color: #d4d4d8">{{l}}</div></sc-for><span aria-hidden="true" style="position: absolute; right: 3px; bottom: 4px; width: 5px; height: 28px; background: #52525b"></span></div></sc-if></div><span role="img" aria-label="{{label}}" style="color: {{color}}">{{mark}}</span></div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"kind":{"editor":"enum","options":["ok","long","failed","denied","timeout"],"default":"failed"},"phone":{"editor":"boolean","default":false},"$preview":{"width":600,"height":90}}'>
+<script type="text/x-dc" data-dc-script data-props='{"kind":{"editor":"enum","options":["ok","long","failed","opened","denied","timeout"],"default":"failed"},"phone":{"editor":"boolean","default":false},"$preview":{"width":600,"height":90}}'>
 class Component extends DCLogic {
   renderVals() {
     const kind = this.props.kind ?? 'failed';
     const phone = this.props.phone ?? false;
+    // opened: a failed row after Show output. The box starts at the end of the output, where the reason usually is.
+    const opened = kind === 'opened';
     // CodeBlock の bash と同じ色。
     const S = '#9ecbff', F = '#b392f0', C = '#79b8ff', P = '#e1e4e8', K = '#f97583';
     const ln = (...xs) => xs.map(([t, c]) => ({ t, c: c ?? P }));
@@ -37,11 +40,17 @@ class Component extends DCLogic {
       failed: { lines: [ln(['cargo', F], [' test '], ['-p', C], [' service '], ['--test', C], [' retry '], ['2>&1', K], [' '], ['|', K], [' '], ['tail', F], [' '], ['-n', C], [' '], ['40', C])], why: 'Exit 101', detail: 'test retry::stops_after_limit ... FAILED', output: true },
       denied: { lines: [ln(['rm', F], [' '], ['-rf', C], [' target/tmp'])], why: 'Denied by hook', detail: 'rm -rf is not allowed. Use git clean -fdx <path> instead.' },
       timeout: { lines: [ln(['curl', F], [' '], ['-N', C], [' https://staging.example.com/events'])], why: 'Timed out', detail: 'after 2m', output: true }
-    }[kind];
+    }[opened ? 'failed' : kind];
     const denied = kind === 'denied';
+    const passed = ['accepts_zero_limit', 'keeps_message_order', 'sends_once_when_disabled', 'resets_between_messages', 'reports_last_error', 'logs_the_target', 'handles_empty_queue', 'handles_closed_queue', 'survives_restart', 'splits_by_target', 'merges_same_target', 'waits_in_parallel', 'cancels_on_shutdown'];
+    const out = [
+      ...passed.map((n) => `test retry::${n} ... ok`),
+      'test retry::stops_after_limit ... FAILED', '', 'failures:', '', '---- retry::stops_after_limit stdout ----', "thread 'retry::stops_after_limit' panicked at tests/retry.rs:48:5:", 'assertion `left == right` failed', '  left: 4', ' right: 3', '', 'failures:', '    retry::stops_after_limit', '', 'test result: FAILED. 40 passed; 1 failed; 0 ignored; finished in 3.21s', '', 'error: test failed, to rerun pass `-p service --test retry`'
+    ];
     const good = kind === 'ok' || kind === 'long';
     return {
-      ...V, more: V.more ?? '', why: V.why ?? '', detail: V.detail ?? '', output: !!V.output,
+      ...V, more: V.more ?? '', why: V.why ?? '', detail: V.detail ?? '', output: !!V.output, opened, out, outputLabel: opened ? 'Hide output' : 'Show output',
+      boxH: phone ? '280px' : '320px', outM: phone ? '4px -28px 6px -68px' : '4px 0 6px',
       mark: good ? '✓' : denied ? '⊘' : '✕', color: good ? '#a1a1aa' : denied ? '#fbbf24' : '#f87171', label: good ? 'Succeeded' : denied ? 'Denied' : 'Failed',
       fs: phone ? '13px' : '12.5px', codeFs: phone ? '12px' : '11.5px', moreH: phone ? '44px' : '24px'
     };

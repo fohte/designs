@@ -167,7 +167,7 @@ body{margin:0}
 <button type="button" style="flex: none; min-height: 44px; padding: 0 12px; border: 1px solid #3f3f46; background: transparent; color: #fafafa; font-family: inherit; font-size: 13px">Cancel restart</button>
 </div>
 </sc-if>
-<sc-if value="{{hasPending}}" hint-placeholder-val="{{ false }}"><div style="flex: none"><dc-import name="Pending" set="{{pending}}" open="{{pendingOpen}}" size="{{pendingSize}}" phone="{{ true }}" hint-size="100%,45px"></dc-import></div></sc-if>
+<sc-if value="{{hasPending}}" hint-placeholder-val="{{ false }}"><div style="flex: none; position: relative; z-index: 5"><dc-import name="Pending" set="{{pending}}" open="{{pendingOpen}}" shown="{{pendingShown}}" phone="{{ true }}" hint-size="100%,45px"></dc-import></div></sc-if>
 <sc-if value="{{notStarting}}" hint-placeholder-val="{{ true }}"><div style="flex: none"><dc-import name="StatusBand" state="{{bandState}}" phone="{{ true }}" detail="{{bandDetail}}" hint-size="100%,110px"></dc-import></div></sc-if>
 <div style="flex: none; padding: 10px 10px 8px; border-top: 1px solid #2a2a2a; background: #141414"><dc-import name="Composer" form="phone" place="conversation" msg="{{composerText}}" placeholder="{{placeholder}}" images="{{composerImages}}" rows="{{composerRows}}" send="{{composerSend}}" hint-size="100%,110px"></dc-import></div>
 </sc-if>
@@ -176,11 +176,6 @@ body{margin:0}
 
 </sc-if>
 <sc-if value="{{infoOpen}}" hint-placeholder-val="{{ false }}"><dc-import name="PhoneInfoSheet" title="{{title}}" open="{{infoRow}}" tasks="{{infoTasks}}" merge-state="{{mergeState}}" hint-size="100%,100%"></dc-import></sc-if>
-<sc-if value="{{pendingSheet}}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; inset: 0; z-index: 30; display: flex; flex-direction: column; justify-content: flex-end; background: rgba(0, 0, 0, 0.55)">
-<div style="padding-bottom: 34px; background: #0a0a0a"><dc-import name="Pending" part="list" set="{{pending}}" open="{{pendingOpen}}" phone="{{ true }}" hint-size="100%,560px"></dc-import></div>
-</div>
-</sc-if>
 
 <sc-if value="{{vibeOpen}}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; inset: 0; z-index: 30; display: flex; flex-direction: column; justify-content: flex-end; background: rgba(0, 0, 0, 0.55)">
@@ -244,9 +239,9 @@ class Component extends DCLogic {
     const codeState = this.props.codeState ?? 'normal';
     const target = { copied: 'ts', scrolled: 'curl', user: 'err' }[codeState] ?? '';
     const cb = (k) => ({ copied: target === k && (codeState === 'copied' || codeState === 'user'), scrolled: codeState === 'scrolled' && k === 'curl' });
-    // pending, pendingOpen, pendingFolded: as in Conversation; the open list is a sheet over the screen.
+    // pending, pendingOpen, pendingFolded: as in Conversation.
     const pending = (this.props.withdrawn ?? false) ? '' : this.props.pending || (todo && !code ? 'todo' : '');
-    const pendingOpen = Number(this.props.pendingOpen ?? 0), pendingSize = pending === 'later' || this.props.pendingFolded || pendingOpen > 0 ? 'expanded' : 'inline';
+    const pendingOpen = Number(this.props.pendingOpen ?? 0), pendingShown = pending !== 'later' && !this.props.pendingFolded;
     // withdrawn: as in Conversation, the to-do and proposal the server withdrew when the session ended.
     const todoItems = (this.props.withdrawn ?? false) ? [
       { isWithdrawn: true, kind: 'todo', title: '通知の音を実機で確かめる' },
@@ -359,7 +354,7 @@ class Component extends DCLogic {
       refs: this.props.refs ?? '',
       cbTs: cb('ts'), cbCurl: cb('curl'), cbErr: cb('err'),
       todoItems,
-      pending, pendingOpen, pendingSize, hasPending: pending !== '', pendingSheet: pending !== '' && pendingOpen > 0,
+      pending, pendingOpen, pendingShown, hasPending: pending !== '',
       title: this.props.longTitle ? '通知の再送処理を見直して上限を設定ファイルに出し、失敗したときのログも整える' : code ? '再送のテストが落ちる' : todo ? '通知の音を選べるようにする' : '通知の再送処理を見直す',
       taskId: code ? '#2060' : todo ? '#3101' : '#2048',
       taskName: todo && !code ? '通知の設定を増やす' : '通知の信頼性を上げる',

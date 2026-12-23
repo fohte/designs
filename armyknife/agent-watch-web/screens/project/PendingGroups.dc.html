@@ -13,7 +13,7 @@
 body{margin:0}
 </style>
 </helmet>
-<div style="width: 1860px; height: 1010px; box-sizing: border-box; padding: 30px; display: grid; grid-template-columns: repeat(3, 580px); gap: 30px; background: #3a3a3f; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif"><sc-for list="{{views}}" as="v" hint-placeholder-count="6"><section style="width: {{v.w}}; display: flex; flex-direction: column; gap: 10px"><h2 style="margin: 0; font-size: 16px; line-height: 24px">{{v.name}}</h2><dc-import name="Pending" set="{{v.set}}" phone="{{v.phone}}" hint-size="100%,40px"></dc-import><div style="background: #0a0a0a"><dc-import name="Pending" part="list" set="{{v.set}}" open="{{ 1 }}" phone="{{v.phone}}" hint-size="100%,300px"></dc-import></div></section></sc-for></div>
+<div style="width: 1860px; height: 1010px; box-sizing: border-box; padding: 30px; display: grid; grid-template-columns: repeat(3, 580px); gap: 30px; background: #3a3a3f; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif"><sc-for list="{{views}}" as="v" hint-placeholder-count="6"><section style="width: {{v.w}}; display: flex; flex-direction: column; gap: 10px"><h2 style="margin: 0; font-size: 16px; line-height: 24px">{{v.name}}</h2><div style="background: #0a0a0a"><dc-import name="Pending" part="stack" set="{{v.set}}" open="{{ 1 }}" phone="{{v.phone}}" hint-size="100%,340px"></dc-import></div></section></sc-for></div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1860,"height":1010}}'>
 class Component extends DCLogic {

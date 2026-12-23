@@ -227,7 +227,7 @@ a{color:#ef4444}
 <button type="button" style="flex: none; height: 32px; padding: 0 12px; border: 1px solid #3f3f46; background: transparent; color: #fafafa; font-family: inherit; font-size: 12.5px">Cancel restart</button>
 </div>
 </sc-if>
-<sc-if value="{{hasPending}}" hint-placeholder-val="{{ false }}"><div style="flex: none; position: relative; z-index: 5"><dc-import name="Pending" set="{{pending}}" open="{{pendingOpen}}" size="{{pendingSize}}" hint-size="100%,37px"></dc-import></div></sc-if>
+<sc-if value="{{hasPending}}" hint-placeholder-val="{{ false }}"><div style="flex: none; position: relative; z-index: 5"><dc-import name="Pending" set="{{pending}}" open="{{pendingOpen}}" shown="{{pendingShown}}" hint-size="100%,37px"></dc-import></div></sc-if>
 <sc-if value="{{notStarting}}" hint-placeholder-val="{{ true }}"><div style="flex: none"><dc-import name="StatusBand" state="{{bandState}}" label="{{bandLabel}}" detail="{{bandDetail}}" hint-size="100%,58px"></dc-import></div></sc-if>
 
 <div style="flex: none; box-sizing: border-box; width: min(712px, calc(100% - 48px)); margin: 12px auto 6px"><dc-import name="Composer" form="pc" place="conversation" msg="{{composerText}}" placeholder="{{placeholder}}" images="{{composerImages}}" send="{{composerSend}}" hint="↵ Send · ⇧↵ / ⌥↵ New line · Esc Interrupt" hint2="⌥↑ / ⌥↓ My messages" hint-size="100%,110px"></dc-import></div>
@@ -434,7 +434,7 @@ class Component extends DCLogic {
       isWorking: w,
       isTodo: variant === 'todo',
       todoItems,
-      pending, hasPending: pending !== '', pendingOpen: Number(this.props.pendingOpen ?? 0), pendingSize: pending === 'later' || this.props.pendingFolded || Number(this.props.pendingOpen ?? 0) > 0 ? 'expanded' : 'inline',
+      pending, hasPending: pending !== '', pendingOpen: Number(this.props.pendingOpen ?? 0), pendingShown: pending !== 'later' && !this.props.pendingFolded,
       hasTasks: w,
       // tab: which tab is on, '' = Conversation. A tab's content takes the place of the messages, the band and the composer; the header and the info column stay.
       hasTabs: targets.length > 0, targets, tabOn: tab ? targets[0][0] : 'Conversation', showTarget: !!tab, showChat: !tab, targetOn: tab, draftView,

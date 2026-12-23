@@ -1,0 +1,122 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-23T12:27:55Z"
+  },
+  "title": "PR の approve を待つ条件の選び方",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "wait-approved-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1190,
+      "h": 930,
+      "title": "今の画面 · PR は merged だけを待つ"
+    },
+    "ByRow.dc.html": {
+      "x": 0,
+      "y": 1050,
+      "w": 1610,
+      "h": 1210,
+      "title": "選んだ PR の行で切り替える"
+    },
+    "ByChip.dc.html": {
+      "x": 0,
+      "y": 2380,
+      "w": 1610,
+      "h": 1210,
+      "title": "チップの中の文字を押して選ぶ"
+    },
+    "BySentence.dc.html": {
+      "x": 0,
+      "y": 3710,
+      "w": 1610,
+      "h": 1210,
+      "title": "下の文の「merged」を押して選ぶ"
+    },
+    "Wording.dc.html": {
+      "x": 0,
+      "y": 5040,
+      "w": 1190,
+      "h": 540,
+      "title": "どの案でも同じ · approved を待つときの文言"
+    },
+    "WaitPalette.dc.html": {
+      "x": 0,
+      "y": 5780,
+      "w": 680,
+      "h": 660,
+      "title": "WaitPalette"
+    },
+    "WaitPaletteRow.dc.html": {
+      "x": 760,
+      "y": 5780,
+      "w": 680,
+      "h": 660,
+      "title": "WaitPaletteRow"
+    },
+    "WaitPaletteChip.dc.html": {
+      "x": 1520,
+      "y": 5780,
+      "w": 680,
+      "h": 660,
+      "title": "WaitPaletteChip"
+    },
+    "WaitPaletteText.dc.html": {
+      "x": 2280,
+      "y": 5780,
+      "w": 680,
+      "h": 660,
+      "title": "WaitPaletteText"
+    },
+    "SessionRow.dc.html": {
+      "x": 3040,
+      "y": 5780,
+      "w": 460,
+      "h": 76,
+      "title": "SessionRow"
+    },
+    "WaitRule.dc.html": {
+      "x": 3580,
+      "y": 5780,
+      "w": 672,
+      "h": 40,
+      "title": "WaitRule"
+    },
+    "LaterGroup.dc.html": {
+      "x": 4332,
+      "y": 5780,
+      "w": 440,
+      "h": 200,
+      "title": "LaterGroup"
+    }
+  },
+  "order": [
+    "wait-approved-current.dc.html",
+    "ByRow.dc.html",
+    "ByChip.dc.html",
+    "BySentence.dc.html",
+    "Wording.dc.html",
+    "WaitPalette.dc.html",
+    "WaitPaletteRow.dc.html",
+    "WaitPaletteChip.dc.html",
+    "WaitPaletteText.dc.html",
+    "SessionRow.dc.html",
+    "WaitRule.dc.html",
+    "LaterGroup.dc.html"
+  ],
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-11-15T10:37:15Z"
+    }
+  ]
+}

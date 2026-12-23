@@ -80,7 +80,7 @@ body{margin:0}
 </sc-if>
 
 <sc-if value="{{hasSummary}}" hint-placeholder-val="{{ false }}">
-<div style="flex: none; padding: 8px 16px; border-top: 1px solid #2a2a2a; font-size: {{metaFs}}"><div style="color: #fafafa">{{summary}}</div><div style="color: #8b8b94">Saved on tq-2048, so both of its sessions go to Later.</div></div>
+<div style="flex: none; padding: 8px 16px; border-top: 1px solid #2a2a2a; font-size: {{metaFs}}"><div style="color: #fafafa">Waits until PR #2051 is <span style="position: relative; display: inline-flex"><button type="button" aria-haspopup="menu" aria-label="Wait until PR #2051 is {{cond}}" style="min-height: {{condH}}; display: inline-flex; align-items: center; gap: 4px; padding: 0 7px; border: 1px solid #52525b; background: transparent; color: #fafafa; font-family: inherit; font-size: inherit; font-weight: 700">{{cond}}<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="m6 9 6 6 6-6"></path></svg></button><sc-if value="{{menu}}" hint-placeholder-val="{{ false }}"><span role="menu" aria-label="Wait until PR #2051 is" style="position: absolute; z-index: 5; bottom: calc(100% + 4px); left: 0; width: 190px; box-sizing: border-box; display: flex; flex-direction: column; border: 1px solid #3f3f46; background: #1f1f1f; box-shadow: 0 12px 36px rgb(0 0 0 / 45%); font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif"><button type="button" role="menuitemradio" aria-checked="{{mOn}}" style="min-height: {{optH}}; display: grid; grid-template-columns: 16px 1fr; align-items: center; gap: 8px; padding: 0 12px; border: 0; background: transparent; color: #fafafa; font-family: inherit; font-size: {{subFs}}; text-align: left"><span aria-hidden="true">{{mTick}}</span>merged</button><button type="button" role="menuitemradio" aria-checked="{{aOn}}" style="min-height: {{optH}}; display: grid; grid-template-columns: 16px 1fr; align-items: center; gap: 8px; padding: 0 12px; border: 0; background: #2a2a2e; color: #fafafa; font-family: inherit; font-size: {{subFs}}; text-align: left"><span aria-hidden="true">{{aTick}}</span>approved</button></span></sc-if></span> and tq-58 is closed</div><div style="color: #8b8b94">Saved on tq-2048, so both of its sessions go to Later.</div></div>
 </sc-if>
 
 <sc-if value="{{pcList}}" hint-placeholder-val="{{ true }}">
@@ -96,21 +96,23 @@ body{margin:0}
 </sc-if>
 </section>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"form":{"editor":"enum","options":["pc","phone"],"default":"pc"},"step":{"editor":"enum","options":["open","chosen","noTask"],"default":"open"},"$preview":{"width":680,"height":660}}'>
+<script type="text/x-dc" data-dc-script data-props='{"form":{"editor":"enum","options":["pc","phone"],"default":"pc"},"step":{"editor":"enum","options":["open","chosen","noTask"],"default":"open"},"cond":{"editor":"enum","options":["merged","approved"],"default":"merged"},"menu":{"editor":"boolean","default":false},"$preview":{"width":680,"height":660}}'>
 class Component extends DCLogic {
   renderVals() {
     const phone = (this.props.form ?? 'pc') === 'phone';
     // step: open (nothing picked yet); chosen (PR #2051 and tq-58 picked as chips, 再送 typed); noTask (the session has no tq task to save them on).
     // Space or a tap adds a chip, and Wait saves them all at once.
+    // cond: what the picked PR is waited for, chosen from the word in the summary. menu: its choices are open.
     const step = this.props.step ?? 'open';
     const chosen = step === 'chosen';
     const noTask = step === 'noTask';
+    const cond = this.props.cond ?? 'merged';
     const repo = 'example/service';
     const ses = (o) => ({ isSession: true, isOther: false, s: { pad: phone ? '10px 0 10px 16px' : '6px 0 7px 16px', repo, ...o } });
     const oth = (kind, ref, title, sub) => ({ isSession: false, isOther: true, isTask: kind === 'task', isPr: kind === 'pr', isIssue: kind === 'issue', ref, title, sub });
     const I = {
       t58: oth('task', 'tq-58', '再送キューを作り直す', 'tq task · P1 · subtask of tq-2048 · waits until it is closed'),
-      p2051: oth('pr', 'PR #2051', '配信のリトライを直す', 'PR · service · CI running · waits until it is merged'),
+      p2051: oth('pr', 'PR #2051', '配信のリトライを直す', 'PR · service · CI running · waits until it is ' + cond),
       p2047: oth('pr', 'PR #2047', '再送処理を retry() にまとめる', 'PR · service · by this session'),
       t2050: oth('task', 'tq-2050', '配信チェックを入れる', 'tq task · P2'),
       i2039: oth('issue', 'issue #2039', '再送が二重に走る', 'Issue · service · open'),
@@ -155,7 +157,8 @@ class Component extends DCLogic {
       query: chosen ? '再送' : '',
       chips, groups, scopes,
       hasSummary: chosen,
-      summary: 'Waits until PR #2051 is merged and tq-58 is closed',
+      cond, menu: this.props.menu ?? false, condH: phone ? '44px' : '22px', optH: phone ? '44px' : '30px',
+      mOn: String(cond === 'merged'), aOn: String(cond === 'approved'), mTick: cond === 'merged' ? '✓' : '', aTick: cond === 'approved' ? '✓' : '',
       action: n ? 'Wait for ' + n : 'Wait', disabledStr: n ? 'false' : 'true', actionOpacity: n ? 1 : 0.4,
       h: phone ? '844px' : noTask ? '260px' : '660px', bg: phone ? '#0a0a0a' : '#161616', border: phone ? '0' : '1px solid #3f3f46',
       fs: phone ? '15px' : '13px', subFs: phone ? '14px' : '12.5px', metaFs: phone ? '12.5px' : '11.5px', rowH: phone ? '60px' : '44px',

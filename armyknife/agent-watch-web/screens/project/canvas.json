@@ -46,7 +46,7 @@
       "y": 13820,
       "w": 1440,
       "h": 900,
-      "title": "確定したあと · マージキューに入った (情報の列を開いた状態)",
+      "title": "確定したあと · マージキューに入った (情報の列にマウスを乗せた状態)",
       "page": "topbar"
     },
     "ActionRunning.dc.html": {
@@ -1169,7 +1169,7 @@
       "y": 300,
       "w": 1440,
       "h": 900,
-      "title": "情報の列 · 何も開いていない",
+      "title": "情報の列 · 点にマウスを乗せているあいだ、会話の上に全部を出す",
       "page": "status-panel"
     },
     "StatusWebUi.dc.html": {
@@ -1185,7 +1185,7 @@
       "y": 7960,
       "w": 1440,
       "h": 900,
-      "title": "1 つのセッションに tq タスクが複数 · +1 で情報の列の Tasks を開く",
+      "title": "1 つのセッションに tq タスクが複数 · +1 で情報の列を出し、Tasks まで送る",
       "page": "inbox"
     },
     "ToastStack.dc.html": {
@@ -1233,7 +1233,7 @@
       "y": 1620,
       "w": 1440,
       "h": 900,
-      "title": "会話の中の web UI のリンクを押した · そのタブが開く (情報の列は閉じたまま)",
+      "title": "会話の中の web UI のリンクを押した · そのタブが開く",
       "page": "status-panel"
     },
     "WebUiLink.dc.html": {
@@ -1322,14 +1322,6 @@
       "w": 390,
       "h": 844,
       "title": "iPhone · タブ · 英語で PR を書く repo · 2 英語の draft で Create PR",
-      "page": "status-panel"
-    },
-    "StatusReviewFull.dc.html": {
-      "x": 11940,
-      "y": 4500,
-      "w": 1440,
-      "h": 900,
-      "title": "タブ · 情報の列を閉じると、タブの中身が右端まで広がる",
       "page": "status-panel"
     },
     "DraftReview.dc.html": {
@@ -2839,7 +2831,7 @@
     "SessionInfo.dc.html": {
       "x": 1820,
       "y": 300,
-      "w": 300,
+      "w": 340,
       "h": 900,
       "page": "components",
       "title": "SessionInfo"
@@ -3430,7 +3422,6 @@
     "PhoneStatusReviewTranslate.dc.html",
     "StatusReviewEnglish.dc.html",
     "PhoneStatusReviewEnglish.dc.html",
-    "StatusReviewFull.dc.html",
     "MergeButton.dc.html",
     "PhoneChatLongTitle.dc.html",
     "InboxSort.dc.html",
@@ -3924,7 +3915,7 @@
     "rowStatusTabs": {
       "x": 0,
       "y": 0,
-      "text": "右の情報の列と、会話の代わりに中身を出すタブ",
+      "text": "右の情報の点の列と、会話の代わりに中身を出すタブ",
       "kind": "title1",
       "maxW": 11860,
       "page": "status-panel"

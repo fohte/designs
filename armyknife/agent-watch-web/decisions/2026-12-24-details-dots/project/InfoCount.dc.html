@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>InfoCount</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 1440px; height: 720px; display: flex; overflow: hidden; background: #0a0a0a; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif"><div style="flex: none; width: 280px"><dc-import name="Nav" view="none" session="question" inbox-count="{{ 7 }}" no-toggle="{{ true }}" h="720px" hint-size="280px,720px"></dc-import></div><div style="flex: 1; min-width: 0"><dc-import name="Conversation" variant="question" info="count" h="720px" hint-size="100%,720px"></dc-import></div><div role="dialog" aria-label="Session info" style="position: absolute; z-index: 5; top: 190px; right: 50px; width: 340px; background: #141414; border: 1px solid #3f3f46; box-shadow: 0 12px 36px rgb(0 0 0 / 50%)"><dc-import name="SessionInfo" only="running" hint-size="340px,170px"></dc-import></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":720}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

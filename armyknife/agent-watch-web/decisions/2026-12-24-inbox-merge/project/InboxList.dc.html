@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Inbox</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<section aria-labelledby="inbox-title" style="position: relative; width: 460px; height: {{h}}; box-sizing: border-box; display: flex; flex-direction: column; background: #0c0c0c; border-right: 1px solid #2a2a2a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 13.5px; line-height: 1.5">
+
+<header style="flex: 0 0 48px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 18px; border-bottom: 1px solid #2a2a2a">
+<h1 id="inbox-title" style="margin: 0; font-size: 15px; font-weight: 700; line-height: 1; display: flex; align-items: center; gap: 10px">Inbox <span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 400; color: {{totalColor}}">{{total}}</span></h1>
+<dc-import name="SortControl" form="pc" value="{{sort}}" open="{{sortOpen}}" hint-size="140px,26px"></dc-import>
+</header>
+
+<div style="flex: none; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 44px; padding: 8px 14px; border-bottom: 1px solid #1a1a1a">
+<sc-if value="{{noFilter}}" hint-placeholder-val="{{ true }}">
+<button type="button" style="flex: 1; min-height: 28px; display: flex; align-items: center; gap: 8px; padding: 0 10px; border: 1px solid #2a2a2a; background: #141414; color: #8b8b94; font-family: inherit; font-size: 12.5px; text-align: left"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"></path></svg><span style="flex: 1">Filter by project, kind, tq task, repo</span><kbd style="margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #8b8b94">/</kbd></button>
+</sc-if>
+<sc-if value="{{hasFilter}}" hint-placeholder-val="{{ false }}">
+<div aria-label="Active inbox filters" style="display: flex; flex-wrap: wrap; gap: 6px">
+<span style="display: inline-flex; align-items: center; gap: 6px; min-height: 26px; padding: 0 4px 0 9px; background: #262626; font-size: 12.5px; white-space: nowrap"><span style="color: #a1a1aa">Project</span><span style="color: #fafafa; font-weight: 700">web-app</span><button type="button" aria-label="Remove Project filter" style="width: 20px; height: 20px; border: 0; background: transparent; color: #a1a1aa; font-size: 13px">×</button></span>
+<span style="display: inline-flex; align-items: center; gap: 6px; min-height: 26px; padding: 0 4px 0 9px; background: #262626; font-size: 12.5px; white-space: nowrap"><span style="color: #a1a1aa">Kind</span><span style="color: #fafafa; font-weight: 700">Question, Review</span><button type="button" aria-label="Remove Kind filter" style="width: 20px; height: 20px; border: 0; background: transparent; color: #a1a1aa; font-size: 13px">×</button></span>
+</div>
+<button type="button" style="min-height: 26px; padding: 0 8px; border: 1px dashed #3f3f46; background: transparent; color: #a1a1aa; font-family: inherit; font-size: 12px">+ Filter</button>
+<span style="margin-left: auto; font-size: 12px; color: #8b8b94">2 of 7</span>
+<sc-if value="{{notSaving}}" hint-placeholder-val="{{ true }}">
+<button type="button" style="min-height: 26px; padding: 0 8px; border: 1px solid #3f3f46; background: transparent; color: #d4d4d8; font-family: inherit; font-size: 12px">Save view</button>
+</sc-if>
+<sc-if value="{{saving}}" hint-placeholder-val="{{ false }}">
+<form style="flex: 1 1 100%; display: flex; align-items: center; justify-content: flex-end; gap: 3px; margin: 0">
+<input aria-label="Saved view name" placeholder="Name this view" maxlength="60" value="web-app のレビュー" style="width: 132px; box-sizing: border-box; padding: 5px 7px; border: 1px solid #3f3f46; background: #161616; color: #fafafa; font-family: inherit; font-size: 10.5px; outline: none">
+<button type="button" style="min-height: 26px; padding: 0 8px; border: 0; background: transparent; color: #a1a1aa; font-family: inherit; font-size: 12px">Save</button>
+<button type="button" style="min-height: 26px; padding: 0 8px; border: 0; background: transparent; color: #a1a1aa; font-family: inherit; font-size: 12px">Cancel</button>
+</form>
+</sc-if>
+</sc-if>
+</div>
+
+<div style="flex: 1; min-height: 0; overflow-y: auto"><dc-import name="InboxRows" at="{{ at }}" filtered="{{ hasFilter }}" sort="{{ sort }}" close="{{ close }}" close-reason="{{ closeReason }}" later="{{ later }}" empty="{{ empty }}" long="{{ long }}" merge="{{ merge }}" hint-size="100%,560px"></dc-import></div>
+
+<footer aria-label="Keyboard shortcuts" style="flex: 0 0 32px; box-sizing: border-box; display: flex; align-items: center; gap: 14px; padding: 0 18px; border-top: 1px solid #2a2a2a; font-size: 11.5px; color: #8b8b94; white-space: nowrap">
+<span><kbd style="font-family: 'JetBrains Mono', monospace">j</kbd> <kbd style="font-family: 'JetBrains Mono', monospace">k</kbd> Move</span>
+<span><kbd style="font-family: 'JetBrains Mono', monospace">E</kbd> Close</span>
+<span><kbd style="font-family: 'JetBrains Mono', monospace">⇧B</kbd> Board</span>
+</footer>
+<sc-if value="{{sortOpen}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; top: 42px; right: 14px; z-index: 20"><dc-import name="SortMenu" form="pc" value="{{sort}}" hint-size="236px,150px"></dc-import></div></sc-if>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"h":{"editor":null},"filter":{"editor":"enum","options":["none","chips","saving"],"default":"none"},"at":{"editor":"int","default":0},"close":{"editor":"enum","options":["none","closing","failed","closed"],"default":"none"},"closeReason":{"editor":"text","default":""},"sort":{"editor":"enum","options":["priority","updated","project"],"default":"updated"},"sortOpen":{"editor":"boolean","default":false},"long":{"editor":"boolean","default":false},"later":{"editor":"enum","options":["none","open","resumed","failed"],"default":"none"},"empty":{"editor":"boolean","default":false},"merge":{"editor":"enum","options":["","item","button","mark"],"default":""},"$preview":{"width":460,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // at, close, closeReason, later, long, empty: see InboxRows.
+    const p = this.props, filter = p.filter ?? 'none', filtered = filter !== 'none', close = p.close ?? 'none', later = p.later ?? 'none', long = p.long ?? false, empty = p.empty ?? false;
+    const total = empty ? 0 : long ? 4 : close === 'closed' ? 6 : { none: 7, open: 2, resumed: 6, failed: 8 }[later] + (['item', 'button'].includes(p.merge) ? 1 : 0);
+    return {
+      // h: shorter when the update band takes the top of the window.
+      merge: p.merge ?? '', h: p.h ?? '900px', at: p.at ?? 0, close, closeReason: p.closeReason ?? '', later, long, empty,
+      total: String(total), totalColor: total ? '#fbbf24' : '#a1a1aa',
+      sort: p.sort ?? 'updated', sortOpen: p.sortOpen ?? false,
+      noFilter: !filtered, hasFilter: filtered, saving: filter === 'saving', notSaving: filter !== 'saving'
+    };
+  }
+}
+</script>
+</body>
+</html>

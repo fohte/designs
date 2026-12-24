@@ -27,7 +27,7 @@ body{margin:0}
 </sc-for>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"part":{"editor":"enum","options":["top","list"],"default":"list"},"phone":{"editor":"boolean","default":false},"view":{"editor":"enum","options":["inbox","board","none"],"default":"inbox"},"inboxCount":{"editor":"int","default":7},"session":{"editor":"enum","options":["","question","code","review","waiting","working","drafts","todo"],"default":"question"},"ended":{"editor":"boolean","default":false},"wait":{"editor":"boolean","default":false},"long":{"editor":"boolean","default":false},"opened":{"editor":"boolean","default":false},"folded":{"editor":"boolean","default":false},"calm":{"editor":"boolean","default":false},"$preview":{"width":280,"height":620}}'>
+<script type="text/x-dc" data-dc-script data-props='{"part":{"editor":"enum","options":["top","list"],"default":"list"},"phone":{"editor":"boolean","default":false},"view":{"editor":"enum","options":["inbox","board","none"],"default":"inbox"},"inboxCount":{"editor":"int","default":7},"session":{"editor":"enum","options":["","question","code","review","waiting","working","drafts","todo"],"default":"question"},"ended":{"editor":"boolean","default":false},"wait":{"editor":"boolean","default":false},"long":{"editor":"boolean","default":false},"opened":{"editor":"boolean","default":false},"folded":{"editor":"boolean","default":false},"calm":{"editor":"boolean","default":false},"merge":{"editor":"boolean","default":false},"$preview":{"width":280,"height":620}}'>
 class Component extends DCLogic {
   renderVals() {
     // part: top is Inbox and Board, list is Starred and the repositories.
@@ -106,7 +106,8 @@ class Component extends DCLogic {
         { key: 'question', st: 'Question', name: '通知の再送処理を見直す', meta: '8s' },
         { st: 'Error', name: '統合テストの失敗を直す', meta: '4m' },
         { key: 'code', st: 'Working', name: '再送のテストが落ちる', meta: '12s' },
-        { st: 'Working', name: '再送の記録を残す', meta: '30s' },
+        // It waits for its PR to be merged, which is an Inbox item of its own; the row looks like any other that waits.
+        this.props.merge ? { st: 'Waiting', name: '再送の記録を残す', meta: '9m' } : { st: 'Working', name: '再送の記録を残す', meta: '30s' },
         { st: 'Done', name: '再試行の上限を設定に出す', meta: '1h' }
       ]),
       ses('', 'Approve', 'ステージングの設定を書き換える', '6m'),

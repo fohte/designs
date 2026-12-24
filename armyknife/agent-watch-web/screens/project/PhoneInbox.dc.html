@@ -41,7 +41,7 @@ body{margin:0}
 <button type="button" aria-haspopup="dialog" style="height: 36px; padding: 0 12px; border: 1px solid #3f3f46; background: transparent; color: #fafafa; font-family: inherit; font-size: 13px">Save view</button>
 </div>
 </sc-if>
-<dc-import name="InboxRows" phone="{{ true }}" at="{{ -1 }}" pressed="{{ pressed }}" swipe="{{ swipe }}" filtered="{{ filtered }}" sort="{{ sort }}" close="{{ close }}" later="{{ later }}" empty="{{ empty }}" long="{{ long }}" hint-size="100%,600px"></dc-import>
+<dc-import name="InboxRows" phone="{{ true }}" at="{{ -1 }}" pressed="{{ pressed }}" swipe="{{ swipe }}" filtered="{{ filtered }}" sort="{{ sort }}" close="{{ close }}" later="{{ later }}" empty="{{ empty }}" long="{{ long }}" merge="{{ merge }}" hint-size="100%,600px"></dc-import>
 <sc-if value="{{empty}}" hint-placeholder-val="{{ false }}"><dc-import name="InboxEmptyPane" phone="{{ true }}" hint-size="100%,220px"></dc-import></sc-if>
 <sc-if value="{{sheetRowMenu}}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; inset: 0; z-index: 30; display: flex; flex-direction: column; justify-content: flex-end; background: rgba(0, 0, 0, 0.55)">
@@ -65,16 +65,16 @@ body{margin:0}
 </sc-if>
 </main>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"update":{"editor":"boolean","default":false},"close":{"editor":"enum","options":["none","closing","failed","closed"],"default":"none"},"activity":{"editor":null},"filtered":{"editor":"boolean","default":false},"swipe":{"editor":"boolean","default":false},"sheet":{"editor":"enum","options":["none","rowMenu","close","saveView","sort"],"default":"none"},"sort":{"editor":"enum","options":["priority","updated","project"],"default":"updated"},"long":{"editor":"boolean","default":false},"later":{"editor":"enum","options":["none","open","resumed","failed"],"default":"none"},"empty":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"update":{"editor":"boolean","default":false},"close":{"editor":"enum","options":["none","closing","failed","closed"],"default":"none"},"activity":{"editor":null},"filtered":{"editor":"boolean","default":false},"swipe":{"editor":"boolean","default":false},"sheet":{"editor":"enum","options":["none","rowMenu","close","saveView","sort"],"default":"none"},"sort":{"editor":"enum","options":["priority","updated","project"],"default":"updated"},"long":{"editor":"boolean","default":false},"later":{"editor":"enum","options":["none","open","resumed","failed"],"default":"none"},"empty":{"editor":"boolean","default":false},"merge":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
   renderVals() {
     // close, later, long, empty: see InboxRows. swipe: the row slid left inside itself; the screen's left edge is the browser's back gesture.
     const p = this.props, filtered = p.filtered ?? false, sheet = p.sheet ?? 'none', close = p.close ?? 'none', later = p.later ?? 'none', long = p.long ?? false, empty = p.empty ?? false;
     // activity: the drawer's Activity entry, { count, tone: 'running' | 'failure' | 'idle' } or null. Only a failure marks the navigation button: running and success already show in the toast.
     const failed = (p.activity ?? null)?.tone === 'failure';
-    const total = empty ? 0 : long ? 4 : close === 'closed' ? 6 : { none: 7, open: 2, resumed: 6, failed: 8 }[later];
+    const total = empty ? 0 : long ? 4 : close === 'closed' ? 6 : { none: 7, open: 2, resumed: 6, failed: 8 }[later] + (p.merge ? 1 : 0);
     return {
-      swipe: p.swipe ?? false, close, later, long, empty, filtered, showEntry: !filtered,
+      merge: p.merge ?? false, swipe: p.swipe ?? false, close, later, long, empty, filtered, showEntry: !filtered,
       total: String(total), totalColor: total ? '#fbbf24' : '#a1a1aa',
       // The row actions and their sheets act on the Review row, the third row.
       pressed: sheet === 'rowMenu' || sheet === 'close' ? 2 : -1,

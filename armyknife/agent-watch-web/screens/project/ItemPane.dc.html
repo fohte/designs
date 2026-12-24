@@ -32,6 +32,11 @@ body{margin:0}
 <textarea aria-label="Or enter your own answer" rows="1" placeholder="Or enter your own answer" style="display: block; width: 100%; box-sizing: border-box; margin: 10px 0; padding: 6px 8px; border: 1px solid #3f3f46; background: #141414; color: #fafafa; font-family: inherit; font-size: {{taFs}}; line-height: 1.5; resize: none"></textarea>
 <div style="display: flex; gap: 8px"><button type="button" style="height: {{btnH}}; padding: 0 12px; border: 1px solid #fafafa; background: #fafafa; color: #0a0a0a; font-family: inherit; font-size: 12px; font-weight: 700">Send answers</button><button type="button" style="height: {{btnH}}; padding: 0 12px; border: 1px solid #3f3f46; background: transparent; color: #d4d4d8; font-family: inherit; font-size: 12px">No answer</button></div>
 </div></sc-if>
+<sc-if value="{{isMerge}}" hint-placeholder-val="{{ false }}"><div style="padding: 0 {{x}} 14px">
+<div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px; color: #d4d4d8"><span aria-hidden="true" style="flex: none; width: 7px; height: 7px; background: #4ade80"></span>CI passed · No conflicts</div>
+<sc-if value="{{canMerge}}" hint-placeholder-val="{{ true }}"><button type="button" aria-label="Merge PR #2057" aria-haspopup="dialog" style="height: {{btnH}}; padding: 0 14px; border: 1px solid #fafafa; background: #fafafa; color: #0a0a0a; font-family: inherit; font-size: 12px; font-weight: 700">Merge</button></sc-if>
+<sc-if value="{{mergeResult}}" hint-placeholder-val="{{ false }}"><dc-import name="MergeButton" num="{{ 2057 }}" state="{{mergeState}}" form="{{mergeForm}}" hint-size="160px,28px"></dc-import></sc-if>
+</div></sc-if>
 <sc-if value="{{isApprove}}" hint-placeholder-val="{{ false }}"><div style="padding: 0 {{x}} 14px">
 <pre style="margin: 0 0 10px; padding: 10px 12px; background: #131313; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #d4d4d8; white-space: pre-wrap; overflow-wrap: anywhere">kubectl rollout restart deploy/service -n staging</pre>
 <div style="display: flex; gap: 8px"><button type="button" style="height: {{btnH}}; padding: 0 12px; border: 1px solid #fafafa; background: #fafafa; color: #0a0a0a; font-family: inherit; font-size: 12px; font-weight: 700">Approve</button><button type="button" style="height: {{btnH}}; padding: 0 12px; border: 1px solid #3f3f46; background: transparent; color: #d4d4d8; font-family: inherit; font-size: 12px">Reject</button></div>
@@ -40,7 +45,7 @@ body{margin:0}
 <h3 style="margin: 0 0 6px; font-size: 12.5px; font-weight: 700; color: #a1a1aa">Latest reply</h3>
 <p style="margin: 0; color: #d4d4d8">{{it.reply}}</p>
 </div></sc-if>
-<div style="padding: 0 {{x}} 12px"><a href="#" style="min-height: {{linkH}}; display: inline-flex; align-items: center; gap: 6px; color: #d4d4d8; font-size: 13px">Open conversation <span aria-hidden="true">↗</span></a></div>
+<div style="display: flex; gap: 20px; padding: 0 {{x}} 12px"><sc-if value="{{isMerge}}" hint-placeholder-val="{{ false }}"><a href="#" style="min-height: {{linkH}}; display: inline-flex; align-items: center; gap: 6px; color: #d4d4d8; font-size: 13px">Open PR <span aria-hidden="true">↗</span></a></sc-if><a href="#" style="min-height: {{linkH}}; display: inline-flex; align-items: center; gap: 6px; color: #d4d4d8; font-size: 13px">Open conversation <span aria-hidden="true">↗</span></a></div>
 <sc-if value="{{choice}}" hint-placeholder-val="{{ false }}"><div style="margin: 0 {{x}}; padding-top: 14px; border-top: 1px solid #2a2a2a">
 <h3 style="margin: 0 0 6px; font-size: 12.5px; font-weight: 700; color: #a1a1aa">Latest reply</h3>
 <p style="margin: 0; color: #d4d4d8">{{it.reply}}</p>
@@ -50,7 +55,7 @@ body{margin:0}
 <div style="flex: none; padding: {{botPad}}; border-top: 1px solid #2a2a2a; background: #0a0a0a"><div style="max-width: 680px; margin: 0 auto"><dc-import name="Composer" form="{{form}}" place="conversation" msg="" placeholder="Reply to this session" images="{{ 0 }}" rows="{{ 1 }}" send="dim" hint="↵ Send · ⇧↵ / ⌥↵ New line" hint-size="100%,90px"></dc-import></div></div>
 </section>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"phone":{"editor":"boolean","default":false},"kind":{"editor":"enum","options":["Proposal","To-do","Review","Error","Approve","Question"],"default":"Question"},"n":{"editor":"int","default":0},"total":{"editor":"int","default":7},"title":{"editor":"text","default":""},"repo":{"editor":"text","default":""},"age":{"editor":"text","default":""},"h":{"editor":null},"$preview":{"width":700,"height":900}}'>
+<script type="text/x-dc" data-dc-script data-props='{"phone":{"editor":"boolean","default":false},"kind":{"editor":"enum","options":["Proposal","To-do","Review","Error","Approve","Question","Merge"],"default":"Question"},"n":{"editor":"int","default":0},"total":{"editor":"int","default":7},"title":{"editor":"text","default":""},"repo":{"editor":"text","default":""},"age":{"editor":"text","default":""},"h":{"editor":null},"merge":{"editor":"enum","options":["idle","merging","failed"],"default":"idle"},"$preview":{"width":700,"height":900}}'>
 class Component extends DCLogic {
   renderVals() {
     // n, title, repo, age: replace those of the sample item where the list beside it differs.
@@ -63,15 +68,18 @@ class Component extends DCLogic {
       Review: { n: 3, title: 'PR #2049 配信前のチェックを追加する', session: '配信チェックの PR を確認する', repo: 'web-app', age: '2m', reply: '配信前のチェックを 1 か所にまとめて PR を作りました。', card: { kind } },
       Error: { n: 4, title: 'テストが exit code 101 で終了しました', session: '統合テストの失敗を直す', repo: 'service', age: '4m', reply: '送信先のモックが応答せず、テストが 2 件落ちたままです。モックを直すか、この 2 件を外すかで止まっています。どちらにしますか?' },
       Approve: { n: 6, title: 'Bash の実行', session: 'ステージングの設定を書き換える', repo: 'service', age: '6m', reply: '設定を書き換えました。反映するために再起動します。' },
+      Merge: { n: 7, title: 'PR #2057 再送の結果を送信ログに書く', session: '再送の記録を残す', repo: 'service', age: '9m', reply: '再送した回数と結果を送信ログに書くようにしました。テストも足してあります。' },
       Question: { n: 1, title: '再試行は 3 回で止めてよいですか?', session: '通知の再送処理を見直す', repo: 'service', age: '8s', reply: '再送の処理を 1 か所にまとめました。上限の回数だけ決めてください。' }
     }[kind];
-    const free = kind === 'Error';
+    const free = kind === 'Error', mergeState = this.props.merge ?? 'idle';
     const p = this.props;
     return {
       total: p.total ?? 7,
       phone, form: phone ? 'phone' : 'pc', h: p.h ?? (phone ? '844px' : '900px'), fs: phone ? '15px' : '14px',
       it: { ...it, n: p.n || it.n, title: p.title || it.title, repo: p.repo || it.repo, age: p.age || it.age, kind, color: kind === 'Error' ? '#f87171' : '#fbbf24' },
       isCard: ['Proposal', 'To-do', 'Review'].includes(kind), isQuestion: kind === 'Question', isApprove: kind === 'Approve',
+      // merge: what Merge did after its confirmation. A merged PR leaves the list, so it has no state here.
+      isMerge: kind === 'Merge', canMerge: mergeState === 'idle', mergeResult: mergeState !== 'idle', mergeState, mergeForm: phone ? 'phone' : 'row',
       free, choice: !free,
       choices: ['3 回で止める', '5 回まで続ける', '上限を設定ファイルに出す'].map((label, i) => ({ key: i + 1, label, bw: i < 2 ? '0' : '1px' })),
       barX: phone ? '6px' : '18px', btn: phone ? '40px' : '28px', btnH: phone ? '44px' : '28px', rowH: phone ? '48px' : '40px', taFs: phone ? '16px' : '13px', linkH: phone ? '44px' : '28px',

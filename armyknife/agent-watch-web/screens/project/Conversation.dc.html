@@ -173,10 +173,7 @@ a{color:#ef4444}
 <dc-import name="CodeBlock" code="agent" run="{{bang.run}}" cwd="~/src/example/web-app" hint-size="100%,72px"></dc-import>
 </article>
 <sc-if value="{{bang.hasResult}}" hint-placeholder-val="{{ false }}">
-<article style="flex: none; align-self: flex-end; max-width: 80%; display: flex; flex-direction: column; gap: 4px">
-<div style="display: flex; justify-content: flex-end; gap: 8px; font-size: 12px; color: #8b8b94">You · 12:03</div>
-<pre style="margin: 0; padding: 10px 14px; background: #1f1f1f; outline: {{bang.outline}}; outline-offset: 2px; color: #fafafa; font-family: inherit; font-size: 13px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere">{{bang.result}}</pre>
-</article>
+<div style="flex: none; min-width: 0"><dc-import name="CommandResult" result="{{bang.result}}" todo="" cwd="~/src/example/web-app" highlight="{{bang.highlight}}" hint-size="100%,150px"></dc-import></div>
 </sc-if>
 </sc-if>
 <sc-if value="{{hasTimeline}}" hint-placeholder-val="{{ false }}">
@@ -228,20 +225,13 @@ a{color:#ef4444}
 <script type="text/x-dc" data-dc-script data-props='{"refs":{"editor":"enum","options":["","refs","hover","file"],"default":""},"restart":{"editor":"enum","options":["no","idle"],"default":"no"},"variant":{"editor":"enum","options":["question","working","waiting","review","drafts","todo","code","starting"],"default":"question"},"draftsDetail":{"editor":null},"pending":{"editor":"enum","options":["","many","pile","todo","later","detailsTodo","detailsProposal"],"default":""},"pendingOpen":{"editor":"int","default":0},"pendingShown":{"editor":"boolean","default":false},"withdrawn":{"editor":"boolean","default":false},"panelOpen":{"editor":"boolean","default":false},"pinned":{"editor":"boolean","default":false},"edgeHover":{"editor":"boolean","default":false},"tab":{"editor":"enum","options":["","crit","canvas","draft"],"default":""},"draftView":{"editor":null},"prDone":{"editor":"int","default":0},"infoRow":{"editor":"enum","options":["","prs","decisions","running","tasks"],"default":""},"infoTasks":{"editor":"enum","options":["one","linked","many"],"default":"one"},"unlisted":{"editor":"boolean","default":false},"ended":{"editor":"enum","options":["no","ended","resuming"],"default":"no"},"stuck":{"editor":"enum","options":["no","closed","open"],"default":"no"},"vibe":{"editor":null},"vibeOpen":{"editor":"boolean","default":false},"ciFailing":{"editor":"boolean","default":false},"menu":{"editor":"enum","options":["closed","open","confirming","later","restart","role"],"default":"closed"},"role":{"editor":"enum","options":["none","synced","pending","delivering","error"],"default":"none"},"roleOpen":{"editor":"boolean","default":false},"done":{"editor":"boolean","default":false},"mergeState":{"editor":"enum","options":["idle","merging","merged","alreadyMerged","queued","failed"],"default":"idle"},"mergeTarget":{"editor":null},"actionLine":{"editor":null},"timeline":{"editor":null},"band":{"editor":null},"bang":{"editor":null},"bangHighlight":{"editor":"boolean","default":false},"vibeEvents":{"editor":null},"webUiLink":{"editor":"boolean","default":false},"draft":{"editor":"boolean","default":false},"composerText":{"editor":"text","default":"上限は 5 回にしてください。待ち時間は 1 秒から倍にしていき、最後に失敗したときだけ"},"composerImages":{"editor":"int","default":0},"h":{"editor":null},"parent":{"editor":"text","default":"通知まわりの改修"},"branch":{"editor":"text","default":"fix-retry-limit"},"tip":{"editor":"enum","options":["","branch"],"default":""},"tipLeft":{"editor":"text","default":"130px"},"$preview":{"width":880,"height":900},"codeState":{"editor":"enum","options":["normal","copied","scrolled","user"],"default":"normal"},"paneBusy":{"editor":"boolean","default":false},"sentImage":{"editor":"enum","options":["none","shown","gone"],"default":"none"},"link":{"editor":"enum","options":["","landed","loading","latest","missing","copy"],"default":""}}'>
 class Component extends DCLogic {
   // bang: the command in the last reply. '' (none) | idle | count (the 3 seconds before it runs) | running | cancelling | succeeded | failed | cancelled.
-  // The server sends each run's result to the session as your message; bangHighlight outlines it (Show output landed there).
+  // The server sends each run's result to the session as a message, drawn as CommandResult; bangHighlight outlines it (Show output landed there).
   bangVals() {
     const s = this.props.bang ?? '';
-    const cmd = 'bun run test';
-    const where = ' in ~/src/example/web-app.\n\nCommand:\n$ ' + cmd + '\n\n';
-    const B = {
-      idle: {}, count: {}, running: {}, cancelling: {},
-      succeeded: { result: 'Command exited with code 0' + where + 'Output:\n Test Files  7 passed (7)\n      Tests  45 passed (45)' },
-      failed: { result: 'Command exited with code 1' + where + 'Output:\n ❯ src/notify/retry.test.ts (4 tests | 1 failed)\n   × stops after the limit\n     AssertionError: expected 4 to be 3\n\n Test Files  1 failed | 6 passed (7)\n      Tests  1 failed | 44 passed (45)' },
-      cancelled: { result: 'Command cancelled' + where + 'Output:\n ✓ src/notify/queue.test.ts (9 tests) 1.24s\n ✓ src/notify/schedule.test.ts (12 tests) 4.02s\n ❯ src/notify/retry.test.ts (3/4)' }
-    }[s] ?? null;
+    const B = ['idle', 'count', 'running', 'cancelling', 'succeeded', 'failed', 'cancelled'].includes(s);
     return {
-      hasBang: !!B,
-      bang: B ? { run: { succeeded: 'ok', failed: 'fail' }[s] ?? s, hasResult: !!B.result, result: B.result ?? '', outline: this.props.bangHighlight ? '2px solid #60a5fa' : 'none' } : {}
+      hasBang: B,
+      bang: B ? { run: { succeeded: 'ok', failed: 'fail' }[s] ?? s, hasResult: ['succeeded', 'failed', 'cancelled'].includes(s), result: s, highlight: this.props.bangHighlight ?? false } : {}
     };
   }
   renderVals() {

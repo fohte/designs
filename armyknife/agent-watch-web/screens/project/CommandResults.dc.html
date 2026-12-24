@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>実行したコマンドの結果 · 状態の一覧</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<main style="width: 1160px; height: 2540px; box-sizing: border-box; padding: 32px 40px; display: flex; flex-direction: column; gap: 20px; overflow: hidden; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif">
+<h1 style="margin: 0; font-size: 18px; font-weight: 700">Command results in the conversation</h1>
+<section style="display: flex; flex-direction: column; gap: 8px"><h2 style="margin: 0; color: #a1a1aa; font-size: 13px; font-weight: 400">To-do から実行して成功</h2><div style="display: grid; grid-template-columns: 672px 358px; column-gap: 50px; align-items: start"><div><dc-import name="CommandResult" result="succeeded" todo="done" hint-size="100%,150px"></dc-import></div><div><dc-import name="CommandResult" result="succeeded" todo="done" phone="{{ true }}" hint-size="100%,150px"></dc-import></div></div></section>
+<section style="display: flex; flex-direction: column; gap: 8px"><h2 style="margin: 0; color: #a1a1aa; font-size: 13px; font-weight: 400">To-do から実行して失敗</h2><div style="display: grid; grid-template-columns: 672px 358px; column-gap: 50px; align-items: start"><div><dc-import name="CommandResult" result="failed" todo="open" hint-size="100%,150px"></dc-import></div><div><dc-import name="CommandResult" result="failed" todo="open" phone="{{ true }}" hint-size="100%,150px"></dc-import></div></div></section>
+<section style="display: flex; flex-direction: column; gap: 8px"><h2 style="margin: 0; color: #a1a1aa; font-size: 13px; font-weight: 400">To-do から実行して、途中で止めた</h2><div style="display: grid; grid-template-columns: 672px 358px; column-gap: 50px; align-items: start"><div><dc-import name="CommandResult" result="cancelled" todo="open" hint-size="100%,150px"></dc-import></div><div><dc-import name="CommandResult" result="cancelled" todo="open" phone="{{ true }}" hint-size="100%,150px"></dc-import></div></div></section>
+<section style="display: flex; flex-direction: column; gap: 8px"><h2 style="margin: 0; color: #a1a1aa; font-size: 13px; font-weight: 400">To-do にまだ成功していないコマンドがある</h2><div style="display: grid; grid-template-columns: 672px 358px; column-gap: 50px; align-items: start"><div><dc-import name="CommandResult" result="succeeded" todo="rest" hint-size="100%,150px"></dc-import></div><div><dc-import name="CommandResult" result="succeeded" todo="rest" phone="{{ true }}" hint-size="100%,150px"></dc-import></div></div></section>
+<section style="display: flex; flex-direction: column; gap: 8px"><h2 style="margin: 0; color: #a1a1aa; font-size: 13px; font-weight: 400">実行しているあいだに To-do が閉じられた</h2><div style="display: grid; grid-template-columns: 672px 358px; column-gap: 50px; align-items: start"><div><dc-import name="CommandResult" result="succeeded" todo="closed" hint-size="100%,150px"></dc-import></div><div><dc-import name="CommandResult" result="succeeded" todo="closed" phone="{{ true }}" hint-size="100%,150px"></dc-import></div></div></section>
+<section style="display: flex; flex-direction: column; gap: 8px"><h2 style="margin: 0; color: #a1a1aa; font-size: 13px; font-weight: 400">メッセージの中のコマンドを実行</h2><div style="display: grid; grid-template-columns: 672px 358px; column-gap: 50px; align-items: start"><div><dc-import name="CommandResult" result="succeeded" todo="" hint-size="100%,150px"></dc-import></div><div><dc-import name="CommandResult" result="succeeded" todo="" phone="{{ true }}" hint-size="100%,150px"></dc-import></div></div></section>
+<section style="display: flex; flex-direction: column; gap: 8px"><h2 style="margin: 0; color: #a1a1aa; font-size: 13px; font-weight: 400">複数行のコマンド</h2><div style="display: grid; grid-template-columns: 672px 358px; column-gap: 50px; align-items: start"><div><dc-import name="CommandResult" result="succeeded" todo="done" lines="closed" hint-size="100%,150px"></dc-import></div><div><dc-import name="CommandResult" result="succeeded" todo="done" lines="closed" phone="{{ true }}" hint-size="100%,150px"></dc-import></div></div></section>
+<section style="display: flex; flex-direction: column; gap: 8px"><h2 style="margin: 0; color: #a1a1aa; font-size: 13px; font-weight: 400">複数行のコマンド · +3 lines を押したとき</h2><div style="display: grid; grid-template-columns: 672px 358px; column-gap: 50px; align-items: start"><div><dc-import name="CommandResult" result="succeeded" todo="done" lines="open" hint-size="100%,150px"></dc-import></div><div><dc-import name="CommandResult" result="succeeded" todo="done" lines="open" phone="{{ true }}" hint-size="100%,150px"></dc-import></div></div></section>
+<section style="display: flex; flex-direction: column; gap: 8px"><h2 style="margin: 0; color: #a1a1aa; font-size: 13px; font-weight: 400">成功したが、To-do を閉じられなかった</h2><div style="display: grid; grid-template-columns: 672px 358px; column-gap: 50px; align-items: start"><div><dc-import name="CommandResult" result="succeeded" todo="open" hint-size="100%,150px"></dc-import></div><div><dc-import name="CommandResult" result="succeeded" todo="open" phone="{{ true }}" hint-size="100%,150px"></dc-import></div></div></section>
+<section style="display: flex; flex-direction: column; gap: 8px"><h2 style="margin: 0; color: #a1a1aa; font-size: 13px; font-weight: 400">時間切れで止まった古い結果</h2><div style="display: grid; grid-template-columns: 672px 358px; column-gap: 50px; align-items: start"><div><dc-import name="CommandResult" result="timedOut" todo="open" hint-size="100%,150px"></dc-import></div><div><dc-import name="CommandResult" result="timedOut" todo="open" phone="{{ true }}" hint-size="100%,150px"></dc-import></div></div></section>
+<section style="display: flex; flex-direction: column; gap: 8px"><h2 style="margin: 0; color: #a1a1aa; font-size: 13px; font-weight: 400">エージェントがまだ読んでいない</h2><div style="display: grid; grid-template-columns: 672px 358px; column-gap: 50px; align-items: start"><div><dc-import name="CommandResult" result="succeeded" todo="done" time="Queued" hint-size="100%,150px"></dc-import></div><div><dc-import name="CommandResult" result="succeeded" todo="done" time="Queued" phone="{{ true }}" hint-size="100%,150px"></dc-import></div></div></section>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1160,"height":2540}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

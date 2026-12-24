@@ -1,0 +1,90 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-24T08:37:34.339Z"
+  },
+  "title": "To-do から実行したコマンドの結果",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "result-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1300,
+      "h": 640,
+      "title": "今のまま"
+    },
+    "ResultSentence.dc.html": {
+      "x": 1380,
+      "y": 0,
+      "w": 1300,
+      "h": 640,
+      "title": "最初の行のすぐ下に文で書く"
+    },
+    "ResultField.dc.html": {
+      "x": 0,
+      "y": 760,
+      "w": 1300,
+      "h": 640,
+      "title": "To-do: の欄を足す"
+    },
+    "ResultEnd.dc.html": {
+      "x": 1380,
+      "y": 760,
+      "w": 1300,
+      "h": 640,
+      "title": "Output の下に文で書く"
+    },
+    "message-current.dc.html": {
+      "x": 0,
+      "y": 1600,
+      "w": 1100,
+      "h": 960,
+      "title": "今のまま"
+    },
+    "ResultLine.dc.html": {
+      "x": 1180,
+      "y": 1600,
+      "w": 1100,
+      "h": 760,
+      "title": "1 行だけにし、押すと出力を開く"
+    },
+    "ResultFailOpen.dc.html": {
+      "x": 0,
+      "y": 2680,
+      "w": 1100,
+      "h": 760,
+      "title": "失敗したときだけ、出力を開いておく"
+    },
+    "ResultFrame.dc.html": {
+      "x": 1180,
+      "y": 2680,
+      "w": 1100,
+      "h": 920,
+      "title": "出力までいつも出す"
+    }
+  },
+  "order": [
+    "result-current.dc.html",
+    "ResultSentence.dc.html",
+    "ResultField.dc.html",
+    "ResultEnd.dc.html",
+    "message-current.dc.html",
+    "ResultLine.dc.html",
+    "ResultFailOpen.dc.html",
+    "ResultFrame.dc.html"
+  ],
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-12-23T12:52:59Z"
+    }
+  ]
+}

@@ -164,7 +164,7 @@ body{margin:0}
 </div>
 </sc-if>
 <sc-if value="{{hasPending}}" hint-placeholder-val="{{ false }}"><div style="flex: none; position: relative; z-index: 5"><dc-import name="Pending" set="{{pending}}" open="{{pendingOpen}}" shown="{{pendingShown}}" phone="{{ true }}" hint-size="100%,45px"></dc-import></div></sc-if>
-<sc-if value="{{notStarting}}" hint-placeholder-val="{{ true }}"><div style="flex: none"><dc-import name="StatusBand" state="{{bandState}}" phone="{{ true }}" detail="{{bandDetail}}" hint-size="100%,110px"></dc-import></div></sc-if>
+<sc-if value="{{notStarting}}" hint-placeholder-val="{{ true }}"><div style="flex: none"><dc-import name="StatusBand" state="{{bandState}}" phone="{{ true }}" detail="{{bandDetail}}" targets="{{ bandTargets }}" hint-size="100%,110px"></dc-import></div></sc-if>
 <div style="flex: none; padding: 10px 10px 8px; border-top: 1px solid #2a2a2a; background: #141414"><dc-import name="Composer" form="phone" place="conversation" msg="{{composerText}}" placeholder="{{placeholder}}" images="{{composerImages}}" rows="{{composerRows}}" send="{{composerSend}}" hint-size="100%,110px"></dc-import></div>
 </sc-if>
 <sc-if value="{{notStarting}}" hint-placeholder-val="{{ true }}"><div style="flex: none; padding: 0 14px 24px; background: #141414"><dc-import name="SessionUsage" engine="claude" phone="{{ true }}" role="{{role}}" hint-size="100%,36px"></dc-import></div></sc-if>
@@ -357,6 +357,7 @@ class Component extends DCLogic {
       headerPadB: '6px',
       // band: the session moved on after the screen's messages, e.g. it resumed when what it waited for was done.
       bandState: this.props.band?.state ?? (todo ? 'idle' : review ? 'crit' : 'question'),
+      bandTargets: this.props.band?.targets,
       bandDetail: this.props.band?.detail ?? (todo ? '' : review ? 'crit · PR #2050 · 1m' : '再試行は 3 回で止めてよいですか?'),
       // starting: the New session screen after Start, drawn as the conversation to come; the board passes the sent message and the starting line as timeline.
       isStarting: st === 'starting', notStarting: st !== 'starting',

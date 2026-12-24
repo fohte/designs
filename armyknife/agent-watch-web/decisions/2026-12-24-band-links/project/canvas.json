@@ -1,0 +1,210 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-24T08:40:41.719Z"
+  },
+  "title": "返信欄の上の帯の参照と、待っている相手",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "merge-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1240,
+      "h": 300,
+      "title": "今のまま"
+    },
+    "MergeAll.dc.html": {
+      "x": 1320,
+      "y": 0,
+      "w": 1240,
+      "h": 300,
+      "title": "番号と題名の全体に点線の下線を引く"
+    },
+    "MergeNumber.dc.html": {
+      "x": 2640,
+      "y": 0,
+      "w": 1240,
+      "h": 300,
+      "title": "番号だけに点線の下線を引き、題名も押せる"
+    },
+    "MergePlain.dc.html": {
+      "x": 3960,
+      "y": 0,
+      "w": 1240,
+      "h": 300,
+      "title": "下線を引かず、番号と題名を押せる"
+    },
+    "status-current.dc.html": {
+      "x": 0,
+      "y": 420,
+      "w": 1240,
+      "h": 470,
+      "title": "今のまま"
+    },
+    "StatusShort.dc.html": {
+      "x": 1320,
+      "y": 420,
+      "w": 1240,
+      "h": 470,
+      "title": "ID だけを押せる参照にする"
+    },
+    "StatusTitle.dc.html": {
+      "x": 2640,
+      "y": 420,
+      "w": 1240,
+      "h": 470,
+      "title": "ID と題名を押せる参照にする"
+    },
+    "StatusStill.dc.html": {
+      "x": 3960,
+      "y": 420,
+      "w": 1240,
+      "h": 470,
+      "title": "閉じた行では押せず、開くと押せる"
+    },
+    "MergeBand.dc.html": {
+      "x": 0,
+      "y": 1040,
+      "w": 760,
+      "h": 60,
+      "title": "MergeBand"
+    },
+    "StatusBand.dc.html": {
+      "x": 840,
+      "y": 1040,
+      "w": 760,
+      "h": 60,
+      "title": "StatusBand"
+    },
+    "TitleText.dc.html": {
+      "x": 1680,
+      "y": 1040,
+      "w": 672,
+      "h": 60,
+      "title": "TitleText"
+    },
+    "waiting-current.dc.html": {
+      "x": 0,
+      "y": 1240,
+      "w": 1240,
+      "h": 460,
+      "title": "今のまま"
+    },
+    "WaitingLine.dc.html": {
+      "x": 1320,
+      "y": 1240,
+      "w": 1240,
+      "h": 620,
+      "title": "1 行にまとめ、押すと一覧を開く"
+    },
+    "WaitingTwo.dc.html": {
+      "x": 2640,
+      "y": 1240,
+      "w": 1240,
+      "h": 520,
+      "title": "2 行にして、題名まで読めるようにし、2 件以上は押すと一覧を開く"
+    },
+    "WaitingAll.dc.html": {
+      "x": 3960,
+      "y": 1240,
+      "w": 1240,
+      "h": 400,
+      "title": "相手を 1 件ずつ、いつも全部並べる"
+    },
+    "note-current.dc.html": {
+      "x": 0,
+      "y": 1960,
+      "w": 1240,
+      "h": 290,
+      "title": "今のまま"
+    },
+    "LaterNone.dc.html": {
+      "x": 0,
+      "y": 2360,
+      "w": 980,
+      "h": 250,
+      "title": "Inbox には出さない"
+    },
+    "LaterMixed.dc.html": {
+      "x": 1060,
+      "y": 2360,
+      "w": 980,
+      "h": 470,
+      "title": "Later に、待つものごとにまとめて出す"
+    },
+    "LaterSplit.dc.html": {
+      "x": 2120,
+      "y": 2360,
+      "w": 980,
+      "h": 600,
+      "title": "Later と分けて、Waiting の見出しで出す"
+    },
+    "LaterGroup.dc.html": {
+      "x": 0,
+      "y": 3100,
+      "w": 440,
+      "h": 200,
+      "title": "LaterGroup"
+    },
+    "SessionRow.dc.html": {
+      "x": 520,
+      "y": 3100,
+      "w": 460,
+      "h": 76,
+      "title": "SessionRow"
+    },
+    "NoteTwo.dc.html": {
+      "x": 1320,
+      "y": 1960,
+      "w": 1240,
+      "h": 320,
+      "title": "2 行目に文を出し、入りきらない分は押すと開く"
+    },
+    "NoteFull.dc.html": {
+      "x": 2640,
+      "y": 1960,
+      "w": 1240,
+      "h": 170,
+      "title": "文をいつも最後まで出す"
+    }
+  },
+  "order": [
+    "merge-current.dc.html",
+    "MergeAll.dc.html",
+    "MergeNumber.dc.html",
+    "MergePlain.dc.html",
+    "status-current.dc.html",
+    "StatusShort.dc.html",
+    "StatusTitle.dc.html",
+    "StatusStill.dc.html",
+    "MergeBand.dc.html",
+    "StatusBand.dc.html",
+    "TitleText.dc.html",
+    "waiting-current.dc.html",
+    "WaitingLine.dc.html",
+    "WaitingTwo.dc.html",
+    "WaitingAll.dc.html",
+    "note-current.dc.html",
+    "LaterNone.dc.html",
+    "LaterMixed.dc.html",
+    "LaterSplit.dc.html",
+    "LaterGroup.dc.html",
+    "SessionRow.dc.html",
+    "NoteTwo.dc.html",
+    "NoteFull.dc.html"
+  ],
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-12-23T12:52:59Z"
+    }
+  ]
+}

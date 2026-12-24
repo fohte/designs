@@ -24,7 +24,7 @@ body{margin:0}
 class Component extends DCLogic {
   renderVals() {
     // count: Run was pressed and the 3 seconds are running; nothing has started, so there is no toast and no line.
-    // output: Show output was pressed; the toast is gone and the result message is outlined.
+    // output: Show output was pressed; the toast is gone and the result frame is outlined.
     const state = this.props.state ?? 'running';
     const cmd = 'bun run test';
     const session = '配信チェックの PR を確認する';
@@ -43,7 +43,8 @@ class Component extends DCLogic {
       bang: { activity: 'failed', output: 'failed' }[state] ?? state,
       highlight: state === 'output',
       activity: open ? { count: '2', tone: 'failure' } : { count: tone === 'idle' ? '' : '1', tone },
-      line: state === 'count' ? null : { ...main, time: state === 'running' ? '' : '12:03' },
+      // The result frame takes the place of the line once the command ends.
+      line: state === 'running' ? { ...main, time: '' } : null,
       hasToast: !open && !['output', 'count'].includes(state), toasts: [main],
       rows
     };

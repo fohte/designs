@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<title>A その場に出す (PC)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#0a0a0a}
+a{color:#ef4444;text-decoration:none}a:hover{text-decoration:underline}
+.m{font-family:'JetBrains Mono','IBM Plex Mono',ui-monospace,monospace}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+kbd{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;border:1px solid #2a2a2a;border-radius:2px;padding:0 4px;color:#a1a1aa;background:#141414}
+</style>
+</helmet>
+<div style="width: 1440px; height: 920px; overflow: hidden; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; display: flex; flex-direction: column">
+  <header style="flex: none; display: flex; align-items: center; gap: 20px; padding: 8px 16px; min-height: 48px; box-sizing: border-box; border-bottom: 1px solid #2a2a2a">
+    <span class="m" style="font-weight: 700; font-size: 14px"><span style="color: #ef4444">&gt;</span> blog-writer</span>
+    <span style="font-size: 13px; color: #a1a1aa; flex: 1">記事 / SQLite を CRDT で同期する個人用 PWA を作った</span>
+    <span class="m" style="font-size: 12px; color: #a1a1aa">● 同期済み</span>
+    <button style="font-size: 13px; border: 1px solid #2a2a2a; padding: 6px 12px">書き出し</button>
+  </header>
+  <div style="flex: 1; min-height: 0; display: flex">
+    <div style="flex: none; width: 264px"><dc-import name="OutlineNav" hint-size="264px,420px"></dc-import></div>
+    <main style="flex: 1; min-width: 0; display: flex; justify-content: center; padding: 40px 32px 0">
+      <article style="width: 700px; display: flex; flex-direction: column; gap: 24px">
+        <div style="position: relative">
+          <span class="m" style="position: absolute; left: -40px; top: 10px; font-size: 11px; line-height: 20px; color: #0a0a0a; background: #4ade80; padding: 0 5px">提案</span>
+          <h1 style="margin: 0; font-size: 28px; line-height: 1.45; outline: 1px solid #2a2a2a; outline-offset: 8px">SQLite を CRDT で同期<del style="color: #f87171; text-decoration: line-through; background: rgba(248, 113, 113, 0.12)">する</del><ins style="color: #4ade80; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; background: rgba(74, 222, 128, 0.12)">し、競合を選ばせない</ins>個人用 PWA を作った</h1>
+          <div style="margin-top: 18px; display: flex; align-items: center; gap: 12px; border: 1px solid #2a2a2a; background: #141414; padding: 8px 10px; font-size: 12px; color: #a1a1aa">
+            <span style="flex: none">タイトルを置き換え · 1 / 2</span>
+            <span style="flex: 1; min-width: 0">記事の主張がタイトルに出ていないため</span>
+            <button style="flex: none; border: 1px solid #2a2a2a; padding: 4px 10px; color: #fafafa">却下 <kbd>Esc</kbd></button>
+            <button style="flex: none; background: #fafafa; color: #0a0a0a; padding: 5px 12px; font-weight: 700">採用 <kbd style="background: #e5e5e5; color: #0a0a0a; border-color: #e5e5e5">Tab</kbd></button>
+          </div>
+        </div>
+        <dc-import name="BodyText" hint-size="100%,560px"></dc-import>
+      </article>
+    </main>
+    <aside aria-label="前提" style="flex: none; width: 340px; box-sizing: border-box; border-left: 1px solid #2a2a2a">
+      <div role="tablist" style="display: flex; border-bottom: 1px solid #2a2a2a; font-size: 13px">
+        <button role="tab" aria-selected="false" style="flex: 1; padding: 12px 0; color: #a1a1aa">メモ</button>
+        <button role="tab" aria-selected="true" style="flex: 1; padding: 12px 0; border-bottom: 2px solid #fafafa; font-weight: 700">前提 <span class="m" style="font-size: 11px; font-weight: 400; color: #4ade80">提案 2</span></button>
+        <button role="tab" aria-selected="false" style="flex: 1; padding: 12px 0; color: #a1a1aa">資料 <span class="m" style="font-size: 11px">4</span></button>
+      </div>
+      <dc-import name="PremisePanel" cards="{{ true }}" hint-size="100%,820px"></dc-import>
+    </aside>
+  </div>
+  <footer class="m" style="flex: none; display: flex; gap: 20px; padding: 7px 16px; border-top: 1px solid #2a2a2a; font-size: 11px; color: #a1a1aa">
+    <span>端末に保存済み · 同期済み 02:14</span><span>3,412 字</span><span style="flex: 1"></span><span><kbd>⌘J</kbd> 依頼</span><span><kbd>Tab</kbd> 提案を選ぶ・採用</span>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":920}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body></html>

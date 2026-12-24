@@ -1,0 +1,57 @@
+{
+  "v": 3,
+  "createdOnFiles": { "v": 1, "at": "2026-12-09T00:00:00Z" },
+  "title": "タイトルと前提の提案",
+  "launch": { "view": "canvas", "page": "options" },
+  "pages": [
+    { "id": "options", "name": "案" },
+    { "id": "parts", "name": "部品" }
+  ],
+  "boards": {
+    "field-proposals-current.dc.html": { "x": 0, "y": 0, "w": 1440, "h": 920, "title": "Current · PC", "page": "options" },
+    "field-proposals-a.dc.html": { "x": 0, "y": 1340, "w": 1440, "h": 920, "title": "A · PC", "page": "options" },
+    "field-proposals-a-phone-menu.dc.html": { "x": 1520, "y": 1340, "w": 390, "h": 844, "title": "A · iPhone 気付く", "page": "options" },
+    "field-proposals-a-phone-title.dc.html": { "x": 1990, "y": 1340, "w": 390, "h": 844, "title": "A · iPhone タイトルの提案を開いたところ", "page": "options" },
+    "field-proposals-a-phone-premise.dc.html": { "x": 2460, "y": 1340, "w": 390, "h": 844, "title": "A · iPhone 前提を開いたところ", "page": "options" },
+    "field-proposals-b.dc.html": { "x": 0, "y": 2680, "w": 1440, "h": 920, "title": "B · PC", "page": "options" },
+    "field-proposals-b-phone.dc.html": { "x": 1520, "y": 2680, "w": 390, "h": 844, "title": "B · iPhone 気付く", "page": "options" },
+    "field-proposals-b-phone-open.dc.html": { "x": 1990, "y": 2680, "w": 390, "h": 844, "title": "B · iPhone 帯を開いたところ", "page": "options" },
+    "field-proposals-c.dc.html": { "x": 0, "y": 4020, "w": 1440, "h": 920, "title": "C · PC", "page": "options" },
+    "field-proposals-c-phone.dc.html": { "x": 1520, "y": 4020, "w": 390, "h": 844, "title": "C · iPhone 気付く", "page": "options" },
+    "field-proposals-c-phone-open.dc.html": { "x": 1990, "y": 4020, "w": 390, "h": 844, "title": "C · iPhone 提案を開いたところ", "page": "options" },
+    "field-proposals-states.dc.html": { "x": 0, "y": 5360, "w": 1440, "h": 1400, "title": "共通 · 気付き方と例外", "page": "options" },
+    "OutlineNav.dc.html": { "x": 0, "y": 0, "w": 264, "h": 420, "title": "OutlineNav", "page": "parts" },
+    "BodyText.dc.html": { "x": 344, "y": 0, "w": 700, "h": 560, "title": "BodyText", "page": "parts" },
+    "ProposalCard.dc.html": { "x": 1124, "y": 0, "w": 312, "h": 220, "title": "ProposalCard", "page": "parts" },
+    "PremisePanel.dc.html": { "x": 1516, "y": 0, "w": 340, "h": 820, "title": "PremisePanel", "page": "parts" }
+  },
+  "order": [
+    "field-proposals-current.dc.html",
+    "field-proposals-a.dc.html",
+    "field-proposals-a-phone-menu.dc.html",
+    "field-proposals-a-phone-title.dc.html",
+    "field-proposals-a-phone-premise.dc.html",
+    "field-proposals-b.dc.html",
+    "field-proposals-b-phone.dc.html",
+    "field-proposals-b-phone-open.dc.html",
+    "field-proposals-c.dc.html",
+    "field-proposals-c-phone.dc.html",
+    "field-proposals-c-phone-open.dc.html",
+    "field-proposals-states.dc.html",
+    "OutlineNav.dc.html",
+    "BodyText.dc.html",
+    "ProposalCard.dc.html",
+    "PremisePanel.dc.html"
+  ],
+  "notes": {
+    "current": { "kind": "title1", "x": 0, "y": -260, "maxW": 1440, "page": "options", "text": "Current · タイトルと前提の提案を出す場所がない" },
+    "a": { "kind": "title1", "x": 0, "y": 1080, "maxW": 2850, "page": "options", "text": "A · 編集する欄のその場に出す" },
+    "b": { "kind": "title1", "x": 0, "y": 2420, "maxW": 2380, "page": "options", "text": "B · 記事の上部の帯にまとめる" },
+    "c": { "kind": "title1", "x": 0, "y": 3760, "maxW": 2380, "page": "options", "text": "C · 「提案」タブに本文の提案も含めて集める" },
+    "common": { "kind": "title1", "x": 0, "y": 5100, "maxW": 1440, "page": "options", "text": "共通 · 気付き方と例外 (どの案でも同じ)" },
+    "aNote": { "x": 2930, "y": 1340, "w": 460, "page": "options", "text": "A · その場に出す\n+ 本文の提案と同じ見た目と操作 (左の「提案」の印、Tab で採用、Esc で却下)。覚えることが増えない\n+ 実際の大きさの見出しと、ほかの前提の欄を見ながら判断できる\n- タイトルと前提で場所が分かれる\n- 前提の提案は、タブや ⋯ の件数を見て開くまで中身が見えない" },
+    "bNote": { "x": 2460, "y": 2680, "w": 460, "page": "options", "text": "B · 上部の帯\n+ 記事を開けば必ず目に入り、開いたまま全部を処理できる\n+ 前提のタブを開かなくてよい\n- 開いている間は本文が下に押される。スマホでは画面の大半を占める\n- 本文の提案とは見た目も操作も別になる" },
+    "cNote": { "x": 2460, "y": 4020, "w": 460, "page": "options", "text": "C · 「提案」タブ\n+ タイトル、前提、本文の提案を 1 か所で見渡せる\n+ 適用できない本文の提案 (今は上部の通知) もここに置ける\n- 本文の提案は本文の中とタブの 2 か所に出る\n- 右のタブが 4 つになる。前提や資料を見ながら提案を判断できない" }
+  },
+  "designSystems": []
+}

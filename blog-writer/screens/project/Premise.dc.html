@@ -17,7 +17,7 @@ input,textarea{font:inherit}
 kbd{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;border:1px solid #2a2a2a;border-radius:2px;padding:0 4px;color:#a1a1aa;background:#141414}
 </style>
 </helmet>
-<div style="min-height: 920px; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; display: flex; flex-direction: column">
+<div style="min-height: 1100px; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; display: flex; flex-direction: column">
 
 <header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 8px 16px; min-height: 48px; box-sizing: border-box; border-bottom: 1px solid #2a2a2a">
   <a href="Articles.dc.html" class="m" style="color: #fafafa; font-weight: 700; font-size: 14px; display: flex; gap: 6px"><span style="color: #ef4444">&gt;</span>blog-writer</a>
@@ -40,7 +40,7 @@ kbd{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;border:1p
   <aside aria-label="前提" style="flex: 1 1 520px; max-width: 560px; box-sizing: border-box; border-left: 1px solid #2a2a2a; display: flex; flex-direction: column">
     <div role="tablist" style="display: flex; border-bottom: 1px solid #2a2a2a; font-size: 13px">
       <a href="Main.dc.html" role="tab" aria-selected="false" style="flex: 1; padding: 12px 0; text-align: center; color: #a1a1aa">メモ <span class="m" style="font-size: 11px">7</span></a>
-      <button role="tab" aria-selected="true" style="flex: 1; padding: 12px 0; border-bottom: 2px solid #fafafa; font-weight: 700">前提</button>
+      <button role="tab" aria-selected="true" style="flex: 1; padding: 12px 0; border-bottom: 2px solid #fafafa; font-weight: 700">前提 <span class="m" style="font-size: 11px; font-weight: 400; color: #4ade80">提案 2</span></button>
       <a href="Evidence.dc.html" role="tab" aria-selected="false" style="flex: 1; padding: 12px 0; text-align: center; color: #a1a1aa">資料</a>
     </div>
 
@@ -49,13 +49,14 @@ kbd{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;border:1p
         <label for="p-reader" style="font-size: 12px; font-weight: 700; color: #a1a1aa">想定読者</label>
         <textarea id="p-reader" rows="2" style="background: #141414; border: 1px solid #2a2a2a; color: #fafafa; padding: 8px 10px; font-size: 14px; line-height: 1.7; resize: vertical">個人開発で PWA を作っている人</textarea>
         <div style="border: 1px dashed #4ade80; padding: 10px; display: flex; flex-direction: column; gap: 8px">
-          <span class="m" style="font-size: 11px; color: #a1a1aa">修正案</span>
-          <span style="font-size: 14px; line-height: 1.7">個人開発で<ins style="color: #4ade80; text-decoration: underline; text-decoration-color: #4ade80; text-underline-offset: 4px; background: rgba(74, 222, 128, 0.12)">、オフラインでも使える</ins> PWA を作っている人<ins style="color: #4ade80; text-decoration: underline; text-decoration-color: #4ade80; text-underline-offset: 4px; background: rgba(74, 222, 128, 0.12)">。同期の方式をまだ決めていない</ins></span>
+          <span class="m" style="font-size: 11px; color: #a1a1aa">修正案 · この対話</span>
+          <span style="font-size: 14px; line-height: 1.7">個人開発で PWA を作っている人<ins style="color: #4ade80; text-decoration: underline; text-decoration-color: #4ade80; text-underline-offset: 4px; background: rgba(74, 222, 128, 0.12)">。同期の方式をまだ決めていない</ins></span>
           <div style="display: flex; gap: 8px; justify-content: flex-end; font-size: 12px">
             <button style="border: 1px solid #2a2a2a; padding: 3px 10px">却下</button>
             <button style="background: #fafafa; color: #0a0a0a; padding: 4px 12px; font-weight: 700">採用</button>
           </div>
         </div>
+        <dc-import name="ProposalCard" label="提案 · 12-08 21:40" pre="個人開発で" ins="、オフラインでも使える" post=" PWA を作っている人" reason="本文が圏外での利用を前提に書かれているため" hint-size="100%,140px"></dc-import>
       </div>
 
       <div style="display: flex; flex-direction: column; gap: 6px">
@@ -67,14 +68,7 @@ kbd{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;border:1p
       <div style="display: flex; flex-direction: column; gap: 6px">
         <label for="p-claim" style="font-size: 12px; font-weight: 700; color: #a1a1aa">主張</label>
         <textarea id="p-claim" rows="2" style="background: #141414; border: 1px solid #2a2a2a; color: #a1a1aa; padding: 8px 10px; font-size: 14px; line-height: 1.7; resize: vertical" placeholder="まだ空です"></textarea>
-        <div style="border: 1px dashed #4ade80; padding: 10px; display: flex; flex-direction: column; gap: 8px">
-          <span class="m" style="font-size: 11px; color: #a1a1aa">修正案 (新規)</span>
-          <span style="font-size: 14px; line-height: 1.7"><ins style="color: #4ade80; text-decoration: underline; text-decoration-color: #4ade80; text-underline-offset: 4px; background: rgba(74, 222, 128, 0.12)">1 人用でも、競合を人に選ばせない同期にすると書く手が止まらない</ins></span>
-          <div style="display: flex; gap: 8px; justify-content: flex-end; font-size: 12px">
-            <button style="border: 1px solid #2a2a2a; padding: 3px 10px">却下</button>
-            <button style="background: #fafafa; color: #0a0a0a; padding: 4px 12px; font-weight: 700">採用</button>
-          </div>
-        </div>
+        <dc-import name="ProposalCard" label="提案 (新規) · 12-08 21:40" ins="1 人用でも、競合を人に選ばせない同期にすると書く手が止まらない" reason="「なぜ CRDT か」の結論を主張として置くため" hint-size="100%,140px"></dc-import>
       </div>
     </div>
 
@@ -86,7 +80,7 @@ kbd{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;border:1p
       </div>
       <div style="display: flex; flex-direction: column; gap: 2px">
         <span class="m" style="font-size: 11px; color: #a1a1aa">LLM</span>
-        <span>読者は「同期の方式をまだ決めていない人」まで絞ると、比較の章が生きます。主張を案にしました。LWW との比較は本文に入れますか。</span>
+        <span>読者は「同期の方式をまだ決めていない人」まで絞ると、比較の章が生きます。LWW との比較は本文に入れますか。</span>
       </div>
     </div>
 
@@ -102,7 +96,7 @@ kbd{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;border:1p
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":920}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
 class Component extends DCLogic {
   renderVals() { return {}; }
 }

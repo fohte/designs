@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<title>構成欄</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<nav aria-label="構成" style="width: 264px; min-height: 420px; height: 100%; box-sizing: border-box; border-right: 1px solid #2a2a2a; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; padding: 20px 12px; display: flex; flex-direction: column; gap: 2px; font-size: 13px">
+  <span style="font-size: 12px; font-weight: 700; color: #a1a1aa; letter-spacing: .04em; padding: 0 8px 10px">構成</span>
+  <span style="display: flex; gap: 8px; align-items: center; padding: 6px 8px"><span style="color: #ef4444; font-size: 11px; font-family: 'JetBrains Mono', ui-monospace, monospace">##</span>はじめに</span>
+  <span style="display: flex; gap: 8px; align-items: center; padding: 6px 8px; background: #1f1f1f"><span style="color: #ef4444; font-size: 11px; font-family: 'JetBrains Mono', ui-monospace, monospace">##</span>なぜ CRDT か</span>
+  <span style="display: flex; gap: 8px; align-items: center; padding: 6px 8px 6px 28px"><span style="color: #ef4444; font-size: 11px; font-family: 'JetBrains Mono', ui-monospace, monospace">###</span>競合の選択を出したくない</span>
+  <span style="display: flex; gap: 8px; align-items: center; padding: 6px 8px 6px 28px"><span style="color: #ef4444; font-size: 11px; font-family: 'JetBrains Mono', ui-monospace, monospace">###</span>サーバーを単純に保つ</span>
+  <span style="display: flex; gap: 8px; align-items: center; padding: 6px 8px"><span style="color: #ef4444; font-size: 11px; font-family: 'JetBrains Mono', ui-monospace, monospace">##</span>実装</span>
+  <span style="display: flex; gap: 8px; align-items: center; padding: 6px 8px"><span style="color: #ef4444; font-size: 11px; font-family: 'JetBrains Mono', ui-monospace, monospace">##</span>計測</span>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":264,"height":420}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body></html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<title>提案のカード</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div role="group" aria-label="{{label}}" style="width: 100%; box-sizing: border-box; border: 1px dashed #4ade80; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; padding: 10px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.7">
+  <span style="font-size: 11px; color: #a1a1aa; font-family: 'JetBrains Mono', ui-monospace, monospace">{{label}}</span>
+  <sc-if value="{{stale}}" hint-placeholder-val="{{ false }}">
+    <span style="font-size: 12px; border: 1px solid #a1a1aa; background: #141414; padding: 6px 8px"><span style="color: #ef4444; font-family: 'JetBrains Mono', ui-monospace, monospace">!</span> 提案のあとに書き換えられています。下は今の値との差分です。<br><span style="color: #a1a1aa">提案時: {{stale}}</span></span>
+  </sc-if>
+  <span>{{pre}}<del style="color: #f87171; text-decoration: line-through; background: rgba(248, 113, 113, 0.12)">{{del}}</del><ins style="color: #4ade80; text-decoration: underline; text-underline-offset: 4px; background: rgba(74, 222, 128, 0.12)">{{ins}}</ins>{{post}}</span>
+  <sc-if value="{{reason}}" hint-placeholder-val="{{ true }}">
+    <span style="font-size: 12px; color: #a1a1aa">{{reason}}</span>
+  </sc-if>
+  <sc-if value="{{phone}}" hint-placeholder-val="{{ false }}">
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+      <button style="font: inherit; height: 44px; color: #fafafa; background: none; border: 1px solid #2a2a2a; border-radius: 0; cursor: pointer">却下</button>
+      <button style="font: inherit; font-weight: 700; height: 44px; color: #0a0a0a; background: #fafafa; border: 0; border-radius: 0; cursor: pointer">{{accept}}</button>
+    </div>
+  </sc-if>
+  <sc-if value="{{pc}}" hint-placeholder-val="{{ true }}">
+    <div style="display: flex; justify-content: flex-end; gap: 8px; font-size: 12px">
+      <button style="font: inherit; padding: 3px 10px; color: #fafafa; background: none; border: 1px solid #2a2a2a; border-radius: 0; cursor: pointer">却下</button>
+      <button style="font: inherit; font-weight: 700; padding: 4px 12px; color: #0a0a0a; background: #fafafa; border: 0; border-radius: 0; cursor: pointer">{{accept}}</button>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"label":{"editor":"text","default":"提案 · 12-08 21:40"},"pre":{"editor":"text","default":"個人開発で"},"del":{"editor":"text","default":""},"ins":{"editor":"text","default":"、オフラインでも使える"},"post":{"editor":"text","default":" PWA を作っている人"},"reason":{"editor":"text","default":"本文が圏外での利用を前提に書かれているため"},"stale":{"editor":"text","default":""},"accept":{"editor":"text","default":"採用"},"phone":{"editor":"boolean","default":false},"$preview":{"width":312,"height":220}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props;
+    const alone = p.ins === undefined;
+    return {
+      label: p.label ?? '提案 · 12-08 21:40',
+      pre: p.pre ?? (alone ? '個人開発で' : ''),
+      del: p.del ?? '',
+      ins: p.ins ?? '、オフラインでも使える',
+      post: p.post ?? (alone ? ' PWA を作っている人' : ''),
+      reason: p.reason ?? (alone ? '本文が圏外での利用を前提に書かれているため' : ''),
+      stale: p.stale ?? '',
+      accept: p.accept ?? '採用',
+      phone: !!p.phone,
+      pc: !p.phone,
+    };
+  }
+}
+</script>
+</body></html>

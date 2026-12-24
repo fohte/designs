@@ -900,12 +900,12 @@
       "title": "iPhone · 成功",
       "page": "conversation"
     },
-    "PhoneRunCommandTimedOut.dc.html": {
+    "PhoneRunCommandCancelled.dc.html": {
       "x": 7490,
       "y": 13190,
       "w": 390,
       "h": 844,
-      "title": "iPhone · 時間切れ",
+      "title": "iPhone · Cancel で止めたあと",
       "page": "conversation"
     },
     "PhoneSaveViewSheet.dc.html": {
@@ -1025,7 +1025,7 @@
       "y": 13190,
       "w": 1440,
       "h": 900,
-      "title": "Run command · 3 秒たつと実行し、トーストで実行中を示す",
+      "title": "Run command · 実行中の出力をコードの下に出し、トーストは数秒で消す",
       "page": "conversation"
     },
     "RunCommandSucceeded.dc.html": {
@@ -1036,12 +1036,12 @@
       "title": "Run command · 成功 (トーストは自動で消える)",
       "page": "conversation"
     },
-    "RunCommandTimedOut.dc.html": {
+    "RunCommandCancelled.dc.html": {
       "x": 5970,
       "y": 13190,
       "w": 1440,
       "h": 900,
-      "title": "Run command · 10 分で時間切れ",
+      "title": "Run command · Cancel で止めたあと",
       "page": "conversation"
     },
     "RunPc.dc.html": {
@@ -3056,7 +3056,7 @@
       "x": 0,
       "y": 35540,
       "w": 1160,
-      "h": 1410,
+      "h": 2500,
       "title": "コードブロックと文章の中のコマンドを実行する · 状態の一覧",
       "page": "conversation"
     },
@@ -3484,8 +3484,8 @@
     "PhoneRunCommandSucceeded.dc.html",
     "RunCommandFailed.dc.html",
     "PhoneRunCommandFailed.dc.html",
-    "RunCommandTimedOut.dc.html",
-    "PhoneRunCommandTimedOut.dc.html",
+    "RunCommandCancelled.dc.html",
+    "PhoneRunCommandCancelled.dc.html",
     "RunCommandOutput.dc.html",
     "PhoneRunCommandOutput.dc.html",
     "RunCommandActivity.dc.html",

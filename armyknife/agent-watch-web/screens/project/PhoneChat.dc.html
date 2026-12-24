@@ -123,7 +123,7 @@ body{margin:0}
 </sc-if>
 <sc-if value="{{hasBang}}" hint-placeholder-val="{{ false }}">
 <article style="min-width: 0; display: flex; flex-direction: column; gap: 8px; color: #d4d4d8">
-<div>差分を見る to-do を登録しておくなら、次を実行してください。</div>
+<div>直したので、テストを流して確かめてください。</div>
 <dc-import name="CodeBlock" code="agent" run="{{bang.run}}" cwd="~/src/example/service" phone="{{ true }}" hint-size="100%,72px"></dc-import>
 </article>
 <sc-if value="{{bang.hasResult}}" hint-placeholder-val="{{ false }}">
@@ -210,21 +210,21 @@ body{margin:0}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"refs":{"editor":"enum","options":["","refs","hover","file"],"default":""},"tab":{"editor":"enum","options":["","crit","canvas","draft"],"default":""},"draftView":{"editor":null},"infoOpen":{"editor":"boolean","default":false},"prDone":{"editor":"int","default":1},"infoRow":{"editor":"enum","options":["","prs","decisions","running","tasks"],"default":""},"infoTasks":{"editor":"enum","options":["one","linked","many"],"default":"one"},"$preview":{"width":390,"height":844},"update":{"editor":"boolean","default":false},"draft":{"editor":"boolean","default":false},"composerText":{"editor":"text","default":"上限は 5 回にしてください。待ち時間は 1 秒から倍にしていき、最後に失敗したときだけ"},"composerImages":{"editor":"int","default":0},"composerRows":{"editor":"int","default":1},"state":{"editor":"enum","options":["question","review","todo","code","starting"],"default":"question"},"pending":{"editor":"enum","options":["","many","pile","todo","later","detailsTodo","detailsProposal"],"default":""},"pendingOpen":{"editor":"int","default":0},"pendingShown":{"editor":"boolean","default":false},"withdrawn":{"editor":"boolean","default":false},"menuOpen":{"editor":"boolean","default":false},"role":{"editor":"enum","options":["none","synced","pending","delivering","error"],"default":"none"},"roleSheet":{"editor":"enum","options":["closed","status","select"],"default":"closed"},"done":{"editor":"boolean","default":false},"unlisted":{"editor":"boolean","default":false},"ended":{"editor":"enum","options":["no","ended","resuming"],"default":"no"},"stuck":{"editor":"enum","options":["no","closed","open"],"default":"no"},"vibe":{"editor":"enum","options":["on","onParent","inherited","off","unavailable"],"default":"inherited"},"vibeOpen":{"editor":"boolean","default":false},"closeConfirm":{"editor":"boolean","default":false},"restartConfirm":{"editor":"boolean","default":false},"restart":{"editor":"enum","options":["no","idle"],"default":"no"},"mergeState":{"editor":"enum","options":["idle","merging","merged","alreadyMerged","queued","failed"],"default":"idle"},"toasts":{"editor":null},"actionLine":{"editor":null},"timeline":{"editor":null},"band":{"editor":null},"laterSheet":{"editor":"boolean","default":false},"bang":{"editor":null},"bangHighlight":{"editor":"boolean","default":false},"vibeEvents":{"editor":null},"webUiLink":{"editor":"boolean","default":false},"tasks":{"editor":"enum","options":["one","many"],"default":"one"},"longTitle":{"editor":"boolean","default":false},"activity":{"editor":null},"codeState":{"editor":"enum","options":["normal","copied","scrolled","user"],"default":"normal"},"paneBusy":{"editor":"boolean","default":false},"sentImage":{"editor":"enum","options":["none","shown","gone"],"default":"none"},"parent":{"editor":"text","default":"通知まわりの改修"},"branch":{"editor":"text","default":"fix-retry-limit"},"tip":{"editor":"enum","options":["","branch"],"default":""},"link":{"editor":"enum","options":["","landed","loading","latest","missing","copy"],"default":""}}'>
 class Component extends DCLogic {
-  // bang: the command in the last reply. '' (none) | idle | count (the 3 seconds before it runs) | running | succeeded | failed | timedOut.
+  // bang: the command in the last reply. '' (none) | idle | count (the 3 seconds before it runs) | running | cancelling | succeeded | failed | cancelled.
   // The server sends each run's result to the session as your message; bangHighlight outlines it (Show output landed there).
   bangVals() {
     const s = this.props.bang ?? '';
-    const cmd = 'a agent todo add --title "差分を crit で見る"';
+    const cmd = 'bun run test';
     const where = ' in ~/src/example/service.\n\nCommand:\n$ ' + cmd + '\n\n';
     const B = {
-      idle: {}, count: {}, running: {},
-      succeeded: { result: 'Command exited with code 0' + where + 'stdout:\nAdded to-do #3\n\nstderr:\n(empty)' },
-      failed: { result: 'Command exited with code 1' + where + 'stdout:\n(empty)\n\nstderr:\nerror: no tq task is linked to this session' },
-      timedOut: { result: 'Command timed out after 10 minutes' + where + 'stdout:\n(empty)\n\nstderr:\nwaiting for the tq server to respond…' }
+      idle: {}, count: {}, running: {}, cancelling: {},
+      succeeded: { result: 'Command exited with code 0' + where + 'Output:\n Test Files  7 passed (7)\n      Tests  45 passed (45)' },
+      failed: { result: 'Command exited with code 1' + where + 'Output:\n ❯ src/notify/retry.test.ts (4 tests | 1 failed)\n   × stops after the limit\n     AssertionError: expected 4 to be 3\n\n Test Files  1 failed | 6 passed (7)\n      Tests  1 failed | 44 passed (45)' },
+      cancelled: { result: 'Command cancelled' + where + 'Output:\n ✓ src/notify/queue.test.ts (9 tests) 1.24s\n ✓ src/notify/schedule.test.ts (12 tests) 4.02s\n ❯ src/notify/retry.test.ts (3/4)' }
     }[s] ?? null;
     return {
       hasBang: !!B,
-      bang: B ? { run: { succeeded: 'ok', failed: 'fail', timedOut: 'time' }[s] ?? s, hasResult: !!B.result, result: B.result ?? '', outline: this.props.bangHighlight ? '2px solid #60a5fa' : 'none' } : {}
+      bang: B ? { run: { succeeded: 'ok', failed: 'fail' }[s] ?? s, hasResult: !!B.result, result: B.result ?? '', outline: this.props.bangHighlight ? '2px solid #60a5fa' : 'none' } : {}
     };
   }
   renderVals() {
@@ -277,7 +277,7 @@ class Component extends DCLogic {
     const toasts = this.props.toasts ?? [];
     // A failed result on screen (this session's or another's) means Activity holds a failure, so ☰ carries the red dot as on Inbox.
     // activity: { count, tone } of the navigation's Activity when the artboard's scene has one; tone failure also marks ☰.
-    const navFailed = this.props.activity?.tone === 'failure' || [this.props.actionLine, ...toasts].some((a) => ['mergeFailed', 'closeFailed', 'commandFailed', 'timedOut', 'deleteChanged', 'deleteBlocked', 'deleteFailed', 'waitFailed', 'draftChanged'].includes(a?.result));
+    const navFailed = this.props.activity?.tone === 'failure' || [this.props.actionLine, ...toasts].some((a) => ['mergeFailed', 'closeFailed', 'commandFailed', 'deleteChanged', 'deleteBlocked', 'deleteFailed', 'waitFailed', 'draftChanged'].includes(a?.result));
     // tasks many: 4 tq tasks; the +3 after the primary task opens the info sheet with its tasks unfolded, as the PC header's +N does.
     const manyTasks = (this.props.tasks ?? 'one') === 'many';
     const draft = this.props.draft ?? false;

@@ -20,11 +20,11 @@ class Component extends DCLogic {
   renderVals() {
     const ran = this.props.ran ?? false, phone = this.props.phone ?? false;
     // アイコンの幅をどの状態でも同じにして、文章の長さと折り返しを変えない。
-    const I = { idle: ['M6 4l14 8-14 8z', '#a1a1aa', 'run'], running: ['M21 12a9 9 0 1 1-6.2-8.6', '#60a5fa', 'running'], ok: ['M20 6 9 17l-5-5', '#4ade80', 'ran'], fail: ['M18 6 6 18M6 6l12 12', '#f87171', 'exit 1'] };
+    const I = { idle: ['M6 4l14 8-14 8z', '#a1a1aa', 'run'], running: ['M21 12a9 9 0 1 1-6.2-8.6', '#60a5fa', 'running'], ok: ['M20 6 9 17l-5-5', '#4ade80', 'ran'], fail: ['M18 6 6 18M6 6l12 12', '#f87171', 'exit 1'], cancelled: ['M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0zM5.6 5.6l12.8 12.8', '#a1a1aa', 'cancelled'] };
     const cmd = (c, s, hover) => { const [d, color, name] = I[ran ? s : 'idle']; return { cmd: c, d, c: color, label: c + ', ' + name, bg: hover ? '#3f3f46' : '#262626' }; };
     return {
       fs: phone ? '15px' : '14px',
-      parts: [{ t: '変更は ' }, cmd('git status --short', 'ok', (this.props.hovered ?? false) && !phone), { t: ' で確かめられます。先に ' }, cmd('cargo test -p notify', 'fail'), { t: ' を流し、通ったら ' }, cmd('./scripts/smoke.sh --env staging', 'running'), { t: ' を実行してください。' }]
+      parts: [{ t: '変更は ' }, cmd('git status --short', 'ok', (this.props.hovered ?? false) && !phone), { t: ' で確かめられます。先に ' }, cmd('cargo test -p notify', 'fail'), { t: ' を流し、通ったら ' }, cmd('./scripts/smoke.sh --env staging', 'running'), { t: ' を実行してください。時間があれば ' }, cmd('bun run e2e', 'cancelled'), { t: ' も流します。' }]
     };
   }
 }

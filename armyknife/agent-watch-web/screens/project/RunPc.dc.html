@@ -20,24 +20,24 @@ body{margin:0}
 <sc-if value="{{open}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; z-index: 10; left: 288px; bottom: 148px; width: 400px"><dc-import name="Activity" items="{{ rows }}" hint-size="100%,520px"></dc-import></div></sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["count","running","succeeded","failed","timedOut","output","activity"],"default":"running"},"$preview":{"width":1440,"height":900}}'>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["count","running","succeeded","failed","cancelled","output","activity"],"default":"running"},"$preview":{"width":1440,"height":900}}'>
 class Component extends DCLogic {
   renderVals() {
     // count: Run was pressed and the 3 seconds are running; nothing has started, so there is no toast and no line.
     // output: Show output was pressed; the toast is gone and the result message is outlined.
     const state = this.props.state ?? 'running';
-    const cmd = 'a agent todo add --title "差分を crit で見る"';
+    const cmd = 'bun run test';
     const session = '配信チェックの PR を確認する';
-    const result = { running: 'running', succeeded: 'succeeded', timedOut: 'timedOut' }[state] ?? 'commandFailed';
+    const result = { running: 'running', succeeded: 'succeeded', cancelled: 'cancelled' }[state] ?? 'commandFailed';
     const main = { result, cmd, session, exit: 1 };
     const rows = [
-      { result: 'running', cmd: 'a agent proposal add --title "通知の文言を選ぶ"', session: '通知の文言を決める', time: '12:05' },
-      { result: 'timedOut', cmd: 'a agent todo add --title "実機で音を確かめる"', session: '通知の音を選べるようにする', time: '12:04' },
+      { result: 'running', cmd: 'bun run dev', session: '通知の文言を決める', time: '12:05' },
+      { result: 'cancelled', cmd: 'bun run e2e', session: '通知の音を選べるようにする', time: '12:04' },
       { ...main, time: '12:03' },
-      { result: 'succeeded', cmd: 'a agent todo add --title "ログの保存期間を決める"', session: '配信ログの保存期間を決める', time: '12:01' }
+      { result: 'succeeded', cmd: 'cargo test -p service', session: '配信ログの保存期間を決める', time: '12:01' }
     ];
     const open = state === 'activity';
-    const tone = state === 'running' ? 'running' : ['succeeded', 'count'].includes(state) ? 'idle' : 'failure';
+    const tone = state === 'running' ? 'running' : ['succeeded', 'count', 'cancelled'].includes(state) ? 'idle' : 'failure';
     return {
       open,
       bang: { activity: 'failed', output: 'failed' }[state] ?? state,

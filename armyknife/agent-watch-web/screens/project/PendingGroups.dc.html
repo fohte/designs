@@ -19,9 +19,9 @@ body{margin:0}
 class Component extends DCLogic {
   renderVals() {
     const cases = [
-      { set: "many", shown: true, open: 0, name: "子の項目は題名の後ろに From を添える" },
-      { set: "child", shown: true, open: 0, name: "1 件だけのときは一覧を挟まず中身を開く" },
-      { set: "childLater", shown: true, open: 0, name: "later は最後に置く" }
+      { set: "many", shown: true, open: 0, name: "セッションごとに見出しを付ける" },
+      { set: "todo", shown: true, open: 0, name: "このセッションの項目だけのときは見出しなし" },
+      { set: "childLater", shown: true, open: 0, name: "このセッションは later だけなので最後に置く" }
     ];
     return { views: [
       ...cases.map((c) => ({ ...c, w: "580px", phone: false })),

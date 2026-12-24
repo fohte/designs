@@ -1,0 +1,174 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-24T09:22:20.995Z"
+  },
+  "title": "issue と PR を GitHub で開くリンク",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [
+    {
+      "id": "result",
+      "name": "投稿した結果"
+    },
+    {
+      "id": "draft",
+      "name": "編集画面"
+    },
+    {
+      "id": "parts",
+      "name": "部品"
+    }
+  ],
+  "boards": {
+    "result-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1310,
+      "h": 610,
+      "title": "いま",
+      "page": "result"
+    },
+    "ResultBelow.dc.html": {
+      "x": 1390,
+      "y": 0,
+      "w": 1310,
+      "h": 610,
+      "title": "見出しの下に参照を置く",
+      "page": "result"
+    },
+    "ResultInline.dc.html": {
+      "x": 2780,
+      "y": 0,
+      "w": 1310,
+      "h": 610,
+      "title": "見出しの続きに参照を置く",
+      "page": "result"
+    },
+    "draft-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1650,
+      "h": 700,
+      "title": "いま",
+      "page": "draft"
+    },
+    "DraftBody.dc.html": {
+      "x": 1730,
+      "y": 0,
+      "w": 1650,
+      "h": 700,
+      "title": "見出しの下に参照を置く",
+      "page": "draft"
+    },
+    "DraftTop.dc.html": {
+      "x": 3460,
+      "y": 0,
+      "w": 1650,
+      "h": 700,
+      "title": "上の行に参照を置く",
+      "page": "draft"
+    },
+    "DraftNumber.dc.html": {
+      "x": 5190,
+      "y": 0,
+      "w": 1650,
+      "h": 700,
+      "title": "番号だけをリンクにする",
+      "page": "draft"
+    },
+    "ActionItem.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 360,
+      "h": 110,
+      "title": "ActionItem",
+      "page": "parts"
+    },
+    "Activity.dc.html": {
+      "x": 440,
+      "y": 0,
+      "w": 400,
+      "h": 360,
+      "title": "Activity",
+      "page": "parts"
+    },
+    "CloseChecks.dc.html": {
+      "x": 920,
+      "y": 0,
+      "w": 408,
+      "h": 170,
+      "title": "CloseChecks",
+      "page": "parts"
+    },
+    "CodeBlock.dc.html": {
+      "x": 1408,
+      "y": 0,
+      "w": 672,
+      "h": 160,
+      "title": "CodeBlock",
+      "page": "parts"
+    },
+    "ConflictDiff.dc.html": {
+      "x": 2160,
+      "y": 0,
+      "w": 600,
+      "h": 420,
+      "title": "ConflictDiff",
+      "page": "parts"
+    },
+    "DraftReview.dc.html": {
+      "x": 2840,
+      "y": 0,
+      "w": 640,
+      "h": 852,
+      "title": "DraftReview",
+      "page": "parts"
+    },
+    "MdDetails.dc.html": {
+      "x": 3560,
+      "y": 0,
+      "w": 672,
+      "h": 200,
+      "title": "MdDetails",
+      "page": "parts"
+    },
+    "ToastStack.dc.html": {
+      "x": 4312,
+      "y": 0,
+      "w": 360,
+      "h": 240,
+      "title": "ToastStack",
+      "page": "parts"
+    }
+  },
+  "order": [
+    "result-current.dc.html",
+    "ResultBelow.dc.html",
+    "ResultInline.dc.html",
+    "draft-current.dc.html",
+    "DraftBody.dc.html",
+    "DraftTop.dc.html",
+    "DraftNumber.dc.html",
+    "ActionItem.dc.html",
+    "Activity.dc.html",
+    "CloseChecks.dc.html",
+    "CodeBlock.dc.html",
+    "ConflictDiff.dc.html",
+    "DraftReview.dc.html",
+    "MdDetails.dc.html",
+    "ToastStack.dc.html"
+  ],
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-12-23T12:52:59Z"
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-23T17:41:19Z"
+  },
+  "title": "実行中のコマンドの出力",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "live-output-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1180,
+      "h": 250,
+      "title": "今の画面 · 実行中は経過時間だけ"
+    },
+    "OutUnder.dc.html": {
+      "x": 0,
+      "y": 370,
+      "w": 1180,
+      "h": 710,
+      "title": "コードのすぐ下に出力を続け、実行と同時に開く"
+    },
+    "OutLast.dc.html": {
+      "x": 0,
+      "y": 1200,
+      "w": 1180,
+      "h": 800,
+      "title": "最後の 1 行だけを出し、押すと広がる"
+    },
+    "OutLine.dc.html": {
+      "x": 0,
+      "y": 2120,
+      "w": 1180,
+      "h": 620,
+      "title": "会話の一番下に出し、終わるとそのまま結果になる"
+    },
+    "OutTab.dc.html": {
+      "x": 0,
+      "y": 2860,
+      "w": 1180,
+      "h": 720,
+      "title": "会話の隣のタブに、画面いっぱいの出力を出す"
+    },
+    "cancel-current.dc.html": {
+      "x": 0,
+      "y": 3700,
+      "w": 1000,
+      "h": 470,
+      "title": "今の画面 · 止める手段はなく、トーストは終わるまで残る"
+    },
+    "CancelActivity.dc.html": {
+      "x": 0,
+      "y": 4290,
+      "w": 1000,
+      "h": 500,
+      "title": "Activity の行だけに Cancel を置き、トーストは数秒で消す"
+    },
+    "CancelBothGo.dc.html": {
+      "x": 0,
+      "y": 4910,
+      "w": 1000,
+      "h": 560,
+      "title": "トーストにも Activity にも Cancel を置き、トーストは数秒で消す"
+    },
+    "CancelBothStay.dc.html": {
+      "x": 0,
+      "y": 5590,
+      "w": 1000,
+      "h": 560,
+      "title": "トーストにも Activity にも Cancel を置き、トーストは終わるまで残す"
+    },
+    "EndGray.dc.html": {
+      "x": 0,
+      "y": 6270,
+      "w": 1000,
+      "h": 540,
+      "title": "灰色の ⊘ と Cancelled"
+    },
+    "EndRed.dc.html": {
+      "x": 0,
+      "y": 6930,
+      "w": 1000,
+      "h": 540,
+      "title": "失敗と同じ赤い ✕ と Cancelled"
+    },
+    "EndReset.dc.html": {
+      "x": 0,
+      "y": 7590,
+      "w": 1000,
+      "h": 540,
+      "title": "コードには何も残さず、押す前の Run に戻す"
+    },
+    "TimeColon.dc.html": {
+      "x": 0,
+      "y": 8250,
+      "w": 1000,
+      "h": 300,
+      "title": "1:02:14 と書く"
+    },
+    "TimeUnit.dc.html": {
+      "x": 0,
+      "y": 8670,
+      "w": 1000,
+      "h": 300,
+      "title": "1h 2m と書く"
+    }
+  },
+  "order": [
+    "live-output-current.dc.html",
+    "OutUnder.dc.html",
+    "OutLast.dc.html",
+    "OutLine.dc.html",
+    "OutTab.dc.html",
+    "cancel-current.dc.html",
+    "CancelActivity.dc.html",
+    "CancelBothGo.dc.html",
+    "CancelBothStay.dc.html",
+    "EndGray.dc.html",
+    "EndRed.dc.html",
+    "EndReset.dc.html",
+    "TimeColon.dc.html",
+    "TimeUnit.dc.html"
+  ],
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-12-23T12:52:59Z"
+    }
+  ]
+}

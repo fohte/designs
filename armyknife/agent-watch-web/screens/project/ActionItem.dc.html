@@ -22,6 +22,7 @@ body{margin:0}
 <sc-if value="{{changesIcon}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"></path><path d="M7 9h10"></path><path d="M7 20h10"></path></svg></sc-if>
 <sc-if value="{{ok}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></sc-if>
 <sc-if value="{{clock}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg></sc-if>
+<sc-if value="{{stopIcon}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M5.6 5.6l12.8 12.8"></path></svg></sc-if>
 <sc-if value="{{errIcon}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></svg></sc-if>
 </span>
 <div style="min-width: 0; display: flex; flex-direction: column; gap: 2px"><strong style="color: #fafafa">{{title}}</strong><sc-if value="{{hasSession}}" hint-placeholder-val="{{ true }}"><span style="min-width: 0; color: #a1a1aa; font-family: {{subFont}}; font-size: {{subFs}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{session}}</span></sc-if>
@@ -43,6 +44,7 @@ body{margin:0}
 <sc-if value="{{changesIcon}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"></path><path d="M7 9h10"></path><path d="M7 20h10"></path></svg></sc-if>
 <sc-if value="{{ok}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></sc-if>
 <sc-if value="{{clock}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg></sc-if>
+<sc-if value="{{stopIcon}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M5.6 5.6l12.8 12.8"></path></svg></sc-if>
 <sc-if value="{{errIcon}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></svg></sc-if>
 </span>
 <div style="min-width: 0; display: flex; flex-direction: column; gap: 2px"><strong style="color: #fafafa">{{title}}</strong><sc-if value="{{hasSession}}" hint-placeholder-val="{{ true }}"><a href="#" style="min-width: 0; color: #a1a1aa; font-family: {{subFont}}; font-size: {{subFs}}; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{session}}</a></sc-if>
@@ -65,6 +67,7 @@ body{margin:0}
 <sc-if value="{{spin}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56"></path></svg></sc-if>
 <sc-if value="{{ok}}" hint-placeholder-val="{{ true }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></sc-if>
 <sc-if value="{{clock}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg></sc-if>
+<sc-if value="{{stopIcon}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M5.6 5.6l12.8 12.8"></path></svg></sc-if>
 <sc-if value="{{errIcon}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></svg></sc-if>
 </span>
 <span>{{lineText}}</span><sc-if value="{{hasTime}}" hint-placeholder-val="{{ true }}"><span style="color: #8b8b94">· {{time}}</span></sc-if>
@@ -81,7 +84,7 @@ body{margin:0}
 <script type="text/x-dc" data-dc-script data-props='{"a":{"editor":null},"form":{"editor":"enum","options":["toast","row","line"],"default":"toast"},"phone":{"editor":"boolean","default":false},"$preview":{"width":360,"height":110}}'>
 class Component extends DCLogic {
   renderVals() {
-    // a.result: merging | merged | alreadyMerged | queued | mergeFailed | closing | closed | closeFailed | deleting | deleted | deleteChanged | deleteBlocked | deleteFailed | running | succeeded | commandFailed | timedOut | starting | started | startFailed | restartingAll | restartedAll.
+    // a.result: merging | merged | alreadyMerged | queued | mergeFailed | closing | closed | closeFailed | deleting | deleted | deleteChanged | deleteBlocked | deleteFailed | running | succeeded | commandFailed | cancelling | cancelled | starting | started | startFailed | restartingAll | restartedAll.
     const a = this.props.a ?? { result: 'mergeFailed', pr: 2049, session: '配信チェックの PR を確認する', reason: 'Head branch was updated after you confirmed. Confirm the new head to merge.', time: '12:03' };
     const form = this.props.form ?? 'toast';
     const phone = this.props.phone ?? false;
@@ -129,11 +132,12 @@ class Component extends DCLogic {
       deleteChanged: { icon: 'err', title: 'Did not delete worktree', line: 'Did not delete worktree', msg: 'Changed after you confirmed: ' + (a.grew ?? '') + '.' },
       deleteBlocked: { icon: 'err', title: 'Did not delete worktree', line: 'Did not delete worktree', msg: 'Running in the worktree: ' + (a.process ?? '') + '. Stop it, then Retry.' },
       deleteFailed: { icon: 'err', title: 'Delete failed', line: 'Delete failed' },
-      // A command run from a message. The server stops it after 10 minutes.
+      // A command run from a message. It has no time limit; Cancel stops it.
       running: { icon: 'spin', title: 'Running command', line: 'Running command…' },
       succeeded: { icon: 'ok', title: 'Ran command', line: 'Ran command' },
       commandFailed: { icon: 'err', title: 'Command failed · exit ' + a.exit, line: 'Command failed (exit ' + a.exit + ')' },
-      timedOut: { icon: 'timeout', title: 'Command timed out', line: 'Command timed out', msg: 'Stopped after 10 min.' },
+      cancelling: { icon: 'spin', title: 'Cancelling command', line: 'Cancelling command…' },
+      cancelled: { icon: 'stop', title: 'Cancelled command', line: 'Cancelled command' },
       // A session launched from New session. a.session: the first line of its first message; a.repo: where it runs.
       // The line stands under the sent first message on the New session screen, so it names the engine and says you can leave.
       starting: { icon: 'spin', title: 'Starting session', line: 'Starting ' + (a.engine ?? 'session') + (a.repo ? ' in ' + a.repo : '') + '…', lineMsg: 'You can leave this page. We’ll let you know when it starts.' },
@@ -151,9 +155,9 @@ class Component extends DCLogic {
       // The approved draft's editor is closed by then, so there is nothing to compare, and Retry would stop again: no buttons. The session may have opened a new draft already, so the message fits both.
       draftChanged: { icon: 'err', title: (a.action ?? 'Create PR') + ' failed', line: (a.action ?? 'Create PR') + ' failed', msg: 'The draft changed after you approved it. Review the latest draft. If it isn’t open, ask the session to open it.' }
     }[a.result];
-    const IC = { spin: '#a1a1aa', ok: '#4ade80', changes: '#f87171', done: '#a1a1aa', queue: '#60a5fa', err: '#f87171', timeout: '#f87171' };
-    const isCmd = ['running', 'succeeded', 'commandFailed', 'timedOut'].includes(a.result);
-    const failed = W.icon === 'err' || W.icon === 'timeout';
+    const IC = { spin: '#a1a1aa', ok: '#4ade80', changes: '#f87171', done: '#a1a1aa', queue: '#60a5fa', err: '#f87171', stop: '#a1a1aa' };
+    const isCmd = ['running', 'succeeded', 'commandFailed', 'cancelling', 'cancelled'].includes(a.result);
+    const failed = W.icon === 'err';
     const isLaunch = ['starting', 'started', 'startFailed'].includes(a.result);
     // A failed wait has nothing to retry: the session is back in Needs action and opens from here.
     const waitFailed = a.result === 'waitFailed';
@@ -194,10 +198,13 @@ class Component extends DCLogic {
       again: { ...B.keep, label: 'Review again', aria: 'Review again' },
       keepPlain: { ...B.retry, label: 'Close and keep worktree' },
       retryMain: { ...B.keep, label: 'Retry', aria: 'Retry' },
+      cancel: { ...B.retry, label: 'Cancel', weight: 700 },
       terminal: B.terminal, details: B.details,
       compare: { ...B.keep, label: 'Compare', aria: 'Compare with the latest in the Review panel' }
     };
     const sets = {
+      // A command goes on after its toast leaves and after its conversation is closed, so the Activity row can stop it too.
+      running: { toast: ['cancel'], row: ['cancel'], line: [] },
       deleteChanged: { toast: ['again', 'keepPlain'], row: ['again', 'keepPlain'], line: ['again', 'keepPlain'] },
       deleteBlocked: { toast: ['retryMain', 'terminal'], row: ['retryMain', 'terminal', 'keepPlain'], line: ['retryMain'] },
       deleteFailed: { toast: ['retryMain', 'details'], row: ['retryMain'], line: ['retryMain'] },
@@ -238,7 +245,7 @@ class Component extends DCLogic {
       pathFs: phone ? '11px' : '10.5px',
       isToast: form === 'toast', isRow: form === 'row', isLine: form === 'line',
       spin: W.icon === 'spin', ok: W.icon === 'ok' || W.icon === 'done', queue: W.icon === 'queue', err: failed,
-      clock: W.icon === 'queue' || W.icon === 'timeout', errIcon: W.icon === 'err', changesIcon: W.icon === 'changes',
+      clock: W.icon === 'queue', stopIcon: W.icon === 'stop', errIcon: W.icon === 'err', changesIcon: W.icon === 'changes',
       ic: IC[W.icon],
       lineColor: failed ? '#f87171' : '#a1a1aa',
       title: W.title, lineText: W.line,
@@ -246,8 +253,8 @@ class Component extends DCLogic {
       hasSession: !!(a.session || a.cmd), notes,
       msg, hasMsg: !!msg,
       time: a.time ?? '', hasTime: !!a.time,
-      // Running toasts stay until they finish; failures stay until dismissed; the rest leave on their own.
-      autoDismiss: W.icon === 'ok' || W.icon === 'changes' || W.icon === 'done' || W.icon === 'queue',
+      // Running toasts stay until they finish, except a command's, which leaves in a few seconds; failures stay until dismissed; the rest leave on their own.
+      autoDismiss: (isCmd && !failed) || W.icon === 'ok' || W.icon === 'changes' || W.icon === 'done' || W.icon === 'queue',
       fs: phone ? '14px' : '13px', subFs: phone ? '13px' : '12px',
       btnH: phone ? '44px' : '26px', lineBtnH: phone ? '44px' : '24px', retryW: phone ? '88px' : '0',
       actCols: phone ? ((isCmd || hasOpen) && !waitFailed ? '1fr' : '1fr 1fr') : 'max-content max-content',

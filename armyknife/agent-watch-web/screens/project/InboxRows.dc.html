@@ -42,7 +42,7 @@ body{margin:0}
 <div style="height: {{foldH}}; display: flex; align-items: center; padding: 0 {{padX}} 0 0; border-bottom: 1px solid #1f1f1f; font-size: 12.5px"><button type="button" aria-expanded="false" style="flex: 1; height: 100%; display: flex; align-items: center; gap: 8px; padding: 0 12px 0 {{padX}}; border: 0; background: transparent; color: #d4d4d8; font-family: inherit; font-size: inherit; font-weight: 700; text-align: left"><span>Done</span><span style="font-family: 'JetBrains Mono', monospace; font-weight: 400; color: #a1a1aa">{{doneCount}}</span><sc-if value="{{hasDone}}" hint-placeholder-val="{{ true }}"><span style="font-weight: 400; color: #a1a1aa">◇ 3 to review</span></sc-if><span style="margin-left: auto; font-weight: 400; color: #8b8b94">▸</span></button><button type="button" style="flex: none; height: {{retryH}}; padding: 0 8px; border: 1px solid #3f3f46; background: transparent; color: #d4d4d8; font-family: inherit; font-size: 11.5px; opacity: {{closeAllOpacity}}">Close all</button></div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"phone":{"editor":"boolean","default":false},"at":{"editor":"int","default":0},"filtered":{"editor":"boolean","default":false},"sort":{"editor":"enum","options":["priority","updated","project"],"default":"priority"},"close":{"editor":"enum","options":["none","closing","failed","closed"],"default":"none"},"closeReason":{"editor":"text","default":""},"later":{"editor":"enum","options":["none","open","resumed","failed"],"default":"none"},"empty":{"editor":"boolean","default":false},"long":{"editor":"boolean","default":false},"swipe":{"editor":"boolean","default":false},"pressed":{"editor":"int","default":-1},"$preview":{"width":460,"height":560}}'>
+<script type="text/x-dc" data-dc-script data-props='{"phone":{"editor":"boolean","default":false},"at":{"editor":"int","default":0},"filtered":{"editor":"boolean","default":false},"sort":{"editor":"enum","options":["priority","updated","project"],"default":"updated"},"close":{"editor":"enum","options":["none","closing","failed","closed"],"default":"none"},"closeReason":{"editor":"text","default":""},"later":{"editor":"enum","options":["none","open","resumed","failed"],"default":"none"},"empty":{"editor":"boolean","default":false},"long":{"editor":"boolean","default":false},"swipe":{"editor":"boolean","default":false},"pressed":{"editor":"int","default":-1},"$preview":{"width":460,"height":560}}'>
 class Component extends DCLogic {
   renderVals() {
     // One row is one item that waits for an answer. A session with two items has two rows.
@@ -80,8 +80,8 @@ class Component extends DCLogic {
     if (p.empty ?? false) items = [];
     if (filtered) items = items.filter((r) => r.match);
     // sort: Priority keeps the order above (tq priority, ties by newest); Updated and Project reorder inside Starred and Others only.
-    const sort = p.sort ?? 'priority';
-    const secs = (a) => parseInt(a, 10) * ({ s: 1, m: 60, h: 3600 }[a.slice(-1)] ?? 1);
+    const sort = p.sort ?? 'updated';
+    const secs = (a) => parseInt(a, 10) * ({ s: 1, m: 60, h: 3600, d: 86400 }[a.slice(-1)] ?? 1);
     const order = (list) => {
       const out = list.map((r, i) => ({ ...r, i }));
       if (sort === 'updated') out.sort((a, b) => secs(a.age) - secs(b.age) || a.i - b.i);

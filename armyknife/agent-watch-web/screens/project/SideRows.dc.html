@@ -42,7 +42,7 @@ class Component extends DCLogic {
     const long = this.props.long ?? false;
     // opened: the parent that starts closed has been pressed. folded: the first repository is folded; the row of the open conversation stays under its heading.
     const opened = this.props.opened ?? false, folded = this.props.folded ?? false;
-    // calm: every item in the Inbox is answered, so the sessions that waited are running again.
+    // calm: every item in the Inbox is answered, so the sessions that waited are running again. One that stopped without asking anything is not in the Inbox, so it stays.
     const calm = this.props.calm ?? false, needs = (st) => !['Working', 'Waiting', 'Done'].includes(st);
     const ring = (x, y, r) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`;
     const I = {
@@ -55,6 +55,7 @@ class Component extends DCLogic {
       Plan: ['M3 5h.01', 'M3 12h.01', 'M3 19h.01', 'M8 5h13', 'M8 12h13', 'M8 19h13'],
       Proposal: ['M12 13v8', 'M12 3v3', 'M18 6a2 2 0 0 1 1.387.56l2.307 2.22a1 1 0 0 1 0 1.44l-2.307 2.22A2 2 0 0 1 18 13H6a2 2 0 0 1-1.387-.56l-2.306-2.22a1 1 0 0 1 0-1.44l2.306-2.22A2 2 0 0 1 6 6z'],
       Waiting: ['M5 22h14', 'M5 2h14', 'M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22', 'M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2'],
+      Stopped: [ring(12, 12, 10), 'M10 15V9', 'M14 15V9'],
       Working: [ring(12, 12, 5)], Done: ['M5 12l5 5L20 7']
     };
     const COLOR = { Working: '#60a5fa', Waiting: '#a1a1aa', Done: '#71717a', Error: '#f87171' };
@@ -69,7 +70,7 @@ class Component extends DCLogic {
     const left = (lv) => (px + (lv < 0 ? 0 : 12 + lv * 14)) + 'px';
     const ses = (key, st0, name, meta, lv = 0, x = {}) => {
       const on = !!key && key === session;
-      const st = on && ended ? 'Done' : calm && needs(st0) ? 'Working' : st0;
+      const st = on && ended ? 'Done' : calm && needs(st0) && st0 !== 'Stopped' ? 'Working' : st0;
       const unread = !['Working', 'Waiting', 'Done', 'Plan'].includes(st);
       return mk({
         ic: st, name, meta, iconColor: COLOR[st] ?? '#fbbf24', fill: st === 'Working' ? 'currentColor' : 'none',
@@ -79,7 +80,7 @@ class Component extends DCLogic {
       });
     };
     // The heading stays at the top while its sessions scroll under it.
-    const repo = (name, n, open = true) => mk({ name, mt: '8px', pos: 'sticky', z: '1', bg: '#0f0f0f', meta: n && !calm ? String(n) : '', metaColor: '#fbbf24', caret: open ? '▾' : '▸', color: '#fafafa', weight: 700, nameStyle: "font-family: 'JetBrains Mono', monospace; font-size: " + (phone ? '14px' : '12.5px') });
+    const repo = (name, n, open = true, stopped = 0) => mk({ name, mt: '8px', pos: 'sticky', z: '1', bg: '#0f0f0f', meta: String((calm ? stopped : n) || ''), metaColor: '#fbbf24', caret: open ? '▾' : '▸', color: '#fafafa', weight: 700, nameStyle: "font-family: 'JetBrains Mono', monospace; font-size: " + (phone ? '14px' : '12.5px') });
     // A row drawn only while its conversation is open.
     const only = (key, ...r) => key === session ? [ses(key, ...r)] : [];
     // A parent starts open when the open conversation or a session that needs an answer is under it, and closed otherwise. open: it has been pressed open.
@@ -87,6 +88,8 @@ class Component extends DCLogic {
       open || kids.some((k) => (k.key && k.key === session) || (!calm && needs(k.st)))
         ? [parent, ...kids.map((k) => ses(k.key ?? '', k.st, k.name, k.meta, 1))] : [{ ...parent, caret: '▸' }];
     const on = { bg: '#262626', color: '#fafafa', weight: 700, current: 'true' };
+    // Sessions that need action come first, so when the rest run again this one leads the repository.
+    const stuck = ses('', 'Stopped', 'リクエストの遅延を計測する', '9m');
     const view = this.props.view ?? 'inbox';
     const rows = part === 'top' ? [
       mk({ ic: 'inbox', name: 'Inbox', meta: String((this.props.inboxCount ?? 7) || ''), metaColor: '#fbbf24', ...(view === 'inbox' ? on : {}) }),
@@ -96,8 +99,9 @@ class Component extends DCLogic {
       ses('question', 'Question', '通知の再送処理を見直す', '8s', -1),
       wait ? ses('waiting', 'Waiting', '配信チェックを本番に出す', '6m', -1) : ses('', 'Working', '配信ログの保存期間を決める', '2m', -1),
       head('Repositories'),
-      repo(long ? 'notification-delivery-and-resend-service' : 'service', 3, !folded),
+      repo(long ? 'notification-delivery-and-resend-service' : 'service', 4, !folded, 1),
       ...(folded ? [...only('question', 'Question', '通知の再送処理を見直す', '8s')] : [
+      ...(calm ? [stuck] : []),
       ...fam(ses('', wait ? 'Waiting' : 'Working', long ? '通知まわりの改修と、再送の上限を設定で変えられるようにする作業' : '通知まわりの改修', wait ? '14m' : '12m', 0, { kids: true }), [
         { key: 'question', st: 'Question', name: '通知の再送処理を見直す', meta: '8s' },
         { st: 'Error', name: '統合テストの失敗を直す', meta: '4m' },
@@ -106,8 +110,8 @@ class Component extends DCLogic {
         { st: 'Done', name: '再試行の上限を設定に出す', meta: '1h' }
       ]),
       ses('', 'Approve', 'ステージングの設定を書き換える', '6m'),
+      ...(calm ? [] : [stuck]),
       ses('working', 'Working', '配信メトリクスを追加する', '30s'),
-      ses('', 'Working', 'リクエストの遅延を計測する', '1m'),
       ses('', 'Waiting', '配信の遅れを調べる', '4d'),
       ses('', 'Done', 'リクエスト上限を文書にする', '1h'),
       ses('', 'Done', 'キャッシュの挙動を調べる', '3h'),

@@ -65,7 +65,7 @@ body{margin:0}
 </sc-if>
 </main>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"update":{"editor":"boolean","default":false},"close":{"editor":"enum","options":["none","closing","failed","closed"],"default":"none"},"activity":{"editor":null},"filtered":{"editor":"boolean","default":false},"swipe":{"editor":"boolean","default":false},"sheet":{"editor":"enum","options":["none","rowMenu","close","saveView","sort"],"default":"none"},"sort":{"editor":"enum","options":["priority","updated","project"],"default":"priority"},"long":{"editor":"boolean","default":false},"later":{"editor":"enum","options":["none","open","resumed","failed"],"default":"none"},"empty":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"update":{"editor":"boolean","default":false},"close":{"editor":"enum","options":["none","closing","failed","closed"],"default":"none"},"activity":{"editor":null},"filtered":{"editor":"boolean","default":false},"swipe":{"editor":"boolean","default":false},"sheet":{"editor":"enum","options":["none","rowMenu","close","saveView","sort"],"default":"none"},"sort":{"editor":"enum","options":["priority","updated","project"],"default":"updated"},"long":{"editor":"boolean","default":false},"later":{"editor":"enum","options":["none","open","resumed","failed"],"default":"none"},"empty":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
   renderVals() {
     // close, later, long, empty: see InboxRows. swipe: the row slid left inside itself; the screen's left edge is the browser's back gesture.
@@ -78,7 +78,7 @@ class Component extends DCLogic {
       total: String(total), totalColor: total ? '#fbbf24' : '#a1a1aa',
       // The row actions and their sheets act on the Review row, the third row.
       pressed: sheet === 'rowMenu' || sheet === 'close' ? 2 : -1,
-      sort: p.sort ?? 'priority', sortOpen: sheet === 'sort',
+      sort: p.sort ?? 'updated', sortOpen: sheet === 'sort',
       // update: a new version is ready; the band sits right under the header.
       update: p.update ?? false,
       sheetRowMenu: sheet === 'rowMenu', sheetClose: sheet === 'close', sheetSaveView: sheet === 'saveView',

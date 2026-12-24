@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>番号と題名の全体に点線の下線を引く</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1240px; height: 300px; box-sizing: border-box; padding: 24px; display: flex; flex-direction: column; gap: 22px; overflow: hidden; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif">
+<section style="display: flex; flex-direction: column; gap: 8px"><h2 style="margin: 0; color: #a1a1aa; font-size: 13px; font-weight: 400">マージできるとき</h2><div style="display: grid; grid-template-columns: 760px 390px; column-gap: 40px; align-items: start"><div><dc-import name="MergeBand" prs="{{ idle }}" link="all" hint-size="100%,58px"></dc-import></div><div><dc-import name="MergeBand" prs="{{ idle }}" link="all" phone="{{ true }}" hint-size="100%,58px"></dc-import></div></div></section>
+<section style="display: flex; flex-direction: column; gap: 8px"><h2 style="margin: 0; color: #a1a1aa; font-size: 13px; font-weight: 400">マージに失敗したとき</h2><div style="display: grid; grid-template-columns: 760px 390px; column-gap: 40px; align-items: start"><div><dc-import name="MergeBand" prs="{{ failed }}" link="all" hint-size="100%,58px"></dc-import></div><div><dc-import name="MergeBand" prs="{{ failed }}" link="all" phone="{{ true }}" hint-size="100%,58px"></dc-import></div></div></section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1240,"height":300}}'>
+class Component extends DCLogic {
+  renderVals() { return { idle: [{ num: 2050, title: '再送処理を retry() にまとめる', state: 'idle' }, { num: 2061, title: '通知の再送処理をまとめて、上限を設定から渡せるようにし、待ち時間を指数で延ばす', state: 'idle' }], failed: [{ num: 2050, title: '', state: 'failed' }] }; }
+}
+</script>
+</body>
+</html>

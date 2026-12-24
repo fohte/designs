@@ -213,7 +213,7 @@ a{color:#ef4444}
 </div>
 </sc-if>
 <sc-if value="{{hasPending}}" hint-placeholder-val="{{ false }}"><div style="flex: none; position: relative; z-index: 5"><dc-import name="Pending" set="{{pending}}" open="{{pendingOpen}}" shown="{{pendingShown}}" hint-size="100%,37px"></dc-import></div></sc-if>
-<sc-if value="{{notStarting}}" hint-placeholder-val="{{ true }}"><div style="flex: none"><dc-import name="StatusBand" state="{{bandState}}" label="{{bandLabel}}" detail="{{bandDetail}}" hint-size="100%,58px"></dc-import></div></sc-if>
+<sc-if value="{{notStarting}}" hint-placeholder-val="{{ true }}"><div style="flex: none"><dc-import name="StatusBand" state="{{bandState}}" label="{{bandLabel}}" detail="{{bandDetail}}" targets="{{ bandTargets }}" hint-size="100%,58px"></dc-import></div></sc-if>
 
 <div style="flex: none; box-sizing: border-box; width: min(712px, calc(100% - 48px)); margin: 12px auto 6px"><dc-import name="Composer" form="pc" place="conversation" msg="{{composerText}}" placeholder="{{placeholder}}" images="{{composerImages}}" send="{{composerSend}}" hint="↵ Send · ⇧↵ / ⌥↵ New line · Esc Interrupt" hint2="⌥↑ / ⌥↓ My messages" hint-size="100%,110px"></dc-import></div>
 </sc-if>
@@ -284,7 +284,7 @@ class Component extends DCLogic {
     const V = {
       question: { engine: 'claude', title: '通知の再送処理を見直す', taskId: 'P1 tq-2048', taskTitle: '通知の信頼性を上げる', repo: 'example/service', userText: '通知の再送処理を見直して。失敗したら何回か再試行したい。', assistantText: '再送処理を', assistantCode: 'retry()', assistantTail: 'にまとめました。上限の回数だけ決めてください。', toolSummary: 'Edit client.ts · Read ×3 · Shell ×1', bandState: 'question', bandLabel: '', bandDetail: '再試行は 3 回で止めてよいですか?' },
       // waiting: the session stopped to wait on a PR merge (activityStatus 'waiting'), and the band shows what it waits on.
-      waiting: { engine: 'claude', title: '配信チェックを本番に出す', taskId: 'P1 tq-2050', taskTitle: '配信チェックを入れる', repo: 'example/web-app', userText: '配信チェックを本番に出して。', assistantText: '本番に出す変更を PR #2061 にまとめました。マージされたら', assistantCode: 'deploy', assistantTail: 'を流します。', toolSummary: 'Edit deploy.yml · Read ×2 · Shell ×1', bandState: 'waiting', bandLabel: '', bandDetail: 'PR #2061 のマージ待ち' },
+      waiting: { engine: 'claude', title: '配信チェックを本番に出す', taskId: 'P1 tq-2050', taskTitle: '配信チェックを入れる', repo: 'example/web-app', userText: '配信チェックを本番に出して。', assistantText: '本番に出す変更を PR #2061 にまとめました。マージされたら', assistantCode: 'deploy', assistantTail: 'を流します。', toolSummary: 'Edit deploy.yml · Read ×2 · Shell ×1', bandState: 'waiting', bandLabel: '', bandDetail: '', bandTargets: [{ kind: 'pr', id: 'example/web-app#2061', title: '配信チェックを本番に出す', wait: 'merge' }] },
       working: { engine: 'codex', title: '配信メトリクスを追加する', taskId: 'P3 tq-2055', taskTitle: '監視を整える', repo: 'example/service', userText: '配信の成功率と遅延をメトリクスに出して。', assistantText: '送信ごとに', assistantCode: 'delivery_latency_ms', assistantTail: 'を記録するようにしました。', toolSummary: 'Edit metrics.rs · Read ×4 · Shell ×2', bandState: 'working', bandLabel: 'Working · 18s', bandDetail: 'Bash  cargo test -p metrics' },
       review: { engine: 'codex', title: '配信チェックの PR を確認する', taskId: '', taskTitle: '', repo: 'example/web-app', userText: '配信チェックを足して PR にして。', assistantText: '配信前のチェックを', assistantCode: 'preflight()', assistantTail: 'にまとめて PR #2049 を作りました。crit で差分を見てください。', toolSummary: 'Edit preflight.ts · Read ×2 · Shell ×2', bandState: 'crit', bandLabel: '', bandDetail: 'crit · PR #2049 · 2m' },
       // drafts: the session opened drafts for review; draftsDetail names the one draft, or says how many and of what kinds.
@@ -307,7 +307,7 @@ class Component extends DCLogic {
       { isWithdrawn: true, kind: 'proposal', title: '通知の既定の音を決める' }
     ] : pending === 'todo' ? [{ isText: true, text: '音の一覧はステージングでも見られます。こちらは今確かめてください。' }] : [];
     // band: the session moved on after the screen's messages, e.g. it resumed when what it waited for was done.
-    if (this.props.band) Object.assign(V, { bandState: this.props.band.state, bandLabel: this.props.band.label ?? '', bandDetail: this.props.band.detail ?? '' });
+    if (this.props.band) Object.assign(V, { bandState: this.props.band.state, bandLabel: this.props.band.label ?? '', bandDetail: this.props.band.detail ?? '', bandTargets: this.props.band.targets });
     // vibe: 'on' | 'onParent' (on here and in an ancestor) | 'inherited' | 'off' | 'unavailable' (the repository's setting forbids it).
     const vibe = this.props.vibe ?? { question: 'inherited', working: 'on', review: 'off' }[variant] ?? 'off';
     const vibeOpen = this.props.vibeOpen ?? false;

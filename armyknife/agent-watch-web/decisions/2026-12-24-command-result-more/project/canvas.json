@@ -1,0 +1,74 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-24T10:47:05.692Z"
+  },
+  "title": "コマンドの結果の枠の、複数行のコマンドと Rewind",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "lines-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1130,
+      "h": 370,
+      "title": "今のまま"
+    },
+    "LinesInOutput.dc.html": {
+      "x": 1210,
+      "y": 0,
+      "w": 1130,
+      "h": 310,
+      "title": "全文を、出力の枠の先頭に出す"
+    },
+    "LinesInHeading.dc.html": {
+      "x": 2420,
+      "y": 0,
+      "w": 1130,
+      "h": 290,
+      "title": "全文を、見出しのすぐ下に出す"
+    },
+    "LinesOnPress.dc.html": {
+      "x": 3630,
+      "y": 0,
+      "w": 1130,
+      "h": 470,
+      "title": "ふだんは先頭の行だけにし、押すと全文を開く"
+    },
+    "RewindKeep.dc.html": {
+      "x": 0,
+      "y": 600,
+      "w": 1130,
+      "h": 160,
+      "title": "Rewind を右端に残す"
+    },
+    "RewindNone.dc.html": {
+      "x": 1210,
+      "y": 600,
+      "w": 1130,
+      "h": 160,
+      "title": "結果には Rewind を出さない"
+    }
+  },
+  "order": [
+    "lines-current.dc.html",
+    "LinesInOutput.dc.html",
+    "LinesInHeading.dc.html",
+    "LinesOnPress.dc.html",
+    "RewindKeep.dc.html",
+    "RewindNone.dc.html"
+  ],
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-12-23T12:52:59Z"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>今のまま</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1130px; height: 370px; box-sizing: border-box; padding: 24px; display: flex; flex-direction: column; gap: 12px; overflow: hidden; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif">
+<div style="display: grid; grid-template-columns: 672px 358px; column-gap: 50px; align-items: start"><div><div style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px"><div style="font-size: 12px; color: #a1a1aa">You · 12:03</div><div style="max-width: 100%; box-sizing: border-box; padding: 10px 14px; background: #1f1f1f; font-size: 13px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere">Command exited with code 0 in ~/src/example/web-app.
+
+Command:
+$ cd packages/notify
+$ bun install --frozen-lockfile
+$ bun run build &amp;&amp; \
+$   bun run test --reporter=verbose src/notify/retry.test.ts
+
+Output:
+ Test Files  7 passed (7)
+      Tests  45 passed (45)</div></div></div><div><div style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px"><div style="font-size: 12px; color: #a1a1aa">You · 12:03</div><div style="max-width: 100%; box-sizing: border-box; padding: 10px 14px; background: #1f1f1f; font-size: 14px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere">Command exited with code 0 in ~/src/example/web-app.
+
+Command:
+$ cd packages/notify
+$ bun install --frozen-lockfile
+$ bun run build &amp;&amp; \
+$   bun run test --reporter=verbose src/notify/retry.test.ts
+
+Output:
+ Test Files  7 passed (7)
+      Tests  45 passed (45)</div></div></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1130,"height":370}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

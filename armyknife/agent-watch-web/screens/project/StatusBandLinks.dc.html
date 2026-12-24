@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Status band links</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<main style="width: 1290px; height: 780px; box-sizing: border-box; padding: 32px 40px; overflow: hidden; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 14px; line-height: 1.55">
+<h1 style="margin: 0; font-size: 18px; font-weight: 700">Links in the band</h1>
+<p style="margin: 6px 0 0; color: #a1a1aa; font-size: 13px">A PR, issue or task named in the text is a link that opens it, on the one line and in the whole text. Tapping anywhere else on the line shows the full detail, or jumps back to the card for a question.</p>
+<div style="display: grid; grid-template-columns: 760px 390px; column-gap: 60px; margin-top: 20px; font-size: 12px; color: #8b8b94">
+<div>Desktop</div>
+<div>Phone</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 24px; margin-top: 12px">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="8">
+<section style="display: flex; flex-direction: column; gap: 8px; padding-top: 14px; border-top: 1px solid #2a2a2a">
+<h2 style="margin: 0; display: flex; align-items: baseline; gap: 12px; font-size: 13px; font-weight: 700">{{r.title}}<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 400; color: #8b8b94">{{r.source}}</span></h2>
+<div style="display: grid; grid-template-columns: 760px 390px; column-gap: 60px; align-items: start">
+<div style="width: 760px"><dc-import name="StatusBand" state="{{r.key}}" open="{{r.open}}" detail="{{r.detail}}" full="{{r.full}}" links="{{r.links}}" hint-size="100%,58px"></dc-import></div>
+<div style="width: 390px"><dc-import name="StatusBand" state="{{r.key}}" phone="{{ true }}" open="{{r.open}}" detail="{{r.detail}}" full="{{r.full}}" links="{{r.links}}" hint-size="100%,110px"></dc-import></div>
+</div>
+</section>
+</sc-for>
+</div>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1290,"height":780}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      rows: [
+        { key: 'waiting', title: 'Waiting, nothing registered · a PR in the text', source: 'the PR is a link, the rest of the line expands', open: false, detail: 'example/service#2061 の CI が通るのを待っています。通ったら PR をレビューに出します。', links: [{ kind: 'pr', id: 'example/service#2061', title: '通知の再送処理をまとめる' }] },
+        { key: 'waiting', title: 'Waiting, nothing registered · a PR in the text · tapped', source: 'links stay links in the whole text', open: true, detail: 'example/service#2061 の CI が通るのを待っています。通ったら PR をレビューに出します。', links: [{ kind: 'pr', id: 'example/service#2061', title: '通知の再送処理をまとめる' }] },
+        { key: 'question', title: 'Question · a PR in the text', source: 'the PR is a link, the rest of the line jumps to the card', open: false, detail: 'example/service#2061 の再試行は 3 回で止めてよいですか?', links: [{ kind: 'pr', id: 'example/service#2061', title: '通知の再送処理をまとめる' }] },
+        { key: 'background', title: 'Background tasks only · a PR in the text · tapped', source: 'the line expands to every task', open: true, detail: 'example/service#2061 の CI を待つ · 4m 10s', full: 'example/service#2061 の CI を待つ · 4m 10s\n依存の更新を確かめる · 1m 02s', links: [{ kind: 'pr', id: 'example/service#2061', title: '通知の再送処理をまとめる' }] }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

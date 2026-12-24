@@ -1,0 +1,58 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-24T11:16:19.176Z"
+  },
+  "title": "待っていた相手が片付いてから再開するまでの帯",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "settled-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1240,
+      "h": 540,
+      "title": "今のまま"
+    },
+    "SettledHeading.dc.html": {
+      "x": 1320,
+      "y": 0,
+      "w": 1240,
+      "h": 560,
+      "title": "1 行目を結果に変え、相手のリンクを残す"
+    },
+    "SettledAfterTitle.dc.html": {
+      "x": 2640,
+      "y": 0,
+      "w": 1240,
+      "h": 560,
+      "title": "1 行目は Waiting のまま、リンクの後ろに結果を足す"
+    },
+    "SettledGone.dc.html": {
+      "x": 3960,
+      "y": 0,
+      "w": 1240,
+      "h": 480,
+      "title": "片付いたら帯を消す"
+    }
+  },
+  "order": [
+    "settled-current.dc.html",
+    "SettledHeading.dc.html",
+    "SettledAfterTitle.dc.html",
+    "SettledGone.dc.html"
+  ],
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-12-23T12:52:59Z"
+    }
+  ]
+}

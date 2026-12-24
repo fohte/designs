@@ -1,0 +1,50 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-24T11:16:19.174Z"
+  },
+  "title": "帯の文の中の参照",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "refs-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1240,
+      "h": 650,
+      "title": "今のまま"
+    },
+    "RefsWhenOpen.dc.html": {
+      "x": 1320,
+      "y": 0,
+      "w": 1240,
+      "h": 650,
+      "title": "開いた全文の中だけリンクにする"
+    },
+    "RefsAlways.dc.html": {
+      "x": 2640,
+      "y": 0,
+      "w": 1240,
+      "h": 650,
+      "title": "閉じた 1 行の中でもリンクにする"
+    }
+  },
+  "order": [
+    "refs-current.dc.html",
+    "RefsWhenOpen.dc.html",
+    "RefsAlways.dc.html"
+  ],
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-12-23T12:52:59Z"
+    }
+  ]
+}

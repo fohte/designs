@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Waiting while background tasks run</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<main style="width: 1290px; height: 980px; box-sizing: border-box; padding: 32px 40px; overflow: hidden; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 14px; line-height: 1.55">
+<h1 style="margin: 0; font-size: 18px; font-weight: 700">Waiting while background tasks run</h1>
+<p style="margin: 6px 0 0; color: #a1a1aa; font-size: 13px">The first line ends with the count, and ▸ opens the tasks together with everything it waits for. On the phone, Resumes automatically moves into the opened band.</p>
+<div style="display: flex; flex-direction: column; gap: 24px; margin-top: 20px">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="4">
+<section style="display: flex; flex-direction: column; gap: 8px; padding-top: 14px; border-top: 1px solid #2a2a2a">
+<h2 style="margin: 0; font-size: 13px; font-weight: 700">{{r.title}}</h2>
+<div style="display: grid; grid-template-columns: 760px 390px; column-gap: 60px; align-items: start">
+<div style="width: 760px"><dc-import name="StatusBand" state="waiting" targets="{{ r.targets }}" tasks="{{ tasks }}" open="{{r.open}}" hint-size="100%,58px"></dc-import></div>
+<div style="width: 390px"><dc-import name="StatusBand" state="waiting" targets="{{ r.targets }}" tasks="{{ tasks }}" phone="{{ true }}" open="{{r.open}}" hint-size="100%,66px"></dc-import></div>
+</div>
+</section>
+</sc-for>
+</div>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1290,"height":980}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const pr = { kind: 'pr', id: 'example/service#2061', title: '通知の再送処理をまとめる', wait: 'merge' };
+    const many = [{ ...pr, done: true }, { ...pr, id: 'example/service#2064', title: '再送の間隔を設定で変える' }, { ...pr, id: 'example/web#418', title: '再送の結果を一覧に出す', wait: 'approval' }];
+    const tasks = [{ name: '開発サーバーを動かす', time: '12m 40s' }, { name: '依存の更新を確かめる', time: '1m 02s' }];
+    return {
+      tasks,
+      rows: [
+        { title: 'One PR to merge', targets: [pr], open: false },
+        { title: 'One PR to merge · tapped', targets: [pr], open: true },
+        { title: 'Three, one of them done', targets: many, open: false },
+        { title: 'Three, one of them done · tapped', targets: many, open: true }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

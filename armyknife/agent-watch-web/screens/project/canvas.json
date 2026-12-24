@@ -3523,6 +3523,30 @@
       "h": 780,
       "title": "返信欄の上の帯 · 待っている相手",
       "page": "conversation"
+    },
+    "StatusBandSettled.dc.html": {
+      "x": 2740,
+      "y": 6410,
+      "w": 1290,
+      "h": 900,
+      "title": "返信欄の上の帯 · 相手が片付いてから再開するまで",
+      "page": "conversation"
+    },
+    "StatusBandTasks.dc.html": {
+      "x": 4110,
+      "y": 6410,
+      "w": 1290,
+      "h": 980,
+      "title": "返信欄の上の帯 · 待つあいだに動く background task",
+      "page": "conversation"
+    },
+    "StatusBandLinks.dc.html": {
+      "x": 5480,
+      "y": 6410,
+      "w": 1290,
+      "h": 780,
+      "title": "返信欄の上の帯 · 文の中のリンク",
+      "page": "conversation"
     }
   },
   "order": [
@@ -3966,7 +3990,10 @@
     "StatusReviewPostedActivity.dc.html",
     "PhoneStatusReviewPostedActivity.dc.html",
     "CommandResult.dc.html",
-    "CommandResults.dc.html"
+    "CommandResults.dc.html",
+    "StatusBandSettled.dc.html",
+    "StatusBandTasks.dc.html",
+    "StatusBandLinks.dc.html"
   ],
   "pages": [
     {

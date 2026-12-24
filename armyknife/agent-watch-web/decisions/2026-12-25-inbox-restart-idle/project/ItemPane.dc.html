@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Inbox item</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<section aria-label="{{it.title}}" style="position: relative; width: 100%; height: {{h}}; box-sizing: border-box; display: flex; flex-direction: column; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: {{fs}}; line-height: 1.55">
+<header style="flex: none; height: 48px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 {{barX}}; border-bottom: 1px solid #2a2a2a; font-size: 13px; color: #a1a1aa">
+<sc-if value="{{phone}}" hint-placeholder-val="{{ false }}"><button type="button" aria-label="Back to Inbox" style="width: 40px; height: 44px; border: 0; background: transparent; color: #fafafa; font-size: 22px">‹</button></sc-if>
+<span>{{it.n}} of {{total}}</span>
+<span style="margin-left: auto; display: flex; gap: 4px"><button type="button" aria-label="Previous item" style="width: {{btn}}; height: {{btn}}; border: 0; background: transparent; color: #a1a1aa; font-size: 13px">↑</button><button type="button" aria-label="Next item" style="width: {{btn}}; height: {{btn}}; border: 0; background: transparent; color: #a1a1aa; font-size: 13px">↓</button></span>
+</header>
+<div style="flex: 1; min-height: 0; overflow-y: auto; padding: {{bodyPad}}">
+<div style="max-width: 712px; margin: 0 auto">
+<div style="padding: 0 {{x}} 14px">
+<div style="font-size: 12.5px; color: {{it.color}}">{{it.kind}}</div>
+<h2 style="margin: 2px 0 6px; font-size: 20px; line-height: 1.4">{{it.title}}</h2>
+<div style="font-size: 13px; color: #a1a1aa">{{it.session}} · <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px">example/{{it.repo}}</span> · {{it.age}}</div>
+</div>
+<sc-if value="{{isCard}}" hint-placeholder-val="{{ false }}"><dc-import name="PendingCard" item="{{ it.card }}" phone="{{ phone }}" hint-size="100%,200px"></dc-import></sc-if>
+<sc-if value="{{isQuestion}}" hint-placeholder-val="{{ false }}"><div style="padding: 0 {{x}} 14px">
+<sc-for list="{{choices}}" as="c" hint-placeholder-count="3"><button type="button" style="width: 100%; min-height: {{rowH}}; box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 0 14px; border: 1px solid #2a2a2a; border-bottom-width: {{c.bw}}; background: transparent; color: #fafafa; font-family: inherit; font-size: inherit; text-align: left"><kbd style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #a1a1aa">{{c.key}}</kbd>{{c.label}}</button></sc-for>
+<textarea aria-label="Or enter your own answer" rows="1" placeholder="Or enter your own answer" style="display: block; width: 100%; box-sizing: border-box; margin: 10px 0; padding: 6px 8px; border: 1px solid #3f3f46; background: #141414; color: #fafafa; font-family: inherit; font-size: {{taFs}}; line-height: 1.5; resize: none"></textarea>
+<div style="display: flex; gap: 8px"><button type="button" style="height: {{btnH}}; padding: 0 12px; border: 1px solid #fafafa; background: #fafafa; color: #0a0a0a; font-family: inherit; font-size: 12px; font-weight: 700">Send answers</button><button type="button" style="height: {{btnH}}; padding: 0 12px; border: 1px solid #3f3f46; background: transparent; color: #d4d4d8; font-family: inherit; font-size: 12px">No answer</button></div>
+</div></sc-if>
+<sc-if value="{{isMerge}}" hint-placeholder-val="{{ false }}"><div style="padding: 0 {{x}} 14px">
+<div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px; color: #d4d4d8"><span aria-hidden="true" style="flex: none; width: 7px; height: 7px; background: #4ade80"></span>CI passed · No conflicts</div>
+<sc-if value="{{canMerge}}" hint-placeholder-val="{{ true }}"><button type="button" aria-label="Merge PR #2057" aria-haspopup="dialog" style="height: {{btnH}}; padding: 0 14px; border: 1px solid #fafafa; background: #fafafa; color: #0a0a0a; font-family: inherit; font-size: 12px; font-weight: 700">Merge</button></sc-if>
+<sc-if value="{{mergeResult}}" hint-placeholder-val="{{ false }}"><dc-import name="MergeButton" num="{{ 2057 }}" state="{{mergeState}}" form="{{mergeForm}}" hint-size="160px,28px"></dc-import></sc-if>
+</div></sc-if>
+<sc-if value="{{isApprove}}" hint-placeholder-val="{{ false }}"><div style="padding: 0 {{x}} 14px">
+<pre style="margin: 0 0 10px; padding: 10px 12px; background: #131313; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #d4d4d8; white-space: pre-wrap; overflow-wrap: anywhere">kubectl rollout restart deploy/service -n staging</pre>
+<div style="display: flex; gap: 8px"><button type="button" style="height: {{btnH}}; padding: 0 12px; border: 1px solid #fafafa; background: #fafafa; color: #0a0a0a; font-family: inherit; font-size: 12px; font-weight: 700">Approve</button><button type="button" style="height: {{btnH}}; padding: 0 12px; border: 1px solid #3f3f46; background: transparent; color: #d4d4d8; font-family: inherit; font-size: 12px">Reject</button></div>
+</div></sc-if>
+<sc-if value="{{free}}" hint-placeholder-val="{{ true }}"><div style="padding: 0 {{x}} 14px">
+<h3 style="margin: 0 0 6px; font-size: 12.5px; font-weight: 700; color: #a1a1aa">Latest reply</h3>
+<p style="margin: 0; color: #d4d4d8">{{it.reply}}</p>
+</div></sc-if>
+<div style="display: flex; gap: 20px; padding: 0 {{x}} 12px"><sc-if value="{{isMerge}}" hint-placeholder-val="{{ false }}"><a href="#" style="min-height: {{linkH}}; display: inline-flex; align-items: center; gap: 6px; color: #d4d4d8; font-size: 13px">Open PR <span aria-hidden="true">↗</span></a></sc-if><a href="#" style="min-height: {{linkH}}; display: inline-flex; align-items: center; gap: 6px; color: #d4d4d8; font-size: 13px">Open conversation <span aria-hidden="true">↗</span></a></div>
+<sc-if value="{{choice}}" hint-placeholder-val="{{ false }}"><div style="margin: 0 {{x}}; padding-top: 14px; border-top: 1px solid #2a2a2a">
+<h3 style="margin: 0 0 6px; font-size: 12.5px; font-weight: 700; color: #a1a1aa">Latest reply</h3>
+<p style="margin: 0; color: #d4d4d8">{{it.reply}}</p>
+</div></sc-if>
+</div>
+</div>
+<sc-if value="{{rBand}}" hint-placeholder-val="{{ false }}"><div role="status" style="flex: none; box-sizing: border-box; width: {{bandW}}; min-height: 44px; margin: {{bandM}}; display: flex; align-items: center; gap: 12px; padding: {{bandP}}; border: 0 solid {{bandC}}; border-width: {{bandB}}; background: #141414"><span aria-hidden="true" style="flex: none; width: 8px; height: 8px; background: #a1a1aa"></span><span style="min-width: 0; flex: 1"><span style="font-weight: 700">Restarts when idle</span></span><button type="button" style="flex: none; height: {{cancelH}}; padding: 0 12px; border: 1px solid #3f3f46; background: transparent; color: #fafafa; font-family: inherit; font-size: 12.5px">Cancel restart</button></div></sc-if>
+<sc-if value="{{rOld}}" hint-placeholder-val="{{ false }}"><div role="status" style="flex: none; box-sizing: border-box; width: {{bandW}}; min-height: 44px; margin: {{bandM}}; display: flex; align-items: center; gap: 12px; padding: {{bandP}}; border: 0 solid {{bandC}}; border-width: {{bandB}}; background: #141414"><span aria-hidden="true" style="flex: none; width: 8px; height: 8px; background: #a1a1aa"></span><span style="min-width: 0; flex: 1"><span style="font-weight: 700">Restarts when idle</span> <span style="color: #a1a1aa; font-size: 13px">· after this turn, background tasks, and subagents finish</span></span><button type="button" style="flex: none; height: {{cancelH}}; padding: 0 12px; border: 1px solid #3f3f46; background: transparent; color: #fafafa; font-family: inherit; font-size: 12.5px">Cancel restart</button></div></sc-if>
+<sc-if value="{{rStatus}}" hint-placeholder-val="{{ false }}"><div style="flex: none"><dc-import name="StatusBand" state="crit" detail="crit · PR #2049 · 2m" phone="{{ phone }}" hint-size="100%,58px"></dc-import></div></sc-if>
+<sc-if value="{{reply}}" hint-placeholder-val="{{ true }}"><div style="flex: none; padding: {{botPad}}; border-top: 1px solid #2a2a2a; background: #0a0a0a"><div style="max-width: 680px; margin: 0 auto"><dc-import name="Composer" form="{{form}}" place="conversation" msg="" placeholder="Reply to this session" images="{{ 0 }}" rows="{{ 1 }}" send="dim" hint="↵ Send · ⇧↵ / ⌥↵ New line" hint-size="100%,90px"></dc-import></div></div></sc-if>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"phone":{"editor":"boolean","default":false},"kind":{"editor":"enum","options":["Proposal","To-do","Review","Error","Approve","Question","Merge"],"default":"Question"},"n":{"editor":"int","default":0},"total":{"editor":"int","default":7},"title":{"editor":"text","default":""},"repo":{"editor":"text","default":""},"age":{"editor":"text","default":""},"h":{"editor":null},"restart":{"editor":"enum","options":["no","band","status","only","old"],"default":"no"},"merge":{"editor":"enum","options":["idle","merging","failed"],"default":"idle"},"$preview":{"width":700,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // n, title, repo, age: replace those of the sample item where the list beside it differs.
+    const phone = this.props.phone ?? false, kind = this.props.kind ?? 'Question';
+    const it = {
+      Proposal: { n: 7, title: 'アラートの送り先', session: 'アラートの送り先を決める', repo: 'observability', age: '12m', reply: 'アラートを、すぐ対応するものと翌日でよいものに分けました。送り先だけが決まっていません。', card: { kind, detail: 'すぐ対応するアラートをどこに送るかを決めてください。', options: [
+        { label: '当番の人に直接送る', recommended: true, desc: '1 人だけに届く。', pro: '誰が対応するかがすぐ決まる', con: '当番が気づかないと止まる' },
+        { label: 'チームのチャンネルに送る', desc: '全員に届く。', pro: '手の空いた人が対応できる', con: '誰も手を挙げないことがある' }] } },
+      'To-do': { n: 2, title: 'ステージングで再送を試す', session: '通知の再送処理を見直す', repo: 'service', age: '3m', reply: 'ステージングに入れました。', card: { kind, detail: '通知を 1 件送り、失敗したあとに届き直すかを確かめてください。' } },
+      Review: { n: 3, title: 'PR #2049 配信前のチェックを追加する', session: '配信チェックの PR を確認する', repo: 'web-app', age: '2m', reply: '配信前のチェックを 1 か所にまとめて PR を作りました。', card: { kind } },
+      Error: { n: 4, title: 'テストが exit code 101 で終了しました', session: '統合テストの失敗を直す', repo: 'service', age: '4m', reply: '送信先のモックが応答せず、テストが 2 件落ちたままです。モックを直すか、この 2 件を外すかで止まっています。どちらにしますか?' },
+      Approve: { n: 6, title: 'Bash の実行', session: 'ステージングの設定を書き換える', repo: 'service', age: '6m', reply: '設定を書き換えました。反映するために再起動します。' },
+      Merge: { n: 7, title: 'PR #2057 再送の結果を送信ログに書く', session: '再送の記録を残す', repo: 'service', age: '9m', reply: '再送した回数と結果を送信ログに書くようにしました。テストも足してあります。' },
+      Question: { n: 1, title: '再試行は 3 回で止めてよいですか?', session: '通知の再送処理を見直す', repo: 'service', age: '8s', reply: '再送の処理を 1 か所にまとめました。上限の回数だけ決めてください。' }
+    }[kind];
+    const free = kind === 'Error', mergeState = this.props.merge ?? 'idle';
+    const p = this.props;
+    return {
+      total: p.total ?? 7,
+      rBand: ['band', 'status', 'only'].includes(p.restart), rOld: p.restart === 'old', rStatus: p.restart === 'status', reply: !['only', 'old'].includes(p.restart),
+      cancelH: phone ? '44px' : '32px', bandW: phone ? '100%' : 'min(712px, calc(100% - 48px))', bandM: phone ? '0' : '12px auto', bandP: phone ? '8px 12px' : '6px 6px 6px 14px', bandC: phone ? '#2a2a2a' : '#3f3f46', bandB: phone ? '1px 0 0' : '1px',
+      phone, form: phone ? 'phone' : 'pc', h: p.h ?? (phone ? '844px' : '900px'), fs: phone ? '15px' : '14px',
+      it: { ...it, n: p.n || it.n, title: p.title || it.title, repo: p.repo || it.repo, age: p.age || it.age, kind, color: kind === 'Error' ? '#f87171' : '#fbbf24' },
+      isCard: ['Proposal', 'To-do', 'Review'].includes(kind), isQuestion: kind === 'Question', isApprove: kind === 'Approve',
+      // merge: what Merge did after its confirmation. A merged PR leaves the list, so it has no state here.
+      isMerge: kind === 'Merge', canMerge: mergeState === 'idle', mergeResult: mergeState !== 'idle', mergeState, mergeForm: phone ? 'phone' : 'row',
+      free, choice: !free,
+      choices: ['3 回で止める', '5 回まで続ける', '上限を設定ファイルに出す'].map((label, i) => ({ key: i + 1, label, bw: i < 2 ? '0' : '1px' })),
+      barX: phone ? '6px' : '18px', btn: phone ? '40px' : '28px', btnH: phone ? '44px' : '28px', rowH: phone ? '48px' : '40px', taFs: phone ? '16px' : '13px', linkH: phone ? '44px' : '28px',
+      bodyPad: phone ? '16px 0' : '28px 24px', x: phone ? '14px' : '16px', botPad: phone ? '10px' : '12px 24px'
+    };
+  }
+}
+</script>
+</body>
+</html>

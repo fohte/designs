@@ -52,10 +52,11 @@ body{margin:0}
 </div></sc-if>
 </div>
 </div>
+<sc-if value="{{restart}}" hint-placeholder-val="{{ false }}"><div style="flex: none; width: {{restartW}}; margin: {{restartM}}"><dc-import name="RestartBand" phone="{{ phone }}" hint-size="100%,46px"></dc-import></div></sc-if>
 <div style="flex: none; padding: {{botPad}}; border-top: 1px solid #2a2a2a; background: #0a0a0a"><div style="max-width: 680px; margin: 0 auto"><dc-import name="Composer" form="{{form}}" place="conversation" msg="" placeholder="Reply to this session" images="{{ 0 }}" rows="{{ 1 }}" send="dim" hint="↵ Send · ⇧↵ / ⌥↵ New line" hint-size="100%,90px"></dc-import></div></div>
 </section>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"phone":{"editor":"boolean","default":false},"kind":{"editor":"enum","options":["Proposal","To-do","Review","Error","Approve","Question","Merge"],"default":"Question"},"n":{"editor":"int","default":0},"total":{"editor":"int","default":7},"title":{"editor":"text","default":""},"repo":{"editor":"text","default":""},"age":{"editor":"text","default":""},"h":{"editor":null},"merge":{"editor":"enum","options":["idle","merging","failed"],"default":"idle"},"$preview":{"width":700,"height":900}}'>
+<script type="text/x-dc" data-dc-script data-props='{"phone":{"editor":"boolean","default":false},"kind":{"editor":"enum","options":["Proposal","To-do","Review","Error","Approve","Question","Merge"],"default":"Question"},"n":{"editor":"int","default":0},"total":{"editor":"int","default":7},"title":{"editor":"text","default":""},"repo":{"editor":"text","default":""},"age":{"editor":"text","default":""},"h":{"editor":null},"restart":{"editor":"boolean","default":false},"merge":{"editor":"enum","options":["idle","merging","failed"],"default":"idle"},"$preview":{"width":700,"height":900}}'>
 class Component extends DCLogic {
   renderVals() {
     // n, title, repo, age: replace those of the sample item where the list beside it differs.
@@ -75,6 +76,8 @@ class Component extends DCLogic {
     const p = this.props;
     return {
       total: p.total ?? 7,
+      // restart: Restart when idle is pending for the session. The reply box stays.
+      restart: p.restart ?? false, restartW: phone ? '100%' : 'min(712px, calc(100% - 48px))', restartM: phone ? '0' : '12px auto',
       phone, form: phone ? 'phone' : 'pc', h: p.h ?? (phone ? '844px' : '900px'), fs: phone ? '15px' : '14px',
       it: { ...it, n: p.n || it.n, title: p.title || it.title, repo: p.repo || it.repo, age: p.age || it.age, kind, color: kind === 'Error' ? '#f87171' : '#fbbf24' },
       isCard: ['Proposal', 'To-do', 'Review'].includes(kind), isQuestion: kind === 'Question', isApprove: kind === 'Approve',

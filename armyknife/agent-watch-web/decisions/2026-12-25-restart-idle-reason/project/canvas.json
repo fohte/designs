@@ -1,0 +1,58 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-24T16:31:00.726Z"
+  },
+  "title": "Restarts when idle の帯で、何を待っているかを示す",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "restart-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1240,
+      "h": 180,
+      "title": "今のまま"
+    },
+    "ReasonBelow.dc.html": {
+      "x": 1320,
+      "y": 0,
+      "w": 1240,
+      "h": 1160,
+      "title": "すぐ下の状態の帯で見せる"
+    },
+    "ReasonInside.dc.html": {
+      "x": 2640,
+      "y": 0,
+      "w": 1240,
+      "h": 880,
+      "title": "予約の帯の 2 行目に出し、複数なら ▸ で開く"
+    },
+    "ReasonAll.dc.html": {
+      "x": 3960,
+      "y": 0,
+      "w": 1240,
+      "h": 760,
+      "title": "予約の帯の中に、いつも全部並べる"
+    }
+  },
+  "order": [
+    "restart-current.dc.html",
+    "ReasonBelow.dc.html",
+    "ReasonInside.dc.html",
+    "ReasonAll.dc.html"
+  ],
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-12-23T12:52:59Z"
+    }
+  ]
+}

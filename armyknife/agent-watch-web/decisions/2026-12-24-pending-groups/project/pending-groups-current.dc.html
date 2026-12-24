@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>今</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1470px; height: 960px; box-sizing: border-box; padding: 20px; display: flex; gap: 30px; background: #e4e4e7; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif">
+<div style="flex: none; width: 700px"><h2 style="margin: 0 0 10px; font-size: 15px; line-height: 20px; font-weight: 700; color: #27272a">5 件 · 1 行を押して一覧を開いた</h2><dc-import name="Bottom" group="none" set="many" full="{{ false }}" phone="{{ false }}" h="560px" hint-size="100%,560px"></dc-import></div>
+<div style="flex: none; width: 700px"><h2 style="margin: 0 0 10px; font-size: 15px; line-height: 20px; font-weight: 700; color: #27272a">12 件 · 一覧を下までスクロールした分も全部出したもの</h2><dc-import name="Bottom" group="none" set="pile" full="{{ true }}" phone="{{ false }}" h="890px" hint-size="100%,890px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1470,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

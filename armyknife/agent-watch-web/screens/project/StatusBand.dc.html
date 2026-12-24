@@ -26,6 +26,18 @@ body{margin:0}
 <sc-if value="{{showFull}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 0 {{padX}} 10px; padding-left: calc({{padX}} + {{fullIndent}}); color: #d4d4d8; font-size: {{fsDetail}}; white-space: pre-line">{{full}}</p></sc-if>
 </div>
 </sc-if>
+<sc-if value="{{isWait}}" hint-placeholder-val="{{ false }}">
+<div role="status" aria-live="polite" aria-label="Session status" style="width: 100%; box-sizing: border-box; padding: 0 {{padX}}; border-top: 1px solid #2a2a2a; background: #0f0f0f; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: {{fs}}; line-height: 1.4">
+<div style="padding: {{waitPad}} 0; display: flex; align-items: center; gap: 8px">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<div style="display: flex; align-items: center; gap: 8px; white-space: nowrap"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; width: {{iconPx}}; height: {{iconPx}}"><path d="M5 22h14"></path><path d="M5 2h14"></path><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"></path><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"></path></svg><strong style="flex: none">{{label}}</strong><sc-if value="{{manyWaits}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="flex: none; color: #71717a">·</span><span style="flex: none; color: #a1a1aa">{{progress}}</span></sc-if><sc-if value="{{resumesInHead}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="flex: none; color: #71717a">·</span><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; color: #a1a1aa; font-size: 12px">Resumes automatically</span></sc-if></div>
+<sc-if value="{{waitClosed}}" hint-placeholder-val="{{ true }}"><sc-for list="{{nextWait}}" as="x" hint-placeholder-count="1"><div style="padding-left: {{fullIndent}}; display: flex; gap: 8px; min-width: 0; font-size: {{fsWait}}; white-space: nowrap"><a href="#" target="_blank" rel="noopener noreferrer" style="min-width: 0; padding: {{tapY}} 0; margin: -{{tapY}} 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: {{x.color}}; text-decoration: underline dotted #a1a1aa; text-underline-offset: 4px"><svg role="img" aria-label="{{x.state}}" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="{{x.dc}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; vertical-align: -2px"><path d="{{x.d}}"></path></svg><span style="margin-left: 4px; font-family: 'JetBrains Mono', monospace; font-size: 0.9em">{{x.id}}</span> {{x.title}}</a><sc-if value="{{x.more}}" hint-placeholder-val="{{ false }}"><span style="flex: none; color: #a1a1aa">{{x.more}}</span></sc-if></div></sc-for></sc-if>
+</div>
+<sc-if value="{{manyWaits}}" hint-placeholder-val="{{ false }}"><button type="button" aria-expanded="{{openStr}}" aria-label="Show everything this session waits for" style="flex: none; width: {{waitBtn}}; height: {{waitBtn}}; margin: -8px {{waitBtnEdge}} -8px 0; padding: 0; border: 0; background: transparent; color: #a1a1aa; font-family: inherit; font-size: 13px">{{chev}}</button></sc-if>
+</div>
+<sc-if value="{{waitOpen}}" hint-placeholder-val="{{ false }}"><ul style="margin: 0; padding: 0 0 {{waitListEnd}} {{fullIndent}}; list-style: none"><sc-for list="{{waits}}" as="x" hint-placeholder-count="3"><li style="min-height: {{waitRow}}; padding: {{waitRowPad}} 0; box-sizing: border-box; display: flex; flex-direction: {{waitDir}}; align-items: {{waitAlign}}; justify-content: {{waitJustify}}; gap: {{waitGap}}; min-width: 0"><span style="max-width: 100%; min-width: 0; display: flex"><a href="#" target="_blank" rel="noopener noreferrer" style="min-width: 0; padding: {{tapY}} 0; margin: -{{tapY}} 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: {{x.color}}; text-decoration: underline dotted #a1a1aa; text-underline-offset: 4px"><svg role="img" aria-label="{{x.state}}" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="{{x.dc}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; vertical-align: -2px"><path d="{{x.d}}"></path></svg><span style="margin-left: 4px; font-family: 'JetBrains Mono', monospace; font-size: 0.9em">{{x.id}}</span> {{x.title}}</a></span><sc-if value="{{waitDot}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="flex: none; color: #71717a">·</span></sc-if><span style="flex: none; padding-left: {{waitStateIndent}}; color: {{x.stateColor}}; font-size: {{fsDetail}}">{{x.wait}}</span></li></sc-for></ul><sc-if value="{{waitFoot}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 0 0 10px {{fullIndent}}; color: #a1a1aa; font-size: {{fsDetail}}">Resumes automatically when all are done</p></sc-if></sc-if>
+</div>
+</sc-if>
 <sc-if value="{{desk}}" hint-placeholder-val="{{ true }}">
 <div role="group" aria-label="Session status" style="width: 100%; box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 10px max(24px, calc((100% - 712px) / 2)); border-top: 1px solid {{bandLine}}; background: #0f0f0f; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; line-height: 1.55">
 <div role="status" aria-live="polite" style="flex: 1; min-width: 0; display: flex; flex-direction: column">
@@ -49,7 +61,7 @@ body{margin:0}
 </div>
 </sc-if>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["working","compacting","background","crit","critBg","drafts","question","permission","waiting","idle"],"default":"crit"},"phone":{"editor":"boolean","default":false},"open":{"editor":"boolean","default":false},"label":{"editor":"text","default":""},"detail":{"editor":"text","default":""},"$preview":{"width":760,"height":60}}'>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["working","compacting","background","crit","critBg","drafts","question","permission","waiting","idle"],"default":"crit"},"phone":{"editor":"boolean","default":false},"open":{"editor":"boolean","default":false},"label":{"editor":"text","default":""},"detail":{"editor":"text","default":""},"targets":{"editor":null},"$preview":{"width":760,"height":60}}'>
 class Component extends DCLogic {
   renderVals() {
     const st = this.props.state ?? 'crit';
@@ -73,13 +85,35 @@ class Component extends DCLogic {
     const tone = T ? T.tone : 'neutral';
     const warn = tone === 'warning';
     const crit = !!T && T.kind === 'crit';
+    // targets: [{ kind: 'pr' | 'task', id, title, wait: 'merge' | 'approval' | 'completion', done }], what the session registered to wait for.
+    const targets = st === 'waiting' ? this.props.targets ?? [] : [];
+    const isWait = targets.length > 0, many = targets.length > 1;
+    const PR = 'M9 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM21 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0z';
+    const waits = targets.map((t) => {
+      const merged = t.done && t.wait === 'merge', task = t.kind === 'task';
+      return {
+        id: t.id, title: t.title, done: !!t.done,
+        d: task ? 'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z' : PR + (merged ? 'M6 21V9a9 9 0 0 0 9 9' : 'M13 6h3a2 2 0 0 1 2 2v7M6 9v12'),
+        dc: task ? '#a1a1aa' : merged ? '#c084fc' : '#4ade80', state: task ? (t.done ? 'Completed' : 'To do') : merged ? 'Merged' : 'Open',
+        color: t.done ? '#a1a1aa' : '#fafafa', stateColor: t.done ? '#4ade80' : '#a1a1aa',
+        wait: t.done ? { merge: 'Merged', approval: 'Approved', completion: 'Completed' }[t.wait] : 'Waiting for ' + t.wait
+      };
+    });
+    const left = waits.filter(w => !w.done);
     const detail = this.props.detail || (T ? (phone && T.phoneDetail) || T.detail : '');
     return {
       action: (T && T.action) || 'Review in crit',
-      line: !!T && !crit,
+      isWait, waits, manyWaits: many, waitOpen: many && open, waitClosed: !many || !open,
+      nextWait: left.slice(0, 1).map(w => ({ ...w, more: left.length > 1 ? '+' + (left.length - 1) : '' })),
+      progress: `${waits.length - left.length} of ${waits.length} done`,
+      resumesInHead: !phone || !many, waitFoot: phone,
+      waitPad: phone ? '8px' : '7px', waitBtn: phone ? '44px' : '28px', waitBtnEdge: phone ? '-12px' : '-8px',
+      waitRow: phone ? '44px' : '26px', waitRowPad: phone ? '4px' : '0', waitDir: phone ? 'column' : 'row', waitAlign: phone ? 'flex-start' : 'center', waitJustify: phone ? 'center' : 'flex-start', waitGap: phone ? '2px' : '8px', waitDot: !phone, waitStateIndent: phone ? '17px' : '0', waitListEnd: phone ? '4px' : '6px',
+      tapY: phone ? '8px' : '0px', fsWait: phone ? '13px' : '12.5px',
+      line: !!T && !crit && !isWait,
       desk: crit && !phone,
       phoneBand: crit && phone,
-      label: this.props.label || (T ? T.label : ''),
+      label: this.props.label || (isWait && !many ? waits[0].wait : T ? T.label : ''),
       detail,
       full: (T && T.full) || detail,
       // Question and permission jump back to their card in the conversation instead of expanding.

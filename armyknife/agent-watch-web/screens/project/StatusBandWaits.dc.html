@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>What a waiting session waits for</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<main style="width: 1290px; height: 780px; box-sizing: border-box; padding: 32px 40px; overflow: hidden; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 14px; line-height: 1.55">
+<h1 style="margin: 0; font-size: 18px; font-weight: 700">What a waiting session waits for</h1>
+<p style="margin: 6px 0 0; color: #a1a1aa; font-size: 13px">Drawn from the registered targets, never from the agent’s note. The first line says what must happen, the second links the next unfinished target. With two or more, › opens the whole list.</p>
+<div style="display: flex; flex-direction: column; gap: 24px; margin-top: 20px">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="4">
+<section style="display: flex; flex-direction: column; gap: 8px; padding-top: 14px; border-top: 1px solid #2a2a2a">
+<h2 style="margin: 0; font-size: 13px; font-weight: 700">{{r.title}}</h2>
+<div style="display: grid; grid-template-columns: 760px 390px; column-gap: 60px; align-items: start">
+<div style="width: 760px"><dc-import name="StatusBand" state="waiting" targets="{{ r.targets }}" open="{{r.open}}" hint-size="100%,58px"></dc-import></div>
+<div style="width: 390px"><dc-import name="StatusBand" state="waiting" targets="{{ r.targets }}" phone="{{ true }}" open="{{r.open}}" hint-size="100%,66px"></dc-import></div>
+</div>
+</section>
+</sc-for>
+</div>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1290,"height":780}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const merge = { kind: 'pr', id: 'example/service#2061', title: '通知の再送処理をまとめる', wait: 'merge' };
+    const task = { kind: 'task', id: 'tq-2048', title: '再送の上限を設定から渡せるようにする', wait: 'completion' };
+    const many = [{ kind: 'pr', id: 'example/service#2058', title: '再送の記録を残す', wait: 'merge', done: true }, merge, task];
+    return {
+      rows: [
+        { title: 'One PR to merge', targets: [merge], open: false },
+        { title: 'One PR to approve', targets: [{ ...merge, wait: 'approval' }], open: false },
+        { title: 'Three, one of them done', targets: many, open: false },
+        { title: 'Three, one of them done · tapped', targets: many, open: true }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

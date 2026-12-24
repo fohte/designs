@@ -151,6 +151,8 @@ class Component extends DCLogic {
       waitFailed: { icon: 'err', title: 'Wait failed · ' + (a.what ?? ''), line: '' },
       // Create PR answered 409: the agent rewrote the draft after the Review panel opened it. Compare opens the diff in the panel.
       prConflict: { icon: 'err', title: 'Did not create PR · draft was rewritten', line: 'Did not create PR · draft was rewritten', msg: 'The agent rewrote this draft at ' + (a.at ?? '') + ', after you opened it. Your edits are still in the panel. Compare them with the latest, pick one, then create the PR.' },
+      // The editor in tmux did not answer, so nothing ran. The draft it opens has the button that discards the editor's input.
+      editorStop: { icon: 'err', title: 'Did not ' + (a.did ?? 'create PR') + ' · editor is not responding', line: 'Did not ' + (a.did ?? 'create PR') + ' · editor is not responding' },
       // A draft's button (a.action: Create PR, Post comment, Update issue, Create issue, Post replies) stopped because the file changed after you approved it.
       // The approved draft's editor is closed by then, so there is nothing to compare, and Retry would stop again: no buttons. The session may have opened a new draft already, so the message fits both.
       draftChanged: { icon: 'err', title: (a.action ?? 'Create PR') + ' failed', line: (a.action ?? 'Create PR') + ' failed', msg: 'The draft changed after you approved it. Review the latest draft. If it isn’t open, ask the session to open it.' }
@@ -200,6 +202,7 @@ class Component extends DCLogic {
       retryMain: { ...B.keep, label: 'Retry', aria: 'Retry' },
       cancel: { ...B.retry, label: 'Cancel', weight: 700 },
       terminal: B.terminal, details: B.details,
+      openDraft: { ...B.keep, label: 'Open draft' },
       compare: { ...B.keep, label: 'Compare', aria: 'Compare with the latest in the Review panel' }
     };
     const sets = {
@@ -209,7 +212,8 @@ class Component extends DCLogic {
       deleteBlocked: { toast: ['retryMain', 'terminal'], row: ['retryMain', 'terminal', 'keepPlain'], line: ['retryMain'] },
       deleteFailed: { toast: ['retryMain', 'details'], row: ['retryMain'], line: ['retryMain'] },
       prConflict: { toast: ['compare'], row: ['compare'], line: ['compare'] },
-      draftChanged: { toast: [], row: [], line: [] }
+      draftChanged: { toast: [], row: [], line: [] },
+      editorStop: { toast: ['openDraft'], row: ['openDraft'], line: ['openDraft'] }
     };
     const names = sets[a.result]?.[form] ?? null;
     const btns = names ? names.map((k) => ({

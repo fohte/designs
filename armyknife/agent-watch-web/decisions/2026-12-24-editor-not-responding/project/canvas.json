@@ -1,0 +1,183 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-24T08:44:21.580Z"
+  },
+  "title": "tmux の editor が応答しないとき",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [
+    {
+      "id": "panel",
+      "name": "編集画面"
+    },
+    {
+      "id": "toast",
+      "name": "トーストと Activity"
+    },
+    {
+      "id": "parts",
+      "name": "部品"
+    }
+  ],
+  "boards": {
+    "panel-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1204,
+      "h": 620,
+      "title": "未保存の入力があるとき (今)",
+      "page": "panel"
+    },
+    "PanelFrame.dc.html": {
+      "x": 1284,
+      "y": 0,
+      "w": 1204,
+      "h": 620,
+      "title": "黄色の枠の中にボタンを置く",
+      "page": "panel"
+    },
+    "PanelTwice.dc.html": {
+      "x": 2568,
+      "y": 0,
+      "w": 1204,
+      "h": 760,
+      "title": "枠のボタンを 2 回押す",
+      "page": "panel"
+    },
+    "PanelRow.dc.html": {
+      "x": 3852,
+      "y": 0,
+      "w": 1204,
+      "h": 620,
+      "title": "下のボタンの並びに足す",
+      "page": "panel"
+    },
+    "toast-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1290,
+      "h": 330,
+      "title": "未保存の入力があるとき (今)",
+      "page": "toast"
+    },
+    "ToastText.dc.html": {
+      "x": 1370,
+      "y": 0,
+      "w": 1290,
+      "h": 330,
+      "title": "文だけにする",
+      "page": "toast"
+    },
+    "ToastOpen.dc.html": {
+      "x": 2740,
+      "y": 0,
+      "w": 1290,
+      "h": 330,
+      "title": "Open draft を置く",
+      "page": "toast"
+    },
+    "ToastDiscard.dc.html": {
+      "x": 4110,
+      "y": 0,
+      "w": 1290,
+      "h": 330,
+      "title": "破棄して続けるボタンを置く",
+      "page": "toast"
+    },
+    "ActionItem.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 360,
+      "h": 110,
+      "title": "ActionItem",
+      "page": "parts"
+    },
+    "Activity.dc.html": {
+      "x": 440,
+      "y": 0,
+      "w": 400,
+      "h": 360,
+      "title": "Activity",
+      "page": "parts"
+    },
+    "CloseChecks.dc.html": {
+      "x": 920,
+      "y": 0,
+      "w": 408,
+      "h": 170,
+      "title": "CloseChecks",
+      "page": "parts"
+    },
+    "CodeBlock.dc.html": {
+      "x": 1408,
+      "y": 0,
+      "w": 672,
+      "h": 160,
+      "title": "CodeBlock",
+      "page": "parts"
+    },
+    "ConflictDiff.dc.html": {
+      "x": 2160,
+      "y": 0,
+      "w": 600,
+      "h": 420,
+      "title": "ConflictDiff",
+      "page": "parts"
+    },
+    "DraftReview.dc.html": {
+      "x": 2840,
+      "y": 0,
+      "w": 640,
+      "h": 852,
+      "title": "DraftReview",
+      "page": "parts"
+    },
+    "MdDetails.dc.html": {
+      "x": 3560,
+      "y": 0,
+      "w": 672,
+      "h": 200,
+      "title": "MdDetails",
+      "page": "parts"
+    },
+    "ToastStack.dc.html": {
+      "x": 4312,
+      "y": 0,
+      "w": 360,
+      "h": 240,
+      "title": "ToastStack",
+      "page": "parts"
+    }
+  },
+  "order": [
+    "panel-current.dc.html",
+    "PanelFrame.dc.html",
+    "PanelTwice.dc.html",
+    "PanelRow.dc.html",
+    "toast-current.dc.html",
+    "ToastText.dc.html",
+    "ToastOpen.dc.html",
+    "ToastDiscard.dc.html",
+    "ActionItem.dc.html",
+    "Activity.dc.html",
+    "CloseChecks.dc.html",
+    "CodeBlock.dc.html",
+    "ConflictDiff.dc.html",
+    "DraftReview.dc.html",
+    "MdDetails.dc.html",
+    "ToastStack.dc.html"
+  ],
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-12-23T12:52:59Z"
+    }
+  ]
+}

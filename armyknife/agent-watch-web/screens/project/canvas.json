@@ -3419,6 +3419,38 @@
       "h": 900,
       "title": "情報の列 · 開いたままで線にマウスを乗せた · 押すと点に戻る",
       "page": "status-panel"
+    },
+    "StatusReviewNoReply.dc.html": {
+      "x": 5970,
+      "y": 5820,
+      "w": 1440,
+      "h": 900,
+      "title": "タブ · tmux のエディタが応答せず、Create PR を実行しなかった",
+      "page": "status-panel"
+    },
+    "PhoneStatusReviewNoReply.dc.html": {
+      "x": 7490,
+      "y": 5820,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · タブ · tmux のエディタが応答せず、Create PR を実行しなかった",
+      "page": "status-panel"
+    },
+    "StatusReviewNoReplyToast.dc.html": {
+      "x": 7960,
+      "y": 5820,
+      "w": 1440,
+      "h": 900,
+      "title": "tmux のエディタが応答しなかったときのトーストと会話の 1 行",
+      "page": "status-panel"
+    },
+    "PhoneStatusReviewNoReplyToast.dc.html": {
+      "x": 9480,
+      "y": 5820,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · tmux のエディタが応答しなかったときのトーストと会話の 1 行",
+      "page": "status-panel"
     }
   },
   "order": [
@@ -3849,7 +3881,11 @@
     "PhoneInboxItemMergeFailed.dc.html",
     "DetailsPinHover.dc.html",
     "DetailsPinned.dc.html",
-    "DetailsPinnedHover.dc.html"
+    "DetailsPinnedHover.dc.html",
+    "StatusReviewNoReply.dc.html",
+    "PhoneStatusReviewNoReply.dc.html",
+    "StatusReviewNoReplyToast.dc.html",
+    "PhoneStatusReviewNoReplyToast.dc.html"
   ],
   "pages": [
     {
@@ -4426,7 +4462,7 @@
       "y": 5520,
       "text": "タブ · draft が複数あるとき、実行できなかったとき",
       "kind": "title1",
-      "maxW": 3900,
+      "maxW": 7880,
       "page": "status-panel"
     },
     "rowKeyboard": {

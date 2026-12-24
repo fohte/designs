@@ -188,7 +188,7 @@ body{margin:0}
 <p style="margin: 0; color: #8b8b94; font-size: 11.5px">Keep my version saves yours over the agent’s changes. Use latest and re-edit loads the agent’s file and keeps your edits to copy from.</p>
 </sc-if>
 <sc-if value="{{blocked}}" hint-placeholder-val="{{ false }}">
-<div role="alert" style="display: flex; align-items: flex-start; gap: 8px; padding: 8px 10px; border: 1px solid #3a2f0b; background: #1c1708; font-size: {{z.metaFs}}"><span aria-hidden="true" style="flex: none; width: 7px; height: 7px; margin-top: 6px; background: #fbbf24"></span><div style="min-width: 0"><strong style="display: block; color: #fef3c7">{{blockedTitle}}</strong><span style="color: #d4d4d8">{{blockedNext}}</span></div></div>
+<div role="alert" style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; padding: 8px 10px; border: 1px solid #3a2f0b; background: #1c1708; font-size: {{z.metaFs}}"><span aria-hidden="true" style="flex: none; width: 7px; height: 7px; margin-top: 6px; background: #fbbf24"></span><div style="flex: 1; min-width: 0"><strong style="display: block; color: #fef3c7">{{blockedTitle}}</strong><span style="color: #d4d4d8">{{blockedNext}}</span></div><sc-if value="{{noreply}}" hint-placeholder-val="{{ false }}"><div style="flex: 1 0 100%; display: flex; justify-content: flex-end; margin-top: 2px"><button type="button" style="flex: {{z.bFlex}}; min-height: {{z.btnH}}; padding: 0 12px; border: 1px solid #f87171; background: transparent; color: #f87171; font-family: inherit; font-size: {{z.btnFs}}">Discard tmux input and {{act}}</button></div></sc-if></div>
 </sc-if>
 <sc-if value="{{cf.notCompare}}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; opacity: {{busyOpacity}}">
@@ -201,7 +201,7 @@ body{margin:0}
 </footer>
 </article>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"size":{"editor":"enum","options":["desktop","phone"],"default":"desktop"},"draft":{"editor":"int","min":0,"max":4,"default":1},"many":{"editor":"boolean","default":false},"view":{"editor":"enum","options":["preview","edit"],"default":"preview"},"stage":{"editor":"int","min":0,"max":2,"default":0},"details":{"editor":"boolean","default":false},"conflict":{"editor":"enum","options":["none","synced","band","compare","reedit"],"default":"none"},"open":{"editor":"boolean","default":false},"issues":{"editor":"boolean","default":false},"state":{"editor":"enum","options":["idle","blocked","creating"],"default":"idle"},"$preview":{"width":640,"height":852}}'>
+<script type="text/x-dc" data-dc-script data-props='{"size":{"editor":"enum","options":["desktop","phone"],"default":"desktop"},"draft":{"editor":"int","min":0,"max":4,"default":1},"many":{"editor":"boolean","default":false},"view":{"editor":"enum","options":["preview","edit"],"default":"preview"},"stage":{"editor":"int","min":0,"max":2,"default":0},"details":{"editor":"boolean","default":false},"conflict":{"editor":"enum","options":["none","synced","band","compare","reedit"],"default":"none"},"open":{"editor":"boolean","default":false},"issues":{"editor":"boolean","default":false},"state":{"editor":"enum","options":["idle","blocked","noreply","creating"],"default":"idle"},"$preview":{"width":640,"height":852}}'>
 class Component extends DCLogic {
   renderVals() {
     // The draft tab of a session, drawn by SessionTarget on the PC and the iPhone.
@@ -373,6 +373,8 @@ class Component extends DCLogic {
         { where: '## What', text: '- ' + whatY, label: 'Copy your line under What' }
       ]
     };
+    // noreply: the editor in tmux does not answer, so nobody knows whether it has unsaved input.
+    const noreply = state === 'noreply', act = (doc.primary[0].toLowerCase() + doc.primary.slice(1)).replace(/^(\w+) (?!for )/, '$1 the ');
     return {
       z,
       cf,
@@ -381,9 +383,9 @@ class Component extends DCLogic {
       switchRow: many,
       listOpen: this.props.open ?? false, listOpenStr: this.props.open ? 'true' : 'false',
       position: issues ? '2 / 6' : (di + 1) + ' / 4',
-      blocked: state === 'blocked',
-      blockedTitle: 'Did not ' + doc.primary.charAt(0).toLowerCase() + doc.primary.slice(1) + ' · the editor in tmux has unsaved input',
-      blockedNext: 'Save or discard it in tmux, then press ' + doc.primary + ' again. Your edits here are kept.',
+      blocked: state === 'blocked' || noreply, noreply, act,
+      blockedTitle: 'Did not ' + doc.primary.charAt(0).toLowerCase() + doc.primary.slice(1) + (noreply ? ' · the editor in tmux is not responding' : ' · the editor in tmux has unsaved input'),
+      blockedNext: noreply ? 'It may have unsaved input. Press ' + doc.primary + ' to try again, or discard that input and ' + act + ' now. Your edits here are kept.' : 'Save or discard it in tmux, then press ' + doc.primary + ' again. Your edits here are kept.',
       primaryText: state === 'creating' ? 'Creating issue…' : doc.primary,
       busyOpacity: state === 'creating' ? 0.5 : 1,
       doc,

@@ -13,7 +13,7 @@
 body{margin:0}
 </style>
 </helmet>
-<main style="width: 1290px; height: 1560px; box-sizing: border-box; padding: 32px 40px; overflow: hidden; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 14px; line-height: 1.55">
+<main style="width: 1290px; height: 1720px; box-sizing: border-box; padding: 32px 40px; overflow: hidden; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 14px; line-height: 1.55">
 <h1 style="margin: 0; font-size: 18px; font-weight: 700">Restarts when idle</h1>
 <p style="margin: 6px 0 0; color: #a1a1aa; font-size: 13px">The usual status band and the reply box stay below the restart band, so the status band says what the restart waits for. When it waits for several, the first line counts them and ▸ opens the list.</p>
 <div style="display: flex; flex-direction: column; gap: 24px; margin-top: 20px">
@@ -29,7 +29,7 @@ body{margin:0}
 </div>
 </main>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1290,"height":1560}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1290,"height":1720}}'>
 class Component extends DCLogic {
   renderVals() {
     const long = { name: '本番と同じ件数のデータで配信のベンチマークを回して結果を比べる', time: '4m 10s' };
@@ -40,6 +40,7 @@ class Component extends DCLogic {
         { title: 'Review in crit', state: 'crit', detail: '' },
         { title: 'Permission', state: 'permission', detail: '' },
         { title: 'One background task, long name', state: 'background', label: 'Background tasks (1)', detail: long.name + ' · ' + long.time, tasks: [long] },
+        { title: 'One subagent', state: 'background', subagents },
         { title: 'This turn, background tasks and a subagent', state: 'working', tasks, subagents },
         { title: 'This turn, background tasks and a subagent · tapped', state: 'working', tasks, subagents, open: true },
         { title: 'Background tasks and a subagent, between turns', state: 'background', tasks, subagents }

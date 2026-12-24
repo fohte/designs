@@ -1,0 +1,50 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-24T16:31:00.726Z"
+  },
+  "title": "subagent だけが残っているときの状態の帯",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "subagent-band-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1240,
+      "h": 320,
+      "title": "今のまま · Background tasks と出す"
+    },
+    "SubagentsLabel.dc.html": {
+      "x": 0,
+      "y": 440,
+      "w": 1240,
+      "h": 320,
+      "title": "Subagents と出す"
+    },
+    "StatusBand.dc.html": {
+      "x": 1400,
+      "y": 0,
+      "w": 760,
+      "h": 60,
+      "title": "StatusBand (部品)"
+    }
+  },
+  "order": [
+    "subagent-band-current.dc.html",
+    "SubagentsLabel.dc.html",
+    "StatusBand.dc.html"
+  ],
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-12-23T12:52:59Z"
+    }
+  ]
+}

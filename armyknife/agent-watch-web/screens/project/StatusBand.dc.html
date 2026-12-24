@@ -122,8 +122,10 @@ class Component extends DCLogic {
     // When every target has settled, the second line links the one that failed, or the first.
     const rest = left.length ? left : bad ? [bad, ...waits.filter(w => w !== bad)] : waits;
     const resumes = allDone ? 'Resuming automatically' : 'Resumes automatically', resumesInHead = !phone || (!hasTasks && (!many || allDone));
-    const detail = this.props.detail || (T ? (phone && T.phoneDetail) || T.detail : '');
-    const full = this.props.full || this.props.detail || (T && T.full) || detail;
+    // Only subagents are left: the band names them the way it names background tasks.
+    const onlySubagents = st === 'background' && subagents.length > 0 && !runTasks.length;
+    const detail = this.props.detail || (onlySubagents ? subagents[0].name + ' · ' + subagents[0].time : T ? (phone && T.phoneDetail) || T.detail : '');
+    const full = this.props.full || this.props.detail || (onlySubagents ? subagents.map(k => k.name + ' · ' + k.time).join('\n') : T && T.full) || detail;
     // links: [{ kind: 'pr' | 'issue' | 'task', id, title }]. Every id found in the text becomes a link with its icon and title.
     const refs = this.props.links ?? [];
     const split = (text) => refs.reduce((segs, r) => segs.flatMap(s => s.id ? [s] : s.text.split(r.id).flatMap((t, i) => (i ? [{
@@ -147,7 +149,7 @@ class Component extends DCLogic {
       line: !!T && !crit && !isWait,
       desk: crit && !phone,
       phoneBand: crit && phone,
-      label: hasCounts && st === 'background' ? labels[0] : hasCounts && phone ? 'Working' : this.props.label || (isWait && !many ? waits[0].wait : allDone ? count : T ? T.label : ''),
+      label: onlySubagents || (hasCounts && st === 'background') ? labels[0] : hasCounts && phone ? 'Working' : this.props.label || (isWait && !many ? waits[0].wait : allDone ? count : T ? T.label : ''),
       detail,
       // Question and permission jump back to their card in the conversation instead of expanding.
       showFull: !!T && T.kind === 'low' && open && !hasCounts,

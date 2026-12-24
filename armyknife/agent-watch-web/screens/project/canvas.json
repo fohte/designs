@@ -3395,6 +3395,30 @@
       "h": 844,
       "title": "iPhone · マージが失敗",
       "page": "inbox"
+    },
+    "DetailsPinHover.dc.html": {
+      "x": 3980,
+      "y": 1620,
+      "w": 1440,
+      "h": 900,
+      "title": "情報の列 · 左端の線にマウスを乗せた · 押すと開いたままになる",
+      "page": "status-panel"
+    },
+    "DetailsPinned.dc.html": {
+      "x": 5500,
+      "y": 1620,
+      "w": 1440,
+      "h": 900,
+      "title": "情報の列 · 開いたまま · 会話の右に並べ、点は出さない",
+      "page": "status-panel"
+    },
+    "DetailsPinnedHover.dc.html": {
+      "x": 7020,
+      "y": 1620,
+      "w": 1440,
+      "h": 900,
+      "title": "情報の列 · 開いたままで線にマウスを乗せた · 押すと点に戻る",
+      "page": "status-panel"
     }
   },
   "order": [
@@ -3822,7 +3846,10 @@
     "InboxItemMerging.dc.html",
     "PhoneInboxItemMerging.dc.html",
     "InboxItemMergeFailed.dc.html",
-    "PhoneInboxItemMergeFailed.dc.html"
+    "PhoneInboxItemMergeFailed.dc.html",
+    "DetailsPinHover.dc.html",
+    "DetailsPinned.dc.html",
+    "DetailsPinnedHover.dc.html"
   ],
   "pages": [
     {
@@ -4457,6 +4484,14 @@
       "kind": "title1",
       "maxW": 6360,
       "page": "inbox"
+    },
+    "rowDetailsPin": {
+      "x": 3980,
+      "y": 1320,
+      "text": "右の情報の列 · 左端の線を押して開いたままにする",
+      "kind": "title1",
+      "maxW": 4480,
+      "page": "status-panel"
     }
   },
   "v": 3,

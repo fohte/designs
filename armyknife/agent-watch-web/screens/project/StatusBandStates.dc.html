@@ -13,7 +13,7 @@
 body{margin:0}
 </style>
 </helmet>
-<main style="width: 1290px; height: 1800px; box-sizing: border-box; padding: 32px 40px; overflow: hidden; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 14px; line-height: 1.55">
+<main style="width: 1290px; height: 1890px; box-sizing: border-box; padding: 32px 40px; overflow: hidden; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 14px; line-height: 1.55">
 <h1 style="margin: 0; font-size: 18px; font-weight: 700">The band above the reply input</h1>
 <p style="margin: 6px 0 0; color: #a1a1aa; font-size: 13px">One line: the state, then the detail cut with …. A PR, issue or task named in the detail is a link that opens it. Tapping anywhere else on the line shows the full detail, or jumps back to the card for a question or permission. Only the reviews (Review in crit, Open drafts) and a wait with registered targets (StatusBandWaits) take two lines. Waiting states draw a yellow top line. The usage line under the reply input stays as it is.</p>
 <div style="display: grid; grid-template-columns: 760px 390px; column-gap: 60px; margin-top: 20px; font-size: 12px; color: #8b8b94">
@@ -25,23 +25,25 @@ body{margin:0}
 <section style="display: flex; flex-direction: column; gap: 8px; padding-top: 14px; border-top: 1px solid #2a2a2a">
 <h2 style="margin: 0; display: flex; align-items: baseline; gap: 12px; font-size: 13px; font-weight: 700">{{r.title}}<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 400; color: #8b8b94">{{r.source}}</span></h2>
 <div style="display: grid; grid-template-columns: 760px 390px; column-gap: 60px; align-items: start">
-<div style="width: 760px"><dc-import name="StatusBand" state="{{r.key}}" open="{{r.open}}" detail="{{r.detail}}" full="{{r.full}}" links="{{r.links}}" hint-size="100%,58px"></dc-import></div>
-<div style="width: 390px"><dc-import name="StatusBand" state="{{r.key}}" phone="{{ true }}" open="{{r.open}}" detail="{{r.detail}}" full="{{r.full}}" links="{{r.links}}" hint-size="100%,110px"></dc-import></div>
+<div style="width: 760px"><dc-import name="StatusBand" state="{{r.key}}" open="{{r.open}}" detail="{{r.detail}}" full="{{r.full}}" links="{{r.links}}" subagents="{{ r.subagents }}" hint-size="100%,58px"></dc-import></div>
+<div style="width: 390px"><dc-import name="StatusBand" state="{{r.key}}" phone="{{ true }}" open="{{r.open}}" detail="{{r.detail}}" full="{{r.full}}" links="{{r.links}}" subagents="{{ r.subagents }}" hint-size="100%,110px"></dc-import></div>
 </div>
 </section>
 </sc-for>
 </div>
 </main>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1290,"height":1800}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1290,"height":1890}}'>
 class Component extends DCLogic {
   renderVals() {
+    const subagents = [{ name: '再送の仕様を調べる', time: '2m 30s' }];
     return {
       rows: [
         { key: 'working', title: 'Working', source: "activityStatus 'working' · elapsedSeconds · tool_in_progress", open: false },
         { key: 'compacting', title: 'Compacting', source: 'compacting', open: false },
         { key: 'background', title: 'Background tasks only', source: 'waitingForBackgroundTasks · backgroundTasks[]', open: false },
         { key: 'background', title: 'Background tasks only · tapped', source: 'the line expands to every task', open: true },
+        { key: 'background', title: 'Subagents only', source: "backgroundTasks[] · every kind 'subagent'", open: false, subagents },
         { key: 'crit', title: 'Review in crit', source: "needs_action · kind 'Review' + webUis[name='crit'] (or critUrl)", open: false },
         { key: 'critBg', title: 'Review in crit + background task', source: "needs_action · kind 'Review' + crit · backgroundTasks[]", open: false },
         { key: 'drafts', title: 'Drafts waiting for review', source: 'drafts[] · one draft by kind and target, or the count and kinds · Open drafts opens the draft tab', open: false },

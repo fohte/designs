@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Inbox rows</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 100%; background: {{ground}}; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: {{fs}}; line-height: 1.5">
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="2">
+<h2 style="height: 34px; display: flex; align-items: center; gap: 8px; margin: 0; padding: 0 {{padX}}; font-size: 12.5px; font-weight: 700; color: #d4d4d8"><span>{{g.name}}</span><span style="font-family: 'JetBrains Mono', monospace; font-weight: 400; color: #a1a1aa">{{g.n}}</span></h2>
+<ul style="margin: 0; padding: 0; list-style: none">
+<sc-for list="{{g.rows}}" as="r" hint-placeholder-count="4">
+<sc-if value="{{r.hasHead}}" hint-placeholder-val="{{ false }}"><li aria-hidden="true" style="padding: 6px {{padX}} 2px; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #8b8b94">{{r.repo}}</li></sc-if>
+<li style="position: relative; overflow: hidden; border-bottom: 1px solid #1f1f1f">
+<sc-if value="{{r.swiped}}" hint-placeholder-val="{{ false }}"><button type="button" aria-haspopup="dialog" style="position: absolute; top: 0; right: 0; bottom: 0; width: 88px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 0; border: 0; background: #b91c1c; color: #fafafa; font-family: inherit; font-size: 13px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>Close</button></sc-if>
+<div style="position: relative; transform: translateX({{r.shift}})">
+<dc-import name="InboxRow" r="{{ r }}" phone="{{ phone }}" hint-size="100%,60px"></dc-import>
+</div>
+</li>
+</sc-for>
+</ul>
+</sc-for>
+<sc-if value="{{olderFold}}" hint-placeholder-val="{{ false }}"><button type="button" aria-expanded="{{olderOpenStr}}" style="width: 100%; height: {{foldH}}; display: flex; align-items: center; gap: 8px; padding: 0 {{padX}}; border: 0; border-bottom: 1px solid #1f1f1f; background: transparent; color: #d4d4d8; font-family: inherit; font-size: 12.5px; font-weight: 700; text-align: left"><span>Older</span><span style="font-family: 'JetBrains Mono', monospace; font-weight: 400; color: #a1a1aa">36</span><span style="margin-left: auto; font-weight: 400; color: #8b8b94">{{olderHint}}</span></button></sc-if>
+<sc-for list="{{olderRows}}" as="r" hint-placeholder-count="4"><div style="border-bottom: 1px solid #1f1f1f"><dc-import name="InboxRow" r="{{ r }}" phone="{{ phone }}" hint-size="100%,60px"></dc-import></div></sc-for>
+<button type="button" aria-expanded="{{laterOpenStr}}" style="width: 100%; height: {{foldH}}; display: flex; align-items: center; gap: 8px; padding: 0 {{padX}}; border: 0; border-bottom: 1px solid #1f1f1f; background: transparent; color: #d4d4d8; font-family: inherit; font-size: 12.5px; font-weight: 700; text-align: left"><span>Later</span><span style="font-family: 'JetBrains Mono', monospace; font-weight: 400; color: #a1a1aa">{{laterCount}}</span><span style="margin-left: auto; font-weight: 400; color: #8b8b94">{{laterNext}}</span></button>
+<sc-if value="{{laterOpen}}" hint-placeholder-val="{{ false }}">
+<section aria-label="Later" style="display: flex; flex-direction: column; gap: 8px; padding: 8px 10px">
+<sc-for list="{{laterGroups}}" as="g" hint-placeholder-count="3">
+<dc-import name="LaterGroup" g="{{ g }}" form="{{ form }}" hint-size="100%,192px"></dc-import>
+</sc-for>
+</section>
+<sc-for list="{{laterRows}}" as="s" hint-placeholder-count="2">
+<dc-import name="SessionRow" s="{{ s }}" density="{{ density }}" hint-size="100%,76px"></dc-import>
+</sc-for>
+</sc-if>
+<div style="height: {{foldH}}; display: flex; align-items: center; padding: 0 {{padX}} 0 0; border-bottom: 1px solid #1f1f1f; font-size: 12.5px"><button type="button" aria-expanded="false" style="flex: 1; height: 100%; display: flex; align-items: center; gap: 8px; padding: 0 12px 0 {{padX}}; border: 0; background: transparent; color: #d4d4d8; font-family: inherit; font-size: inherit; font-weight: 700; text-align: left"><span>Done</span><span style="font-family: 'JetBrains Mono', monospace; font-weight: 400; color: #a1a1aa">{{doneCount}}</span><sc-if value="{{hasDone}}" hint-placeholder-val="{{ true }}"><span style="font-weight: 400; color: #a1a1aa">◇ 3 to review</span></sc-if><span style="margin-left: auto; font-weight: 400; color: #8b8b94">▸</span></button><button type="button" style="flex: none; height: {{retryH}}; padding: 0 8px; border: 1px solid #3f3f46; background: transparent; color: #d4d4d8; font-family: inherit; font-size: 11.5px; opacity: {{closeAllOpacity}}">Close all</button></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"phone":{"editor":"boolean","default":false},"at":{"editor":"int","default":0},"filtered":{"editor":"boolean","default":false},"sort":{"editor":"enum","options":["priority","updated","project"],"default":"priority"},"close":{"editor":"enum","options":["none","closing","failed","closed"],"default":"none"},"closeReason":{"editor":"text","default":""},"later":{"editor":"enum","options":["none","open","resumed","failed"],"default":"none"},"empty":{"editor":"boolean","default":false},"long":{"editor":"boolean","default":false},"swipe":{"editor":"boolean","default":false},"pressed":{"editor":"int","default":-1},"old":{"editor":"enum","options":["none","mixed","list","fold","open","session"],"default":"none"},"$preview":{"width":460,"height":560}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // One row is one item that waits for an answer. A session with two items has two rows.
+    const p = this.props, phone = p.phone ?? false, long = p.long ?? false, filtered = p.filtered ?? false;
+    const it = (star, kind, title, session, repo, age, x = {}) => ({ star, kind, title, session, repo, age, note: '', noteColor: '#d4d4d8', closing: false, closeFailed: false, closeReason: '', ...x });
+    let items = [
+      it(true, 'Question', '再試行は 3 回で止めてよいですか?', '通知の再送処理を見直す', 'service', '8s', { match: true }),
+      it(true, 'To-do', 'ステージングで再送を試す', '通知の再送処理を見直す', 'service', '3m'),
+      it(false, 'Review', 'PR #2049 配信前のチェックを追加する', '配信チェックの PR を確認する', 'web-app', '2m', { match: true }),
+      it(false, 'Error', 'テストが exit code 101 で終了しました', '統合テストの失敗を直す', 'service', '4m'),
+      it(false, 'Plan', '段階的な公開の計画', '段階的な公開を進める', 'web-app', '5m'),
+      it(false, 'Approve', 'Bash の実行', 'ステージングの設定を書き換える', 'service', '6m'),
+      it(false, 'Proposal', 'アラートの送り先', 'アラートの送り先を決める', 'observability', '12m')
+    ];
+    // old: where 36 items that have waited for 7 days or more go. mixed = among the others; list = under their own heading; fold, open = folded under Older; session = one row per session.
+    const old = p.old ?? 'none', oldOne = [
+      it(false, 'To-do', '通知音が鳴るかを確かめる', '通知の音を変える', 'service', '8d'),
+      it(false, 'Proposal', '画像の保存先', '画像の読み込みを速くする', 'web-app', '9d'),
+      it(false, 'To-do', '本番の設定を書き換える', '配信の間隔を延ばす', 'service', '11d'),
+      it(false, 'To-do', 'ログイン画面を実機で見る', 'ログイン画面の文言を直す', 'web-app', '13d'),
+      it(false, 'To-do', '古いキューを消してよいか確かめる', '再送キューを作り直す', 'service', '16d'),
+      it(false, 'Review', 'PR #1987 集計の間隔を変える', '集計を軽くする', 'observability', '18d'),
+      it(false, 'To-do', 'アイコンの差し替えを確かめる', '通知の画像を差し替える', 'service', '21d'),
+      it(false, 'To-do', '管理画面の権限を付ける', '管理画面を分ける', 'web-app', '24d'),
+      it(false, 'Proposal', '保存する期間', '集計の保存期間を決める', 'observability', '26d')
+    ];
+    if (old === 'mixed') { const o = items.slice(2); items = [items[0], items[1], oldOne[2], o[0], oldOne[0], oldOne[5], o[1], oldOne[1], oldOne[3], o[2], oldOne[4], oldOne[6], o[3], oldOne[7], oldOne[8], o[4]]; }
+    const perSession = [['4 to-dos', '通知の音を変える', '通知音が鳴るかを確かめる、ほか 3 件', 'service', '8d'], ['3 items', '画像の読み込みを速くする', '画像の保存先、ほか 2 件', 'web-app', '9d'], ['6 to-dos', '配信の間隔を延ばす', '本番の設定を書き換える、ほか 5 件', 'service', '11d'], ['2 to-dos', 'ログイン画面の文言を直す', 'ログイン画面を実機で見る、ほか 1 件', 'web-app', '13d'], ['5 items', '再送キューを作り直す', '古いキューを消してよいか確かめる、ほか 4 件', 'service', '16d'], ['3 items', '集計を軽くする', 'PR #1987 集計の間隔を変える、ほか 2 件', 'observability', '18d']].map(([k, t, s, r, a]) => it(false, k, t, s, r, a));
+    // long: long repository names and titles, to show what a row cuts.
+    if (long) items = [
+      it(true, 'Question', '上限まで送り直しても届かなかった通知を、そのまま破棄してよいですか?', '通知の再送処理を見直す', 'notification-delivery-and-resend-service', '8s'),
+      it(false, 'Review', 'PR #2049 配信前のチェックを追加し、失敗したときの理由を配信ログに残す', '配信チェックの PR を確認する', 'storefront-web-app', '2m'),
+      it(false, 'Error', 'テストが exit code 101 で終了しました', '統合テストの失敗を直す', 'notification-delivery-and-resend-service', '4m'),
+      it(false, 'Proposal', 'アラートの送り先', 'アラートの送り先を決める', 'observability-pipeline', '12m')
+    ];
+    // close: the last row's session is being closed in the background. 'closed' takes the row out.
+    const close = p.close ?? 'none', last = items[items.length - 1];
+    if (close === 'closed') items.pop();
+    else Object.assign(last, { closing: close === 'closing', closeFailed: close === 'failed', closeReason: p.closeReason || 'The session did not stop within 10 s.' });
+    // later: Later puts off a whole session, so its items leave the list. open shows the Later list, where each thing waited for gets a frame of the sessions that wait for it and time-based ones follow.
+    // resumed: PR #2051 was merged; the session Later was set on runs again, and the other session of tq-2048 is back here.
+    // failed: PR #2051 was closed without merging, so both sessions are back here in red.
+    const later = p.later ?? 'none';
+    const plan = it(false, 'Plan', '再送のテストの計画', '再送のテストを足す', 'service', '1s');
+    const why = { note: 'PR #2051 was closed without merging · Wait failed', noteColor: '#f87171', age: '1s' };
+    if (later === 'open') items = items.slice(2, 4);
+    if (later === 'resumed') items = [{ ...plan, note: 'PR #2051 was merged' }, ...items.slice(2)];
+    if (later === 'failed') items = [{ ...items[0], ...why }, { ...items[1], ...why }, { ...plan, ...why }, ...items.slice(2)];
+    if (p.empty ?? false) items = [];
+    if (filtered) items = items.filter((r) => r.match);
+    // sort: Priority keeps the order above (tq priority, ties by newest); Updated and Project reorder inside Starred and Others only.
+    const sort = p.sort ?? 'priority';
+    const secs = (a) => parseInt(a, 10) * ({ s: 1, m: 60, h: 3600, d: 86400 }[a.slice(-1)] ?? 1);
+    const order = (list) => {
+      const out = list.map((r, i) => ({ ...r, i }));
+      if (sort === 'updated') out.sort((a, b) => secs(a.age) - secs(b.age) || a.i - b.i);
+      if (sort === 'project') out.sort((a, b) => a.repo.localeCompare(b.repo) || a.i - b.i);
+      return out.map((r, i) => ({ ...r, hasHead: sort === 'project' && (i === 0 || out[i - 1].repo !== r.repo) }));
+    };
+    // at: the row whose item is open beside the list, -1 for none. swipe: the Review row slid left. pressed: the row a sheet acts on.
+    const at = p.at ?? 0, pressed = p.pressed ?? -1;
+    const all = [...order(items.filter((r) => r.star)), ...order(items.filter((r) => !r.star))].map((r, i) => ({
+      ...r, current: String(i === at),
+      bg: i === at ? '#262626' : i === pressed ? '#1f1f1f' : phone ? '#0a0a0a' : '#0c0c0c',
+      swiped: (p.swipe ?? false) && r.kind === 'Review', shift: (p.swipe ?? false) && r.kind === 'Review' ? '-88px' : '0'
+    }));
+    const groups = [['Starred', true], ['Others', false]].map(([name, star]) => ({ name, rows: all.filter((r) => r.star === star) })).filter((g) => g.rows.length).map((g) => ({ ...g, n: g.rows.length }));
+    if (old === 'mixed') groups[1].n = 41;
+    const ground = phone ? '#0a0a0a' : '#0c0c0c';
+    const task = { role: 'development', taskRef: 'P1 tq-2048', taskTitle: '通知の信頼性を上げる', repo: 'example/service' };
+    const a = { ...task, status: 'Question', title: '通知の再送処理を見直す', engine: 'claude', age: '30m', preview: '再試行は 3 回で止めてよいですか?' };
+    const b = { ...task, status: 'Plan', title: '再送のテストを足す', engine: 'codex', age: '40m', preview: '計画を確認してください。' };
+    const c = { status: 'Review', title: '再送の上限を設定に書く', age: '1h', preview: '設定ファイルの差分を見てください。', role: 'development', engine: 'claude', taskRef: 'P2 tq-2054', taskTitle: '再送の上限を設定に出す', repo: 'example/service' };
+    const open = later === 'open', w = phone ? 390 : 460;
+    return {
+      groups, olderFold: ['list', 'fold', 'open', 'session'].includes(old), olderOpenStr: String(old !== 'fold'), olderHint: old === 'fold' ? '7 days or more ▸' : old === 'open' ? '7 days or more ▾' : old === 'session' ? '7 days or more · 12 sessions' : '7 days or more',
+      olderRows: (old === 'list' || old === 'open' ? oldOne : old === 'session' ? perSession : []).map((r) => ({ ...r, bg: ground, current: 'false' })),
+      laterOpen: open, laterOpenStr: String(open), laterCount: filtered ? 0 : open ? 5 : later === 'none' ? 2 : 3,
+      laterNext: filtered ? '' : 'Next back 19:00 ' + (open ? '▾' : '▸'),
+      laterGroups: !open ? [] : [
+        { items: [{ kind: 'pr', ref: 'PR #2051', title: '配信のリトライを直す', state: 'Waiting' }], count: '2 sessions', rows: [a, b] },
+        // A session that waits for several things shows in each of their groups: 再送のテストを足す waits for PR #2051 and tq-61,
+        // 再送の上限を設定に書く for tq-61 and issue #2039.
+        { items: [{ kind: 'task', ref: 'tq-61', title: '再送の上限を決める', state: 'Waiting' }], count: '2 sessions', rows: [c, b] },
+        { items: [{ kind: 'issue', ref: 'issue #2039', title: '再送が二重に走る', state: 'Waiting' }], count: '1 session', rows: [c] },
+        { items: [{ kind: 'task', ref: 'tq-58', title: '再送キューを作り直す', state: 'Waiting' }], count: '1 session', open: false, rows: [] }
+      ],
+      laterRows: !open ? [] : [
+        { status: 'Proposal', title: '保存した集計の形を決める', age: '2h', preview: '◷ Back at 19:00', role: 'designer', engine: 'claude', taskRef: '', repo: 'example/service', w },
+        { status: 'Review', title: 'アラートの文言を直す', age: '3h', preview: '◷ Back tomorrow 9:00', role: '', engine: 'codex', taskRef: 'P3 tq-2055', taskTitle: '監視を整える', repo: 'example/observability', w }
+      ],
+      doneCount: filtered ? 0 : 3, hasDone: !filtered, closeAllOpacity: filtered ? 0.5 : 1,
+      phone, form: phone ? 'phone' : 'pc', ground: phone ? '#0a0a0a' : '#0c0c0c', density: phone ? 'phone' : 'full',
+      fs: phone ? '15px' : '14px', padX: phone ? '16px' : '18px', foldH: phone ? '48px' : '38px', retryH: phone ? '36px' : '24px'
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -17,14 +17,14 @@ body{margin:0}
 <button type="button" aria-haspopup="menu" aria-expanded="{{openStr}}" style="height: {{h}}; display: inline-flex; align-items: center; gap: 5px; padding: 0 {{padX}}; border: 1px solid {{border}}; background: {{bg}}; color: #8b8b94; font-family: inherit; font-size: {{size}}; white-space: nowrap"><span>Sort</span><span style="color: #fafafa">{{label}}</span><svg width="{{icon}}" height="{{icon}}" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"form":{"editor":"enum","options":["pc","phone"],"default":"pc"},"value":{"editor":"enum","options":["priority","updated","project"],"default":"priority"},"open":{"editor":"boolean","default":false},"$preview":{"width":240,"height":44}}'>
+<script type="text/x-dc" data-dc-script data-props='{"form":{"editor":"enum","options":["pc","phone"],"default":"pc"},"value":{"editor":"enum","options":["priority","updated","project"],"default":"updated"},"open":{"editor":"boolean","default":false},"$preview":{"width":240,"height":44}}'>
 class Component extends DCLogic {
   renderVals() {
     const phone = (this.props.form ?? 'pc') === 'phone';
     const open = this.props.open ?? false;
     const names = { priority: 'Priority', updated: 'Updated', project: 'Project' };
     return {
-      label: names[this.props.value ?? 'priority'], openStr: open ? 'true' : 'false',
+      label: names[this.props.value ?? 'updated'], openStr: open ? 'true' : 'false',
       // The phone's control takes the header buttons' 36 px.
       h: phone ? '36px' : '26px',
       padX: phone ? '12px' : '8px', size: phone ? '13.5px' : '12px', icon: phone ? '15' : '13',

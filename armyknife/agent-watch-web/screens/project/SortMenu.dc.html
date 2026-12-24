@@ -37,11 +37,11 @@ body{margin:0}
 </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"form":{"editor":"enum","options":["pc","phone"],"default":"pc"},"value":{"editor":"enum","options":["priority","updated","project"],"default":"priority"},"$preview":{"width":390,"height":300}}'>
+<script type="text/x-dc" data-dc-script data-props='{"form":{"editor":"enum","options":["pc","phone"],"default":"pc"},"value":{"editor":"enum","options":["priority","updated","project"],"default":"updated"},"$preview":{"width":390,"height":300}}'>
 class Component extends DCLogic {
   renderVals() {
     const phone = (this.props.form ?? 'pc') === 'phone';
-    const value = this.props.value ?? 'priority';
+    const value = this.props.value ?? 'updated';
     return {
       pc: !phone, phone,
       options: [

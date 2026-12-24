@@ -3451,6 +3451,54 @@
       "h": 844,
       "title": "iPhone · tmux のエディタが応答しなかったときのトーストと会話の 1 行",
       "page": "status-panel"
+    },
+    "StatusReviewPrUpdate.dc.html": {
+      "x": 9950,
+      "y": 5820,
+      "w": 1440,
+      "h": 900,
+      "title": "タブ · PR がすでにある PR draft · 番号を押すと GitHub を開く",
+      "page": "status-panel"
+    },
+    "PhoneStatusReviewPrUpdate.dc.html": {
+      "x": 11470,
+      "y": 5820,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · タブ · PR がすでにある PR draft · 番号を押すと GitHub を開く",
+      "page": "status-panel"
+    },
+    "StatusReviewPosted.dc.html": {
+      "x": 11940,
+      "y": 5820,
+      "w": 1440,
+      "h": 900,
+      "title": "コメントを投稿したあとのトーストと会話の 1 行 · 参照を押すと GitHub を開く",
+      "page": "status-panel"
+    },
+    "PhoneStatusReviewPosted.dc.html": {
+      "x": 13460,
+      "y": 5820,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · コメントを投稿したあとのトーストと会話の 1 行",
+      "page": "status-panel"
+    },
+    "StatusReviewPostedActivity.dc.html": {
+      "x": 13930,
+      "y": 5820,
+      "w": 1440,
+      "h": 900,
+      "title": "投稿や作成のあとの Activity",
+      "page": "status-panel"
+    },
+    "PhoneStatusReviewPostedActivity.dc.html": {
+      "x": 15450,
+      "y": 5820,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 投稿や作成のあとの Activity",
+      "page": "status-panel"
     }
   },
   "order": [
@@ -3885,7 +3933,13 @@
     "StatusReviewNoReply.dc.html",
     "PhoneStatusReviewNoReply.dc.html",
     "StatusReviewNoReplyToast.dc.html",
-    "PhoneStatusReviewNoReplyToast.dc.html"
+    "PhoneStatusReviewNoReplyToast.dc.html",
+    "StatusReviewPrUpdate.dc.html",
+    "PhoneStatusReviewPrUpdate.dc.html",
+    "StatusReviewPosted.dc.html",
+    "PhoneStatusReviewPosted.dc.html",
+    "StatusReviewPostedActivity.dc.html",
+    "PhoneStatusReviewPostedActivity.dc.html"
   ],
   "pages": [
     {
@@ -4527,6 +4581,14 @@
       "text": "右の情報の列 · 左端の線を押して開いたままにする",
       "kind": "title1",
       "maxW": 4480,
+      "page": "status-panel"
+    },
+    "rowReviewLinks": {
+      "x": 9950,
+      "y": 5520,
+      "text": "タブ · issue と PR を GitHub で開くリンク",
+      "kind": "title1",
+      "maxW": 5890,
       "page": "status-panel"
     }
   },

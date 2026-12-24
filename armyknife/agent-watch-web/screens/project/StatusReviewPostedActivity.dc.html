@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>投稿や作成のあとの Activity</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 1440px; height: 900px; display: flex; overflow: hidden; background: #0a0a0a; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif">
+<div style="flex: none; width: 280px"><dc-import name="Nav" view="none" inbox-count="{{ six }}" activity="{{ activity }}" activity-open="{{ true }}" hint-size="280px,900px"></dc-import></div>
+<div style="flex: 1; min-width: 0"><dc-import name="Conversation" variant="question" hint-size="100%,900px"></dc-import></div>
+<div style="position: absolute; z-index: 10; left: 288px; bottom: 148px; width: 400px"><dc-import name="Activity" items="{{ items }}" hint-size="100%,420px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      six: 6,
+      activity: { count: '', tone: 'idle' },
+      items: [
+        { result: 'draftDone', did: 'Posted comment on', ref: { icon: 'issue', id: 'example/web-app#412', name: '配信が 4 件目から届かない' }, session: '配信チェックの PR を確認する', time: '12:31' },
+        { result: 'draftDone', did: 'Created', ref: { icon: 'pr', id: 'example/web-app#2058', name: '再送の上限を設定で変えられるようにする' }, session: '再送の上限を設定で変える', time: '12:18' },
+        { result: 'draftDone', did: 'Updated', ref: { icon: 'issue', id: 'example/web-app#418', name: '再送の仕組みを見直す' }, session: '再送の仕組みを見直す', time: '12:05' },
+        { result: 'draftDone', did: 'Posted replies on', ref: { icon: 'pr', id: 'example/web-app#2049', name: '配信前のチェックを追加する' }, session: '配信チェックの PR を確認する', time: '11:52' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

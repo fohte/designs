@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Result links</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1310px; height: 610px; box-sizing: border-box; padding: 24px; display: flex; gap: 32px; overflow: hidden; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif">
+<div style="flex: none; width: 784px; display: flex; flex-direction: column; gap: 12px"><div style="display: flex; gap: 24px; align-items: flex-start"><div style="flex: none; width: 400px; display: flex; flex-direction: column; gap: 12px"><h2 style="margin: 0; color: #a1a1aa; font-size: 13px; font-weight: 400">PC · Activity</h2><dc-import name="Activity" items="{{ items }}" hint-size="100%,300px"></dc-import></div><div style="flex: none; width: 360px; display: flex; flex-direction: column; gap: 12px"><h2 style="margin: 0; color: #a1a1aa; font-size: 13px; font-weight: 400">PC · トースト</h2><dc-import name="ToastStack" items="{{ toasts }}" hint-size="100%,150px"></dc-import></div></div><h2 style="margin: 0; color: #a1a1aa; font-size: 13px; font-weight: 400">PC · 会話の 1 行</h2><div style="padding: 16px 0; border: 1px solid #2a2a2a"><dc-import name="ActionItem" a="{{ line }}" form="line" hint-size="100%,24px"></dc-import></div></div><div style="flex: none; width: 390px; display: flex; flex-direction: column; gap: 12px"><h2 style="margin: 0; color: #a1a1aa; font-size: 13px; font-weight: 400">iPhone · Activity</h2><dc-import name="Activity" items="{{ items }}" phone="{{ true }}" hint-size="100%,400px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1310,"height":610}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { items: [{"result":"draftDone","action":"Post comment","did":"Posted comment on","ref":"#412","what":"comment","session":"配信が届かない原因を調べる","time":"12:31","link":"inline","short":"Posted comment","icon":"issue","id":"example/web-app#412","name":"配信が 4 件目から届かない"},{"result":"draftDone","action":"Create PR","did":"Created","ref":"PR #2058","what":"PR","session":"再送の上限を設定で変える","time":"12:18","link":"inline","short":"Created PR","icon":"pr","id":"example/web-app#2058","name":"再送の上限を設定で変えられるようにする"},{"result":"draftDone","action":"Update issue","did":"Updated","ref":"#418","what":"issue","session":"再送の仕組みを見直す","time":"12:05","link":"inline","short":"Updated issue","icon":"issue","id":"example/web-app#418","name":"再送の仕組みを見直す"},{"result":"draftDone","action":"Post replies","did":"Posted replies on","ref":"PR #2049","what":"PR","session":"配信チェックの PR を確認する","time":"11:52","link":"inline","short":"Posted replies","icon":"pr","id":"example/web-app#2049","name":"配信前のチェックを追加する"}], toasts: [{"result":"draftDone","action":"Post comment","did":"Posted comment on","ref":"#412","what":"comment","session":"配信が届かない原因を調べる","link":"inline","short":"Posted comment","icon":"issue","id":"example/web-app#412","name":"配信が 4 件目から届かない"}], line: {"result":"draftDone","action":"Post comment","did":"Posted comment on","ref":"#412","what":"comment","session":"配信が届かない原因を調べる","time":"12:31","link":"inline","short":"Posted comment","icon":"issue","id":"example/web-app#412","name":"配信が 4 件目から届かない"} };
+  }
+}
+</script>
+</body>
+</html>

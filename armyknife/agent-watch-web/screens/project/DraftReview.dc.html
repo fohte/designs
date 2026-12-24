@@ -31,7 +31,7 @@ body{margin:0}
 <header style="flex: none; display: flex; flex-direction: column; gap: 6px; padding: 10px {{z.headPadR}} 12px {{z.padX}}; border-bottom: 1px solid #1a1a1a">
 <div style="display: flex; align-items: center; gap: 8px; min-width: 0; font-size: {{z.metaFs}}">
 <span style="flex: none; padding: 0 6px; border: 1px solid #3f3f46; color: #fafafa; line-height: 1.6">{{doc.kind}}</span>
-<span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: 'JetBrains Mono', monospace; color: #a1a1aa">{{doc.where}}</span>
+<span style="min-width: 0; display: flex; gap: 1ch; white-space: nowrap; font-family: 'JetBrains Mono', monospace; color: #a1a1aa"><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis">{{gh.pre}}</span><sc-if value="{{gh.has}}" hint-placeholder-val="{{ false }}"><a href="#" target="_blank" rel="noopener noreferrer" aria-label="{{gh.aria}}" style="flex: none; margin: {{gh.m}}; padding: {{gh.p}}; color: #93c5fd">{{gh.ref}}</a></sc-if><sc-if value="{{gh.branch}}" hint-placeholder-val="{{ false }}"><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis">· feature/retry-limit</span></sc-if></span>
 <span style="flex: none; margin-left: auto; display: inline-flex; align-items: center; gap: 6px; color: #8b8b94">{{doc.stateLong}}</span>
 </div>
 <sc-if value="{{doc.titleStatic}}" hint-placeholder-val="{{ true }}"><h2 style="margin: 0; font-size: {{z.titleFs}}; font-weight: 700; color: #fafafa">{{doc.title}}</h2></sc-if>
@@ -201,7 +201,7 @@ body{margin:0}
 </footer>
 </article>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"size":{"editor":"enum","options":["desktop","phone"],"default":"desktop"},"draft":{"editor":"int","min":0,"max":4,"default":1},"many":{"editor":"boolean","default":false},"view":{"editor":"enum","options":["preview","edit"],"default":"preview"},"stage":{"editor":"int","min":0,"max":2,"default":0},"details":{"editor":"boolean","default":false},"conflict":{"editor":"enum","options":["none","synced","band","compare","reedit"],"default":"none"},"open":{"editor":"boolean","default":false},"issues":{"editor":"boolean","default":false},"state":{"editor":"enum","options":["idle","blocked","noreply","creating"],"default":"idle"},"$preview":{"width":640,"height":852}}'>
+<script type="text/x-dc" data-dc-script data-props='{"size":{"editor":"enum","options":["desktop","phone"],"default":"desktop"},"draft":{"editor":"int","min":0,"max":4,"default":1},"many":{"editor":"boolean","default":false},"view":{"editor":"enum","options":["preview","edit"],"default":"preview"},"stage":{"editor":"int","min":0,"max":2,"default":0},"details":{"editor":"boolean","default":false},"conflict":{"editor":"enum","options":["none","synced","band","compare","reedit"],"default":"none"},"pr":{"editor":"boolean","default":false},"open":{"editor":"boolean","default":false},"issues":{"editor":"boolean","default":false},"state":{"editor":"enum","options":["idle","blocked","noreply","creating"],"default":"idle"},"$preview":{"width":640,"height":852}}'>
 class Component extends DCLogic {
   renderVals() {
     // The draft tab of a session, drawn by SessionTarget on the PC and the iPhone.
@@ -373,10 +373,15 @@ class Component extends DCLogic {
         { where: '## What', text: '- ' + whatY, label: 'Copy your line under What' }
       ]
     };
+    if (di === 1 && this.props.pr) { doc.primary = 'Update PR #2049'; doc.help = 'Update PR #2049 updates it right away. Send back returns your edits to the session.'; }
     // noreply: the editor in tmux does not answer, so nobody knows whether it has unsaved input.
-    const noreply = state === 'noreply', act = (doc.primary[0].toLowerCase() + doc.primary.slice(1)).replace(/^(\w+) (?!for )/, '$1 the ');
+    const noreply = state === 'noreply', act = (doc.primary[0].toLowerCase() + doc.primary.slice(1)).replace(/^(\w+) (?!for |PR #)/, '$1 the ');
+    // gh: the issue or PR the draft is for, once it exists on GitHub. pr: the PR draft edits a PR that exists.
+    const isPr = di === 1 && (this.props.pr ?? false);
+    const target = isPr ? 'PR #2049' : { 0: '#412', 2: 'PR #2049', 4: this.props.issues ? '' : '#418' }[di] ?? '';
+    const gh = { has: !!target, ref: target, pre: target ? doc.where.split(' ')[0] : doc.where, branch: isPr && !phone, aria: 'Open ' + (target.startsWith('PR') ? 'PR' : 'issue') + ' on GitHub', m: phone ? '-12px -8px' : '0', p: phone ? '12px 8px' : '0' };
     return {
-      z,
+      z, gh,
       cf,
       many,
       docs: issues ? N : D.slice(0, 4),

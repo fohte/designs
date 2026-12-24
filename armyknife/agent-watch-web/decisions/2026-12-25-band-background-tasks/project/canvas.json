@@ -1,0 +1,58 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-24T11:19:09.906Z"
+  },
+  "title": "待っているあいだに動いている background task",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "tasks-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1240,
+      "h": 300,
+      "title": "今のまま"
+    },
+    "TasksCount.dc.html": {
+      "x": 1320,
+      "y": 0,
+      "w": 1240,
+      "h": 760,
+      "title": "1 行目に件数を出し、› で一覧を開く"
+    },
+    "TasksChevron.dc.html": {
+      "x": 2640,
+      "y": 0,
+      "w": 1240,
+      "h": 760,
+      "title": "ふだんは出さず、› で一覧を開く"
+    },
+    "TasksButton.dc.html": {
+      "x": 3960,
+      "y": 0,
+      "w": 1240,
+      "h": 760,
+      "title": "枠つきのボタンを右に置く"
+    }
+  },
+  "order": [
+    "tasks-current.dc.html",
+    "TasksCount.dc.html",
+    "TasksChevron.dc.html",
+    "TasksButton.dc.html"
+  ],
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-12-23T12:52:59Z"
+    }
+  ]
+}

@@ -42,7 +42,7 @@ body{margin:0}
 <div style="height: {{foldH}}; display: flex; align-items: center; padding: 0 {{padX}} 0 0; border-bottom: 1px solid #1f1f1f; font-size: 12.5px"><button type="button" aria-expanded="false" style="flex: 1; height: 100%; display: flex; align-items: center; gap: 8px; padding: 0 12px 0 {{padX}}; border: 0; background: transparent; color: #d4d4d8; font-family: inherit; font-size: inherit; font-weight: 700; text-align: left"><span>Done</span><span style="font-family: 'JetBrains Mono', monospace; font-weight: 400; color: #a1a1aa">{{doneCount}}</span><sc-if value="{{hasDone}}" hint-placeholder-val="{{ true }}"><span style="font-weight: 400; color: #a1a1aa">◇ 3 to review</span></sc-if><span style="margin-left: auto; font-weight: 400; color: #8b8b94">▸</span></button><button type="button" style="flex: none; height: {{retryH}}; padding: 0 8px; border: 1px solid #3f3f46; background: transparent; color: #d4d4d8; font-family: inherit; font-size: 11.5px; opacity: {{closeAllOpacity}}">Close all</button></div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"phone":{"editor":"boolean","default":false},"at":{"editor":"int","default":0},"filtered":{"editor":"boolean","default":false},"sort":{"editor":"enum","options":["priority","updated","project"],"default":"updated"},"close":{"editor":"enum","options":["none","closing","failed","closed"],"default":"none"},"closeReason":{"editor":"text","default":""},"later":{"editor":"enum","options":["none","open","resumed","failed"],"default":"none"},"empty":{"editor":"boolean","default":false},"long":{"editor":"boolean","default":false},"swipe":{"editor":"boolean","default":false},"pressed":{"editor":"int","default":-1},"$preview":{"width":460,"height":560}}'>
+<script type="text/x-dc" data-dc-script data-props='{"phone":{"editor":"boolean","default":false},"at":{"editor":"int","default":0},"filtered":{"editor":"boolean","default":false},"sort":{"editor":"enum","options":["priority","updated","project"],"default":"updated"},"close":{"editor":"enum","options":["none","closing","failed","closed"],"default":"none"},"closeReason":{"editor":"text","default":""},"later":{"editor":"enum","options":["none","open","resumed","failed"],"default":"none"},"empty":{"editor":"boolean","default":false},"long":{"editor":"boolean","default":false},"swipe":{"editor":"boolean","default":false},"pressed":{"editor":"int","default":-1},"merge":{"editor":"boolean","default":false},"$preview":{"width":460,"height":560}}'>
 class Component extends DCLogic {
   renderVals() {
     // One row is one item that waits for an answer. A session with two items has two rows.
@@ -57,6 +57,8 @@ class Component extends DCLogic {
       it(false, 'Approve', 'Bash の実行', 'ステージングの設定を書き換える', 'service', '6m'),
       it(false, 'Proposal', 'アラートの送り先', 'アラートの送り先を決める', 'observability', '12m')
     ];
+    // merge: a PR the user can merge is waiting too.
+    if (p.merge ?? false) items.push(it(false, 'Merge', 'PR #2057 再送の結果を送信ログに書く', '再送の記録を残す', 'service', '9m'));
     // long: long repository names and titles, to show what a row cuts.
     if (long) items = [
       it(true, 'Question', '上限まで送り直しても届かなかった通知を、そのまま破棄してよいですか?', '通知の再送処理を見直す', 'notification-delivery-and-resend-service', '8s'),

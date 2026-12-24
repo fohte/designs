@@ -3339,6 +3339,62 @@
       "h": 260,
       "title": "InboxEmptyPane",
       "page": "components"
+    },
+    "InboxItemMerge.dc.html": {
+      "x": 0,
+      "y": 27920,
+      "w": 1440,
+      "h": 900,
+      "title": "Merge · マージできる PR",
+      "page": "inbox"
+    },
+    "PhoneInboxMerge.dc.html": {
+      "x": 1520,
+      "y": 27920,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · マージできる PR が並ぶ Inbox",
+      "page": "inbox"
+    },
+    "PhoneInboxItemMerge.dc.html": {
+      "x": 1990,
+      "y": 27920,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · Merge",
+      "page": "inbox"
+    },
+    "InboxItemMerging.dc.html": {
+      "x": 2460,
+      "y": 27920,
+      "w": 1440,
+      "h": 900,
+      "title": "Merge · 確認のあと、マージしているあいだ",
+      "page": "inbox"
+    },
+    "PhoneInboxItemMerging.dc.html": {
+      "x": 3980,
+      "y": 27920,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · マージしているあいだ",
+      "page": "inbox"
+    },
+    "InboxItemMergeFailed.dc.html": {
+      "x": 4450,
+      "y": 27920,
+      "w": 1440,
+      "h": 900,
+      "title": "Merge · 失敗したら同じ場所に Retry",
+      "page": "inbox"
+    },
+    "PhoneInboxItemMergeFailed.dc.html": {
+      "x": 5970,
+      "y": 27920,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · マージが失敗",
+      "page": "inbox"
     }
   },
   "order": [
@@ -3759,7 +3815,14 @@
     "InboxRows.dc.html",
     "InboxRow.dc.html",
     "ItemPane.dc.html",
-    "InboxEmptyPane.dc.html"
+    "InboxEmptyPane.dc.html",
+    "InboxItemMerge.dc.html",
+    "PhoneInboxMerge.dc.html",
+    "PhoneInboxItemMerge.dc.html",
+    "InboxItemMerging.dc.html",
+    "PhoneInboxItemMerging.dc.html",
+    "InboxItemMergeFailed.dc.html",
+    "PhoneInboxItemMergeFailed.dc.html"
   ],
   "pages": [
     {
@@ -4385,6 +4448,14 @@
       "text": "Inbox · ほかの種類の項目を開いたとき",
       "kind": "title1",
       "maxW": 9870,
+      "page": "inbox"
+    },
+    "rowInboxMerge": {
+      "x": 0,
+      "y": 27620,
+      "text": "Inbox · マージできる PR の項目",
+      "kind": "title1",
+      "maxW": 6360,
       "page": "inbox"
     }
   },

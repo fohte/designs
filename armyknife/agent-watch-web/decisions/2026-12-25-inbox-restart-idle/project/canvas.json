@@ -1,0 +1,122 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-24T16:31:00.726Z"
+  },
+  "title": "Inbox で再起動を予約しているあいだの表示",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "inbox-restart-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1290,
+      "h": 640,
+      "title": "今のまま · 帯が返信欄と入れ替わる"
+    },
+    "BandAboveReply.dc.html": {
+      "x": 0,
+      "y": 760,
+      "w": 1290,
+      "h": 640,
+      "title": "返信欄の上に予約の帯を足す"
+    },
+    "BandStatusReply.dc.html": {
+      "x": 0,
+      "y": 1520,
+      "w": 1290,
+      "h": 640,
+      "title": "予約の帯と状態の帯を足す"
+    },
+    "ReplyOnly.dc.html": {
+      "x": 0,
+      "y": 2280,
+      "w": 1290,
+      "h": 640,
+      "title": "帯を出さず、返信欄だけにする"
+    },
+    "ItemPane.dc.html": {
+      "x": 1500,
+      "y": 0,
+      "w": 700,
+      "h": 900,
+      "title": "ItemPane (部品)"
+    },
+    "PendingCard.dc.html": {
+      "x": 1500,
+      "y": 1020,
+      "w": 672,
+      "h": 140,
+      "title": "PendingCard (部品)"
+    },
+    "DetailsPlace.dc.html": {
+      "x": 1500,
+      "y": 1280,
+      "w": 672,
+      "h": 420,
+      "title": "DetailsPlace (部品)"
+    },
+    "MdDetails.dc.html": {
+      "x": 1500,
+      "y": 1820,
+      "w": 672,
+      "h": 200,
+      "title": "MdDetails (部品)"
+    },
+    "CodeBlock.dc.html": {
+      "x": 1500,
+      "y": 2140,
+      "w": 672,
+      "h": 160,
+      "title": "CodeBlock (部品)"
+    },
+    "Composer.dc.html": {
+      "x": 1500,
+      "y": 2420,
+      "w": 712,
+      "h": 200,
+      "title": "Composer (部品)"
+    },
+    "MergeButton.dc.html": {
+      "x": 1500,
+      "y": 2740,
+      "w": 160,
+      "h": 44,
+      "title": "MergeButton (部品)"
+    },
+    "StatusBand.dc.html": {
+      "x": 1500,
+      "y": 2904,
+      "w": 760,
+      "h": 60,
+      "title": "StatusBand (部品)"
+    }
+  },
+  "order": [
+    "inbox-restart-current.dc.html",
+    "BandAboveReply.dc.html",
+    "BandStatusReply.dc.html",
+    "ReplyOnly.dc.html",
+    "ItemPane.dc.html",
+    "PendingCard.dc.html",
+    "DetailsPlace.dc.html",
+    "MdDetails.dc.html",
+    "CodeBlock.dc.html",
+    "Composer.dc.html",
+    "MergeButton.dc.html",
+    "StatusBand.dc.html"
+  ],
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-12-23T12:52:59Z"
+    }
+  ]
+}

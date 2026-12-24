@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Restarts when idle</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<main style="width: 1290px; height: 1560px; box-sizing: border-box; padding: 32px 40px; overflow: hidden; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 14px; line-height: 1.55">
+<h1 style="margin: 0; font-size: 18px; font-weight: 700">Restarts when idle</h1>
+<p style="margin: 6px 0 0; color: #a1a1aa; font-size: 13px">The usual status band and the reply box stay below the restart band, so the status band says what the restart waits for. When it waits for several, the first line counts them and ▸ opens the list.</p>
+<div style="display: flex; flex-direction: column; gap: 24px; margin-top: 20px">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="7">
+<section style="display: flex; flex-direction: column; gap: 8px; padding-top: 14px; border-top: 1px solid #2a2a2a">
+<h2 style="margin: 0; font-size: 13px; font-weight: 700">{{r.title}}</h2>
+<div style="display: grid; grid-template-columns: 760px 390px; column-gap: 60px; align-items: start">
+<div style="width: 760px"><div style="width: 712px; margin: 0 auto 12px"><dc-import name="RestartBand" hint-size="100%,46px"></dc-import></div><dc-import name="StatusBand" state="{{r.state}}" label="{{r.label}}" detail="{{r.detail}}" tasks="{{ r.tasks }}" subagents="{{ r.subagents }}" open="{{r.open}}" hint-size="100%,33px"></dc-import></div>
+<div style="width: 390px"><dc-import name="RestartBand" phone="{{ true }}" hint-size="100%,61px"></dc-import><dc-import name="StatusBand" state="{{r.state}}" label="{{r.label}}" detail="{{r.detail}}" tasks="{{ r.tasks }}" subagents="{{ r.subagents }}" phone="{{ true }}" open="{{r.open}}" hint-size="100%,45px"></dc-import></div>
+</div>
+</section>
+</sc-for>
+</div>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1290,"height":1560}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const long = { name: '本番と同じ件数のデータで配信のベンチマークを回して結果を比べる', time: '4m 10s' };
+    const tasks = [{ name: '依存の更新を確かめる', time: '1m 02s' }, long], subagents = [{ name: '再送の仕様を調べる', time: '2m 30s' }];
+    return {
+      rows: [
+        { title: 'This turn', state: 'working', detail: '' },
+        { title: 'Review in crit', state: 'crit', detail: '' },
+        { title: 'Permission', state: 'permission', detail: '' },
+        { title: 'One background task, long name', state: 'background', label: 'Background tasks (1)', detail: long.name + ' · ' + long.time, tasks: [long] },
+        { title: 'This turn, background tasks and a subagent', state: 'working', tasks, subagents },
+        { title: 'This turn, background tasks and a subagent · tapped', state: 'working', tasks, subagents, open: true },
+        { title: 'Background tasks and a subagent, between turns', state: 'background', tasks, subagents }
+      ].map(r => ({ label: '', detail: '', open: false, ...r }))
+    };
+  }
+}
+</script>
+</body>
+</html>

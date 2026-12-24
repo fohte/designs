@@ -203,14 +203,10 @@ a{color:#ef4444}
 </sc-if>
 <sc-if value="{{live}}" hint-placeholder-val="{{ true }}">
 <sc-if value="{{restartIdle}}" hint-placeholder-val="{{ false }}">
-<div role="status" style="flex: none; box-sizing: border-box; width: min(712px, calc(100% - 48px)); min-height: 44px; margin: 12px auto 0; display: flex; align-items: center; gap: 12px; padding: 6px 6px 6px 14px; border: 1px solid #3f3f46; background: #141414">
-<span aria-hidden="true" style="flex: none; width: 8px; height: 8px; background: #a1a1aa"></span>
-<span style="min-width: 0; flex: 1"><span style="color: #fafafa; font-weight: 700">Restarts when idle</span> <span style="color: #a1a1aa; font-size: 13px">· after this turn, background tasks, and subagents finish</span></span>
-<button type="button" style="flex: none; height: 32px; padding: 0 12px; border: 1px solid #3f3f46; background: transparent; color: #fafafa; font-family: inherit; font-size: 12.5px">Cancel restart</button>
-</div>
+<div style="flex: none; width: min(712px, calc(100% - 48px)); margin: 12px auto"><dc-import name="RestartBand" hint-size="100%,46px"></dc-import></div>
 </sc-if>
 <sc-if value="{{hasPending}}" hint-placeholder-val="{{ false }}"><div style="flex: none; position: relative; z-index: 5"><dc-import name="Pending" set="{{pending}}" open="{{pendingOpen}}" shown="{{pendingShown}}" hint-size="100%,37px"></dc-import></div></sc-if>
-<sc-if value="{{notStarting}}" hint-placeholder-val="{{ true }}"><div style="flex: none"><dc-import name="StatusBand" state="{{bandState}}" label="{{bandLabel}}" detail="{{bandDetail}}" targets="{{ bandTargets }}" hint-size="100%,58px"></dc-import></div></sc-if>
+<sc-if value="{{notStarting}}" hint-placeholder-val="{{ true }}"><div style="flex: none"><dc-import name="StatusBand" state="{{bandState}}" label="{{bandLabel}}" detail="{{bandDetail}}" targets="{{ bandTargets }}" tasks="{{ bandTasks }}" subagents="{{ bandSubagents }}" hint-size="100%,58px"></dc-import></div></sc-if>
 
 <div style="flex: none; box-sizing: border-box; width: min(712px, calc(100% - 48px)); margin: 12px auto 6px"><dc-import name="Composer" form="pc" place="conversation" msg="{{composerText}}" placeholder="{{placeholder}}" images="{{composerImages}}" send="{{composerSend}}" hint="↵ Send · ⇧↵ / ⌥↵ New line · Esc Interrupt" hint2="⌥↑ / ⌥↓ My messages" hint-size="100%,110px"></dc-import></div>
 </sc-if>
@@ -297,7 +293,7 @@ class Component extends DCLogic {
       { isWithdrawn: true, kind: 'proposal', title: '通知の既定の音を決める' }
     ] : pending === 'todo' ? [{ isText: true, text: '音の一覧はステージングでも見られます。こちらは今確かめてください。' }] : [];
     // band: the session moved on after the screen's messages, e.g. it resumed when what it waited for was done.
-    if (this.props.band) Object.assign(V, { bandState: this.props.band.state, bandLabel: this.props.band.label ?? '', bandDetail: this.props.band.detail ?? '', bandTargets: this.props.band.targets });
+    if (this.props.band) Object.assign(V, { bandState: this.props.band.state, bandLabel: this.props.band.label ?? '', bandDetail: this.props.band.detail ?? '', bandTargets: this.props.band.targets, bandTasks: this.props.band.tasks, bandSubagents: this.props.band.subagents });
     // vibe: 'on' | 'onParent' (on here and in an ancestor) | 'inherited' | 'off' | 'unavailable' (the repository's setting forbids it).
     const vibe = this.props.vibe ?? { question: 'inherited', working: 'on', review: 'off' }[variant] ?? 'off';
     const vibeOpen = this.props.vibeOpen ?? false;

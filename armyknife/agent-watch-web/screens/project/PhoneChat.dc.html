@@ -157,14 +157,10 @@ body{margin:0}
 </sc-if>
 <sc-if value="{{live}}" hint-placeholder-val="{{ true }}">
 <sc-if value="{{restartIdle}}" hint-placeholder-val="{{ false }}">
-<div role="status" style="flex: none; display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-top: 1px solid #2a2a2a; background: #141414">
-<span aria-hidden="true" style="flex: none; align-self: flex-start; width: 8px; height: 8px; margin-top: 7px; background: #a1a1aa"></span>
-<span style="min-width: 0; flex: 1; display: flex; flex-direction: column"><span style="font-weight: 700">Restarts when idle</span><span style="color: #a1a1aa; font-size: 13px">After this turn, background tasks, and subagents finish</span></span>
-<button type="button" style="flex: none; min-height: 44px; padding: 0 12px; border: 1px solid #3f3f46; background: transparent; color: #fafafa; font-family: inherit; font-size: 13px">Cancel restart</button>
-</div>
+<div style="flex: none"><dc-import name="RestartBand" phone="{{ true }}" hint-size="100%,61px"></dc-import></div>
 </sc-if>
 <sc-if value="{{hasPending}}" hint-placeholder-val="{{ false }}"><div style="flex: none; position: relative; z-index: 5"><dc-import name="Pending" set="{{pending}}" open="{{pendingOpen}}" shown="{{pendingShown}}" phone="{{ true }}" hint-size="100%,45px"></dc-import></div></sc-if>
-<sc-if value="{{notStarting}}" hint-placeholder-val="{{ true }}"><div style="flex: none"><dc-import name="StatusBand" state="{{bandState}}" phone="{{ true }}" detail="{{bandDetail}}" targets="{{ bandTargets }}" hint-size="100%,110px"></dc-import></div></sc-if>
+<sc-if value="{{notStarting}}" hint-placeholder-val="{{ true }}"><div style="flex: none"><dc-import name="StatusBand" state="{{bandState}}" phone="{{ true }}" detail="{{bandDetail}}" targets="{{ bandTargets }}" tasks="{{ bandTasks }}" subagents="{{ bandSubagents }}" hint-size="100%,110px"></dc-import></div></sc-if>
 <div style="flex: none; padding: 10px 10px 8px; border-top: 1px solid #2a2a2a; background: #141414"><dc-import name="Composer" form="phone" place="conversation" msg="{{composerText}}" placeholder="{{placeholder}}" images="{{composerImages}}" rows="{{composerRows}}" send="{{composerSend}}" hint-size="100%,110px"></dc-import></div>
 </sc-if>
 <sc-if value="{{notStarting}}" hint-placeholder-val="{{ true }}"><div style="flex: none; padding: 0 14px 24px; background: #141414"><dc-import name="SessionUsage" engine="claude" phone="{{ true }}" role="{{role}}" hint-size="100%,36px"></dc-import></div></sc-if>
@@ -357,7 +353,7 @@ class Component extends DCLogic {
       headerPadB: '6px',
       // band: the session moved on after the screen's messages, e.g. it resumed when what it waited for was done.
       bandState: this.props.band?.state ?? (todo ? 'idle' : review ? 'crit' : 'question'),
-      bandTargets: this.props.band?.targets,
+      bandTargets: this.props.band?.targets, bandTasks: this.props.band?.tasks, bandSubagents: this.props.band?.subagents,
       bandDetail: this.props.band?.detail ?? (todo ? '' : review ? 'crit · PR #2050 · 1m' : '再試行は 3 回で止めてよいですか?'),
       // starting: the New session screen after Start, drawn as the conversation to come; the board passes the sent message and the starting line as timeline.
       isStarting: st === 'starting', notStarting: st !== 'starting',

@@ -1,0 +1,57 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-25T12:17:13Z"
+  },
+  "title": "目盛りの一番上を、上に貼る帯に合わせて動かすか",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "ticks-top-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 2140,
+      "h": 620,
+      "title": "帯が出ている間だけ下げる (今の図)"
+    },
+    "ticks-top-fixed.dc.html": {
+      "x": 0,
+      "y": 740,
+      "w": 2140,
+      "h": 620,
+      "title": "帯がなくても、帯の高さだけ下げておく"
+    },
+    "LinkThread.dc.html": {
+      "x": 0,
+      "y": 1480,
+      "w": 740,
+      "h": 560,
+      "title": "LinkThread"
+    },
+    "OwnMessageTicks.dc.html": {
+      "x": 900,
+      "y": 1480,
+      "w": 480,
+      "h": 560
+    }
+  },
+  "order": [
+    "ticks-top-current.dc.html",
+    "ticks-top-fixed.dc.html",
+    "LinkThread.dc.html",
+    "OwnMessageTicks.dc.html"
+  ],
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-12-23T12:52:59Z"
+    }
+  ]
+}

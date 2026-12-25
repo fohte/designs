@@ -76,6 +76,8 @@ a{color:#ef4444}
 </sc-for>
 </div>
 
+<sc-if value="{{ticks}}" hint-placeholder-val="{{ true }}"><dc-import name="OwnMessageTicks" form="{{form}}" open="{{ticksOpen}}" view="{{ticksView}}" hint-size="100%,100%"></dc-import></sc-if>
+
 <sc-if value="{{missing}}" hint-placeholder-val="{{ false }}">
 <div role="status" style="position: absolute; top: 12px; left: {{ovX}}; right: {{ovX}}; display: flex; align-items: flex-start; gap: 10px; padding: {{ovPad}}; border: 1px solid #3f3f46; background: #1f1f1f; box-shadow: 0 8px 24px rgb(0 0 0 / 18%); font-size: 13px; color: #fafafa">
 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 3px; color: #d4d4d8"><path d="m18.84 12.25 1.72-1.71h-.02a5.004 5.004 0 0 0-.12-7.07 5.006 5.006 0 0 0-6.95 0l-1.72 1.71"></path><path d="m5.17 11.75-1.71 1.71a5.004 5.004 0 0 0 .12 7.07 5.006 5.006 0 0 0 6.95 0l1.71-1.71"></path><line x1="8" x2="8" y1="2" y2="5"></line><line x1="2" x2="5" y1="8" y2="8"></line><line x1="16" x2="16" y1="19" y2="22"></line><line x1="19" x2="22" y1="16" y2="16"></line></svg>
@@ -90,12 +92,13 @@ a{color:#ef4444}
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"form":{"editor":"enum","options":["pc","phone"],"default":"pc"},"scene":{"editor":"enum","options":["landed","loading","latest","missing","copy"],"default":"landed"},"$preview":{"width":740,"height":560}}'>
+<script type="text/x-dc" data-dc-script data-props='{"form":{"editor":"enum","options":["pc","phone"],"default":"pc"},"scene":{"editor":"enum","options":["landed","loading","latest","missing","copy","ticks"],"default":"landed"},"$preview":{"width":740,"height":560}}'>
 class Component extends DCLogic {
   renderVals() {
     const phone = (this.props.form ?? 'pc') === 'phone';
     // landed: opened from the link, the first 1.5 s. loading: scrolled down into the gap. latest: after Back to latest.
     // missing: the linked message is gone, so it opens at the latest. copy: the pointer is on a message (PC), or the message was tapped (iPhone; long-press stays text selection).
+    // ticks: the pointer (PC) or the finger, while scrolling (iPhone), is on a tick of OwnMessageTicks. The other PC scenes draw the ticks at rest.
     const scene = this.props.scene ?? 'landed';
     const copyOn = scene === 'copy';
     const you = (time, text) => ({ isYou: true, time, text });
@@ -126,7 +129,8 @@ class Component extends DCLogic {
       loading: { justify: 'center', items: [target(false), ...after, gap(true), ...latest] },
       latest: { justify: 'flex-end', items: latest },
       missing: { justify: 'flex-end', items: latest },
-      copy: { justify: 'flex-end', items: latest }
+      copy: { justify: 'flex-end', items: latest },
+      ticks: { justify: 'flex-end', items: latest }
     }[scene];
     const pcX = 'max(24px, calc((100% - 672px) / 2))';
     const missing = scene === 'missing';
@@ -155,6 +159,7 @@ class Component extends DCLogic {
       barLabeled: phone,
       gapHint: !phone,
       missing,
+      form: phone ? 'phone' : 'pc', ticks: !phone || scene === 'ticks', ticksOpen: scene === 'ticks', ticksView: scene === 'landed' ? 58 : scene === 'loading' ? 66 : 88,
       ovX: phone ? '12px' : pcX,
       ovPad: phone ? '6px 4px 6px 12px' : '10px 10px 10px 14px',
       pill: scene === 'landed' || scene === 'loading',

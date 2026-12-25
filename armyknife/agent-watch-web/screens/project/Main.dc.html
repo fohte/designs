@@ -13,7 +13,7 @@
 body{margin:0}
 </style>
 </helmet>
-<div style="width: 2360px; height: 6600px; box-sizing: border-box; padding: 72px 96px; display: flex; flex-direction: column; gap: 40px; background: #0a0a0a; color: #d4d4d8; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 15px; line-height: 1.7">
+<div style="width: 2360px; height: 6720px; box-sizing: border-box; padding: 72px 96px; display: flex; flex-direction: column; gap: 40px; background: #0a0a0a; color: #d4d4d8; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 15px; line-height: 1.7">
 <header>
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; color: #fafafa"><span style="margin-right: 10px; color: #ef4444">&gt;</span>agent watch</div>
 <h1 style="margin: 12px 0 0; font-size: 32px; font-weight: 700; color: #fafafa">いまの画面の仕様</h1>
@@ -31,7 +31,7 @@ body{margin:0}
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2360,"height":6600}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2360,"height":6720}}'>
 class Component extends DCLogic {
   renderVals() {
     return {
@@ -121,8 +121,9 @@ class Component extends DCLogic {
           '終わったツールの印は、成功が灰色の ✓、失敗が赤の ✕、拒否が黄の ⊘ です。失敗と拒否は、コマンドの下に理由を 1 行で添えます。失敗は Exit 101 や Timed out と、出力の中でエラーを示す行 (見つからなければ最後の行) を出し、Show output を押すと、行の下に出力の枠を開きます。枠は高さが PC 320px、iPhone 280px までで、短い出力なら縮み、中でスクロールします。末尾から見せ、コマンドと同じ大きさの等幅で色を付けず、長い行は折り返します。iPhone の枠は一覧の幅いっぱいに広げます。ボタンは Hide output に変わり、もう一度押すと閉じます。拒否は Denied by hook、Denied by auto mode、Denied by you のどれかと、拒否の理由を出します。理由が取れないときは Failed か Denied だけを出します。Read や Edit の失敗と拒否も同じ形で、行の下に出します。',
           'Markdown の details は会話、カード、PR draft の Preview で GitHub と同じく、要約の左の ▸ で畳み、開くと ▾ にして中身を字下げせずに続けます。開いた状態はページを開いている間だけ保ちます。',
           '自分のメッセージが、折り返した行も数えて 12 行を超えるときは、先頭の 10 行と Show all 32 lines を出します。押すとその場で全文を開き、ボタンは Show less に変わります。Show less を押すと 10 行に戻し、そのメッセージの先頭が見える位置に会話を合わせます。開いた状態はページを開いている間だけ保ちます。iPhone のボタンの高さは 44px です。12 行までは全文を出します。',
-          'セッションどうしのメッセージは、枠を付けず 1 行で出します。左から、送ったものは右上向きの矢印と To、届いたものは左下向きの矢印と From、相手のセッション、本文の最初の行、時刻、▸ です。届いたものは矢印も本文も明るくし、送ったものは灰色にします。相手は本文の中のセッションの参照と同じ、状態のアイコンと題名の点線の下線のリンクで、押すとそのセッションを開きます。▸ を押すと行の下に全文を開き、▾ に変わります。画像やファイルも開いた中に出します。送れなかったものは、時刻の左に赤い Failed を出します。iPhone は高さ 44px の 2 行で、1 行目に相手、2 行目に本文の最初の行を出します。',
-          '↵ で送り、Esc で止め、⌥↑ / ⌥↓ で自分のメッセージをたどります。',
+          'セッションどうしのメッセージは、枠を付けず 1 行で出します。左から、送ったものは右上向きの矢印と To、届いたものは左下向きの矢印と From、相手のセッション、本文の最初の行、時刻、▸ です。届いたものは矢印も本文も明るくし、送ったものは灰色にします。相手は本文の中のセッションの参照と同じ、状態のアイコンと題名の点線の下線のリンクで、押したときの動きも同じです (PC はその会話を開き、iPhone はカードを下から出す)。▸ を押すと行の下に全文を開き、▾ に変わります。画像やファイルも開いた中に出します。送れなかったものは、時刻の左に赤い Failed を出します。iPhone は高さ 44px の 2 行で、1 行目に相手、2 行目に本文の最初の行を出します。',
+          '↵ で送り、Esc で止め、⌥↑ / ⌥↓ で自分のメッセージをたどります。まだ読み込んでいないメッセージにも移ります。',
+          '会話の全体のどこに自分のメッセージがあるかを、目盛りで出します。会話の始めから今までを会話欄の高さに収め、位置はメッセージの数で決めます。まだ読み込んでいないメッセージも含めます。灰色の部分が今見ている範囲です。PC では会話の左端にいつも出します。乗せると、一番近いメッセージとその前後 2 件ずつの日時と最初の行を右に出し、押すと明るい行のメッセージへ移ります。iPhone では、スクロールしている間だけ右端に出します (触れる幅は 44px)。指でなぞると同じ文を出し、離すと明るい行のメッセージへ移ります。移った先の見せ方は、メッセージのリンクを開いたときと同じです。会話が 1 画面に収まるときは出しません。',
           'メッセージ 1 つへのリンクは、PC ではメッセージにポインタを載せると右上に出るメニュー、iPhone ではメッセージをタップすると右上に出る同じメニュー (ボタンは高さ 44px で、Copy text にも文字を付ける) の Copy link で取ります。iPhone の長押しは文字の選択のままにします。リンクを開くと、そのメッセージを会話欄のまん中に置き、⌥↑ / ⌥↓ で飛んだときと同じ青い枠を 1.5 秒出します。前後のメッセージも同じ会話に並べ、そのメッセージと最新の間のまだ読み込んでいない分は 34 messages not loaded の形の空きにします。空きまでスクロールすると Loading 34 messages… にして読み込み、そのまま最新まで読めます。右下の Back to latest でも最新へ戻れます。最新へ戻ったあとも空きは残り、上へスクロールすると空きに当たります。',
           'リンクのメッセージがもうないときは、最新の位置で開き、上に The linked message is no longer in this session の通知を出します。会話も返信欄も使え、通知は × を押すかスクロールすると消えます。iPhone の Back to latest と × は 44px です。',
           '返信欄の画像は貼り付け、左下の + で選ぶ、PC では右側の画面のどこかに落とす、のどれでも添えられます。新しいセッションの最初のメッセージも同じです。ファイルを持ってくると右側の画面に点線の枠を出します。⌘K の New session では、ディレクトリを探しているあいだもフォームでも、ダイアログの内側に同じ枠を出し、画面のどこに落としても最初のメッセージに添えます。添えた画像は箱の中の文の上にサムネイルで並べ、右上の × で外します。iPhone の +、送信、× は 44px です。',

@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Status band</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<sc-if value="{{line}}" hint-placeholder-val="{{ false }}">
+<div role="status" aria-live="polite" aria-label="Session status" style="width: 100%; box-sizing: border-box; border-top: 1px solid {{bandLine}}; background: #0f0f0f; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; line-height: 1.4">
+<div style="position: relative; min-height: {{rowH}}; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 {{padX}}; font-size: {{fs}}; white-space: nowrap">
+<button type="button" aria-expanded="{{openStr}}" aria-label="{{label}}" style="position: absolute; inset: 0; width: 100%; padding: 0; border: 0; background: transparent; cursor: pointer"></button>
+<sc-if value="{{isDot}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="flex: none; width: 7px; height: 7px; border-radius: {{dotRadius}}; background: {{dotColor}}"></span></sc-if>
+<sc-if value="{{isCheck}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; width: {{iconPx}}; height: {{iconPx}}"><path d="M5 12l5 5L20 7"></path></svg></sc-if>
+<sc-if value="{{isHourglass}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; width: {{iconPx}}; height: {{iconPx}}"><path d="M5 22h14"></path><path d="M5 2h14"></path><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"></path><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"></path></svg></sc-if>
+<span style="flex: none; font-weight: 700; color: {{labelColor}}">{{label}}</span>
+<span aria-hidden="true" style="flex: none; color: #71717a">·</span>
+<sc-if value="{{hasCounts}}" hint-placeholder-val="{{ false }}"><span style="flex: 1; min-width: 0; display: flex; gap: 8px; overflow: hidden; color: #d4d4d8; font-size: 12px"><sc-for list="{{counts}}" as="c" hint-placeholder-count="2"><sc-if value="{{c.dot}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="flex: none; color: #71717a">·</span></sc-if><span style="flex: none">{{c.text}}</span></sc-for></span></sc-if><sc-if value="{{noCounts}}" hint-placeholder-val="{{ true }}"><span style="flex: 1; min-width: 0; padding: {{refTap}} 0; margin: -{{refTap}} 0; overflow: hidden; text-overflow: ellipsis; color: #a1a1aa; font-family: {{detailFont}}; font-size: {{fsDetail}}"><sc-for list="{{detailSegs}}" as="s" hint-placeholder-count="1"><sc-if value="{{s.text}}" hint-placeholder-val="{{ true }}"><span>{{s.text}}</span></sc-if><sc-if value="{{s.id}}" hint-placeholder-val="{{ false }}"><a href="#" target="_blank" rel="noopener noreferrer" style="position: relative; z-index: 1; padding: {{refTap}} 0; color: #fafafa; text-decoration: underline dotted #a1a1aa; text-underline-offset: 4px"><svg role="img" aria-label="{{s.state}}" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="{{s.dc}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -2px"><path d="{{s.d}}"></path></svg><span style="margin-left: 4px; font-family: 'JetBrains Mono', monospace; font-size: 0.9em">{{s.id}}</span> {{s.title}}</a></sc-if></sc-for></span></sc-if>
+<sc-if value="{{tail}}" hint-placeholder-val="{{ false }}"><span style="flex: none; display: flex; gap: 8px; color: #d4d4d8; font-size: 12px"><span aria-hidden="true" style="color: #71717a">·</span>{{tail}}</span></sc-if><span aria-hidden="true" style="flex: none; color: #a1a1aa">{{chev}}</span>
+</div>
+<sc-if value="{{tailBelow}}" hint-placeholder-val="{{ false }}"><div style="margin-top: -6px; padding: 0 {{padX}} 10px; padding-left: calc({{padX}} + {{fullIndent}}); color: #d4d4d8; font-size: 12px; white-space: nowrap">{{tailBelow}}</div></sc-if>
+<sc-if value="{{showFull}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 0 {{padX}} 10px; padding-left: calc({{padX}} + {{fullIndent}}); color: #d4d4d8; font-size: {{fsDetail}}; line-height: {{fullLine}}; white-space: pre-line"><sc-for list="{{fullSegs}}" as="s" hint-placeholder-count="1"><sc-if value="{{s.text}}" hint-placeholder-val="{{ true }}"><span>{{s.text}}</span></sc-if><sc-if value="{{s.id}}" hint-placeholder-val="{{ false }}"><a href="#" target="_blank" rel="noopener noreferrer" style="position: relative; z-index: 1; padding: {{refTap}} 0; color: #fafafa; text-decoration: underline dotted #a1a1aa; text-underline-offset: 4px"><svg role="img" aria-label="{{s.state}}" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="{{s.dc}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -2px"><path d="{{s.d}}"></path></svg><span style="margin-left: 4px; font-family: 'JetBrains Mono', monospace; font-size: 0.9em">{{s.id}}</span> {{s.title}}</a></sc-if></sc-for></p></sc-if>
+<sc-if value="{{reasonTasksOpen}}" hint-placeholder-val="{{ false }}"><div style="padding: 0 {{padX}} 10px; padding-left: calc({{padX}} + {{fullIndent}}); color: #d4d4d8; font-size: {{fsDetail}}; line-height: 1.8"><sc-for list="{{groups}}" as="g" hint-placeholder-count="1"><div style="color: #a1a1aa">{{g.text}}</div><sc-for list="{{g.items}}" as="k" hint-placeholder-count="2"><div>{{k.name}} <span aria-hidden="true" style="color: #71717a">·</span> <span style="color: #a1a1aa">{{k.time}}</span></div></sc-for></sc-for></div></sc-if>
+<sc-if value="{{countsOpen}}" hint-placeholder-val="{{ false }}"><div style="padding: 2px {{padX}} 10px; padding-left: calc({{padX}} + {{fullIndent}}); color: #d4d4d8; font-size: {{fsDetail}}; line-height: 1.8">
+<sc-if value="{{turn}}" hint-placeholder-val="{{ true }}"><div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: 'JetBrains Mono', monospace">{{turn}}</div></sc-if>
+<sc-if value="{{runTasksLabel}}" hint-placeholder-val="{{ true }}"><div style="color: #a1a1aa">{{runTasksLabel}}</div></sc-if><sc-for list="{{runTasks}}" as="k" hint-placeholder-count="1"><div style="display: flex; gap: 8px; min-width: 0"><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{k.name}}</span><span aria-hidden="true" style="flex: none; color: #71717a">·</span><span style="flex: none; color: #a1a1aa">{{k.time}}</span></div></sc-for>
+<sc-if value="{{subagentsLabel}}" hint-placeholder-val="{{ true }}"><div style="color: #a1a1aa">{{subagentsLabel}}</div></sc-if><sc-for list="{{subagents}}" as="k" hint-placeholder-count="1"><div style="display: flex; gap: 8px; min-width: 0"><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{k.name}}</span><span aria-hidden="true" style="flex: none; color: #71717a">·</span><span style="flex: none; color: #a1a1aa">{{k.time}}</span></div></sc-for>
+</div></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{isWait}}" hint-placeholder-val="{{ false }}">
+<div role="status" aria-live="polite" aria-label="Session status" style="width: 100%; box-sizing: border-box; padding: 0 {{padX}}; border-top: 1px solid #2a2a2a; background: #0f0f0f; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: {{fs}}; line-height: 1.4">
+<div style="padding: {{waitPad}} 0; display: flex; align-items: center; gap: 8px">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<div style="display: flex; align-items: center; gap: 8px; white-space: nowrap"><sc-if value="{{resultIcon}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="{{resultColor}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; width: {{iconPx}}; height: {{iconPx}}"><path d="{{resultIcon}}"></path></svg></sc-if><sc-if value="{{stillWaiting}}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; width: {{iconPx}}; height: {{iconPx}}"><path d="M5 22h14"></path><path d="M5 2h14"></path><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"></path><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"></path></svg></sc-if><strong style="flex: none; color: {{waitLabelColor}}">{{label}}</strong><sc-if value="{{showProgress}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="flex: none; color: #71717a">·</span><span style="flex: none; color: #a1a1aa">{{progress}}</span></sc-if><sc-if value="{{resumesInHead}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="flex: none; color: #71717a">·</span><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; color: #a1a1aa; font-size: 12px">{{resumes}}</span></sc-if><sc-if value="{{tasksInHead}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="flex: none; color: #71717a">·</span><span style="flex: none; color: #d4d4d8; font-size: 12px">{{tasksLabel}}</span></sc-if></div>
+<sc-if value="{{tasksBelow}}" hint-placeholder-val="{{ false }}"><div style="padding-left: {{fullIndent}}; color: #d4d4d8; font-size: 12px; white-space: nowrap">{{tasksLabel}}</div></sc-if>
+<sc-if value="{{waitClosed}}" hint-placeholder-val="{{ true }}"><sc-for list="{{nextWait}}" as="x" hint-placeholder-count="1"><div style="padding-left: {{fullIndent}}; display: flex; gap: 8px; min-width: 0; font-size: {{fsWait}}; white-space: nowrap"><a href="#" target="_blank" rel="noopener noreferrer" style="min-width: 0; padding: {{tapY}} 0; margin: -{{tapY}} 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: {{x.color}}; text-decoration: underline dotted #a1a1aa; text-underline-offset: 4px"><svg role="img" aria-label="{{x.state}}" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="{{x.dc}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; vertical-align: -2px"><path d="{{x.d}}"></path></svg><span style="margin-left: 4px; font-family: 'JetBrains Mono', monospace; font-size: 0.9em">{{x.id}}</span> {{x.title}}</a><sc-if value="{{x.more}}" hint-placeholder-val="{{ false }}"><span style="flex: none; color: #a1a1aa">{{x.more}}</span></sc-if></div></sc-for></sc-if>
+</div>
+<sc-if value="{{canOpen}}" hint-placeholder-val="{{ false }}"><button type="button" aria-expanded="{{openStr}}" aria-label="{{openLabel}}" style="flex: none; width: {{waitBtn}}; height: {{waitBtn}}; margin: -8px {{waitBtnEdge}} -8px 0; padding: 0; border: 0; background: transparent; color: #a1a1aa; font-family: inherit; font-size: 13px">{{chev}}</button></sc-if>
+</div>
+<sc-if value="{{waitOpen}}" hint-placeholder-val="{{ false }}"><ul style="margin: 0; padding: 0 0 {{waitListEnd}} {{fullIndent}}; list-style: none"><sc-for list="{{waits}}" as="x" hint-placeholder-count="3"><li style="min-height: {{waitRow}}; padding: {{waitRowPad}} 0; box-sizing: border-box; display: flex; flex-direction: {{waitDir}}; align-items: {{waitAlign}}; justify-content: {{waitJustify}}; gap: {{waitGap}}; min-width: 0"><span style="max-width: 100%; min-width: 0; display: flex"><a href="#" target="_blank" rel="noopener noreferrer" style="min-width: 0; padding: {{tapY}} 0; margin: -{{tapY}} 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: {{x.color}}; text-decoration: underline dotted #a1a1aa; text-underline-offset: 4px"><svg role="img" aria-label="{{x.state}}" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="{{x.dc}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; vertical-align: -2px"><path d="{{x.d}}"></path></svg><span style="margin-left: 4px; font-family: 'JetBrains Mono', monospace; font-size: 0.9em">{{x.id}}</span> {{x.title}}</a></span><sc-if value="{{waitDot}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="flex: none; color: #71717a">·</span></sc-if><span style="flex: none; padding-left: {{waitStateIndent}}; color: {{x.stateColor}}; font-size: {{fsDetail}}">{{x.wait}}</span></li></sc-for></ul></sc-if>
+<sc-if value="{{tasksOpen}}" hint-placeholder-val="{{ false }}"><div style="padding: 0 0 10px {{fullIndent}}; color: #d4d4d8; font-size: {{fsDetail}}; line-height: 1.8"><sc-for list="{{groups}}" as="g" hint-placeholder-count="1"><sc-if value="{{tasksHead}}" hint-placeholder-val="{{ false }}"><div style="color: #a1a1aa">{{g.text}}</div></sc-if><sc-for list="{{g.items}}" as="k" hint-placeholder-count="2"><div>{{k.name}} <span aria-hidden="true" style="color: #71717a">·</span> <span style="color: #a1a1aa">{{k.time}}</span></div></sc-for></sc-for></div></sc-if>
+<sc-if value="{{waitFoot}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 0 0 10px {{fullIndent}}; color: #a1a1aa; font-size: {{fsDetail}}">{{footText}}</p></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{desk}}" hint-placeholder-val="{{ true }}">
+<div role="group" aria-label="Session status" style="width: 100%; box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 10px max(24px, calc((100% - 712px) / 2)); border-top: 1px solid {{bandLine}}; background: #0f0f0f; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; line-height: 1.55">
+<div role="status" aria-live="polite" style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<span style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; white-space: nowrap"><span aria-hidden="true" style="flex: none; width: 7px; height: 7px; border-radius: {{dotRadius}}; background: {{dotColor}}"></span>{{label}}</span>
+<span style="padding-left: 15px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: {{detailFont}}; font-size: 11.5px; color: #a1a1aa">{{detail}}</span>
+</div>
+<sc-if value="{{hasBg}}" hint-placeholder-val="{{ false }}"><details style="flex: none"><summary style="display: inline-flex; align-items: center; height: 28px; box-sizing: border-box; padding: 0 10px; border: 1px solid #3f3f46; color: #d4d4d8; font-size: 12px; list-style: none">{{namedLabel}} ▾</summary></details></sc-if>
+<button type="button" style="flex: none; height: 32px; padding: 0 14px; border: 1px solid #fafafa; background: #fafafa; color: #0a0a0a; font-family: inherit; font-size: 12px; font-weight: 700">{{action}} <span aria-hidden="true">→</span></button>
+</div>
+</sc-if>
+<sc-if value="{{phoneBand}}" hint-placeholder-val="{{ false }}">
+<div role="group" aria-label="Session status" style="width: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border-top: 1px solid {{bandLine}}; background: #0f0f0f; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; line-height: 1.55">
+<div style="display: flex; align-items: center; gap: 8px; min-width: 0">
+<div role="status" aria-live="polite" style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<span style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; white-space: nowrap"><span aria-hidden="true" style="flex: none; width: 7px; height: 7px; border-radius: {{dotRadius}}; background: {{dotColor}}"></span><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis">{{label}}</span></span>
+<span style="padding-left: 15px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: {{detailFont}}; font-size: 11.5px; color: #a1a1aa">{{detail}}</span>
+</div>
+<sc-if value="{{hasBg}}" hint-placeholder-val="{{ false }}"><details style="flex: none"><summary style="display: inline-flex; align-items: center; min-height: 36px; box-sizing: border-box; padding: 0 10px; border: 1px solid #3f3f46; color: #d4d4d8; font-size: 12.5px; list-style: none"><span style="line-height: 1.25"><sc-for list="{{groups}}" as="g" hint-placeholder-count="1"><span style="display: block">{{g.text}}</span></sc-for></span></summary></details></sc-if>
+</div>
+<button type="button" style="width: 100%; height: 44px; border: 1px solid #fafafa; background: #fafafa; color: #0a0a0a; font-family: inherit; font-size: 14px; font-weight: 700">{{action}} <span aria-hidden="true">→</span></button>
+</div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mark":{"editor":"enum","options":["blue","glass","check","yellow","red","grey"],"default":"blue"},"state":{"editor":"enum","options":["working","compacting","background","crit","critBg","drafts","question","permission","waiting","idle"],"default":"crit"},"phone":{"editor":"boolean","default":false},"open":{"editor":"boolean","default":false},"label":{"editor":"text","default":""},"detail":{"editor":"text","default":""},"full":{"editor":"text","default":""},"links":{"editor":null},"targets":{"editor":null},"tasks":{"editor":null},"subagents":{"editor":null},"$preview":{"width":760,"height":60}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.props.state ?? 'crit';
+    const phone = this.props.phone ?? false;
+    const open = this.props.open ?? false;
+    const mono = "'JetBrains Mono', monospace";
+    const sans = 'inherit';
+    // idle (stopped or done) has no entry: the band is not drawn.
+    const T = {
+      working: { kind: 'low', tone: 'working', label: 'Working · 1m 12s', detail: 'Bash  cargo test -p logship', font: mono },
+      compacting: { kind: 'low', tone: 'working', label: 'Compacting…', detail: '古い会話を要約しています', font: sans },
+      background: { kind: 'low', tone: 'working', label: 'Background tasks (2)', detail: 'ベンチマークを回す · 4m 10s', full: 'ベンチマークを回す · 4m 10s\n依存の更新を確かめる · 1m 02s', font: sans },
+      crit: { kind: 'crit', tone: 'warning', label: 'Waiting for your review', detail: 'crit · PR #318 · 4m', font: sans },
+      critBg: { kind: 'crit', tone: 'warning', label: 'Waiting for your review', detail: 'crit · PR #318 · 4m', font: sans, tasks: [{ name: 'ベンチマークを回す', time: '4m 10s' }] },
+      // drafts: Open drafts opens the draft tab.
+      drafts: { kind: 'crit', tone: 'warning', label: 'Waiting for your review', detail: '4 drafts · Issue comment, PR draft, Review replies, Draft', action: 'Open drafts', font: sans },
+      question: { kind: 'ask', tone: 'warning', label: 'Question', detail: '既定の保存期間は 30 日でよいですか?', font: sans },
+      permission: { kind: 'ask', tone: 'warning', label: 'Permission', detail: 'Bash  pnpm run migrate', font: mono },
+      waiting: { kind: 'low', tone: 'neutral', label: 'Waiting', detail: 'CI の結果を待っています', font: sans }
+    }[st];
+    const tone = T ? T.tone : 'neutral';
+    const warn = tone === 'warning';
+    const crit = !!T && T.kind === 'crit';
+    // targets: [{ kind: 'pr' | 'issue' | 'task', id, title, wait: 'merge' | 'approval' | 'close' | 'completion', done, failed }], what the session registered to wait for.
+    // failed: 'Changes requested' | 'Closed without merging' | 'Not found'. The session resumes after a failure too.
+    // tasks and subagents: [{ name, time }], what runs while it waits. Every band counts the two kinds apart.
+    // While Restart when idle is pending, a working or background band also takes tasks and subagents (same shape) and counts them.
+    const targets = st === 'waiting' ? this.props.targets ?? [] : [];
+    const isWait = targets.length > 0, many = targets.length > 1;
+    const PR = 'M9 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM21 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0z';
+    const waits = targets.map((t) => {
+      const merged = t.done && t.wait === 'merge', task = t.kind === 'task', issue = t.kind === 'issue';
+      const shut = t.failed === 'Closed without merging', settled = !!(t.done || t.failed);
+      return {
+        id: t.id, title: t.title, done: settled, failed: !!t.failed,
+        d: task ? 'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z' : issue ? 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0z' + (t.done ? 'M9 12l2 2 4-4' : 'M13 12a1 1 0 1 1-2 0 1 1 0 0 1 2 0z') : PR + (merged ? 'M6 21V9a9 9 0 0 0 9 9' : shut ? 'M6 9v12M21 3l-6 6M21 9l-6-6M18 11.5V15' : 'M13 6h3a2 2 0 0 1 2 2v7M6 9v12'),
+        dc: task || t.failed === 'Not found' ? '#a1a1aa' : merged || (issue && t.done) ? '#c084fc' : shut ? '#f87171' : '#4ade80', state: task ? (t.done ? 'Completed' : 'To do') : merged ? 'Merged' : shut || (issue && t.done) ? 'Closed' : t.failed === 'Not found' ? 'Not found' : 'Open',
+        color: settled && many ? '#a1a1aa' : '#fafafa', stateColor: t.failed ? '#f87171' : t.done ? '#4ade80' : '#a1a1aa',
+        wait: t.failed ? t.failed : t.done ? { merge: 'Merged', approval: 'Approved', close: 'Closed', completion: 'Completed' }[t.wait] : 'Waiting for ' + t.wait
+      };
+    });
+    const running = st === 'working' || st === 'background';
+    const runTasks = running ? this.props.tasks ?? [] : [], subagents = running ? this.props.subagents ?? [] : [];
+    const runTasksLabel = runTasks.length ? `Background tasks (${runTasks.length})` : '', subagentsLabel = subagents.length ? `Subagents (${subagents.length})` : '';
+    // Between turns the first count takes the place of Working.
+    const labels = [runTasksLabel, subagentsLabel].filter(Boolean), hasCounts = labels.length > (st === 'working' ? 0 : 1);
+    const counts = labels.slice(st === 'working' ? 0 : 1).map((text, i) => ({ text, dot: i > 0 }));
+    const left = waits.filter(w => !w.done), allDone = isWait && !left.length, bad = allDone && waits.find(w => w.failed);
+    const groups = [['Background tasks', this.props.tasks ?? (T && T.tasks) ?? []], ['Subagents', this.props.subagents ?? []]].filter(([, items]) => items.length).map(([name, items]) => ({ items, text: `${name} (${items.length})` }));
+    // The phone has no room for both counts on the first line.
+    const namedLabel = groups.map(g => g.text).join(' · '), both = groups.length > 1, below = phone && both;
+    const reasonCounts = st === 'waiting' && !isWait ? namedLabel : '';
+    const hasTasks = isWait && groups.length > 0, count = `${waits.length - left.length} of ${waits.length} done`;
+    // When every target has settled, the second line links the one that failed, or the first.
+    const rest = left.length ? left : bad ? [bad, ...waits.filter(w => w !== bad)] : waits;
+    const resumes = allDone ? 'Resuming automatically' : 'Resumes automatically', resumesInHead = !phone || (!hasTasks && (!many || allDone));
+    // Only subagents are left: the band names them the way it names background tasks.
+    const onlySubagents = st === 'background' && subagents.length > 0 && !runTasks.length;
+    const detail = this.props.detail || (onlySubagents ? subagents[0].name + ' · ' + subagents[0].time : T ? (phone && T.phoneDetail) || T.detail : '');
+    const full = this.props.full || this.props.detail || (onlySubagents ? subagents.map(k => k.name + ' · ' + k.time).join('\n') : T && T.full) || detail;
+    // links: [{ kind: 'pr' | 'issue' | 'task', id, title }]. Every id found in the text becomes a link with its icon and title.
+    const refs = this.props.links ?? [];
+    const split = (text) => refs.reduce((segs, r) => segs.flatMap(s => s.id ? [s] : s.text.split(r.id).flatMap((t, i) => (i ? [{
+      id: r.id, title: r.title, text: '', dc: r.kind === 'task' ? '#a1a1aa' : '#4ade80', state: r.kind === 'task' ? 'To do' : 'Open',
+      d: { pr: PR + 'M13 6h3a2 2 0 0 1 2 2v7M6 9v12', issue: 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0zM13 12a1 1 0 1 1-2 0 1 1 0 0 1 2 0z', task: 'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z' }[r.kind]
+    }] : []).concat(t ? [{ text: t, id: '' }] : []))), [{ text, id: '' }]);
+    return {
+      detailSegs: split(detail), fullSegs: split(full), refTap: phone ? '12px' : '0px', fullLine: refs.length ? '1.8' : '1.4',
+      action: (T && T.action) || 'Review in crit',
+      isWait, waits, manyWaits: many, waitOpen: many && open, waitClosed: !many || !open,
+      nextWait: rest.slice(0, 1).map(w => ({ ...w, color: '#fafafa', more: rest.length > 1 ? '+' + (rest.length - 1) : '' })),
+      progress: count, showProgress: many && !allDone, stillWaiting: !allDone,
+      resultIcon: !allDone ? '' : !bad ? 'M20 6 9 17l-5-5' : bad.wait === 'Changes requested' ? 'M12 4v10M7 9h10M7 20h10' : 'M18 6 6 18M6 6l12 12',
+      resultColor: bad ? '#f87171' : '#4ade80', waitLabelColor: bad && !many ? '#f87171' : '#fafafa',
+      groups, namedLabel, tasksLabel: hasTasks ? namedLabel : '', tasksInHead: hasTasks && !below, tasksBelow: hasTasks && below, tasksOpen: hasTasks && open, tasksHead: many || both,
+      tail: below ? '' : reasonCounts, tailBelow: below ? reasonCounts : '', reasonTasksOpen: !!reasonCounts && open,
+      canOpen: many || hasTasks, openLabel: many ? 'Show everything this session waits for' : 'Show what is running',
+      resumes, resumesInHead, waitFoot: open && !resumesInHead, footText: many && !allDone ? resumes + ' when all are done' : resumes,
+      waitPad: phone ? '8px' : '7px', waitBtn: phone ? '44px' : '28px', waitBtnEdge: phone ? '-12px' : '-8px',
+      waitRow: phone ? '44px' : '26px', waitRowPad: phone ? '4px' : '0', waitDir: phone ? 'column' : 'row', waitAlign: phone ? 'flex-start' : 'center', waitJustify: phone ? 'center' : 'flex-start', waitGap: phone ? '2px' : '8px', waitDot: !phone, waitStateIndent: phone ? '17px' : '0', waitListEnd: phone ? '4px' : '6px',
+      tapY: phone ? '8px' : '0px', fsWait: phone ? '13px' : '12.5px',
+      line: !!T && !crit && !isWait,
+      desk: crit && !phone,
+      phoneBand: crit && phone,
+      label: onlySubagents || (hasCounts && st === 'background') ? labels[0] : hasCounts && phone ? 'Working' : this.props.label || (isWait && !many ? waits[0].wait : allDone ? count : T ? T.label : ''),
+      detail,
+      // Question and permission jump back to their card in the conversation instead of expanding.
+      showFull: !!T && T.kind === 'low' && open && !hasCounts,
+      hasCounts, noCounts: !hasCounts, counts, countsOpen: hasCounts && open, turn: st === 'working' ? detail : '', runTasks, runTasksLabel, subagents, subagentsLabel,
+      chev: T && T.kind === 'ask' ? '↑' : open ? '▾' : '▸',
+      openStr: open ? 'true' : 'false',
+      detailFont: T ? T.font : sans,
+      hasBg: crit && groups.length > 0,
+      bandLine: warn ? '#fbbf24' : '#2a2a2a',
+      labelColor: st === 'waiting' && this.props.label ? { red: '#f87171', yellow: '#fbbf24' }[this.props.mark] ?? '#fafafa' : warn ? '#fbbf24' : '#fafafa',
+      dotColor: this.props.mark === 'red' ? '#f87171' : this.props.mark === 'grey' ? '#a1a1aa' : warn || this.props.mark === 'yellow' ? '#fbbf24' : tone === 'working' ? '#60a5fa' : '#a1a1aa',
+      dotRadius: tone === 'working' && this.props.mark !== 'yellow' ? '50%' : '0',
+      // Waiting shows the gray hourglass that marks a waiting session in the Inbox and navigation.
+      isHourglass: (st === 'waiting' && !['yellow', 'red', 'grey'].includes(this.props.mark)) || this.props.mark === 'glass', isCheck: this.props.mark === 'check', isDot: (st !== 'waiting' || ['yellow', 'red', 'grey'].includes(this.props.mark)) && !['glass', 'check'].includes(this.props.mark),
+      iconPx: phone ? '16px' : '14px',
+      fullIndent: st === 'waiting' ? (phone ? '24px' : '22px') : '15px',
+      rowH: phone ? '44px' : '32px',
+      padX: phone ? '12px' : 'max(24px, calc((100% - 712px) / 2))',
+      fs: phone ? '14px' : '13px',
+      fsDetail: phone ? '12.5px' : '12px'
+    };
+  }
+}
+</script>
+</body>
+</html>

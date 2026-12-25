@@ -34,7 +34,7 @@ class Component extends DCLogic {
   renderVals() {
     const targets = [{ kind: 'pr', id: 'example/service#2061', title: '通知の再送処理をまとめる', wait: 'merge' }];
     const tasks = [{ name: '開発サーバーを動かす', time: '12m 40s' }, { name: '依存の更新を確かめる', time: '1m 02s' }], none = [];
-    const detail = '保存期間を決める proposal の回答を待っています。決まったら設定ファイルに書き、テストを足して PR を更新します';
+    const detail = 'ステージングへの反映が終わるのを待っています。終わったら設定ファイルに書き、テストを足して PR を更新します';
     return {
       subagents: [{ name: '再送の仕様を調べる', time: '2m 30s' }],
       rows: [

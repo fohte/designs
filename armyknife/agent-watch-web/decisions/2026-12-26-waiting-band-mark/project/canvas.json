@@ -1,0 +1,72 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-25T19:40:00Z"
+  },
+  "title": "返事待ちで止まっているときの帯の印",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "waiting-band-mark-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1110,
+      "h": 680,
+      "title": "今のまま"
+    },
+    "waiting-band-mark-mark.dc.html": {
+      "x": 1190,
+      "y": 0,
+      "w": 1110,
+      "h": 680,
+      "title": "印だけ一覧に合わせる"
+    },
+    "waiting-band-mark-kind.dc.html": {
+      "x": 0,
+      "y": 800,
+      "w": 1110,
+      "h": 680,
+      "title": "印を合わせ、種類の名前も出す"
+    },
+    "waiting-band-mark-none.dc.html": {
+      "x": 1190,
+      "y": 800,
+      "w": 1110,
+      "h": 680,
+      "title": "返事待ちでは帯を出さない"
+    },
+    "Marks.dc.html": {
+      "x": 0,
+      "y": 1600,
+      "w": 612,
+      "h": 640
+    },
+    "StatusBand.dc.html": {
+      "x": 700,
+      "y": 1600,
+      "w": 760,
+      "h": 60
+    }
+  },
+  "order": [
+    "Marks.dc.html",
+    "StatusBand.dc.html",
+    "waiting-band-mark-current.dc.html",
+    "waiting-band-mark-kind.dc.html",
+    "waiting-band-mark-mark.dc.html",
+    "waiting-band-mark-none.dc.html"
+  ],
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-12-23T12:52:59Z"
+    }
+  ]
+}

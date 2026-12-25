@@ -1,0 +1,72 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-25T16:27:22Z"
+  },
+  "title": "前のメッセージから最新へ戻る",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "back-to-latest-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1110,
+      "h": 460,
+      "title": "今のまま (戻るボタンなし)"
+    },
+    "back-to-latest-pill.dc.html": {
+      "x": 1190,
+      "y": 0,
+      "w": 1110,
+      "h": 460,
+      "title": "右下に Back to latest を出す"
+    },
+    "back-to-latest-icon.dc.html": {
+      "x": 0,
+      "y": 580,
+      "w": 1110,
+      "h": 460,
+      "title": "右下に ↓ だけのボタンを出す"
+    },
+    "back-to-latest-band.dc.html": {
+      "x": 1190,
+      "y": 580,
+      "w": 1110,
+      "h": 460,
+      "title": "上の帯の右端に Latest を足す"
+    },
+    "LinkThread.dc.html": {
+      "x": 0,
+      "y": 1160,
+      "w": 740,
+      "h": 560
+    },
+    "OwnMessageTicks.dc.html": {
+      "x": 820,
+      "y": 1160,
+      "w": 480,
+      "h": 560
+    }
+  },
+  "order": [
+    "LinkThread.dc.html",
+    "OwnMessageTicks.dc.html",
+    "back-to-latest-band.dc.html",
+    "back-to-latest-current.dc.html",
+    "back-to-latest-icon.dc.html",
+    "back-to-latest-pill.dc.html"
+  ],
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-12-23T12:52:59Z"
+    }
+  ]
+}

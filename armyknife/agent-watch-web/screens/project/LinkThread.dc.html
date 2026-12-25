@@ -93,9 +93,7 @@ a{color:#ef4444}
 </div>
 </sc-if>
 
-<sc-if value="{{pill}}" hint-placeholder-val="{{ false }}">
-<button type="button" style="position: absolute; bottom: 12px; right: {{pillRight}}; height: {{pillH}}; display: inline-flex; align-items: center; gap: 6px; padding: 0 14px; border: 1px solid #3f3f46; background: #1f1f1f; box-shadow: 0 8px 24px rgb(0 0 0 / 18%); color: #fafafa; font-family: inherit; font-size: 12.5px; white-space: nowrap">Back to latest<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg></button>
-</sc-if>
+<sc-if value="{{pill}}" hint-placeholder-val="{{ false }}"><button type="button" aria-label="Back to latest" title="Back to latest" style="position: absolute; bottom: 12px; right: {{pillRight}}; width: {{iconPx}}; height: {{iconPx}}; display: grid; place-items: center; padding: 0; border: 1px solid #3f3f46; background: #1f1f1f; box-shadow: 0 8px 24px rgb(0 0 0 / 18%); color: #fafafa"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg></button></sc-if>
 </div>
 </div>
 </x-dc>
@@ -183,9 +181,8 @@ class Component extends DCLogic {
       form: phone ? 'phone' : 'pc', ticks: !phone || scene === 'ticks', ticksOpen: scene === 'ticks', ticksView: scene === 'sticky' ? 80 : scene === 'landed' ? 58 : scene === 'loading' ? 66 : 88,
       ovX: phone ? '12px' : pcX,
       ovPad: phone ? '6px 4px 6px 12px' : '10px 10px 10px 14px',
-      pill: scene === 'landed' || scene === 'loading',
+      pill: scene === 'landed' || scene === 'loading' || scene === 'sticky', iconPx: phone ? '44px' : '32px',
       pillRight: phone ? '16px' : pcX,
-      pillH: phone ? '44px' : '32px'
     };
   }
 }

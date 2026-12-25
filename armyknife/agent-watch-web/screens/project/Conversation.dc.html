@@ -337,7 +337,7 @@ class Component extends DCLogic {
       role: this.props.role ?? 'none', roleOpen: this.props.roleOpen ?? false,
       composerText: draft ? (this.props.composerText ?? '上限は 5 回にしてください。待ち時間は 1 秒から倍にしていき、最後に失敗したときだけ') : '',
       composerImages,
-      composerWorking: ['working', 'compacting', 'background'].includes(this.props.band?.state),
+      composerWorking: ['working', 'compacting'].includes(this.props.band?.state),
       composerSend: (draft || composerImages > 0) && variant !== 'starting' ? 'on' : 'dim',
       // h: shorter when the update band takes the top of the window.
       h: this.props.h ?? '900px',

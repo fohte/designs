@@ -67,7 +67,7 @@ class Component extends DCLogic {
       sendOn: send !== 'off',
       sendOff: send === 'off',
       sendStyle: 'flex: none; width: ' + btn + 'px; height: ' + btn + 'px; display: grid; place-items: center; padding: 0; border: 0; ' + (send === 'off' ? 'background: #2a2a2e; color: #71717a' : 'background: #fafafa; color: #0a0a0a; opacity: ' + (send === 'dim' ? '0.5' : '1')),
-      // While the session works: a second button that sends once it is idle; the iPhone also shows Interrupt.
+      // While a turn runs (not while only background tasks or subagents are left): a second button that sends once it is idle; the iPhone also shows Interrupt.
       idle: !!p.working, idleStop: !!p.working && phone, idleKey: !phone, idleLabel: phone ? 'When idle' : 'Send when idle',
       idleBtn: 'flex: none; height: ' + btn + 'px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border: 1px solid #3f3f46; background: transparent; color: #fafafa; font-family: inherit; font-size: ' + (phone ? '13px' : '12.5px') + '; white-space: nowrap' + (send === 'on' ? '' : '; opacity: 0.5'),
       hasStatus: !!status,

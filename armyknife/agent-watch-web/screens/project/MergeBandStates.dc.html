@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>マージの帯の形 · 1 本、2 本以上、状態が混ざったとき</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1210px; height: 900px; box-sizing: border-box; padding: 20px; display: flex; gap: 20px; background: #3f3f46; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 13px">
+<div style="flex: none; display: flex; flex-direction: column; gap: 20px"><div style="flex: none; width: 760px"><p style="margin: 0 0 6px">PC · 1 本</p><dc-import name="MergeBand" prs="{{ one }}" hint-size="100%,60px"></dc-import></div>
+<div style="flex: none; width: 760px"><p style="margin: 0 0 6px">PC · 1 本で失敗</p><dc-import name="MergeBand" prs="{{ oneFailed }}" hint-size="100%,60px"></dc-import></div>
+<div style="flex: none; width: 760px"><p style="margin: 0 0 6px">PC · 1 本でマージ中</p><dc-import name="MergeBand" prs="{{ oneMerging }}" hint-size="100%,60px"></dc-import></div>
+<div style="flex: none; width: 760px"><p style="margin: 0 0 6px">PC · 2 本以上で、状態が 1 種類</p><dc-import name="MergeBand" prs="{{ all }}" hint-size="100%,60px"></dc-import></div>
+<div style="flex: none; width: 760px"><p style="margin: 0 0 6px">PC · 状態が混ざったとき</p><dc-import name="MergeBand" prs="{{ mixed }}" hint-size="100%,60px"></dc-import></div>
+<div style="flex: none; width: 760px"><p style="margin: 0 0 6px">PC · 開いたところ</p><dc-import name="MergeBand" prs="{{ mixed }}" open="{{ true }}" hint-size="100%,60px"></dc-import></div></div>
+<div style="flex: none; display: flex; flex-direction: column; gap: 20px"><div style="flex: none; width: 390px"><p style="margin: 0 0 6px">iPhone · 1 本</p><dc-import name="MergeBand" prs="{{ one }}" phone="{{ true }}" hint-size="100%,60px"></dc-import></div>
+<div style="flex: none; width: 390px"><p style="margin: 0 0 6px">iPhone · 1 本で失敗</p><dc-import name="MergeBand" prs="{{ oneFailed }}" phone="{{ true }}" hint-size="100%,60px"></dc-import></div>
+<div style="flex: none; width: 390px"><p style="margin: 0 0 6px">iPhone · 1 本でマージ中</p><dc-import name="MergeBand" prs="{{ oneMerging }}" phone="{{ true }}" hint-size="100%,60px"></dc-import></div>
+<div style="flex: none; width: 390px"><p style="margin: 0 0 6px">iPhone · 2 本以上で、状態が 1 種類</p><dc-import name="MergeBand" prs="{{ all }}" phone="{{ true }}" hint-size="100%,60px"></dc-import></div>
+<div style="flex: none; width: 390px"><p style="margin: 0 0 6px">iPhone · 状態が混ざったとき</p><dc-import name="MergeBand" prs="{{ mixed }}" phone="{{ true }}" hint-size="100%,60px"></dc-import></div>
+<div style="flex: none; width: 390px"><p style="margin: 0 0 6px">iPhone · 開いたところ</p><dc-import name="MergeBand" prs="{{ mixed }}" phone="{{ true }}" open="{{ true }}" hint-size="100%,60px"></dc-import></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1210,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {"one":[{"num":2061,"title":"再送の回数を設定で変えられるようにする","state":"idle"}],"oneFailed":[{"num":2067,"title":"送信先ごとに待ち時間を分ける","state":"failed"}],"oneMerging":[{"num":2073,"title":"古い配信ログを毎晩消す","state":"merging"}],"all":[{"num":2061,"title":"再送の回数を設定で変えられるようにする","state":"idle"},{"num":2064,"title":"配信ログに失敗の理由を残す","state":"idle"},{"num":2067,"title":"送信先ごとに待ち時間を分ける","state":"idle"},{"num":2070,"title":"夜間の通知をまとめて送る","state":"idle"},{"num":2073,"title":"古い配信ログを毎晩消す","state":"idle"},{"num":2076,"title":"通知の音を 5 つから選べるようにする","state":"idle"},{"num":2079,"title":"失敗した通知の一覧を画面に出す","state":"idle"},{"num":2082,"title":"配信チェックを CI で毎回流す","state":"idle"},{"num":2085,"title":"監視のしきい値を設定ファイルに移す","state":"idle"}],"mixed":[{"num":2061,"title":"再送の回数を設定で変えられるようにする","state":"idle"},{"num":2064,"title":"配信ログに失敗の理由を残す","state":"idle"},{"num":2067,"title":"送信先ごとに待ち時間を分ける","state":"failed"},{"num":2070,"title":"夜間の通知をまとめて送る","state":"idle"},{"num":2073,"title":"古い配信ログを毎晩消す","state":"merging"},{"num":2076,"title":"通知の音を 5 つから選べるようにする","state":"idle"},{"num":2079,"title":"失敗した通知の一覧を画面に出す","state":"queued"},{"num":2082,"title":"配信チェックを CI で毎回流す","state":"idle"},{"num":2085,"title":"監視のしきい値を設定ファイルに移す","state":"idle"}]};
+  }
+}
+</script>
+</body>
+</html>

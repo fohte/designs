@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>行を押したところ · 失敗した PR を先頭にした一覧</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1440px; height: 900px; display: flex; overflow: hidden; background: #0a0a0a">
+<div style="flex: none; width: 280px"><dc-import name="Nav" view="none" inbox-count="{{ 7 }}" hint-size="280px,900px"></dc-import></div>
+<div style="flex: 1; min-width: 0"><dc-import name="Conversation" variant="code" h="900px" band="{{ band }}" pending="pile" band-prs="{{ prs }}" merge-open="{{ true }}" hint-size="1160px,900px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { prs: [{"num":2061,"title":"再送の回数を設定で変えられるようにする","state":"idle"},{"num":2064,"title":"配信ログに失敗の理由を残す","state":"idle"},{"num":2067,"title":"送信先ごとに待ち時間を分ける","state":"failed"},{"num":2070,"title":"夜間の通知をまとめて送る","state":"idle"},{"num":2073,"title":"古い配信ログを毎晩消す","state":"merging"},{"num":2076,"title":"通知の音を 5 つから選べるようにする","state":"idle"},{"num":2079,"title":"失敗した通知の一覧を画面に出す","state":"queued"},{"num":2082,"title":"配信チェックを CI で毎回流す","state":"idle"},{"num":2085,"title":"監視のしきい値を設定ファイルに移す","state":"idle"}], band: { state: 'working', label: 'Working · 12s', detail: 'Bash  npm test -- retry' } };
+  }
+}
+</script>
+</body>
+</html>

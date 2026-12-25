@@ -1,0 +1,74 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-25T08:54:47Z"
+  },
+  "title": "New session で Model と Effort を選んでいないとき",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "default-model-label-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1910,
+      "h": 800,
+      "title": "今 · Model は Default だけ、Effort は値だけ"
+    },
+    "DefaultRow.dc.html": {
+      "x": 0,
+      "y": 920,
+      "w": 1910,
+      "h": 800,
+      "title": "一覧の先頭に Default (…) の行を置く"
+    },
+    "DefaultName.dc.html": {
+      "x": 0,
+      "y": 1840,
+      "w": 1910,
+      "h": 800,
+      "title": "既定の値の行を Default (…) と書き換える"
+    },
+    "DefaultTag.dc.html": {
+      "x": 0,
+      "y": 2760,
+      "w": 1910,
+      "h": 800,
+      "title": "既定の値の後ろに (default) を付ける"
+    },
+    "DefaultCells.dc.html": {
+      "x": 0,
+      "y": 3680,
+      "w": 1910,
+      "h": 800,
+      "title": "部品 · 案ごとの並び"
+    },
+    "NewSessionForm.dc.html": {
+      "x": 0,
+      "y": 4600,
+      "w": 740,
+      "h": 520,
+      "title": "部品 · NewSessionForm"
+    }
+  },
+  "order": [
+    "default-model-label-current.dc.html",
+    "DefaultRow.dc.html",
+    "DefaultName.dc.html",
+    "DefaultTag.dc.html",
+    "DefaultCells.dc.html",
+    "NewSessionForm.dc.html"
+  ],
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-12-25T08:54:47Z"
+    }
+  ]
+}

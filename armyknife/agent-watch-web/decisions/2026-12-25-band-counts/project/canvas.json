@@ -1,0 +1,88 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-25T07:44:33.401Z"
+  },
+  "title": "帯に出す、動いているものの件数",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "StatusBand.dc.html": {
+      "x": 0,
+      "y": 4000,
+      "w": 760,
+      "h": 60
+    },
+    "RestartBand.dc.html": {
+      "x": 840,
+      "y": 4000,
+      "w": 712,
+      "h": 46
+    },
+    "band-counts-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1210,
+      "h": 690,
+      "title": "どれも Background tasks と出す"
+    },
+    "KindOnly.dc.html": {
+      "x": 1290,
+      "y": 0,
+      "w": 1210,
+      "h": 690,
+      "title": "subagent だけのときだけ Subagents と出す"
+    },
+    "KindSplit.dc.html": {
+      "x": 2580,
+      "y": 0,
+      "w": 1210,
+      "h": 690,
+      "title": "種類ごとに分けて出す"
+    },
+    "ReasonCurrent.dc.html": {
+      "x": 0,
+      "y": 860,
+      "w": 1210,
+      "h": 240,
+      "title": "理由の文だけを出す"
+    },
+    "ReasonRestart.dc.html": {
+      "x": 1290,
+      "y": 860,
+      "w": 1210,
+      "h": 240,
+      "title": "再起動の予約中だけ件数を足す"
+    },
+    "ReasonAlways.dc.html": {
+      "x": 2580,
+      "y": 860,
+      "w": 1210,
+      "h": 240,
+      "title": "いつも件数を足す"
+    }
+  },
+  "order": [
+    "StatusBand.dc.html",
+    "RestartBand.dc.html",
+    "band-counts-current.dc.html",
+    "KindOnly.dc.html",
+    "KindSplit.dc.html",
+    "ReasonCurrent.dc.html",
+    "ReasonRestart.dc.html",
+    "ReasonAlways.dc.html"
+  ],
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-12-23T12:52:59Z"
+    }
+  ]
+}

@@ -14,11 +14,11 @@ body{margin:0}
 </style>
 </helmet>
 <section aria-label="{{it.title}}" style="position: relative; width: 100%; height: {{h}}; box-sizing: border-box; display: flex; flex-direction: column; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: {{fs}}; line-height: 1.55">
-<header style="flex: none; height: 48px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 {{barX}}; border-bottom: 1px solid #2a2a2a; font-size: 13px; color: #a1a1aa">
+<sc-if value="{{showBar}}" hint-placeholder-val="{{ true }}"><header style="flex: none; height: 48px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 {{barX}}; border-bottom: 1px solid #2a2a2a; font-size: 13px; color: #a1a1aa">
 <sc-if value="{{phone}}" hint-placeholder-val="{{ false }}"><button type="button" aria-label="Back to Inbox" style="width: 40px; height: 44px; border: 0; background: transparent; color: #fafafa; font-size: 22px">‹</button></sc-if>
 <span>{{place}}</span>
 <span style="margin-left: auto; display: flex; gap: 4px"><button type="button" aria-label="Previous item" style="width: {{btn}}; height: {{btn}}; border: 0; background: transparent; color: #a1a1aa; font-size: 13px">↑</button><button type="button" aria-label="Next item" style="width: {{btn}}; height: {{btn}}; border: 0; background: transparent; color: #a1a1aa; font-size: 13px">↓</button></span>
-</header>
+</header></sc-if>
 <div style="flex: 1; min-height: 0; overflow-y: auto; padding: {{bodyPad}}">
 <div style="max-width: 712px; margin: 0 auto">
 <div style="padding: 0 {{x}} 14px">
@@ -57,7 +57,7 @@ body{margin:0}
 <div style="flex: none; padding: {{botPad}}; border-top: 1px solid #2a2a2a; background: #0a0a0a"><div style="max-width: 680px; margin: 0 auto"><dc-import name="Composer" form="{{form}}" msg="{{msg}}" placeholder="Reply to this session" images="{{ 0 }}" rows="{{ 1 }}" send="{{send}}" hint="↵ Send · ⇧↵ / ⌥↵ New line" hint-size="100%,90px"></dc-import></div></div>
 </section>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"outcome":{"editor":"text","default":""},"msg":{"editor":"text","default":""},"phone":{"editor":"boolean","default":false},"kind":{"editor":"enum","options":["Proposal","To-do","Review","Error","Approve","Question","Merge"],"default":"Question"},"n":{"editor":"int","default":0},"total":{"editor":"int","default":7},"title":{"editor":"text","default":""},"repo":{"editor":"text","default":""},"age":{"editor":"text","default":""},"h":{"editor":null},"restart":{"editor":"boolean","default":false},"merge":{"editor":"enum","options":["idle","merging","failed"],"default":"idle"},"$preview":{"width":700,"height":900}}'>
+<script type="text/x-dc" data-dc-script data-props='{"outcome":{"editor":"text","default":""},"msg":{"editor":"text","default":""},"phone":{"editor":"boolean","default":false},"kind":{"editor":"enum","options":["Proposal","To-do","Review","Error","Approve","Question","Merge"],"default":"Question"},"n":{"editor":"int","default":0},"total":{"editor":"int","default":7},"title":{"editor":"text","default":""},"repo":{"editor":"text","default":""},"age":{"editor":"text","default":""},"h":{"editor":null},"restart":{"editor":"boolean","default":false},"bar":{"editor":"boolean","default":true},"merge":{"editor":"enum","options":["idle","merging","failed"],"default":"idle"},"$preview":{"width":700,"height":900}}'>
 class Component extends DCLogic {
   renderVals() {
     // n, title, repo, age: replace those of the sample item where the list beside it differs.
@@ -81,7 +81,7 @@ class Component extends DCLogic {
       outcome, settled, settledOk: settled && !refused, settledNo: refused, titleColor: settled ? '#a1a1aa' : '#fafafa', cardOpacity: settled ? 0.45 : 1, bandH: phone ? '56px' : '40px', bandX: phone ? '14px' : '0',
       msg, send: msg ? 'on' : 'dim', place: settled ? '' : (p.n || it.n) + ' of ' + (p.total ?? 7),
       // restart: Restart when idle is pending for the session. The reply box stays.
-      restart: p.restart ?? false, restartW: phone ? '100%' : 'min(712px, calc(100% - 48px))', restartM: phone ? '0' : '12px auto',
+      showBar: p.bar ?? true, restart: p.restart ?? false, restartW: phone ? '100%' : 'min(712px, calc(100% - 48px))', restartM: phone ? '0' : '12px auto',
       phone, form: phone ? 'phone' : 'pc', h: p.h ?? (phone ? '844px' : '900px'), fs: phone ? '15px' : '14px',
       it: { ...it, card: outcome.startsWith('answered') && it.card ? { ...it.card, chosen: 1 } : it.card, title: p.title || it.title, repo: p.repo || it.repo, age: p.age || it.age, kind, color: settled ? '#a1a1aa' : kind === 'Error' ? '#f87171' : '#fbbf24' },
       isCard: ['Proposal', 'To-do', 'Review'].includes(kind), isQuestion: kind === 'Question', isApprove: kind === 'Approve',

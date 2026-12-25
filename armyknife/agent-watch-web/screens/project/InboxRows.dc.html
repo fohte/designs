@@ -42,7 +42,7 @@ body{margin:0}
 <div style="height: {{foldH}}; display: flex; align-items: center; padding: 0 {{padX}} 0 0; border-bottom: 1px solid #1f1f1f; font-size: 12.5px"><button type="button" aria-expanded="false" style="flex: 1; height: 100%; display: flex; align-items: center; gap: 8px; padding: 0 12px 0 {{padX}}; border: 0; background: transparent; color: #d4d4d8; font-family: inherit; font-size: inherit; font-weight: 700; text-align: left"><span>Done</span><span style="font-family: 'JetBrains Mono', monospace; font-weight: 400; color: #a1a1aa">{{doneCount}}</span><sc-if value="{{hasDone}}" hint-placeholder-val="{{ true }}"><span style="font-weight: 400; color: #a1a1aa">◇ 3 to review</span></sc-if><span style="margin-left: auto; font-weight: 400; color: #8b8b94">▸</span></button><button type="button" style="flex: none; height: {{retryH}}; padding: 0 8px; border: 1px solid #3f3f46; background: transparent; color: #d4d4d8; font-family: inherit; font-size: 11.5px; opacity: {{closeAllOpacity}}">Close all</button></div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"settled":{"editor":"boolean","default":false},"phone":{"editor":"boolean","default":false},"at":{"editor":"int","default":0},"filtered":{"editor":"boolean","default":false},"sort":{"editor":"enum","options":["priority","updated","project"],"default":"updated"},"close":{"editor":"enum","options":["none","closing","failed","closed"],"default":"none"},"closeReason":{"editor":"text","default":""},"later":{"editor":"enum","options":["none","open","resumed","failed"],"default":"none"},"empty":{"editor":"boolean","default":false},"long":{"editor":"boolean","default":false},"swipe":{"editor":"boolean","default":false},"pressed":{"editor":"int","default":-1},"merge":{"editor":"boolean","default":false},"$preview":{"width":460,"height":560}}'>
+<script type="text/x-dc" data-dc-script data-props='{"settled":{"editor":"text","default":""},"phone":{"editor":"boolean","default":false},"at":{"editor":"int","default":0},"filtered":{"editor":"boolean","default":false},"sort":{"editor":"enum","options":["priority","updated","project"],"default":"updated"},"close":{"editor":"enum","options":["none","closing","failed","closed"],"default":"none"},"closeReason":{"editor":"text","default":""},"later":{"editor":"enum","options":["none","open","resumed","failed"],"default":"none"},"empty":{"editor":"boolean","default":false},"long":{"editor":"boolean","default":false},"swipe":{"editor":"boolean","default":false},"pressed":{"editor":"int","default":-1},"merge":{"editor":"boolean","default":false},"$preview":{"width":460,"height":560}}'>
 class Component extends DCLogic {
   renderVals() {
     // One row is one item that waits for an answer. A session with two items has two rows.
@@ -92,9 +92,9 @@ class Component extends DCLogic {
     };
     // at: the row whose item is open beside the list, -1 for none. swipe: the Review row slid left. pressed: the row a sheet acts on.
     const at = p.at ?? 0, pressed = p.pressed ?? -1;
-    // settled: the open row was answered elsewhere and stays, uncounted, until the pane moves on.
+    // settled: the outcome word, such as "Answered". The open row was settled elsewhere and stays, uncounted, until the pane moves on.
     const all = [...order(items.filter((r) => r.star)), ...order(items.filter((r) => !r.star))].map((r, i) => ({
-      ...r, settled: (p.settled ?? false) && i === at, current: String(i === at),
+      ...r, settled: i === at ? p.settled ?? '' : '', current: String(i === at),
       bg: i === at ? '#262626' : i === pressed ? '#1f1f1f' : phone ? '#0a0a0a' : '#0c0c0c',
       swiped: (p.swipe ?? false) && r.kind === 'Review', shift: (p.swipe ?? false) && r.kind === 'Review' ? '-88px' : '0'
     }));

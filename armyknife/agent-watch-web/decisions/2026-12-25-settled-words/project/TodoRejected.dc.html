@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>To-do の Reject は rejected と出す</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1400px; height: 234px; box-sizing: border-box; padding: 20px 28px; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 14px; line-height: 1.5">
+<div style="height: 40px; display: flex; gap: 24px; color: #a1a1aa; font-size: 12.5px"><span style="flex: none; width: 310px">起きたこと</span><span style="flex: none; width: 520px">返信欄の上の帯 (PC)</span><span style="flex: none; width: 366px">iPhone</span><span>一覧の行</span></div>
+<div style="height: 72px; display: flex; align-items: center; gap: 24px; border-top: 1px solid #2a2a2a"><span style="flex: none; width: 310px; color: #d4d4d8">To-do を終えた</span><div style="flex: none; width: 520px; height: 40px; box-sizing: border-box; padding: 0 12px; display: flex; align-items: center; gap: 8px; border: 1px solid #2a2a2a; background: #0f0f0f; font-size: 13px; color: #d4d4d8"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: #a1a1aa"><path d="M20 6 9 17l-5-5"></path></svg><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap"><strong>To-do</strong> · done 14:32</span><button type="button" style="flex: none; height: 28px; padding: 0 12px; border: 1px solid #3f3f46; background: transparent; color: #fafafa; font-family: inherit; font-size: 12px">Next item</button></div><div style="flex: none; width: 366px; height: 56px; box-sizing: border-box; padding: 0 14px; display: flex; align-items: center; gap: 8px; border: 1px solid #2a2a2a; background: #0f0f0f; font-size: 13px; color: #d4d4d8"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: #a1a1aa"><path d="M20 6 9 17l-5-5"></path></svg><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap"><strong>To-do</strong> · done 14:32</span><button type="button" style="flex: none; height: 44px; padding: 0 12px; border: 1px solid #3f3f46; background: transparent; color: #fafafa; font-family: inherit; font-size: 12px">Next item</button></div><span style="color: #a1a1aa; font-size: 12.5px; white-space: nowrap">Done</span></div>
+<div style="height: 72px; display: flex; align-items: center; gap: 24px; border-top: 1px solid #2a2a2a"><span style="flex: none; width: 310px; color: #d4d4d8">To-do を Reject した</span><div style="flex: none; width: 520px; height: 40px; box-sizing: border-box; padding: 0 12px; display: flex; align-items: center; gap: 8px; border: 1px solid #2a2a2a; background: #0f0f0f; font-size: 13px; color: #d4d4d8"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: #a1a1aa"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap"><strong>To-do</strong> · rejected 14:32</span><button type="button" style="flex: none; height: 28px; padding: 0 12px; border: 1px solid #3f3f46; background: transparent; color: #fafafa; font-family: inherit; font-size: 12px">Next item</button></div><div style="flex: none; width: 366px; height: 56px; box-sizing: border-box; padding: 0 14px; display: flex; align-items: center; gap: 8px; border: 1px solid #2a2a2a; background: #0f0f0f; font-size: 13px; color: #d4d4d8"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: #a1a1aa"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap"><strong>To-do</strong> · rejected 14:32</span><button type="button" style="flex: none; height: 44px; padding: 0 12px; border: 1px solid #3f3f46; background: transparent; color: #fafafa; font-family: inherit; font-size: 12px">Next item</button></div><span style="color: #a1a1aa; font-size: 12.5px; white-space: nowrap">Rejected</span></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1400,"height":234}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

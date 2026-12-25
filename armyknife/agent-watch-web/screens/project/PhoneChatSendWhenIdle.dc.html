@@ -13,13 +13,13 @@ body{margin:0}
 </style>
 </helmet>
 <div style="width: 390px; height: 844px; overflow: hidden; background: #0a0a0a">
-<dc-import name="PhoneChat" state="code" band="{{ band }}" timeline="{{ timeline }}" draft="{{ true }}" composer-text="PR ができたら、CHANGELOG にも 1 行書いて。" hint-size="390px,844px"></dc-import>
+<dc-import name="PhoneKeyboard" scene="idle" hint-size="390px,844px"></dc-import>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
   renderVals() {
-    return { band: { state: 'working', detail: 'Bash  npm test -- notify' }, timeline: [{ you: '終わったら PR を出して。説明には再送の上限を変えた理由も書いておいて。', time: 'Sends when idle' }] };
+    return {};
   }
 }
 </script>

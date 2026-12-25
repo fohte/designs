@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>今の形のまま、下へ読むあいだは隠す</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 884px; height: 970px; box-sizing: border-box; padding: 24px; display: flex; gap: 32px; background: #171717; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Sans', 'Noto Sans JP', sans-serif">
+<section style="display: flex; flex-direction: column; gap: 12px"><h2 style="margin: 0; font-size: 20px; line-height: 1.4">最新にいるとき (会話 304pt)</h2><div style="width: 402px; height: 874px; outline: 1px solid #3f3f46"><dc-import name="Read" mode="current" latest="{{ true }}" hint-size="402px,874px"></dc-import></div></section>
+<section style="display: flex; flex-direction: column; gap: 12px"><h2 style="margin: 0; font-size: 20px; line-height: 1.4">下へ読んでいるあいだ (会話 636pt)</h2><div style="width: 402px; height: 874px; outline: 1px solid #3f3f46"><dc-import name="Read" mode="thin" away="{{ true }}" hint-size="402px,874px"></dc-import></div></section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":884,"height":970}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

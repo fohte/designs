@@ -170,7 +170,7 @@ class Component extends DCLogic {
       labelColor: warn ? '#fbbf24' : '#fafafa',
       dotColor: warn ? '#fbbf24' : tone === 'working' ? '#60a5fa' : '#a1a1aa',
       dotRadius: tone === 'working' ? '50%' : '0',
-      // Waiting shows the gray hourglass that marks a waiting session in the Inbox, Board and navigation.
+      // Waiting shows the gray hourglass that marks a waiting session in the Inbox and navigation.
       isHourglass: st === 'waiting', isDot: st !== 'waiting',
       iconPx: phone ? '16px' : '14px',
       fullIndent: st === 'waiting' ? (phone ? '24px' : '22px') : '15px',

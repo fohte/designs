@@ -1,0 +1,95 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-25T14:37:01Z"
+  },
+  "title": "タスクだけが残っているセッションを閉じるときの確認の文",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "close-with-tasks-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1110,
+      "h": 900,
+      "title": "今のまま"
+    },
+    "close-with-tasks-kind.dc.html": {
+      "x": 1190,
+      "y": 0,
+      "w": 1110,
+      "h": 900,
+      "title": "残っているものの種類を書く"
+    },
+    "close-with-tasks-name.dc.html": {
+      "x": 0,
+      "y": 1020,
+      "w": 1110,
+      "h": 900,
+      "title": "残っているものの名前を書く"
+    },
+    "Closes.dc.html": {
+      "x": 1190,
+      "y": 1020,
+      "w": 612,
+      "h": 620
+    },
+    "ConfirmDialog.dc.html": {
+      "x": 1890,
+      "y": 1020,
+      "w": 380,
+      "h": 200
+    },
+    "close-with-tasks-headed.dc.html": {
+      "x": 0,
+      "y": 2040,
+      "w": 1110,
+      "h": 1290,
+      "title": "種類ごとに見出しを付けて並べる"
+    },
+    "close-with-tasks-flat.dc.html": {
+      "x": 1190,
+      "y": 2040,
+      "w": 1110,
+      "h": 1290,
+      "title": "見出しなしで並べる"
+    },
+    "close-with-tasks-sentence.dc.html": {
+      "x": 0,
+      "y": 3450,
+      "w": 1110,
+      "h": 1290,
+      "title": "文の中に全部の名前を書く"
+    },
+    "CloseLists.dc.html": {
+      "x": 1190,
+      "y": 3450,
+      "w": 612,
+      "h": 900
+    }
+  },
+  "order": [
+    "CloseLists.dc.html",
+    "Closes.dc.html",
+    "ConfirmDialog.dc.html",
+    "close-with-tasks-current.dc.html",
+    "close-with-tasks-flat.dc.html",
+    "close-with-tasks-headed.dc.html",
+    "close-with-tasks-kind.dc.html",
+    "close-with-tasks-name.dc.html",
+    "close-with-tasks-sentence.dc.html"
+  ],
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-12-23T12:52:59Z"
+    }
+  ]
+}

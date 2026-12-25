@@ -1,0 +1,64 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-25T14:37:00Z"
+  },
+  "title": "本体が止まり、タスクだけが残っているときの印",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "stopped-mark-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1110,
+      "h": 510,
+      "title": "今のまま"
+    },
+    "stopped-mark-both.dc.html": {
+      "x": 1190,
+      "y": 0,
+      "w": 1110,
+      "h": 510,
+      "title": "灰色の砂時計にする"
+    },
+    "stopped-mark-task-only.dc.html": {
+      "x": 0,
+      "y": 630,
+      "w": 1110,
+      "h": 510,
+      "title": "background task だけ砂時計にする"
+    },
+    "Marks.dc.html": {
+      "x": 1190,
+      "y": 630,
+      "w": 612,
+      "h": 440
+    },
+    "StatusBand.dc.html": {
+      "x": 1890,
+      "y": 630,
+      "w": 760,
+      "h": 60
+    }
+  },
+  "order": [
+    "Marks.dc.html",
+    "StatusBand.dc.html",
+    "stopped-mark-both.dc.html",
+    "stopped-mark-current.dc.html",
+    "stopped-mark-task-only.dc.html"
+  ],
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-12-23T12:52:59Z"
+    }
+  ]
+}

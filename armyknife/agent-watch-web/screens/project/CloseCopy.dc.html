@@ -17,11 +17,11 @@ body{margin:0}
 <sc-for list="{{kinds}}" as="k" hint-placeholder-count="9">
 <div style="display: flex; flex-direction: column; gap: 10px">
 <span style="font-size: 12px; color: #a1a1aa">{{k.label}}</span>
-<dc-import name="ConfirmDialog" form="modal" head="{{k.head}}" body="{{k.body}}" action="{{k.action}}" session="{{ k.session }}" hint-size="100%,200px"></dc-import>
+<dc-import name="ConfirmDialog" form="modal" head="{{k.head}}" body="{{k.body}}" action="{{k.action}}" session="{{ k.session }}" groups="{{ k.groups }}" hint-size="100%,200px"></dc-import>
 </div>
 </sc-for>
 <div style="display: flex; flex-direction: column; gap: 10px">
-<span style="font-size: 12px; color: #a1a1aa">Done</span>
+<span style="font-size: 12px; color: #a1a1aa">Done, nothing still running</span>
 <div style="box-sizing: border-box; padding: 16px; border: 1px dashed #3f3f46; border-radius: 8px; color: #d4d4d8; font-size: 12px">No confirmation. Close ends the session right away.</div>
 </div>
 </div>
@@ -41,7 +41,11 @@ class Component extends DCLogic {
         { label: 'Needs action · Plan', session: s('Plan', '#fbbf24', false, '段階的な公開の計画を立てる'), head: 'Close without confirming the plan?', body: 'It is waiting for you to confirm its plan. Closing ends the session before any of the plan is carried out.', action: 'Close session' },
         { label: 'Needs action · Error', session: s('Error', '#f87171', false, '統合テストの失敗を直す'), head: 'Close with the error unresolved?', body: 'Its last run failed (the test exited with code 101). Closing ends the session without fixing it.', action: 'Close session' },
         { label: 'Later', session: s('Later', '#a1a1aa', true, 'ログの保存期間を見直す'), head: 'Close this session?', body: 'You set it aside for later. Closing ends the session, and it leaves Later.', action: 'Close session' },
-        { label: 'Waiting', session: s('Waiting', '#a1a1aa', true, 'README の手順を直す'), head: 'Close this session?', body: 'It is waiting for your next message. Closing ends the session.', action: 'Close session' }
+        { label: 'Waiting', session: s('Waiting', '#a1a1aa', true, 'README の手順を直す'), head: 'Close this session?', body: 'It is waiting for your next message. Closing ends the session.', action: 'Close session' },
+        { label: 'Waiting · Background tasks and subagents still running', session: s('Waiting', '#a1a1aa', true, '古い設定を洗い出す'), head: 'Stop and close this session?', body: 'These are still running. Closing stops them and ends the session.', action: 'Stop and close', groups: [
+          { text: 'Background tasks (2)', items: [{ name: 'ベンチマークを回す', time: '4m 10s' }, { name: '開発サーバー', time: '12m 40s' }] },
+          { text: 'Subagents (1)', items: [{ name: '使われていない設定を探す', time: '1m 52s' }] }
+        ] }
       ]
     };
   }

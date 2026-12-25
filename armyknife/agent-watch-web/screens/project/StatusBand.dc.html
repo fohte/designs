@@ -84,7 +84,7 @@ class Component extends DCLogic {
     const T = {
       working: { kind: 'low', tone: 'working', label: 'Working · 1m 12s', detail: 'Bash  cargo test -p logship', font: mono },
       compacting: { kind: 'low', tone: 'working', label: 'Compacting…', detail: '古い会話を要約しています', font: sans },
-      background: { kind: 'low', tone: 'working', label: 'Background tasks (2)', detail: 'ベンチマークを回す · 4m 10s', full: 'ベンチマークを回す · 4m 10s\n依存の更新を確かめる · 1m 02s', font: sans },
+      background: { kind: 'low', tone: 'neutral', label: 'Background tasks (2)', detail: 'ベンチマークを回す · 4m 10s', full: 'ベンチマークを回す · 4m 10s\n依存の更新を確かめる · 1m 02s', font: sans },
       crit: { kind: 'crit', tone: 'warning', label: 'Waiting for your review', detail: 'crit · PR #318 · 4m', font: sans },
       critBg: { kind: 'crit', tone: 'warning', label: 'Waiting for your review', detail: 'crit · PR #318 · 4m', font: sans, tasks: [{ name: 'ベンチマークを回す', time: '4m 10s' }] },
       // drafts: Open drafts opens the draft tab.
@@ -170,10 +170,10 @@ class Component extends DCLogic {
       labelColor: warn ? '#fbbf24' : '#fafafa',
       dotColor: warn ? '#fbbf24' : tone === 'working' ? '#60a5fa' : '#a1a1aa',
       dotRadius: tone === 'working' ? '50%' : '0',
-      // Waiting shows the gray hourglass that marks a waiting session in the Inbox and navigation.
-      isHourglass: st === 'waiting', isDot: st !== 'waiting',
+      // Waiting, and a turn that ended with only background tasks or subagents left, show the gray hourglass of a waiting session in the navigation. The blue dot is for a turn that is running.
+      isHourglass: st === 'waiting' || st === 'background', isDot: st !== 'waiting' && st !== 'background',
       iconPx: phone ? '16px' : '14px',
-      fullIndent: st === 'waiting' ? (phone ? '24px' : '22px') : '15px',
+      fullIndent: st === 'waiting' || st === 'background' ? (phone ? '24px' : '22px') : '15px',
       rowH: phone ? '44px' : '32px',
       padX: phone ? '12px' : 'max(24px, calc((100% - 712px) / 2))',
       fs: phone ? '14px' : '13px',

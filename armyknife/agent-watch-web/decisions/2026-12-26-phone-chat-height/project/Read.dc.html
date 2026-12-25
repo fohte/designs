@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Reading a conversation on iPhone</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<main style="width: 402px; height: 874px; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 15px; line-height: 1.55">
+<div style="flex: none; height: 62px; box-sizing: border-box; padding: 20px 0 0 42px; font-size: 16px; font-weight: 700">10:24</div>
+<sc-if value="{{fullHeader}}" hint-placeholder-val="{{ true }}">
+<header style="flex: none; height: 81px; box-sizing: border-box; border-bottom: 1px solid #2a2a2a">
+<div style="height: 26px; padding: 0 14px; display: flex; align-items: center; color: #a1a1aa; font-family: 'JetBrains Mono', monospace; font-size: 12px">example/service</div>
+<div style="height: 48px; display: flex; align-items: center; padding-right: 8px"><button type="button" aria-label="Back to Inbox" style="flex: none; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: #d4d4d8"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button><button type="button" aria-label="Open navigation" style="flex: none; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: #d4d4d8"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></button><div style="flex: 1; min-width: 0; padding-left: 8px"><div style="color: #a1a1aa; font-size: 12px; line-height: 22px">通知まわりの改修 ›</div><h1 style="margin: 0; display: flex; align-items: center; gap: 5px; font-size: 13px; line-height: 22px">通知の再送処理を見直す<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></h1></div><button type="button" aria-label="More actions" style="flex: none; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 1px solid #3f3f46; background: transparent; color: #fafafa"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="1.8"></circle><circle cx="19" cy="12" r="1.8"></circle><circle cx="5" cy="12" r="1.8"></circle></svg></button></div>
+</header>
+</sc-if>
+<sc-if value="{{thinHeader}}" hint-placeholder-val="{{ false }}">
+<header style="flex: none; height: 48px; box-sizing: border-box; display: flex; align-items: center; border-bottom: 1px solid #2a2a2a"><button type="button" aria-label="Back to Inbox" style="flex: none; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: #d4d4d8"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button><button type="button" aria-label="Open navigation" style="flex: none; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: #d4d4d8"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></button><h1 style="flex: 1; min-width: 0; margin: 0; padding-left: 8px; display: flex; align-items: center; gap: 5px; font-size: 14px"><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">通知の再送処理を見直す</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="m6 9 6 6 6-6"></path></svg></h1><button type="button" aria-label="More actions" style="flex: none; width: 48px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: #fafafa"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="1.8"></circle><circle cx="19" cy="12" r="1.8"></circle><circle cx="5" cy="12" r="1.8"></circle></svg></button></header>
+</sc-if>
+<div style="flex: none; height: 46px; box-sizing: border-box; display: flex; align-items: center; gap: 10px; padding: 0 16px; border-bottom: 1px solid #2a2a2a; background: #141414; white-space: nowrap"><span style="flex: none; color: #8b8b94; font-size: 12px">You · 10:02</span><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 13px">失敗したら何回か再試行したい。待ち時間も決めて</span></div>
+<div style="position: relative; flex: 1; min-height: 0">
+<div style="position: absolute; inset: 0; overflow: hidden; display: flex; flex-direction: column; gap: 14px; justify-content: {{align}}; padding: {{pad}}; color: #d4d4d8">
+<sc-if value="{{away}}" hint-placeholder-val="{{ false }}"><div style="flex: none">再送の仕組みを調べて、直しました。送信に失敗した記録を先月の分まで見たところ、ほとんどは時間切れでした。</div><div style="flex: none">送り先が混んでいる時間に集中していて、少し待てば届くものが多く含まれています。</div></sc-if>
+<div style="flex: none">送信に失敗した通知は、今は 1 回で捨てています。失敗を種類ごとに分けて、再送してよいものだけをキューに戻すようにしました。</div>
+<div style="flex: none">宛先が見つからない場合は、何度送っても届かないので再送しません。時間切れと混雑の場合だけ、間をあけて送り直します。</div>
+<div style="flex: none">待ち時間は 1 秒から始めて、失敗するたびに倍にします。全員の再送が同じ時刻に重ならないように、少しずつずらしました。</div>
+<div style="flex: none">最後まで失敗した通知は、理由と一緒に記録に残します。一覧の画面から 1 件ずつ送り直せます。</div>
+<div style="flex: none">テストはすべて通りました。ステージングでは、わざと時間切れを起こして 2 回目で届くことを確かめています。</div>
+<div style="flex: none">残りは再試行の上限です。3 回だと約 7 秒、5 回だと約 31 秒で諦めます。どちらにするかを選んでください。</div>
+</div>
+<sc-if value="{{scrolled}}" hint-placeholder-val="{{ true }}"><button type="button" aria-label="Back to latest" style="position: absolute; right: 14px; bottom: 12px; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 1px solid #3f3f46; background: #1f1f1f; color: #fafafa"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg></button></sc-if>
+</div>
+<sc-if value="{{fullBottom}}" hint-placeholder-val="{{ true }}">
+<div style="flex: none; height: 46px; box-sizing: border-box; display: flex; align-items: center; gap: 9px; padding: 0 16px; border-top: 1px solid #fbbf24; background: #0f0f0f; font-size: 14px; white-space: nowrap"><span aria-hidden="true" style="flex: none; width: 8px; height: 8px; background: #fbbf24"></span><span style="flex: none; color: #fbbf24; font-weight: 700">Proposal</span><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis">再試行の上限を決める</span><span style="flex: none; color: #a1a1aa; font-size: 13px">Show ▴</span></div>
+<div style="flex: none; height: 45px; box-sizing: border-box; display: flex; align-items: center; gap: 9px; padding: 0 16px; border-top: 1px solid #2a2a2a; background: #0f0f0f; font-size: 14px"><span aria-hidden="true" style="flex: none; width: 8px; height: 8px; border-radius: 50%; background: #60a5fa"></span><span style="flex: 1; font-weight: 700">Working · 8s</span><span style="color: #a1a1aa">▸</span></div>
+<div style="flex: none; height: 115px; box-sizing: border-box; padding: 10px 10px 0; border-top: 1px solid #2a2a2a; background: #141414"><div style="height: 104px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; padding: 10px 8px 8px; border: 1px solid #3f3f46"><div style="padding-left: 6px; color: #8b8b94">Message session</div><div style="display: flex; align-items: center; gap: 8px"><span style="width: 44px; height: 44px; display: grid; place-items: center; background: #262626; font-size: 22px">+</span><span style="flex: 1"></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" stroke-width="2" aria-hidden="true" style="margin-right: 14px"><circle cx="12" cy="12" r="10"></circle><rect x="9" y="9" width="6" height="6"></rect></svg><span style="height: 42px; display: grid; place-items: center; padding: 0 12px; border: 1px solid #2a2a2a; color: #8b8b94; font-size: 13px">When idle</span><span style="width: 44px; height: 44px; display: grid; place-items: center; background: #8b8b94; color: #0a0a0a"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"></path><path d="m5 12 7-7 7 7"></path></svg></span></div></div></div>
+<div style="flex: none; height: 45px; box-sizing: border-box; padding: 6px 14px 0; background: #141414; color: #a1a1aa; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; line-height: 19px"><div style="color: #d4d4d8">claude Opus 5.6 <span style="color: #8b8b94">(medium)</span></div><div style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 48px; height: 4px; background: #2a2a2a"><span style="display: block; width: 10px; height: 4px; background: #d4d4d8"></span></span>42.0k (21%) | v2.1.0</div></div>
+</sc-if>
+<sc-if value="{{thinBand}}" hint-placeholder-val="{{ false }}">
+<div style="flex: none; height: 44px; box-sizing: border-box; display: flex; align-items: center; gap: 9px; padding: 0 16px; border-top: 1px solid #fbbf24; background: #0f0f0f; font-size: 14px; white-space: nowrap"><span aria-hidden="true" style="flex: none; width: 8px; height: 8px; background: #fbbf24"></span><span style="flex: none; color: #fbbf24; font-weight: 700">Proposal</span><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis">再試行の上限を決める</span><span aria-hidden="true" style="flex: none; width: 8px; height: 8px; border-radius: 50%; background: #60a5fa"></span><span style="flex: none; font-size: 13px">8s</span><span style="flex: none; color: #a1a1aa; font-size: 13px">▴</span></div>
+<div style="flex: none; height: 56px; box-sizing: border-box; display: flex; align-items: center; gap: 6px; padding: 0 10px; border-top: 1px solid #2a2a2a; background: #141414"><span style="flex: none; width: 44px; height: 44px; display: grid; place-items: center; font-size: 24px; color: #d4d4d8">+</span><span style="flex: 1; height: 44px; box-sizing: border-box; display: flex; align-items: center; padding: 0 12px; border: 1px solid #3f3f46; color: #8b8b94">Message session</span><span style="flex: none; width: 44px; height: 44px; display: grid; place-items: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d4d4d8" stroke-width="2" role="img" aria-label="Stop"><circle cx="12" cy="12" r="10"></circle><rect x="9" y="9" width="6" height="6"></rect></svg></span></div>
+<div style="flex: none; height: 24px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 16px 4px; background: #141414; color: #a1a1aa; font-family: 'JetBrains Mono', monospace; font-size: 11.5px"><span style="color: #d4d4d8">Opus 5.6</span>medium<span aria-hidden="true" style="width: 48px; height: 4px; margin-left: auto; background: #2a2a2a"><span style="display: block; width: 10px; height: 4px; background: #d4d4d8"></span></span>21%</div>
+</sc-if>
+<sc-if value="{{oneRow}}" hint-placeholder-val="{{ false }}">
+<div style="flex: none; height: 52px; box-sizing: border-box; display: flex; align-items: center; gap: 9px; padding: 0 0 0 16px; border-top: 1px solid #fbbf24; background: #0f0f0f; font-size: 14px; white-space: nowrap"><span aria-hidden="true" style="flex: none; width: 8px; height: 8px; background: #fbbf24"></span><span style="flex: none; color: #fbbf24; font-weight: 700">Proposal</span><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis">再試行の上限を決める</span><span aria-hidden="true" style="flex: none; width: 8px; height: 8px; border-radius: 50%; background: #60a5fa"></span><span style="flex: none; font-size: 13px">8s</span><button type="button" style="flex: none; height: 51px; display: flex; align-items: center; gap: 6px; margin-left: 4px; padding: 0 16px; border: 0; border-left: 1px solid #2a2a2a; background: #262626; color: #fafafa; font-family: inherit; font-size: 14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path></svg>Reply</button></div>
+</sc-if>
+<div style="flex: none; height: 130px; box-sizing: border-box; padding: 34px 36px 0; background: {{baseBg}}"><div style="height: 48px; display: grid; place-items: center; border-radius: 24px; background: #2a2a2a; color: #a1a1aa; font-size: 13px">Safari のバー</div></div>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["current","thin","row"],"default":"current"},"away":{"editor":"boolean","default":false},"latest":{"editor":"boolean","default":false},"$preview":{"width":402,"height":874}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // away: 下へ読み進めて上下が隠れた状態。latest: 会話の最後にいる状態。
+    const mode = this.props.mode ?? 'current', away = this.props.away ?? false, latest = this.props.latest ?? false;
+    return {
+      away,
+      fullHeader: !away && mode === 'current', thinHeader: !away && mode !== 'current',
+      fullBottom: !away && mode === 'current', thinBand: !away && mode === 'thin', oneRow: !away && mode === 'row',
+      scrolled: !latest, align: latest ? 'flex-end' : 'flex-start', pad: latest ? '0 16px 14px' : '12px 16px 0',
+      baseBg: away ? '#0a0a0a' : mode === 'row' ? '#0f0f0f' : '#141414'
+    };
+  }
+}
+</script>
+</body>
+</html>

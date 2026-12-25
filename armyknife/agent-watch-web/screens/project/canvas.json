@@ -365,7 +365,7 @@
       "x": 0,
       "y": 0,
       "w": 2360,
-      "h": 7040,
+      "h": 7240,
       "title": "仕様のまとめ",
       "page": "inbox"
     },
@@ -645,14 +645,6 @@
       "h": 844,
       "title": "iPhone · crit のレビュー待ち",
       "page": "conversation"
-    },
-    "PhoneChatTasks.dc.html": {
-      "x": 0,
-      "y": 15640,
-      "w": 390,
-      "h": 844,
-      "title": "iPhone · tq タスクが 4 件 · 主タスクの右に +3 (押すと情報のシートの Tasks)",
-      "page": "topbar"
     },
     "PhoneChatTodoFolded.dc.html": {
       "x": 1520,
@@ -1293,11 +1285,11 @@
       "page": "components"
     },
     "PhoneChatLongTitle.dc.html": {
-      "x": 470,
+      "x": 0,
       "y": 15640,
       "w": 390,
       "h": 844,
-      "title": "iPhone · 長いタイトル · 2 行まで折り返し、3 行目から … で切る",
+      "title": "iPhone · 長いタイトル · 1 行に収め、入らなければ … で切る",
       "page": "topbar"
     },
     "InboxSort.dc.html": {
@@ -2009,7 +2001,7 @@
       "y": 18224,
       "w": 390,
       "h": 844,
-      "title": "iPhone · 親も worktree もないセッション (親の行がない)",
+      "title": "iPhone · 親も worktree もないセッションの情報のシート",
       "page": "topbar"
     },
     "HeaderBranchTip.dc.html": {
@@ -2025,7 +2017,7 @@
       "y": 18224,
       "w": 390,
       "h": 844,
-      "title": "iPhone · ブランチを長押しした (worktree のパス)",
+      "title": "iPhone · 情報のシートでブランチを長押しした (worktree のパス)",
       "page": "topbar"
     },
     "HeaderNarrow.dc.html": {
@@ -3981,7 +3973,8 @@
       "y": 39820,
       "w": 390,
       "h": 844,
-      "page": "conversation"
+      "page": "conversation",
+      "title": "iPhone · 上へ少し戻して、ヘッダーと返信欄が出たとき"
     },
     "ConversationSendWhenIdle.dc.html": {
       "x": 0,
@@ -3995,7 +3988,8 @@
       "y": 41140,
       "w": 390,
       "h": 844,
-      "page": "conversation"
+      "page": "conversation",
+      "title": "iPhone · ターンの実行中にキーボードを開いたとき"
     },
     "ConversationQueued.dc.html": {
       "x": 0,
@@ -4042,6 +4036,14 @@
       "h": 1040,
       "title": "返信欄の上の帯 · 止まったセッション",
       "page": "conversation"
+    },
+    "PhoneChatReading.dc.html": {
+      "x": 1990,
+      "y": 39820,
+      "w": 390,
+      "h": 844,
+      "page": "conversation",
+      "title": "iPhone · 下へ読み進めて、ヘッダーと返信欄が隠れたとき"
     }
   },
   "order": [
@@ -4169,7 +4171,6 @@
     "PhoneRowMenu.dc.html",
     "PhoneLaterSheet.dc.html",
     "PhoneSaveViewSheet.dc.html",
-    "PhoneChatTasks.dc.html",
     "PhoneStatusTasksMany.dc.html",
     "ConversationUpdate.dc.html",
     "ConversationUpdateToast.dc.html",
@@ -4551,7 +4552,8 @@
     "PhoneChatQueued.dc.html",
     "ConversationQueuedTwo.dc.html",
     "PhoneChatQueuedTwo.dc.html",
-    "MyMessageMoves.dc.html"
+    "MyMessageMoves.dc.html",
+    "PhoneChatReading.dc.html"
   ],
   "pages": [
     {
@@ -4781,7 +4783,7 @@
       "y": 15340,
       "maxW": 1330,
       "page": "topbar",
-      "text": "ヘッダー · tq タスクが複数 (iPhone も +N で情報のシートの Tasks) と長いタイトル"
+      "text": "ヘッダー · 長いタイトル"
     },
     "rowReviewPreview": {
       "x": 0,

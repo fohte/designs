@@ -1,0 +1,73 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-25T12:34:46Z"
+  },
+  "title": "iPhone で会話を読むあいだ、画面に何を残すか",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "phone-chat-height-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 450,
+      "h": 970,
+      "title": "今の形"
+    },
+    "phone-chat-height-thin.dc.html": {
+      "x": 530,
+      "y": 0,
+      "w": 450,
+      "h": 970,
+      "title": "上下を細くする"
+    },
+    "phone-chat-height-thin-hide.dc.html": {
+      "x": 1060,
+      "y": 0,
+      "w": 884,
+      "h": 970,
+      "title": "上下を細くし、下へ読むあいだは隠す"
+    },
+    "phone-chat-height-row.dc.html": {
+      "x": 0,
+      "y": 1090,
+      "w": 450,
+      "h": 970,
+      "title": "入力欄をしまい、下を 1 行にする"
+    },
+    "phone-chat-height-hide.dc.html": {
+      "x": 530,
+      "y": 1090,
+      "w": 884,
+      "h": 970,
+      "title": "今の形のまま、下へ読むあいだは隠す"
+    },
+    "Read.dc.html": {
+      "x": 1494,
+      "y": 1090,
+      "w": 402,
+      "h": 874
+    }
+  },
+  "order": [
+    "Read.dc.html",
+    "phone-chat-height-current.dc.html",
+    "phone-chat-height-hide.dc.html",
+    "phone-chat-height-row.dc.html",
+    "phone-chat-height-thin-hide.dc.html",
+    "phone-chat-height-thin.dc.html"
+  ],
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-12-23T12:52:59Z"
+    }
+  ]
+}

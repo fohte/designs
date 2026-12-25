@@ -20,7 +20,7 @@ body{margin:0}
 <article style="flex: none; color: #d4d4d8">再送処理をまとめて PR #2050 を作りました。上限は 3 回です。crit で差分を見てください。</article>
 </div>
 <sc-if value="{{composer}}" hint-placeholder-val="{{ true }}">
-<div style="flex: none; padding: 10px 10px 8px; border-top: 1px solid #2a2a2a; background: #141414"><dc-import name="Composer" form="phone" msg="{{text}}" placeholder="Message PR 2050" images="{{images}}" rows="{{rows}}" send="{{send}}" hint-size="100%,110px"></dc-import></div>
+<div style="flex: none; padding: 10px 10px 8px; border-top: 1px solid #2a2a2a; background: #141414"><dc-import name="Composer" form="phone" working="{{working}}" msg="{{text}}" placeholder="Message PR 2050" images="{{images}}" rows="{{rows}}" send="{{send}}" hint-size="100%,110px"></dc-import></div>
 </sc-if>
 <sc-if value="{{isCard}}" hint-placeholder-val="{{ false }}"><div style="flex: none"><dc-import name="Pending" part="list" set="typing" open="{{ 1 }}" phone="{{ true }}" hint-size="100%,260px"></dc-import></div></sc-if>
 </main>
@@ -32,17 +32,17 @@ body{margin:0}
 </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"scene":{"editor":"enum","options":["short","long","card","swipe"],"default":"short"},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"scene":{"editor":"enum","options":["short","long","card","swipe","idle"],"default":"short"},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
   renderVals() {
-    // scene: what the keyboard is open for. swipe: a finger dragged down the conversation has just reached the composer, which closes the keyboard.
+    // scene: what the keyboard is open for. swipe: a finger dragged down the conversation has just reached the composer, which closes the keyboard. idle: a turn is running, so Interrupt and When idle sit beside ↑.
     const scene = this.props.scene ?? 'short';
     const card = scene === 'card', long = scene === 'long';
     return {
-      isCard: card, composer: !card, swipe: scene === 'swipe',
+      working: scene === 'idle', isCard: card, composer: !card, swipe: scene === 'swipe',
       text: long
         ? '差分を見ました。次の 3 点を直してください。\n1. 上限を設定から読む\n2. 失敗の記録に回数を入れる\n3. 画像のとおり、一覧の文言を短くする\n直したら、もう一度 crit で見せてください。'
-        : '上限は 5 回にしてください',
+        : scene === 'idle' ? 'CHANGELOG にも 1 行書いて。' : '上限は 5 回にしてください',
       images: long ? 1 : 0,
       rows: long ? 5 : 1,
       send: 'on',

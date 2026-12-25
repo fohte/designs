@@ -1,0 +1,149 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-25T05:42:23.721Z"
+  },
+  "title": "端で切れるボタンのフォーカスの枠",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "Nav.dc.html": {
+      "x": 0,
+      "y": 3000,
+      "w": 280,
+      "h": 900
+    },
+    "SideRows.dc.html": {
+      "x": 360,
+      "y": 3000,
+      "w": 280,
+      "h": 620
+    },
+    "ActivityButton.dc.html": {
+      "x": 720,
+      "y": 3000,
+      "w": 224,
+      "h": 44
+    },
+    "Quota.dc.html": {
+      "x": 1024,
+      "y": 3000,
+      "w": 240,
+      "h": 140
+    },
+    "InboxList.dc.html": {
+      "x": 1344,
+      "y": 3000,
+      "w": 460,
+      "h": 900
+    },
+    "SortControl.dc.html": {
+      "x": 1884,
+      "y": 3000,
+      "w": 240,
+      "h": 44
+    },
+    "InboxRows.dc.html": {
+      "x": 2204,
+      "y": 3000,
+      "w": 460,
+      "h": 560
+    },
+    "InboxRow.dc.html": {
+      "x": 2744,
+      "y": 3000,
+      "w": 460,
+      "h": 59
+    },
+    "LaterGroup.dc.html": {
+      "x": 3284,
+      "y": 3000,
+      "w": 440,
+      "h": 200
+    },
+    "SessionRow.dc.html": {
+      "x": 3804,
+      "y": 3000,
+      "w": 460,
+      "h": 76
+    },
+    "SortMenu.dc.html": {
+      "x": 4344,
+      "y": 3000,
+      "w": 390,
+      "h": 300
+    },
+    "MergeBand.dc.html": {
+      "x": 4814,
+      "y": 3000,
+      "w": 760,
+      "h": 60
+    },
+    "PhoneLaterSheet.dc.html": {
+      "x": 5654,
+      "y": 3000,
+      "w": 390,
+      "h": 420
+    },
+    "focus-inset-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1560,
+      "h": 360,
+      "title": "今: 端で切れる外側の枠"
+    },
+    "Inset.dc.html": {
+      "x": 0,
+      "y": 500,
+      "w": 1560,
+      "h": 360,
+      "title": "内側に描く"
+    },
+    "Fill.dc.html": {
+      "x": 0,
+      "y": 1000,
+      "w": 1560,
+      "h": 360,
+      "title": "枠の代わりに背景を明るくする"
+    },
+    "Plain.dc.html": {
+      "x": 0,
+      "y": 1500,
+      "w": 1560,
+      "h": 360,
+      "title": "フォーカスなし (位置合わせ用)"
+    }
+  },
+  "order": [
+    "Nav.dc.html",
+    "SideRows.dc.html",
+    "ActivityButton.dc.html",
+    "Quota.dc.html",
+    "InboxList.dc.html",
+    "SortControl.dc.html",
+    "InboxRows.dc.html",
+    "InboxRow.dc.html",
+    "LaterGroup.dc.html",
+    "SessionRow.dc.html",
+    "SortMenu.dc.html",
+    "MergeBand.dc.html",
+    "PhoneLaterSheet.dc.html",
+    "focus-inset-current.dc.html",
+    "Inset.dc.html",
+    "Fill.dc.html",
+    "Plain.dc.html"
+  ],
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-12-23T12:52:59Z"
+    }
+  ]
+}

@@ -95,11 +95,12 @@ a{color:#ef4444}
 </div>
 </sc-if>
 
-<sc-if value="{{pill}}" hint-placeholder-val="{{ false }}"><button type="button" aria-label="Back to latest" title="Back to latest" style="position: absolute; bottom: 12px; right: {{pillRight}}; width: {{iconPx}}; height: {{iconPx}}; display: grid; place-items: center; padding: 0; border: 1px solid #3f3f46; background: #1f1f1f; box-shadow: 0 8px 24px rgb(0 0 0 / 18%); color: #fafafa"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg></button></sc-if>
+<sc-if value="{{latestTip}}" hint-placeholder-val="{{ false }}"><span role="tooltip" style="position: absolute; bottom: 52px; right: {{pillRight}}; display: flex; align-items: center; gap: 6px; padding: 6px 6px 6px 12px; border: 1px solid #262626; background: #262626; color: #fafafa; box-shadow: 0 8px 24px rgb(0 0 0 / 30%); font-size: 12px; line-height: 16px; white-space: nowrap">Back to latest<kbd style="padding: 0 4px; background: #3f3f46; color: #d4d4d8; font-family: 'JetBrains Mono', monospace; font-size: 10px; line-height: 16px">⌘↓</kbd><span aria-hidden="true" style="position: absolute; bottom: -6px; right: 10px; box-sizing: border-box; width: 10px; height: 10px; border-right: 1px solid #262626; border-bottom: 1px solid #262626; background: #262626; transform: rotate(45deg)"></span></span></sc-if>
+<sc-if value="{{pill}}" hint-placeholder-val="{{ false }}"><button type="button" aria-label="Back to latest" style="position: absolute; bottom: 12px; right: {{pillRight}}; width: {{iconPx}}; height: {{iconPx}}; display: grid; place-items: center; padding: 0; border: 1px solid #3f3f46; background: #1f1f1f; box-shadow: 0 8px 24px rgb(0 0 0 / 18%); color: #fafafa"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg></button></sc-if>
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"form":{"editor":"enum","options":["pc","phone"],"default":"pc"},"scene":{"editor":"enum","options":["landed","loading","latest","missing","copy","ticks","sticky","moving","own","first","bounce"],"default":"landed"},"$preview":{"width":740,"height":560}}'>
+<script type="text/x-dc" data-dc-script data-props='{"tip":{"editor":"enum","options":["","latest"],"default":""},"form":{"editor":"enum","options":["pc","phone"],"default":"pc"},"scene":{"editor":"enum","options":["landed","loading","latest","missing","copy","ticks","sticky","moving","own","first","bounce"],"default":"landed"},"$preview":{"width":740,"height":560}}'>
 class Component extends DCLogic {
   renderVals() {
     const phone = (this.props.form ?? 'pc') === 'phone';
@@ -194,6 +195,7 @@ class Component extends DCLogic {
       ovX: phone ? '12px' : pcX,
       ovPad: phone ? '6px 4px 6px 12px' : '10px 10px 10px 14px',
       pill: ['landed', 'loading', 'sticky', 'moving', 'own', 'first', 'bounce'].includes(scene), iconPx: phone ? '44px' : '32px',
+      latestTip: this.props.tip === 'latest' && !phone,
       pillRight: phone ? '16px' : pcX,
     };
   }

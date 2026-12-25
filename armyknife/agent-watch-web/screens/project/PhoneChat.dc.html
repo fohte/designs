@@ -274,7 +274,7 @@ class Component extends DCLogic {
       composerText: draft ? (this.props.composerText ?? '上限は 5 回にしてください。待ち時間は 1 秒から倍にしていき、最後に失敗したときだけ') : '',
       composerImages: Number(this.props.composerImages ?? 0),
       composerRows: this.props.composerRows ?? (draft ? 3 : 1),
-      composerWorking: ['working', 'compacting', 'background'].includes(this.props.band?.state),
+      composerWorking: ['working', 'compacting'].includes(this.props.band?.state),
       composerSend: st === 'starting' ? 'dim' : 'on',
       manyTasks, lineH: manyTasks ? '36px' : '24px', menuTop: manyTasks ? '96px' : '84px',
       // webUiLink: a message whose link points at a registered web UI; the chip names the tab it opens in.

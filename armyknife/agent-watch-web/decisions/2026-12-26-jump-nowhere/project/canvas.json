@@ -1,0 +1,80 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-25T16:45:59Z"
+  },
+  "title": "移る先の自分のメッセージがないとき",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "jump-nowhere-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 760,
+      "h": 380,
+      "title": "今のまま"
+    },
+    "jump-nowhere-note.dc.html": {
+      "x": 840,
+      "y": 0,
+      "w": 760,
+      "h": 380,
+      "title": "短い文を出して消す"
+    },
+    "LinkThread.dc.html": {
+      "x": 0,
+      "y": 500,
+      "w": 740,
+      "h": 560
+    },
+    "OwnMessageTicks.dc.html": {
+      "x": 820,
+      "y": 500,
+      "w": 480,
+      "h": 560
+    },
+    "jump-nowhere-bounce.dc.html": {
+      "x": 0,
+      "y": 1180,
+      "w": 1110,
+      "h": 300,
+      "title": "会話を少し下げて戻す"
+    },
+    "jump-nowhere-flash.dc.html": {
+      "x": 1190,
+      "y": 1180,
+      "w": 1110,
+      "h": 300,
+      "title": "最初のメッセージを一瞬明るくする"
+    },
+    "jump-nowhere-start.dc.html": {
+      "x": 0,
+      "y": 1600,
+      "w": 760,
+      "h": 380,
+      "title": "会話の先頭にいつも小さく書く"
+    }
+  },
+  "order": [
+    "LinkThread.dc.html",
+    "OwnMessageTicks.dc.html",
+    "jump-nowhere-bounce.dc.html",
+    "jump-nowhere-current.dc.html",
+    "jump-nowhere-flash.dc.html",
+    "jump-nowhere-note.dc.html",
+    "jump-nowhere-start.dc.html"
+  ],
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-12-23T12:52:59Z"
+    }
+  ]
+}

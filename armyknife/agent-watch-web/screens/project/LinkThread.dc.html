@@ -23,13 +23,14 @@ a{color:#ef4444}
 </div>
 </sc-if>
 <div style="position: relative; flex: 1; min-height: 0; overflow: hidden">
-<div aria-live="polite" style="height: 100%; box-sizing: border-box; display: flex; flex-direction: column; justify-content: {{justify}}; gap: 14px; padding: {{pad}}">
+<div aria-live="polite" style="height: 100%; box-sizing: border-box; display: flex; flex-direction: column; justify-content: {{justify}}; gap: 14px; padding: {{pad}}; transform: {{shift}}">
+<sc-if value="{{startNote}}" hint-placeholder-val="{{ false }}"><div style="flex: none; text-align: center; font-size: 12px; color: #8b8b94">Start of session</div></sc-if>
 <sc-for list="{{items}}" as="it" hint-placeholder-count="5">
 
 <sc-if value="{{it.isYou}}" hint-placeholder-val="{{ false }}">
 <article style="flex: none; align-self: flex-end; max-width: {{youW}}; display: flex; flex-direction: column; gap: 4px">
 <div style="text-align: right; font-size: 12px; color: #8b8b94">You · {{it.time}}</div>
-<div style="padding: 10px 14px; background: #1f1f1f; color: #fafafa">{{it.text}}</div>
+<div style="padding: 10px 14px; background: #1f1f1f; color: #fafafa; outline: {{it.outline}}; outline-offset: 2px">{{it.text}}</div>
 </article>
 </sc-if>
 
@@ -83,6 +84,7 @@ a{color:#ef4444}
 </sc-for>
 </div>
 
+<sc-if value="{{waitTop}}" hint-placeholder-val="{{ false }}"><div role="status" aria-label="Loading your message" style="position: absolute; top: 0; left: 0; right: 0; box-sizing: border-box; height: {{topH}}; display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 0 {{ovR}} 0 {{ovL}}; border-bottom: 1px dashed #71717a; background: #0a0a0a"><div aria-hidden="true" style="align-self: flex-end; width: 46%; height: 38px; background: #1a1a1a"></div><div aria-hidden="true" style="width: 82%; height: 10px; background: #1a1a1a"></div><div aria-hidden="true" style="width: 64%; height: 10px; background: #1a1a1a"></div></div></sc-if>
 <sc-if value="{{ticks}}" hint-placeholder-val="{{ true }}"><dc-import name="OwnMessageTicks" low="{{ticksLow}}" form="{{form}}" open="{{ticksOpen}}" view="{{ticksView}}" hint-size="100%,100%"></dc-import></sc-if>
 
 <sc-if value="{{missing}}" hint-placeholder-val="{{ false }}">
@@ -97,7 +99,7 @@ a{color:#ef4444}
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"form":{"editor":"enum","options":["pc","phone"],"default":"pc"},"scene":{"editor":"enum","options":["landed","loading","latest","missing","copy","ticks","sticky"],"default":"landed"},"$preview":{"width":740,"height":560}}'>
+<script type="text/x-dc" data-dc-script data-props='{"form":{"editor":"enum","options":["pc","phone"],"default":"pc"},"scene":{"editor":"enum","options":["landed","loading","latest","missing","copy","ticks","sticky","moving","own","first","bounce"],"default":"landed"},"$preview":{"width":740,"height":560}}'>
 class Component extends DCLogic {
   renderVals() {
     const phone = (this.props.form ?? 'pc') === 'phone';
@@ -106,8 +108,11 @@ class Component extends DCLogic {
     // ticks: the pointer (PC) or the finger, while scrolling (iPhone), is on a tick of OwnMessageTicks. The other PC scenes draw the ticks at rest.
     // sticky: scrolled down a long reply. band: your message that the top of the screen answers, while it is hidden above.
     const scene = this.props.scene ?? 'landed';
+    // moving: ⌥↑ / ⌥↓, ↑ ↓ or a tick leads to a message that is not loaded yet. own: just moved to a message of yours; the band is the one before it, hidden above.
+    // first: at your first message, which nothing is hidden above. bounce: ⌥↑ pressed again there.
+    const atStart = scene === 'first' || scene === 'bounce';
     const copyOn = scene === 'copy';
-    const you = (time, text) => ({ isYou: true, time, text });
+    const you = (time, text, landed) => ({ isYou: true, time, text, outline: landed ? '2px solid #60a5fa' : 'none' });
     // PC: every reply keeps 12px above its text, so the hover bar fits between it and the message above.
     const text = (t, extra) => ({ isText: true, text: t, margin: phone ? '0' : '0 -10px', padding: phone ? '0' : '12px 10px 4px', bg: 'transparent', ...extra });
     const tools = (t) => ({ isTools: true, text: t });
@@ -133,9 +138,10 @@ class Component extends DCLogic {
       text('保存期間は 30 日のままにしています。変えるときは設定の 1 行だけで済みます。'), tools('Read ×2'),
       text('呼び出し元をもう一度調べたところ、管理画面からの再送も同じ関数を通っていました。こちらも上限で止まります。')
     ];
-    const band = scene === 'sticky' ? { time: '11:30', text: 'ログの出力もそろえておいて。上限に達したときの理由も 1 行で出して。管理画面からの再送も同じ形にしてほしい。終わったら、変えたファイルの一覧も教えて。' }
+    const band = scene === 'sticky' || scene === 'moving' ? { time: '11:30', text: 'ログの出力もそろえておいて。上限に達したときの理由も 1 行で出して。管理画面からの再送も同じ形にしてほしい。終わったら、変えたファイルの一覧も教えて。' }
       : scene === 'landed' ? (phone ? { time: '10:38', text: '再送の動きをステージングで測って。' } : null)
-      : scene === 'loading' ? null
+      : scene === 'own' ? { time: '10:38', text: '再送の動きをステージングで測って。' }
+      : scene === 'loading' || atStart ? null
       : phone ? null : { time: '10:57', text: '上限は設定から渡せるようにして。' };
     // The 34 messages between the linked one and the latest; scrolling into it loads them in place.
     const gap = (loading) => ({ isGap: true, loading, idle: !loading });
@@ -147,7 +153,11 @@ class Component extends DCLogic {
       missing: { justify: 'flex-end', items: latest },
       copy: { justify: 'flex-end', items: latest },
       ticks: { justify: 'flex-end', items: latest },
-      sticky: { justify: 'flex-start', items: reply }
+      sticky: { justify: 'flex-start', items: reply },
+      moving: { justify: 'flex-start', items: reply },
+      own: { justify: 'flex-start', items: [you('10:48', '上限は運用と相談する。先にテストを直して。', true), ...after.slice(1), ...latest] },
+      first: { justify: 'flex-start', items: [...before, target(false), ...after] },
+      bounce: { justify: 'flex-start', items: [...before, target(false), ...after] }
     }[scene];
     const pcX = 'max(24px, calc((100% - 672px) / 2))';
     const missing = scene === 'missing';
@@ -177,11 +187,13 @@ class Component extends DCLogic {
       gapHint: !phone,
       missing,
       band, bandH: phone ? '44px' : '36px', bandL: phone ? '16px' : pcX, bandR: phone ? '0' : pcX,
+      waitTop: scene === 'moving', topH: '112px', ovL: phone ? '16px' : pcX, ovR: phone ? '16px' : pcX,
+      startNote: atStart, shift: scene === 'bounce' ? 'translateY(28px)' : 'none',
       ticksLow: !band,
-      form: phone ? 'phone' : 'pc', ticks: !phone || scene === 'ticks', ticksOpen: scene === 'ticks', ticksView: scene === 'sticky' ? 80 : scene === 'landed' ? 58 : scene === 'loading' ? 66 : 88,
+      form: phone ? 'phone' : 'pc', ticks: !phone || scene === 'ticks', ticksOpen: scene === 'ticks', ticksView: scene === 'sticky' || scene === 'moving' ? 80 : scene === 'own' ? 62 : atStart ? 0 : scene === 'landed' ? 58 : scene === 'loading' ? 66 : 88,
       ovX: phone ? '12px' : pcX,
       ovPad: phone ? '6px 4px 6px 12px' : '10px 10px 10px 14px',
-      pill: scene === 'landed' || scene === 'loading' || scene === 'sticky', iconPx: phone ? '44px' : '32px',
+      pill: ['landed', 'loading', 'sticky', 'moving', 'own', 'first', 'bounce'].includes(scene), iconPx: phone ? '44px' : '32px',
       pillRight: phone ? '16px' : pcX,
     };
   }

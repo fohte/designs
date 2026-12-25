@@ -1,0 +1,88 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-25T16:45:59Z"
+  },
+  "title": "読み込んでいない自分のメッセージへ移る間の表示",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "jump-loading-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1110,
+      "h": 460,
+      "title": "今のまま"
+    },
+    "jump-loading-box.dc.html": {
+      "x": 1190,
+      "y": 0,
+      "w": 1110,
+      "h": 460,
+      "title": "会話の上に小さい枠を重ねる"
+    },
+    "jump-loading-skeleton.dc.html": {
+      "x": 0,
+      "y": 580,
+      "w": 1110,
+      "h": 460,
+      "title": "会話をすぐ仮の表示に替える"
+    },
+    "jump-loading-line.dc.html": {
+      "x": 1190,
+      "y": 580,
+      "w": 1110,
+      "h": 460,
+      "title": "会話の上の端に、動く線を出す"
+    },
+    "LinkThread.dc.html": {
+      "x": 0,
+      "y": 1160,
+      "w": 740,
+      "h": 560
+    },
+    "OwnMessageTicks.dc.html": {
+      "x": 820,
+      "y": 1160,
+      "w": 480,
+      "h": 560
+    },
+    "jump-loading-top.dc.html": {
+      "x": 0,
+      "y": 1840,
+      "w": 1110,
+      "h": 460,
+      "title": "上の方だけを仮の表示に替える"
+    },
+    "jump-loading-push.dc.html": {
+      "x": 1190,
+      "y": 1840,
+      "w": 1110,
+      "h": 460,
+      "title": "会話を下げて、上に仮の表示を入れる"
+    }
+  },
+  "order": [
+    "LinkThread.dc.html",
+    "OwnMessageTicks.dc.html",
+    "jump-loading-box.dc.html",
+    "jump-loading-current.dc.html",
+    "jump-loading-line.dc.html",
+    "jump-loading-push.dc.html",
+    "jump-loading-skeleton.dc.html",
+    "jump-loading-top.dc.html"
+  ],
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-12-23T12:52:59Z"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-25T05:55:29.499Z"
+  },
+  "title": "絞り込みのダイアログでキーボードで移った行",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "filter-focus-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1060,
+      "h": 600,
+      "title": "ほかのボタンと同じ枠で囲む"
+    },
+    "Lighter.dc.html": {
+      "x": 1140,
+      "y": 0,
+      "w": 1060,
+      "h": 600,
+      "title": "さらに明るい背景にする"
+    },
+    "Invert.dc.html": {
+      "x": 0,
+      "y": 720,
+      "w": 1060,
+      "h": 600,
+      "title": "白地に黒い文字にする"
+    },
+    "Lower.dc.html": {
+      "x": 1140,
+      "y": 720,
+      "w": 1060,
+      "h": 600,
+      "title": "選択中の背景を暗くし、移った行を明るくする"
+    }
+  },
+  "order": [
+    "filter-focus-current.dc.html",
+    "Lighter.dc.html",
+    "Invert.dc.html",
+    "Lower.dc.html"
+  ],
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-12-23T12:52:59Z"
+    }
+  ]
+}

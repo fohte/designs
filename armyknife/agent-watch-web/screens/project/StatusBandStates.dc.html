@@ -22,7 +22,7 @@ body{margin:0}
 </div>
 <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 12px">
 <sc-for list="{{rows}}" as="r" hint-placeholder-count="8">
-<section style="display: flex; flex-direction: column; gap: 8px; padding-top: 14px; border-top: 1px solid #2a2a2a">
+<section style="display: flex; flex-direction: column; gap: 6px; padding-top: 8px; border-top: 1px solid #2a2a2a">
 <h2 style="margin: 0; display: flex; align-items: baseline; gap: 12px; font-size: 13px; font-weight: 700">{{r.title}}<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 400; color: #8b8b94">{{r.source}}</span></h2>
 <div style="display: grid; grid-template-columns: 760px 390px; column-gap: 60px; align-items: start">
 <div style="width: 760px"><dc-import name="StatusBand" state="{{r.key}}" mark="{{r.mark}}" open="{{r.open}}" detail="{{r.detail}}" full="{{r.full}}" links="{{r.links}}" subagents="{{ r.subagents }}" hint-size="100%,58px"></dc-import></div>

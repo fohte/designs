@@ -1,0 +1,58 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-25T07:00:30.465Z"
+  },
+  "title": "絞り込みのダイアログで移った行の数字の色",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "filter-count-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1070,
+      "h": 300,
+      "title": "今のまま"
+    },
+    "Grey.dc.html": {
+      "x": 0,
+      "y": 420,
+      "w": 1070,
+      "h": 300,
+      "title": "灰色だけ明るくする"
+    },
+    "Both.dc.html": {
+      "x": 0,
+      "y": 840,
+      "w": 1070,
+      "h": 300,
+      "title": "灰色と赤を明るくする"
+    },
+    "White.dc.html": {
+      "x": 0,
+      "y": 1260,
+      "w": 1070,
+      "h": 300,
+      "title": "どの数字も白にする"
+    }
+  },
+  "order": [
+    "filter-count-current.dc.html",
+    "Grey.dc.html",
+    "Both.dc.html",
+    "White.dc.html"
+  ],
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-12-23T12:52:59Z"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Inbox filter: counts on the focused view</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1070px; height: 300px; box-sizing: border-box; padding: 20px; display: grid; grid-template-columns: 330px 330px 330px; gap: 20px; align-content: start; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 13px; line-height: 1.55">
+<div><div style="height: 28px">黄色の数字の行に移ったとき</div><ul aria-label="Views" style="zoom: 2; margin: 0; padding: 6px 0; list-style: none; background: #1f1f1f; border: 1px solid #3f3f46">
+<li style="height: 30px; display: flex; align-items: center; background: #52525b"><button type="button" style="flex: 1; min-width: 0; height: 30px; display: flex; align-items: center; gap: 10px; padding: 0 0 0 12px; border: 0; background: transparent; color: #fafafa; font-family: inherit; font-size: 12.5px; text-align: left"><span style="flex: 1; min-width: 0">Reviews</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #fbbf24">3</span></button><button type="button" aria-label="Delete Reviews view" style="flex: none; width: 30px; height: 30px; margin-right: 4px; border: 0; background: transparent; color: #a1a1aa; font-size: 13px">×</button></li>
+<li style="height: 30px; display: flex; align-items: center; background: transparent"><button type="button" style="flex: 1; min-width: 0; height: 30px; display: flex; align-items: center; gap: 10px; padding: 0 0 0 12px; border: 0; background: transparent; color: #fafafa; font-family: inherit; font-size: 12.5px; text-align: left"><span style="flex: 1; min-width: 0">Errors</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #f87171">1</span></button><button type="button" aria-label="Delete Errors view" style="flex: none; width: 30px; height: 30px; margin-right: 4px; border: 0; background: transparent; color: #a1a1aa; font-size: 13px">×</button></li>
+<li style="height: 30px; display: flex; align-items: center; background: transparent"><button type="button" style="flex: 1; min-width: 0; height: 30px; display: flex; align-items: center; gap: 10px; padding: 0 0 0 12px; border: 0; background: transparent; color: #fafafa; font-family: inherit; font-size: 12.5px; text-align: left"><span style="flex: 1; min-width: 0">docs の作業</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8b8b94">2</span></button><button type="button" aria-label="Delete docs の作業 view" style="flex: none; width: 30px; height: 30px; margin-right: 4px; border: 0; background: transparent; color: #a1a1aa; font-size: 13px">×</button></li>
+</ul></div>
+<div><div style="height: 28px">赤い数字の行に移ったとき</div><ul aria-label="Views" style="zoom: 2; margin: 0; padding: 6px 0; list-style: none; background: #1f1f1f; border: 1px solid #3f3f46">
+<li style="height: 30px; display: flex; align-items: center; background: transparent"><button type="button" style="flex: 1; min-width: 0; height: 30px; display: flex; align-items: center; gap: 10px; padding: 0 0 0 12px; border: 0; background: transparent; color: #fafafa; font-family: inherit; font-size: 12.5px; text-align: left"><span style="flex: 1; min-width: 0">Reviews</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #fbbf24">3</span></button><button type="button" aria-label="Delete Reviews view" style="flex: none; width: 30px; height: 30px; margin-right: 4px; border: 0; background: transparent; color: #a1a1aa; font-size: 13px">×</button></li>
+<li style="height: 30px; display: flex; align-items: center; background: #52525b"><button type="button" style="flex: 1; min-width: 0; height: 30px; display: flex; align-items: center; gap: 10px; padding: 0 0 0 12px; border: 0; background: transparent; color: #fafafa; font-family: inherit; font-size: 12.5px; text-align: left"><span style="flex: 1; min-width: 0">Errors</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #fca5a5">1</span></button><button type="button" aria-label="Delete Errors view" style="flex: none; width: 30px; height: 30px; margin-right: 4px; border: 0; background: transparent; color: #a1a1aa; font-size: 13px">×</button></li>
+<li style="height: 30px; display: flex; align-items: center; background: transparent"><button type="button" style="flex: 1; min-width: 0; height: 30px; display: flex; align-items: center; gap: 10px; padding: 0 0 0 12px; border: 0; background: transparent; color: #fafafa; font-family: inherit; font-size: 12.5px; text-align: left"><span style="flex: 1; min-width: 0">docs の作業</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8b8b94">2</span></button><button type="button" aria-label="Delete docs の作業 view" style="flex: none; width: 30px; height: 30px; margin-right: 4px; border: 0; background: transparent; color: #a1a1aa; font-size: 13px">×</button></li>
+</ul></div>
+<div><div style="height: 28px">灰色の数字の行に移ったとき</div><ul aria-label="Views" style="zoom: 2; margin: 0; padding: 6px 0; list-style: none; background: #1f1f1f; border: 1px solid #3f3f46">
+<li style="height: 30px; display: flex; align-items: center; background: transparent"><button type="button" style="flex: 1; min-width: 0; height: 30px; display: flex; align-items: center; gap: 10px; padding: 0 0 0 12px; border: 0; background: transparent; color: #fafafa; font-family: inherit; font-size: 12.5px; text-align: left"><span style="flex: 1; min-width: 0">Reviews</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #fbbf24">3</span></button><button type="button" aria-label="Delete Reviews view" style="flex: none; width: 30px; height: 30px; margin-right: 4px; border: 0; background: transparent; color: #a1a1aa; font-size: 13px">×</button></li>
+<li style="height: 30px; display: flex; align-items: center; background: transparent"><button type="button" style="flex: 1; min-width: 0; height: 30px; display: flex; align-items: center; gap: 10px; padding: 0 0 0 12px; border: 0; background: transparent; color: #fafafa; font-family: inherit; font-size: 12.5px; text-align: left"><span style="flex: 1; min-width: 0">Errors</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #f87171">1</span></button><button type="button" aria-label="Delete Errors view" style="flex: none; width: 30px; height: 30px; margin-right: 4px; border: 0; background: transparent; color: #a1a1aa; font-size: 13px">×</button></li>
+<li style="height: 30px; display: flex; align-items: center; background: #52525b"><button type="button" style="flex: 1; min-width: 0; height: 30px; display: flex; align-items: center; gap: 10px; padding: 0 0 0 12px; border: 0; background: transparent; color: #fafafa; font-family: inherit; font-size: 12.5px; text-align: left"><span style="flex: 1; min-width: 0">docs の作業</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #d4d4d8">2</span></button><button type="button" aria-label="Delete docs の作業 view" style="flex: none; width: 30px; height: 30px; margin-right: 4px; border: 0; background: transparent; color: #a1a1aa; font-size: 13px">×</button></li>
+</ul></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1070,"height":300}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-24T19:16:44.305Z"
+  },
+  "title": "5h 枠がないアカウントのクォータ",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "quota-no-5h-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1660,
+      "h": 430,
+      "title": "今のまま"
+    },
+    "HideRow.dc.html": {
+      "x": 0,
+      "y": 550,
+      "w": 1660,
+      "h": 430,
+      "title": "5h の行も文言も出さない"
+    },
+    "NoteNoLimit.dc.html": {
+      "x": 0,
+      "y": 1100,
+      "w": 1660,
+      "h": 430,
+      "title": "5h の行を出さず、no 5h limit と書く"
+    },
+    "UsedNoFlag.dc.html": {
+      "x": 0,
+      "y": 1650,
+      "w": 1660,
+      "h": 430,
+      "title": "7d used up を出さない"
+    },
+    "UsedFlag.dc.html": {
+      "x": 0,
+      "y": 2200,
+      "w": 1660,
+      "h": 430,
+      "title": "7d used up を出す"
+    },
+    "Quota.dc.html": {
+      "x": 1800,
+      "y": 0,
+      "w": 240,
+      "h": 140,
+      "title": "Quota (部品)"
+    }
+  },
+  "order": [
+    "quota-no-5h-current.dc.html",
+    "HideRow.dc.html",
+    "NoteNoLimit.dc.html",
+    "UsedNoFlag.dc.html",
+    "UsedFlag.dc.html",
+    "Quota.dc.html"
+  ],
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-12-23T12:52:59Z"
+    }
+  ]
+}

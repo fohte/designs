@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>7d used up を出さない</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1660px; height: 430px; box-sizing: border-box; overflow: hidden; background: #27272a"><div style="zoom: 1.5; display: flex; align-items: flex-start; gap: 18px; padding: 14px; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif">
+<div style="width: 240px"><p style="margin: 0 0 8px; color: #d4d4d8; font-size: 9px">閉じたとき</p><dc-import name="Quota" proxy="{{ true }}" used="{{ true }}"  hint-size="240px,150px"></dc-import></div><div style="width: 240px"><p style="margin: 0 0 8px; color: #d4d4d8; font-size: 9px">開いたとき</p><dc-import name="Quota" proxy="{{ true }}" used="{{ true }}"  open="{{ true }}" hint-size="240px,150px"></dc-import></div><div style="width: 296px"><p style="margin: 0 0 8px; color: #d4d4d8; font-size: 9px">iPhone で開いたとき</p><dc-import name="Quota" proxy="{{ true }}" used="{{ true }}"  open="{{ true }}" phone="{{ true }}" hint-size="296px,150px"></dc-import></div>
+</div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1660,"height":430}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

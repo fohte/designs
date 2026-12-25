@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>送る前に切り替える</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1440px; height: 900px; display: flex; overflow: hidden; background: #0a0a0a">
+<div style="flex: none; width: 280px"><dc-import name="Nav" view="none" session="code" hint-size="280px,900px"></dc-import></div>
+<div style="flex: 1; min-width: 0"><dc-import name="Conversation" variant="code" band="{{ band }}" draft="{{ true }}" composer-text="終わったら PR を出して。説明には再送の上限を変えた理由も書いておいて。" idle="switch" hint-size="100%,900px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { band: { state: 'working', label: 'Working · 12s', detail: 'Bash  npm test -- notify' }, held: [{ you: '終わったら PR を出して。説明には再送の上限を変えた理由も書いておいて。', time: 'Sends when idle', held: true }] };
+  }
+}
+</script>
+</body>
+</html>

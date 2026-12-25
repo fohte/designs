@@ -161,7 +161,7 @@ body{margin:0}
 </sc-if>
 <sc-if value="{{hasPending}}" hint-placeholder-val="{{ false }}"><div style="flex: none; position: relative; z-index: 5"><dc-import name="Pending" set="{{pending}}" open="{{pendingOpen}}" shown="{{pendingShown}}" phone="{{ true }}" hint-size="100%,45px"></dc-import></div></sc-if>
 <sc-if value="{{notStarting}}" hint-placeholder-val="{{ true }}"><div style="flex: none"><dc-import name="StatusBand" state="{{bandState}}" phone="{{ true }}" detail="{{bandDetail}}" targets="{{ bandTargets }}" tasks="{{ bandTasks }}" subagents="{{ bandSubagents }}" hint-size="100%,110px"></dc-import></div></sc-if>
-<div style="flex: none; padding: 10px 10px 8px; border-top: 1px solid #2a2a2a; background: #141414"><dc-import name="Composer" form="phone" msg="{{composerText}}" placeholder="{{placeholder}}" images="{{composerImages}}" rows="{{composerRows}}" send="{{composerSend}}" hint-size="100%,110px"></dc-import></div>
+<div style="flex: none; padding: 10px 10px 8px; border-top: 1px solid #2a2a2a; background: #141414"><dc-import name="Composer" working="{{composerWorking}}" form="phone" msg="{{composerText}}" placeholder="{{placeholder}}" images="{{composerImages}}" rows="{{composerRows}}" send="{{composerSend}}" hint-size="100%,110px"></dc-import></div>
 </sc-if>
 <sc-if value="{{notStarting}}" hint-placeholder-val="{{ true }}"><div style="flex: none; padding: 0 14px 24px; background: #141414"><dc-import name="SessionUsage" engine="claude" phone="{{ true }}" role="{{role}}" hint-size="100%,36px"></dc-import></div></sc-if>
 <sc-if value="{{isStarting}}" hint-placeholder-val="{{ false }}"><div style="flex: none; height: max(24px, env(safe-area-inset-bottom)); background: #141414"></div></sc-if>
@@ -274,6 +274,7 @@ class Component extends DCLogic {
       composerText: draft ? (this.props.composerText ?? '上限は 5 回にしてください。待ち時間は 1 秒から倍にしていき、最後に失敗したときだけ') : '',
       composerImages: Number(this.props.composerImages ?? 0),
       composerRows: this.props.composerRows ?? (draft ? 3 : 1),
+      composerWorking: ['working', 'compacting', 'background'].includes(this.props.band?.state),
       composerSend: st === 'starting' ? 'dim' : 'on',
       manyTasks, lineH: manyTasks ? '36px' : '24px', menuTop: manyTasks ? '96px' : '84px',
       // webUiLink: a message whose link points at a registered web UI; the chip names the tab it opens in.

@@ -3982,6 +3982,34 @@
       "w": 390,
       "h": 844,
       "page": "conversation"
+    },
+    "ConversationSendWhenIdle.dc.html": {
+      "x": 0,
+      "y": 41140,
+      "w": 1440,
+      "h": 900,
+      "page": "conversation"
+    },
+    "PhoneChatSendWhenIdle.dc.html": {
+      "x": 1520,
+      "y": 41140,
+      "w": 390,
+      "h": 844,
+      "page": "conversation"
+    },
+    "ConversationQueued.dc.html": {
+      "x": 0,
+      "y": 42460,
+      "w": 1440,
+      "h": 900,
+      "page": "conversation"
+    },
+    "PhoneChatQueued.dc.html": {
+      "x": 1520,
+      "y": 42460,
+      "w": 390,
+      "h": 844,
+      "page": "conversation"
     }
   },
   "order": [
@@ -4483,7 +4511,11 @@
     "ConversationTicks.dc.html",
     "PhoneChatTicks.dc.html",
     "ConversationSticky.dc.html",
-    "PhoneChatSticky.dc.html"
+    "PhoneChatSticky.dc.html",
+    "ConversationSendWhenIdle.dc.html",
+    "PhoneChatSendWhenIdle.dc.html",
+    "ConversationQueued.dc.html",
+    "PhoneChatQueued.dc.html"
   ],
   "pages": [
     {
@@ -5191,6 +5223,22 @@
       "x": 0,
       "y": 39520,
       "text": "長い返事を読んでいるとき · もとの自分のメッセージを上に 1 行で貼り、↑ ↓ で前後へ移る",
+      "kind": "title1",
+      "maxW": 1910,
+      "page": "conversation"
+    },
+    "rowSendWhenIdle": {
+      "x": 0,
+      "y": 40840,
+      "text": "セッションが作業中のとき · idle になってから送るメッセージ",
+      "kind": "title1",
+      "maxW": 1910,
+      "page": "conversation"
+    },
+    "rowQueued": {
+      "x": 0,
+      "y": 42160,
+      "text": "送ったが、エージェントがまだ読んでいないメッセージ",
       "kind": "title1",
       "maxW": 1910,
       "page": "conversation"

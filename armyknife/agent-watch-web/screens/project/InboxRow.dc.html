@@ -29,7 +29,7 @@ class Component extends DCLogic {
     const phone = this.props.phone ?? false;
     const r = { kind: 'Question', title: '再試行は 3 回で止めてよいですか?', session: '通知の再送処理を見直す', repo: 'service', age: '8s', note: '', noteColor: '#d4d4d8', closing: false, closeFailed: false, closeReason: '', current: 'false', bg: phone ? '#0a0a0a' : '#0c0c0c', ...(this.props.r ?? {}) };
     return {
-      r: { ...r, full: r.session + ' · example/' + r.repo, titleColor: r.settled ? '#a1a1aa' : '#fafafa', kind: r.settled ? 'Answered' : r.kind, kindColor: r.settled ? '#a1a1aa' : r.kind === 'Error' ? '#f87171' : '#fbbf24' },
+      r: { ...r, full: r.session + ' · example/' + r.repo, titleColor: r.settled ? '#a1a1aa' : '#fafafa', kind: r.settled || r.kind, kindColor: r.settled ? '#a1a1aa' : r.kind === 'Error' ? '#f87171' : '#fbbf24' },
       fs: phone ? '15px' : '14px', padX: phone ? '16px' : '18px', rowPad: phone ? '10px' : '9px', kindLh: phone ? '22px' : '21px', failL: phone ? '90px' : '92px', retryH: phone ? '36px' : '24px'
     };
   }

@@ -1,0 +1,66 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-25T03:43:25.975Z"
+  },
+  "title": "入力中に片付いた項目の結果の言葉と印",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "settled-words-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1400,
+      "h": 666,
+      "title": "今: どの結果でも ✓ を付ける"
+    },
+    "MarkSplit.dc.html": {
+      "x": 0,
+      "y": 820,
+      "w": 1400,
+      "h": 666,
+      "title": "拒否、回答なし、取り下げには ✕ を付ける"
+    },
+    "MarkNone.dc.html": {
+      "x": 0,
+      "y": 1640,
+      "w": 1400,
+      "h": 666,
+      "title": "印を付けない"
+    },
+    "TodoRejected.dc.html": {
+      "x": 0,
+      "y": 2460,
+      "w": 1400,
+      "h": 234,
+      "title": "To-do の Reject は rejected と出す"
+    },
+    "TodoDone.dc.html": {
+      "x": 0,
+      "y": 2820,
+      "w": 1400,
+      "h": 234,
+      "title": "To-do の Reject も done と出す"
+    }
+  },
+  "order": [
+    "settled-words-current.dc.html",
+    "MarkSplit.dc.html",
+    "MarkNone.dc.html",
+    "TodoRejected.dc.html",
+    "TodoDone.dc.html"
+  ],
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-12-23T12:52:59Z"
+    }
+  ]
+}

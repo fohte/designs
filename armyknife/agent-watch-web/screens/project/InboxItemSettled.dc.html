@@ -15,7 +15,7 @@ body{margin:0}
 </helmet>
 <div style="width: 1440px; height: 900px; display: flex; overflow: hidden; background: #0a0a0a">
 <div style="flex: none; width: 280px"><dc-import name="Nav" view="inbox" session="" inbox-count="{{ 6 }}" hint-size="280px,900px"></dc-import></div>
-<div style="flex: none; width: 460px; border-right: 1px solid #2a2a2a"><dc-import name="InboxList" at="{{ 6 }}" settled="{{ true }}" hint-size="460px,900px"></dc-import></div>
+<div style="flex: none; width: 460px; border-right: 1px solid #2a2a2a"><dc-import name="InboxList" at="{{ 6 }}" settled="Answered" hint-size="460px,900px"></dc-import></div>
 <div style="flex: 1; min-width: 0"><dc-import name="ItemPane" kind="Proposal" outcome="answered 14:32 · チームのチャンネルに送る" msg="夜間だけは当番にも送って" hint-size="100%,900px"></dc-import></div>
 </div>
 </x-dc>

@@ -3812,6 +3812,30 @@
       "page": "inbox",
       "title": "iPhone · 返信の入力中に、ほかの画面で答えた"
     },
+    "InboxItemNoAnswer.dc.html": {
+      "x": 1990,
+      "y": 34640,
+      "w": 1440,
+      "h": 900,
+      "title": "返信の入力中に、質問が時間切れになった · ✕ と no answer",
+      "page": "inbox"
+    },
+    "PhoneInboxItemNoAnswer.dc.html": {
+      "x": 3510,
+      "y": 34640,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 返信の入力中に、質問が時間切れになった",
+      "page": "inbox"
+    },
+    "SettledOutcomes.dc.html": {
+      "x": 3980,
+      "y": 34640,
+      "w": 1400,
+      "h": 944,
+      "title": "片付いた結果の言葉 · 帯と一覧の行",
+      "page": "inbox"
+    },
     "PaletteNewSessionDirDrop.dc.html": {
       "x": 6550,
       "y": 1620,
@@ -4307,6 +4331,9 @@
     "MergeBandStates.dc.html",
     "InboxItemSettled.dc.html",
     "PhoneInboxItemSettled.dc.html",
+    "InboxItemNoAnswer.dc.html",
+    "PhoneInboxItemNoAnswer.dc.html",
+    "SettledOutcomes.dc.html",
     "PaletteNewSessionDirDrop.dc.html",
     "PaletteNewSessionDrop.dc.html"
   ],
@@ -5005,7 +5032,7 @@
       "y": 34340,
       "text": "Inbox · 返信の入力中に、項目が片付いたとき",
       "kind": "title1",
-      "maxW": 1910,
+      "maxW": 5380,
       "page": "inbox"
     }
   },

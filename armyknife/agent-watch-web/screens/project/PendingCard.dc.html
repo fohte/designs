@@ -43,13 +43,13 @@ body{margin:0}
 class Component extends DCLogic {
   renderVals() {
     const phone = this.props.phone ?? false;
-    // item: an entry of the lists in Pending. place: its text is a Markdown sample drawn by DetailsPlace.
+    // item: an entry of the lists in Pending. chosen: the option it was answered with, if it was. place: its text is a Markdown sample drawn by DetailsPlace.
     const it = { detail: '', place: '', comment: '', options: [], ...(this.props.item ?? { kind: 'To-do', detail: '次の通知が届いたときに、音が鳴るかを確かめてください。' }) };
     const proposal = it.kind === 'Proposal', todo = it.kind === 'To-do', review = it.kind === 'Review';
     return {
       it, form: phone ? 'phone' : 'desktop',
       isProposal: proposal, hasComment: !review, keys: proposal && !phone,
-      options: it.options.map((o) => ({ pro: '', con: '', recommended: false, ...o, outline: o.recommended ? '2px solid #fafafa' : 'none', radio: o.recommended ? '5px solid #fafafa' : '1px solid #71717a' })),
+      options: it.options.map((o, i) => ({ pro: '', con: '', recommended: false, ...o, outline: (it.chosen == null ? o.recommended : i === it.chosen) ? '2px solid #fafafa' : 'none', radio: (it.chosen == null ? o.recommended : i === it.chosen) ? '5px solid #fafafa' : '1px solid #71717a' })),
       main: proposal ? 'Choose' : todo ? 'Mark done' : 'Review in crit →',
       sub: proposal ? 'Ask for another option' : todo ? 'Reject' : '',
       pad: phone ? '2px 14px 14px' : '2px 16px 14px', fs: phone ? '15px' : '14px', detailFs: phone ? '14px' : '13px',

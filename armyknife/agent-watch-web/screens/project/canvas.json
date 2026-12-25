@@ -3795,6 +3795,22 @@
       "h": 900,
       "page": "topbar",
       "title": "マージの帯の形 · 1 本、2 本以上、状態が混ざったとき"
+    },
+    "InboxItemSettled.dc.html": {
+      "x": 0,
+      "y": 34640,
+      "w": 1440,
+      "h": 900,
+      "page": "inbox",
+      "title": "返信の入力中に、ほかの画面で答えた · 返信欄の上に結果と Next item"
+    },
+    "PhoneInboxItemSettled.dc.html": {
+      "x": 1520,
+      "y": 34640,
+      "w": 390,
+      "h": 844,
+      "page": "inbox",
+      "title": "iPhone · 返信の入力中に、ほかの画面で答えた"
     }
   },
   "order": [
@@ -4272,7 +4288,9 @@
     "PhoneChatMergeFold.dc.html",
     "ConversationMergeList.dc.html",
     "PhoneChatMergeList.dc.html",
-    "MergeBandStates.dc.html"
+    "MergeBandStates.dc.html",
+    "InboxItemSettled.dc.html",
+    "PhoneInboxItemSettled.dc.html"
   ],
   "pages": [
     {
@@ -4963,6 +4981,14 @@
       "kind": "title1",
       "maxW": 5190,
       "page": "topbar"
+    },
+    "rowInboxSettled": {
+      "x": 0,
+      "y": 34340,
+      "text": "Inbox · 返信の入力中に、項目が片付いたとき",
+      "kind": "title1",
+      "maxW": 1910,
+      "page": "inbox"
     }
   },
   "v": 3,

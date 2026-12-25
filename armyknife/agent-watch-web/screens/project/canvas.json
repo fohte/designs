@@ -365,7 +365,7 @@
       "x": 0,
       "y": 0,
       "w": 2360,
-      "h": 6600,
+      "h": 6720,
       "title": "仕様のまとめ",
       "page": "inbox"
     },
@@ -3947,6 +3947,27 @@
       "h": 300,
       "title": "PeerMessage",
       "page": "components"
+    },
+    "ConversationTicks.dc.html": {
+      "x": 0,
+      "y": 38500,
+      "w": 1440,
+      "h": 900,
+      "page": "conversation"
+    },
+    "PhoneChatTicks.dc.html": {
+      "x": 1520,
+      "y": 38500,
+      "w": 390,
+      "h": 844,
+      "page": "conversation"
+    },
+    "OwnMessageTicks.dc.html": {
+      "x": 0,
+      "y": 17740,
+      "w": 480,
+      "h": 560,
+      "page": "components"
     }
   },
   "order": [
@@ -4443,7 +4464,10 @@
     "PaletteTaskSessions.dc.html",
     "PhonePaletteTaskSessions.dc.html",
     "PaletteSessionActions.dc.html",
-    "PeerMessage.dc.html"
+    "PeerMessage.dc.html",
+    "OwnMessageTicks.dc.html",
+    "ConversationTicks.dc.html",
+    "PhoneChatTicks.dc.html"
   ],
   "pages": [
     {
@@ -5138,6 +5162,14 @@
       "kind": "title1",
       "maxW": 5380,
       "page": "inbox"
+    },
+    "rowTicks": {
+      "x": 0,
+      "y": 38200,
+      "text": "会話の全体での自分のメッセージの位置 · 目盛りに乗せると前後の文を出し、押すとそこへ移る",
+      "kind": "title1",
+      "maxW": 1910,
+      "page": "conversation"
     }
   },
   "v": 3,

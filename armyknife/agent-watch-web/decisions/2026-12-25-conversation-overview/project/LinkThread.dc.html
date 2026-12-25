@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>LinkThread: the messages of the conversation, one scene per option</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#ef4444}
+</style>
+</helmet>
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: {{fs}}; line-height: 1.55">
+<sc-if value="{{sticky}}" hint-placeholder-val="{{ false }}">
+<div style="flex: none; display: flex; align-items: center; height: 44px; border-bottom: 1px solid #2a2a2a; background: #141414">
+<button type="button" aria-label="Go to this message: ログの出力もそろえておいて。" style="flex: 1; min-width: 0; height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 0 0 14px; border: 0; background: transparent; color: #fafafa; font-family: inherit; font-size: 13px; text-align: left"><span style="flex: none; color: #8b8b94; font-size: 12px">You · 11:30</span><span style="min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">ログの出力もそろえておいて。上限に達したときの理由も出して</span></button>
+<button type="button" aria-label="Previous message of mine" style="flex: none; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: #d4d4d8"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg></button>
+<button type="button" aria-label="Next message of mine" style="flex: none; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: #d4d4d8"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg></button>
+</div>
+</sc-if>
+<div style="position: relative; flex: 1; min-height: 0; overflow: hidden">
+<div aria-live="polite" style="height: 100%; box-sizing: border-box; display: flex; flex-direction: column; justify-content: {{justify}}; gap: 14px; padding: {{pad}}">
+<sc-for list="{{items}}" as="it" hint-placeholder-count="5">
+
+<sc-if value="{{it.isYou}}" hint-placeholder-val="{{ false }}">
+<article style="flex: none; align-self: flex-end; max-width: {{youW}}; display: flex; flex-direction: column; gap: 4px; outline: {{it.outline}}; outline-offset: 4px">
+<div style="text-align: right; font-size: 12px; color: #8b8b94">You · {{it.time}}</div>
+<div style="padding: 10px 14px; background: #1f1f1f; color: #fafafa">{{it.text}}</div>
+</article>
+</sc-if>
+
+<sc-if value="{{it.isLong}}" hint-placeholder-val="{{ false }}">
+<article style="flex: none; align-self: flex-end; max-width: {{youW}}; display: flex; flex-direction: column; gap: 4px">
+<div style="text-align: right; font-size: 12px; color: #8b8b94">You · 11:05</div>
+<div style="position: relative; background: #1f1f1f; color: #fafafa">
+<div style="box-sizing: border-box; height: {{it.boxH}}; overflow: hidden; padding: 10px 14px; white-space: pre-wrap">{{it.head}}</div>
+<sc-if value="{{it.bar}}" hint-placeholder-val="{{ false }}"><button type="button" aria-expanded="false" style="width: 100%; height: {{it.barH}}; display: flex; align-items: center; gap: 6px; padding: 0 14px; border: 0; border-top: 1px solid #3f3f46; border-bottom: {{it.barB}}; background: #1f1f1f; color: #a1a1aa; font-family: inherit; font-size: 12.5px; text-align: left"><span aria-hidden="true" style="color: #8b8b94">▸</span>{{it.bar}}</button></sc-if>
+<sc-if value="{{it.tail}}" hint-placeholder-val="{{ false }}"><div style="padding: 10px 14px; white-space: pre-wrap">{{it.tail}}</div></sc-if>
+<sc-if value="{{it.scroll}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position: absolute; top: 4px; right: 3px; width: 5px; height: 84px; background: #71717a"></span></sc-if>
+</div>
+</article>
+</sc-if>
+
+<sc-if value="{{it.isText}}" hint-placeholder-val="{{ true }}"><article style="flex: none; max-width: 100%; color: #d4d4d8">{{it.text}}</article></sc-if>
+
+<sc-if value="{{it.isTools}}" hint-placeholder-val="{{ false }}">
+<div style="flex: none; margin-top: -8px; display: flex; gap: 6px; font-size: 12.5px; color: #a1a1aa"><span style="min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{it.text}}<sc-if value="{{it.failed}}" hint-placeholder-val="{{ false }}"><span style="color: #f87171"> · 1 failed</span></sc-if></span><span aria-hidden="true" style="color: #71717a">▸</span></div>
+</sc-if>
+
+<sc-if value="{{it.isBox}}" hint-placeholder-val="{{ false }}">
+<article style="flex: none; align-self: {{it.side}}; width: {{it.w}}; box-sizing: border-box; border: {{it.border}}; background: {{it.bg}}">
+<div style="display: flex; align-items: center; gap: 8px; padding: 6px 12px; background: {{it.headBg}}; font-size: 12px; color: #a1a1aa"><span style="flex: none; padding: 0 6px; border: 1px solid {{it.chipB}}; background: {{it.chipBg}}; color: {{it.chipFg}}; font-size: 11px; font-weight: 700">{{it.dir}}</span><span style="min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{it.who}}</span><span style="flex: none; margin-left: auto; font-size: 11px; color: {{it.stateFg}}">{{it.state}}</span></div>
+<div style="padding: {{it.bodyPad}}; color: #d4d4d8; white-space: pre-wrap">{{it.body}}</div>
+</article>
+</sc-if>
+
+<sc-if value="{{it.isLines}}" hint-placeholder-val="{{ false }}">
+<div style="flex: none; margin: {{lineM}}; display: flex; flex-direction: column">
+<sc-for list="{{it.rows}}" as="r" hint-placeholder-count="2">
+<button type="button" aria-expanded="{{r.openStr}}" style="width: 100%; height: {{lineH}}; display: flex; align-items: center; gap: 8px; padding: 0; border: 0; background: transparent; color: #a1a1aa; font-family: inherit; font-size: {{lineFs}}; text-align: left"><span style="flex: none; width: 32px; color: #8b8b94">{{r.word}}</span><span style="flex: 0 1 auto; max-width: 42%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #d4d4d8">{{r.who}}</span><span style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.first}}</span><sc-if value="{{r.failed}}" hint-placeholder-val="{{ false }}"><span style="flex: none; color: #f87171">Failed</span></sc-if><span style="flex: none; color: #8b8b94">{{r.time}}</span><span aria-hidden="true" style="flex: none; color: #8b8b94">{{r.caret}}</span></button>
+<sc-if value="{{r.open}}" hint-placeholder-val="{{ false }}"><div style="margin: 2px 0 8px; padding: 2px 0 2px 14px; border-left: 1px solid #3f3f46; color: #d4d4d8; white-space: pre-wrap">{{r.body}}</div></sc-if>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{it.isPlain}}" hint-placeholder-val="{{ false }}">
+<article style="flex: none; font-size: {{lineFs}}; color: #a1a1aa">
+<div style="display: flex; gap: 8px"><span style="flex: none; width: 32px; color: #8b8b94">{{it.word}}</span><span style="min-width: 0; color: #d4d4d8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{it.who}}</span><sc-if value="{{it.failed}}" hint-placeholder-val="{{ false }}"><span style="flex: none; color: #f87171">Failed</span></sc-if><span style="flex: none; margin-left: auto; color: #8b8b94">{{it.time}}</span></div>
+<div style="padding-left: 40px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden">{{it.body}}</div>
+<sc-if value="{{it.more}}" hint-placeholder-val="{{ false }}"><button type="button" aria-expanded="false" style="min-height: {{moreH}}; margin-left: 40px; padding: 0; border: 0; background: transparent; color: #a1a1aa; font-family: inherit; font-size: 12px; text-decoration: underline; text-underline-offset: 2px">Show more</button></sc-if>
+</article>
+</sc-if>
+
+</sc-for>
+</div>
+
+<sc-if value="{{float}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; right: 12px; bottom: 12px; display: flex; border: 1px solid #3f3f46; background: #1f1f1f; box-shadow: 0 8px 24px rgb(0 0 0 / 18%)">
+<button type="button" aria-label="Previous message of mine" style="width: 48px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: #fafafa"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg></button>
+<button type="button" aria-label="Next message of mine" style="width: 48px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-left: 1px solid #3f3f46; background: transparent; color: #fafafa"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg></button>
+<button type="button" style="height: 44px; padding: 0 14px; border: 0; border-left: 1px solid #3f3f46; background: transparent; color: #fafafa; font-family: inherit; font-size: 12.5px">Latest</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ticksOn}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; top: 12px; bottom: 12px; right: {{railR}}; left: {{railL}}; width: {{railW}}">
+<span aria-hidden="true" style="position: absolute; top: 88%; right: 0; width: 100%; height: 7%; background: #2a2a2e"></span>
+<sc-for list="{{ticks}}" as="k" hint-placeholder-count="20"><span aria-hidden="true" style="position: absolute; top: {{k.y}}; right: {{markR}}; left: {{markL}}; width: {{k.w}}; height: 2px; background: {{k.c}}"></span></sc-for>
+</div>
+</sc-if>
+<sc-if value="{{near}}" hint-placeholder-val="{{ false }}">
+<div role="tooltip" style="position: absolute; top: {{nearTop}}; right: {{nearRight}}; left: {{nearL}}; width: {{nearW}}; padding: 4px 0; border: 1px solid #3f3f46; background: #1f1f1f; box-shadow: 0 12px 36px rgb(0 0 0 / 24%); font-size: 12.5px">
+<sc-for list="{{nearRows}}" as="n" hint-placeholder-count="5"><div style="display: flex; gap: 10px; padding: 5px 12px; background: {{n.bg}}; color: {{n.fg}}"><span style="flex: none; white-space: nowrap; color: #a1a1aa; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; line-height: 19px">{{n.at}}</span><span style="min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{n.text}}</span></div></sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{mini}}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="position: absolute; top: 0; bottom: 0; right: 0; width: 84px; overflow: hidden; border-left: 1px solid #1a1a1a; background: #0a0a0a">
+<sc-for list="{{blocks}}" as="b" hint-placeholder-count="40"><span style="position: absolute; top: {{b.y}}; left: {{b.x}}; width: {{b.w}}; height: {{b.h}}; background: {{b.c}}"></span></sc-for>
+<span style="position: absolute; left: 0; right: 0; bottom: 14px; height: 62px; background: rgb(255 255 255 / 12%)"></span>
+</div>
+</sc-if>
+
+<sc-if value="{{list}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-label="My messages" style="position: absolute; bottom: 8px; right: {{listRight}}; width: 480px; border: 1px solid #3f3f46; background: #1f1f1f; box-shadow: 0 12px 36px rgb(0 0 0 / 40%); font-size: 13px">
+<div style="display: flex; align-items: center; height: 38px; padding: 0 12px; border-bottom: 1px solid #3f3f46; color: #a1a1aa">Search 128 messages</div>
+<sc-for list="{{listRows}}" as="n" hint-placeholder-count="9">
+<sc-if value="{{n.day}}" hint-placeholder-val="{{ false }}"><div style="padding: 8px 12px 2px; color: #a1a1aa; font-size: 11.5px; font-weight: 700">{{n.day}}</div></sc-if>
+<sc-if value="{{n.text}}" hint-placeholder-val="{{ true }}"><button type="button" style="width: 100%; height: 30px; display: flex; align-items: center; gap: 12px; padding: 0 12px; border: 0; background: {{n.bg}}; color: #fafafa; font-family: inherit; font-size: 13px; text-align: left"><span style="flex: none; color: #a1a1aa; font-family: 'JetBrains Mono', monospace; font-size: 11.5px">{{n.at}}</span><span style="min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{n.text}}</span></button></sc-if>
+</sc-for>
+<div style="height: 6px"></div>
+</div>
+</sc-if>
+</div>
+
+<sc-if value="{{sheet}}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; z-index: 30; inset: 0; background: rgb(0 0 0 / 60%)">
+<section role="dialog" aria-label="My messages" style="position: absolute; left: 0; right: 0; bottom: 0; height: 620px; display: flex; flex-direction: column; border-top: 1px solid #3f3f46; background: #141414; color: #fafafa">
+<span aria-hidden="true" style="flex: none; align-self: center; width: 36px; height: 4px; margin-top: 8px; background: #52525b"></span>
+<header style="flex: none; display: flex; align-items: center; padding: 0 4px 0 16px; border-bottom: 1px solid #2a2a2a"><h2 style="flex: 1; margin: 0; font-size: 15px">My messages <span style="color: #a1a1aa; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 400">128</span></h2><button type="button" aria-label="Close my messages" style="width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: #a1a1aa"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></header>
+<div style="flex: 1; min-height: 0; overflow: hidden">
+<sc-for list="{{listRows}}" as="n" hint-placeholder-count="9">
+<sc-if value="{{n.day}}" hint-placeholder-val="{{ false }}"><div style="padding: 12px 16px 4px; color: #a1a1aa; font-size: 12px; font-weight: 700">{{n.day}}</div></sc-if>
+<sc-if value="{{n.text}}" hint-placeholder-val="{{ true }}"><button type="button" style="width: 100%; min-height: 48px; display: flex; align-items: center; gap: 12px; padding: 0 16px; border: 0; background: transparent; color: #fafafa; font-family: inherit; font-size: 14px; text-align: left"><span style="flex: none; color: #a1a1aa; font-family: 'JetBrains Mono', monospace; font-size: 12px">{{n.at}}</span><span style="min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{n.text}}</span></button></sc-if>
+</sc-for>
+</div>
+</section>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"form":{"editor":"enum","options":["pc","phone"],"default":"pc"},"scene":{"editor":"enum","options":["peer-now","peer-line","peer-mixed","peer-plain","long-now","long-more","long-ends","long-scroll","own-now","own-float","own-sticky","own-list","over-now","over-ticks","over-ticksrest","over-ticksleft","over-ticksleftrest","over-mini","over-list"],"default":"peer-now"},"$preview":{"width":740,"height":560}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const phone = (this.props.form ?? 'pc') === 'phone';
+    const scene = this.props.scene ?? 'peer-now';
+    const [theme, opt] = scene.split('-');
+    const you = (time, text, extra) => ({ isYou: true, time, text, outline: 'none', ...extra });
+    const text = (t) => ({ isText: true, text: t });
+    const tools = (t, extra) => ({ isTools: true, text: t, ...extra });
+
+    // peer: messages between sessions
+    const M = {
+      a: { to: true, who: '配信メトリクスを追加する', time: '11:06', body: '計測値の名前は notify_ から始めてください。単位はミリ秒にそろえます。\n\n- 送った回数\n- 失敗した回数\n- 届くまでの時間\n\nPR を出したら URL を返してください。' },
+      b: { to: true, who: '統合テストの失敗を直す', time: '11:06', body: '再送の上限を 3 回に変えたので、期待値も 3 回に直してください。終わったら結果を返してください。' },
+      c: { who: '配信メトリクスを追加する', time: '11:21', body: 'PR を出しました。計測値は 3 つとも notify_ から始まる名前にしています。\n\n確認したこと:\n- 単体テスト 24 件が通った\n- ステージングで値が出ている\n\nレビューの指摘は 0 件です。merge を待っています。' },
+      d: { who: '統合テストの失敗を直す', time: '11:24', body: '期待値を 3 回に直し、統合テストは全部通りました。' },
+      e: { to: true, failed: true, who: '配信の遅れを調べる', time: '11:25', body: '計測値の名前が決まりました。notify_ から始まる 3 つを使ってください。' }
+    };
+    const box = (m) => ({ isBox: true, side: m.to ? 'flex-end' : 'flex-start', w: phone ? '92%' : '88%', border: m.to ? '1px dashed #71717a' : '1px solid #3f3f46', bg: m.to ? 'transparent' : '#141414', headBg: m.to ? 'transparent' : '#1f1f1f', bodyPad: m.to ? '0 12px 10px' : '10px 12px', dir: m.to ? 'TO' : 'FROM', chipB: m.to ? '#a1a1aa' : '#fafafa', chipBg: m.to ? 'transparent' : '#fafafa', chipFg: m.to ? '#a1a1aa' : '#0a0a0a', who: m.who, state: m.to ? (m.failed ? 'FAILED' : 'SENT') : m.time, stateFg: m.failed ? '#f87171' : '#a1a1aa', body: m.body });
+    const word = (m) => (m.to ? 'To' : 'From');
+    const row = (m, open) => ({ ...m, word: word(m), first: m.body.split('\n')[0], open: !!open, openStr: String(!!open), caret: open ? '▾' : '▸' });
+    const lines = (...ms) => ({ isLines: true, rows: ms });
+    const plain = (m) => ({ isPlain: true, ...m, word: word(m), body: m.body.replace(/\n+/g, ' '), more: m.body.length > (phone ? 50 : 90) });
+    const P = {
+      intro: [you('11:05', '通知まわりの残りを進めて。'), text('残りは 2 件です。担当のセッションに頼みます。')],
+      mid: text('2 件とも終わりました。遅れを調べているセッションにも計測値の名前を伝えます。'),
+      end: [tools('Read ×2 · Shell ×1'), text('配信の遅れを調べるセッションは終わっていて、届きませんでした。再開して送り直しますか?')]
+    };
+    const peer = {
+      now: [...P.intro, box(M.a), box(M.b), box(M.c), box(M.d), P.mid, box(M.e), ...P.end],
+      line: [...P.intro, lines(row(M.a), row(M.b)), lines(row(M.c, true), row(M.d)), P.mid, lines(row(M.e)), ...P.end],
+      mixed: [...P.intro, tools('Shell ×2 · Sent ×2 · Received ×2'), P.mid, tools('Sent ×1 · Read ×2 · Shell ×1', { failed: true }), P.end[1]],
+      plain: [...P.intro, plain(M.a), plain(M.b), plain(M.c), plain(M.d), P.mid, plain(M.e), ...P.end]
+    };
+
+    // long: a long prompt of the user's own
+    const L = ['通知の再送を直してほしい。今の動きと、直したあとの動きを先に書いておく。', '', '今の動き', '- 失敗すると 5 秒待って送り直す', '- 相手が落ちていても同じ間隔で送り続ける', '- 120 回まで続くことがある', '', '直したあとの動き', '- 待ち時間は 2 秒、4 秒、8 秒と倍にする', '- 上限の回数で止める', '- 4xx は送り直さない', '- 5xx とタイムアウトだけ送り直す', '', 'ログ', '- 試行回数と待ち時間を出す', '- 止まったときは最後の理由を 1 行で出す', '', 'テスト', '- 上限で止まること', '- 4xx で送り直さないこと', '- 待ち時間はテストの中だけ短くする', '', '設定', '- 上限の回数を設定から渡せるようにする', '- 指定がなければ 3 回', '', '触らないところ', '- 通知の文面', '- 送り先の選び方', '', '終わったら変えたファイルの一覧を出して。', '上限の回数で迷ったら聞いて。'];
+    const j = (a, b) => L.slice(a, b).join('\n');
+    const long = (o) => ({ isLong: true, boxH: 'auto', barH: phone ? '44px' : '32px', barB: 'none', ...o });
+    const longItem = {
+      now: long({ head: j(0) }),
+      more: long({ head: j(0, 10), bar: `Show all ${L.length} lines` }),
+      ends: long({ head: j(0, 6), bar: `Show ${L.length - 8} more lines`, barB: '1px solid #3f3f46', tail: j(-2) }),
+      scroll: long({ head: j(0), boxH: '260px', scroll: true })
+    };
+    const after = [text('先に今の再送がどこで行われているかを確かめます。'), tools('Read ×4 · Shell ×2'), text('再送は client.rs と queue.rs の 2 か所にありました。retry() を 1 つ作って、両方から呼ぶようにします。')];
+
+    // own / over: a long session
+    const latest = [
+      you('11:12', 'テストは通った?'), text('通りました。待ち時間はテストの中だけ 1 ミリ秒にしています。'), tools('Shell ×1'),
+      you('11:30', 'ログの出力もそろえておいて。上限に達したときの理由も出して'),
+      text('試行回数と待ち時間をログに出すようにしました。上限に達したときは、最後に失敗した理由も 1 行で出します。テストは全部通っています。'), tools('Edit client.rs · Edit queue.rs · Shell ×2'),
+      text('続けて、配信ログの保存期間も同じ設定から読むようにします。'), tools('Edit config.rs · Shell ×1'),
+      text('残りは上限の回数だけです。決めてください。')
+    ];
+    const jumped = [
+      you('11:30', 'ログの出力もそろえておいて。上限に達したときの理由も出して', { outline: '2px solid #60a5fa' }),
+      ...latest.slice(4, 8),
+      text('保存期間は 30 日のままにしています。変えるときは設定の 1 行だけで済みます。'), tools('Read ×2'),
+      text('呼び出し元をもう一度調べたところ、管理画面からの再送も同じ関数を通っていました。こちらも上限で止まります。')
+    ];
+    const items = theme === 'peer' ? peer[opt] : theme === 'long' ? [longItem[opt], ...after] : (opt === 'float' || opt === 'sticky') ? (opt === 'sticky' ? jumped.slice(1) : jumped) : latest;
+    const top = theme === 'long' ? opt === 'now' ? 'flex-end' : 'flex-end' : (opt === 'float' || opt === 'sticky') ? 'flex-start' : 'flex-end';
+
+    const tickAt = [1, 2.4, 3, 6, 7.2, 11, 12, 12.8, 15, 19, 19.8, 24, 25, 26.2, 31, 33, 33.8, 34.6, 39, 42, 46, 47, 48.4, 53, 55, 56, 58, 60.5, 61.5, 66, 69, 70, 73.5, 76, 77, 81, 83, 85, 88.6, 90, 91.6, 93.6];
+    const hoverAt = 48.4;
+    const left = opt.startsWith('ticksleft');
+    const S = [['12-24 18:02', '通知の文面は変えないで'], ['12-24 18:40', '上限の回数は設定から渡せるようにして'], ['12-24 19:15', 'テストの待ち時間を短くして'], ['12-25 09:31', 'きのうの続きから進めて'], ['12-25 10:02', '4xx は送り直さなくていい']];
+    const blocks = [];
+    let y = 4; let i = 0;
+    const kinds = ['you', 'text', 'text', 'tool', 'text', 'tool', 'tool', 'text', 'you', 'text', 'tool', 'peer', 'text', 'tool'];
+    while (y < 640) {
+      const k = kinds[i % kinds.length]; const n = 1 + ((i * 7) % 4);
+      if (k === 'you') { blocks.push({ x: '40px', w: '36px', y: `${y}px`, h: '7px', c: '#a1a1aa' }); y += 11; }
+      else if (k === 'tool') { blocks.push({ x: '8px', w: `${22 + ((i * 11) % 20)}px`, y: `${y}px`, h: '1px', c: '#3f3f46' }); y += 5; }
+      else if (k === 'peer') { blocks.push({ x: '8px', w: '56px', y: `${y}px`, h: '9px', c: '#2a2a2a' }); y += 13; }
+      else { for (let q = 0; q < n; q++) { blocks.push({ x: '8px', w: q === n - 1 ? `${20 + ((i * 13) % 34)}px` : '66px', y: `${y}px`, h: '1px', c: '#71717a' }); y += 3; } y += 3; }
+      i++;
+    }
+    const pcX = 'max(24px, calc((100% - 672px) / 2))';
+    const listRow = (at, t, on) => ({ at, text: t, bg: on ? '#3f3f46' : 'transparent' });
+    return {
+      fs: phone ? '15px' : '14px',
+      pad: phone ? '14px 16px 16px' : '24px ' + pcX,
+      justify: top, items, youW: phone ? '92%' : '80%',
+      lineH: phone ? '44px' : '24px', lineFs: phone ? '13px' : '12.5px', lineM: phone ? '-10px 0' : '-4px 0', moreH: phone ? '44px' : '22px',
+      sticky: opt === 'sticky', float: opt === 'float',
+      ticksOn: opt.startsWith('ticks'), railR: left ? 'auto' : '0', railL: left ? '0' : 'auto', markR: left ? 'auto' : '6px', markL: left ? '6px' : 'auto', railW: phone ? '20px' : '28px',
+      ticks: tickAt.map((v) => ({ y: `${v}%`, w: v === hoverAt && !opt.endsWith('rest') ? '16px' : (phone ? '8px' : '10px'), c: v === hoverAt && !opt.endsWith('rest') ? '#fafafa' : '#71717a' })),
+      near: opt === 'ticks' || opt === 'ticksleft', nearL: left ? '34px' : 'auto', nearTop: phone ? '30%' : '34%', nearRight: left ? 'auto' : phone ? '26px' : '34px', nearW: phone ? '290px' : '400px',
+      nearRows: S.map(([at, t], n) => ({ at, text: t, bg: n === 2 ? '#3f3f46' : 'transparent', fg: n === 2 ? '#fafafa' : '#d4d4d8' })),
+      mini: opt === 'mini' && !phone, blocks,
+      sheet: opt === 'list' && phone,
+      list: theme === 'over' && opt === 'list' && !phone, listRight: pcX,
+      listRows: [{ day: 'Today' }, listRow('11:30', 'ログの出力もそろえておいて。上限に達したときの理由も出して', true), listRow('11:12', 'テストは通った?'), listRow('10:02', '4xx は送り直さなくていい'), listRow('09:31', 'きのうの続きから進めて'), { day: '12-24' }, listRow('19:15', 'テストの待ち時間を短くして'), listRow('18:40', '上限の回数は設定から渡せるようにして'), listRow('18:02', '通知の文面は変えないで')]
+    };
+  }
+}
+</script>
+</body>
+</html>

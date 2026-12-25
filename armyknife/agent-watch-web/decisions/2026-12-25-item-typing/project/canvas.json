@@ -1,0 +1,106 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-25T07:36:21.321Z"
+  },
+  "title": "iPhone の Inbox の項目で返信を書いているとき",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "ItemPane.dc.html": {
+      "x": 0,
+      "y": 3600,
+      "w": 700,
+      "h": 900
+    },
+    "PendingCard.dc.html": {
+      "x": 780,
+      "y": 3600,
+      "w": 672,
+      "h": 140
+    },
+    "DetailsPlace.dc.html": {
+      "x": 1532,
+      "y": 3600,
+      "w": 672,
+      "h": 420
+    },
+    "MdDetails.dc.html": {
+      "x": 2284,
+      "y": 3600,
+      "w": 672,
+      "h": 200
+    },
+    "CodeBlock.dc.html": {
+      "x": 3036,
+      "y": 3600,
+      "w": 672,
+      "h": 160
+    },
+    "MergeButton.dc.html": {
+      "x": 3788,
+      "y": 3600,
+      "w": 160,
+      "h": 44
+    },
+    "RestartBand.dc.html": {
+      "x": 4028,
+      "y": 3600,
+      "w": 712,
+      "h": 46
+    },
+    "Composer.dc.html": {
+      "x": 4820,
+      "y": 3600,
+      "w": 712,
+      "h": 200
+    },
+    "item-typing-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 860,
+      "h": 900,
+      "title": "上の行も、再起動の帯も残す"
+    },
+    "Bar.dc.html": {
+      "x": 940,
+      "y": 0,
+      "w": 860,
+      "h": 900,
+      "title": "上の行だけ残す"
+    },
+    "Clear.dc.html": {
+      "x": 1880,
+      "y": 0,
+      "w": 860,
+      "h": 900,
+      "title": "どちらも隠す"
+    }
+  },
+  "order": [
+    "ItemPane.dc.html",
+    "PendingCard.dc.html",
+    "DetailsPlace.dc.html",
+    "MdDetails.dc.html",
+    "CodeBlock.dc.html",
+    "MergeButton.dc.html",
+    "RestartBand.dc.html",
+    "Composer.dc.html",
+    "item-typing-current.dc.html",
+    "Bar.dc.html",
+    "Clear.dc.html"
+  ],
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-12-23T12:52:59Z"
+    }
+  ]
+}

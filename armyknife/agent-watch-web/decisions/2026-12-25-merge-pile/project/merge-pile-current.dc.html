@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>今のまま (比べるため): 9 本を縦に並べる</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1270px; height: 912px; box-sizing: border-box; padding: 20px; display: flex; gap: 20px; background: #3f3f46; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 13px">
+<div style="flex: none; width: 820px"><p style="margin: 0 0 8px">PC</p><div style="height: 800px; overflow: hidden"><dc-import name="Conversation" variant="code"  h="800px" band="{{ band }}" pending="pile" band-prs="{{ prs }}"  hint-size="820px,800px"></dc-import></div></div>
+<div style="flex: none; width: 390px"><p style="margin: 0 0 8px">iPhone</p><div style="height: 844px; overflow: hidden"><dc-import name="PhoneChat" state="code" band="{{ band }}" pending="pile" band-prs="{{ prs }}"  hint-size="390px,844px"></dc-import></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1270,"height":912}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { prs: [{"num":2061,"title":"再送の回数を設定で変えられるようにする","state":"idle"},{"num":2064,"title":"配信ログに失敗の理由を残す","state":"idle"},{"num":2067,"title":"送信先ごとに待ち時間を分ける","state":"idle"},{"num":2070,"title":"夜間の通知をまとめて送る","state":"idle"},{"num":2073,"title":"古い配信ログを毎晩消す","state":"idle"},{"num":2076,"title":"通知の音を 5 つから選べるようにする","state":"idle"},{"num":2079,"title":"失敗した通知の一覧を画面に出す","state":"idle"},{"num":2082,"title":"配信チェックを CI で毎回流す","state":"idle"},{"num":2085,"title":"監視のしきい値を設定ファイルに移す","state":"idle"}], band: { state: 'working', label: 'Working · 12s', detail: 'Bash  npm test -- retry' } };
+  }
+}
+</script>
+</body>
+</html>

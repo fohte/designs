@@ -49,7 +49,7 @@ class Component extends DCLogic {
       return {
         isMerge: true, merge: state,
         hasBand: !!band, noBand: !band,
-        band: band ? [{ num: 2049, title: '配信前のチェックを追加する', state: band, reason: 'Head branch was updated after you confirmed. Confirm the new head to merge.' }] : []
+        band: band ? [{ num: 2049, repo: 'example/web-app', title: '配信前のチェックを追加する', state: band, reason: 'Head branch was updated after you confirmed. Confirm the new head to merge.' }] : []
       };
     };
     return {

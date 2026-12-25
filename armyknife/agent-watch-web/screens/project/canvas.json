@@ -3755,6 +3755,46 @@
       "h": 287,
       "title": "iPhone · Quota · CLIProxyAPI 経由 · 5h 枠がある",
       "page": "components"
+    },
+    "ConversationMergeFold.dc.html": {
+      "x": 0,
+      "y": 21060,
+      "w": 1440,
+      "h": 900,
+      "page": "topbar",
+      "title": "マージできる PR が 9 本 · 1 行に畳む"
+    },
+    "PhoneChatMergeFold.dc.html": {
+      "x": 1520,
+      "y": 21060,
+      "w": 390,
+      "h": 844,
+      "page": "topbar",
+      "title": "iPhone · 1 行に畳む"
+    },
+    "ConversationMergeList.dc.html": {
+      "x": 1990,
+      "y": 21060,
+      "w": 1440,
+      "h": 900,
+      "page": "topbar",
+      "title": "行を押したところ · 失敗した PR を先頭にした一覧"
+    },
+    "PhoneChatMergeList.dc.html": {
+      "x": 3510,
+      "y": 21060,
+      "w": 390,
+      "h": 844,
+      "page": "topbar",
+      "title": "iPhone · 行を押したところ"
+    },
+    "MergeBandStates.dc.html": {
+      "x": 3980,
+      "y": 21060,
+      "w": 1210,
+      "h": 900,
+      "page": "topbar",
+      "title": "マージの帯の形 · 1 本、2 本以上、状態が混ざったとき"
     }
   },
   "order": [
@@ -4227,7 +4267,12 @@
     "QuotaProxyUnknownOpen.dc.html",
     "PhoneQuotaProxyUnknownOpen.dc.html",
     "QuotaProxyFiveHourOpen.dc.html",
-    "PhoneQuotaProxyFiveHourOpen.dc.html"
+    "PhoneQuotaProxyFiveHourOpen.dc.html",
+    "ConversationMergeFold.dc.html",
+    "PhoneChatMergeFold.dc.html",
+    "ConversationMergeList.dc.html",
+    "PhoneChatMergeList.dc.html",
+    "MergeBandStates.dc.html"
   ],
   "pages": [
     {
@@ -4910,6 +4955,14 @@
       "kind": "title1",
       "maxW": 3900,
       "page": "inbox"
+    },
+    "rowMergeFold": {
+      "x": 0,
+      "y": 20780,
+      "text": "マージの帯 · マージできる PR が 2 本以上",
+      "kind": "title1",
+      "maxW": 5190,
+      "page": "topbar"
     }
   },
   "v": 3,

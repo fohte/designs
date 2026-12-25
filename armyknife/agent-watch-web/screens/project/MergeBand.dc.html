@@ -13,42 +13,62 @@
 body{margin:0}
 </style>
 </helmet>
-<div role="group" aria-label="Pull requests ready to merge" style="width: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: {{gap}}; padding: {{pad}}; border-top: 1px solid {{line}}; background: #0f0f0f; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; line-height: 1.5">
-<sc-for list="{{rows}}" as="r" hint-placeholder-count="1">
-<div style="display: flex; align-items: center; gap: 12px; min-width: 0">
+<div role="group" aria-label="Pull requests ready to merge" style="width: 100%; box-sizing: border-box; border-top: 1px solid {{line}}; background: #0f0f0f; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; line-height: 1.5">
+<sc-for list="{{singles}}" as="r" hint-placeholder-count="1"><div style="display: flex; align-items: center; gap: 12px; min-width: 0; padding: 10px {{pad}}">
 <div role="status" aria-live="polite" style="flex: 1; min-width: 0; display: flex; flex-direction: column">
-<span style="display: flex; align-items: center; gap: 8px; font-size: {{fs}}; font-weight: 700; color: {{r.labelColor}}; white-space: nowrap"><span aria-hidden="true" style="flex: none; width: 7px; height: 7px; background: {{r.dot}}"></span>{{r.label}}</span>
-<span style="margin: -{{tapY}} 0; padding: {{tapY}} 0 {{tapY}} 15px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: {{fsDetail}}; color: #a1a1aa"><a href="#" target="_blank" rel="noopener noreferrer" style="padding: {{tapY}} 0; color: inherit; text-decoration: underline dotted #a1a1aa; text-underline-offset: 4px"><span style="font-family: 'JetBrains Mono', monospace">#{{r.num}}</span>{{r.linked}}</a>{{r.after}}</span>
+<span style="display: flex; align-items: center; gap: 8px; min-width: 0; font-size: {{fs}}; white-space: nowrap"><span aria-hidden="true" style="flex: none; width: 7px; height: 7px; background: {{r.dot}}"></span><strong style="flex: none; color: {{r.labelColor}}">{{r.label}}</strong><sc-if value="{{r.reason}}" hint-placeholder-val="{{ false }}"><span title="{{r.reason}}" style="min-width: 0; overflow: hidden; text-overflow: ellipsis; color: #d4d4d8">{{r.reason}}</span></sc-if></span>
+<span style="margin: -{{tapY}} 0; padding: {{tapY}} 0 {{tapY}} 15px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: {{fs}}"><a href="#" target="_blank" rel="noopener noreferrer" style="padding: {{tapY}} 0; color: #fafafa; text-decoration: underline dotted #a1a1aa; text-underline-offset: 4px"><svg role="img" aria-label="Open" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; color: #4ade80; vertical-align: -2px"><path d="{{icon}}"></path></svg><span style="font-family: 'JetBrains Mono', monospace; font-size: 0.9em">{{r.id}}</span> {{r.title}}</a></span>
 </div>
-<sc-if value="{{r.isIdle}}" hint-placeholder-val="{{ true }}"><button type="button" aria-label="Merge PR #{{r.num}}" style="flex: none; height: {{btnH}}; padding: 0 14px; border: 1px solid #fafafa; background: #fafafa; color: #0a0a0a; font-family: inherit; font-size: {{fsBtn}}; font-weight: 700">Merge</button></sc-if>
-<sc-if value="{{r.isMerging}}" hint-placeholder-val="{{ false }}"><button type="button" disabled aria-label="{{r.busy}} PR #{{r.num}}" style="flex: none; height: {{btnH}}; display: inline-flex; align-items: center; gap: 6px; padding: 0 14px; border: 1px solid #2a2a2a; background: #141414; color: #a1a1aa; font-family: inherit; font-size: {{fsBtn}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56"></path></svg>{{r.busy}}</button></sc-if>
-<sc-if value="{{r.isFailed}}" hint-placeholder-val="{{ false }}"><button type="button" aria-label="Retry merging PR #{{r.num}}" style="flex: none; height: {{btnH}}; padding: 0 14px; border: 1px solid #f87171; background: transparent; color: #fafafa; font-family: inherit; font-size: {{fsBtn}}">Retry</button></sc-if>
-</div>
-</sc-for>
+<sc-if value="{{r.isIdle}}" hint-placeholder-val="{{ true }}"><button type="button" aria-label="Merge {{r.id}}" style="flex: none; height: {{btnH}}; padding: 0 14px; border: 1px solid #fafafa; background: #fafafa; color: #0a0a0a; font-family: inherit; font-size: {{fsBtn}}; font-weight: 700">Merge</button></sc-if>
+<sc-if value="{{r.isBusy}}" hint-placeholder-val="{{ false }}"><button type="button" disabled aria-label="{{r.busy}} {{r.id}}" style="flex: none; height: {{btnH}}; display: inline-flex; align-items: center; gap: 6px; padding: 0 14px; border: 1px solid #2a2a2a; background: #141414; color: #a1a1aa; font-family: inherit; font-size: {{fsBtn}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56"></path></svg>{{r.busy}}</button></sc-if>
+<sc-if value="{{r.canRetry}}" hint-placeholder-val="{{ false }}"><button type="button" aria-label="Retry merging {{r.id}}" style="flex: none; height: {{btnH}}; padding: 0 14px; border: 1px solid #f87171; background: transparent; color: #fafafa; font-family: inherit; font-size: {{fsBtn}}">Retry</button></sc-if>
+</div></sc-for>
+<sc-if value="{{folds}}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{open}}" hint-placeholder-val="{{ false }}"><div style="max-height: {{listMax}}; overflow: auto; border-bottom: 1px solid #2a2a2a"><sc-for list="{{listed}}" as="r" hint-placeholder-count="8"><div style="min-height: {{rowH}}; box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 4px {{pad}} 4px {{indent}}; border-top: {{r.edge}}; font-size: {{rowFs}}">
+<span style="flex: 1; min-width: 0"><a href="#" target="_blank" rel="noopener noreferrer" style="color: #fafafa; overflow-wrap: anywhere; text-decoration: underline dotted #a1a1aa; text-underline-offset: 4px"><svg role="img" aria-label="Open" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; color: #4ade80; vertical-align: -2px"><path d="{{icon}}"></path></svg><span style="font-family: 'JetBrains Mono', monospace; font-size: 0.9em">{{r.id}}</span> {{r.title}}</a><sc-if value="{{r.isFailed}}" hint-placeholder-val="{{ false }}"><span role="status" style="display: block; font-size: 12.5px; color: #d4d4d8"><strong style="color: #f87171">Merge failed</strong> {{r.reason}}</span></sc-if></span>
+<sc-if value="{{r.isIdle}}" hint-placeholder-val="{{ true }}"><button type="button" aria-label="Merge {{r.id}}" style="flex: none; height: {{rowBtn}}; padding: 0 14px; border: 1px solid #fafafa; background: #fafafa; color: #0a0a0a; font-family: inherit; font-size: {{fsBtn}}; font-weight: 700">Merge</button></sc-if>
+<sc-if value="{{r.isBusy}}" hint-placeholder-val="{{ false }}"><button type="button" disabled aria-label="{{r.busy}} {{r.id}}" style="flex: none; height: {{rowBtn}}; display: inline-flex; align-items: center; gap: 6px; padding: 0 14px; border: 1px solid #2a2a2a; background: #141414; color: #a1a1aa; font-family: inherit; font-size: {{fsBtn}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56"></path></svg>{{r.busy}}</button></sc-if>
+<sc-if value="{{r.canRetry}}" hint-placeholder-val="{{ false }}"><button type="button" aria-label="Retry merging {{r.id}}" style="flex: none; height: {{rowBtn}}; padding: 0 14px; border: 1px solid #f87171; background: transparent; color: #fafafa; font-family: inherit; font-size: {{fsBtn}}">Retry</button></sc-if>
+</div></sc-for></div></sc-if>
+<button type="button" aria-expanded="{{openStr}}" style="width: 100%; height: {{lineH}}; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 {{pad}}; border: 0; background: transparent; color: #fafafa; font-family: inherit; font-size: {{fs}}; text-align: left; white-space: nowrap"><span aria-hidden="true" style="flex: none; width: 7px; height: 7px; background: {{dot}}"></span><span style="flex: none; display: flex; gap: 6px"><sc-for list="{{counts}}" as="c" hint-placeholder-count="1"><sc-if value="{{c.sep}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="color: #a1a1aa">·</span></sc-if><strong style="color: {{c.color}}">{{c.text}}</strong></sc-for></span><sc-if value="{{showFirst}}" hint-placeholder-val="{{ true }}"><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis"><svg role="img" aria-label="Open" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; color: #4ade80; vertical-align: -2px"><path d="{{icon}}"></path></svg><span style="font-family: 'JetBrains Mono', monospace; font-size: 0.9em">{{first.id}}</span> {{first.title}}</span></sc-if><span style="flex: none; margin-left: auto; color: #a1a1aa; font-size: 12.5px">{{toggle}} <span aria-hidden="true">{{chev}}</span></span></button>
+</sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"prs":{"editor":null},"phone":{"editor":"boolean","default":false},"$preview":{"width":760,"height":60}}'>
+<script type="text/x-dc" data-dc-script data-props='{"prs":{"editor":null},"open":{"editor":"boolean","default":false},"phone":{"editor":"boolean","default":false},"$preview":{"width":760,"height":60}}'>
 class Component extends DCLogic {
   renderVals() {
-    // prs: [{ num, title, state: 'idle' | 'merging' | 'queued' | 'failed', reason }], every PR of the session that can be merged and is not merged yet.
+    // prs: [{ num, repo, title, state: 'idle' | 'merging' | 'queued' | 'failed', reason, retry }], every PR of the session that can be merged and is not merged yet. retry: false when a failure cannot be retried.
     const prs = this.props.prs ?? [{ num: 2050, title: '再送処理を retry() にまとめる', state: 'idle' }];
-    const phone = this.props.phone ?? false;
-    const rows = prs.map(({ num, title, state: s, reason }) => ({
-      num, isIdle: s === 'idle', isMerging: s === 'merging' || s === 'queued', isFailed: s === 'failed',
+    const phone = this.props.phone ?? false, open = this.props.open ?? false;
+    const rows = prs.map(({ num, repo, title, state: s, reason, retry }) => ({
+      id: (repo ?? 'example/service') + '#' + num, title, s, isIdle: s === 'idle', isBusy: s === 'merging' || s === 'queued', isFailed: s === 'failed', canRetry: s === 'failed' && retry !== false,
       busy: s === 'queued' ? 'Queued' : 'Merging…',
       label: { idle: 'Ready to merge', merging: 'Merging…', queued: 'In the merge queue', failed: 'Merge failed' }[s],
       labelColor: s === 'failed' ? '#f87171' : '#fafafa',
       dot: { idle: '#4ade80', merging: '#60a5fa', queued: '#60a5fa', failed: '#f87171' }[s],
-      linked: s === 'failed' ? '' : ' ' + title,
-      after: s === 'failed' ? ' ' + (reason ?? 'Base branch was modified. Retry to merge again') : ''
+      reason: s === 'failed' ? reason ?? 'Base branch was modified. Retry to merge again' : ''
     }));
+    // One PR keeps the two-line form with its button. Two or more fold into one line whose list opens above it, with the failed ones first.
+    const failed = rows.filter((r) => r.isFailed), other = rows.filter((r) => !r.isFailed);
+    const singles = rows.length === 1 ? rows : [];
+    const listed = rows.length === 1 ? [] : [...failed, ...other].map((r, i) => ({ ...r, edge: i ? '1px solid #2a2a2a' : '0' }));
+    const n = (s) => listed.filter((r) => r.s === s).length;
+    let counts = [['failed', 'failed', '#f87171', '#f87171'], ['idle', 'ready to merge', '#fafafa', '#4ade80'], ['merging', 'merging', '#fafafa', '#60a5fa'], ['queued', 'queued', '#fafafa', '#60a5fa']]
+      .filter(([s]) => n(s)).map(([s, w, color, dot], i) => ({ s, text: n(s) + ' ' + w, color, dot, sep: i > 0 }));
+    const kinds = counts.length;
+    // On a phone three states and Show do not fit, so the words are shortened.
+    if (phone && kinds > 1) counts = counts.map((c) => ({ ...c, text: c.text.replace('ready to merge', 'ready') }));
+    const first = listed[0] ?? {};
+    const pad = phone ? '14px' : 'max(24px, calc((100% - 712px) / 2))';
     return {
-      rows, tapY: phone ? '12px' : '0px',
-      line: prs.some(p => p.state === 'failed') ? '#f87171' : '#2a2a2a',
-      pad: phone ? '10px 12px' : '10px max(24px, calc((100% - 712px) / 2))',
-      gap: phone ? '8px' : '6px',
-      fs: phone ? '14px' : '13px', fsDetail: phone ? '12.5px' : '11.5px', fsBtn: phone ? '14px' : '12px',
-      btnH: phone ? '44px' : '32px'
+      singles, listed, folds: listed.length > 0, open, openStr: String(open), counts, first, dot: counts[0]?.dot ?? '#4ade80',
+      showFirst: !open && kinds === 1,
+      icon: 'M9 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM21 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM13 6h3a2 2 0 0 1 2 2v7M6 9v12',
+      line: failed.length ? '#f87171' : '#2a2a2a',
+      toggle: open ? 'Hide' : 'Show', chev: open ? '▾' : '▴',
+      pad, indent: phone ? '14px' : 'calc(' + pad + ' + 15px)', tapY: phone ? '12px' : '0px',
+      fs: phone ? '14px' : '13px', fsBtn: phone ? '14px' : '12px', btnH: phone ? '44px' : '32px',
+      lineH: phone ? '44px' : '36px', rowH: phone ? '52px' : '36px', rowBtn: phone ? '44px' : '26px', rowFs: phone ? '15px' : '14px', listMax: phone ? '286px' : '198px'
     };
   }
 }

@@ -13,14 +13,14 @@
 body{margin:0}
 </style>
 </helmet>
-<main style="width: 1290px; height: 1970px; box-sizing: border-box; padding: 32px 40px; overflow: hidden; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 14px; line-height: 1.55">
+<main style="width: 1290px; height: 1890px; box-sizing: border-box; padding: 32px 40px; overflow: hidden; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 14px; line-height: 1.55">
 <h1 style="margin: 0; font-size: 18px; font-weight: 700">The band above the reply input</h1>
 <p style="margin: 6px 0 0; color: #a1a1aa; font-size: 13px">One line: the state, then the detail cut with …. A PR, issue or task named in the detail is a link that opens it. Tapping anywhere else on the line shows the full detail, or jumps back to the card for a question or permission. Only the reviews (Review in crit, Open drafts) and a wait with registered targets (StatusBandWaits) take two lines. Waiting states draw a yellow top line. Compacting a stopped session keeps the mark that session has in the navigation. The usage line under the reply input stays as it is.</p>
 <div style="display: grid; grid-template-columns: 760px 390px; column-gap: 60px; margin-top: 20px; font-size: 12px; color: #8b8b94">
 <div>Desktop</div>
 <div>Phone</div>
 </div>
-<div style="display: flex; flex-direction: column; gap: 14px; margin-top: 12px">
+<div style="display: flex; flex-direction: column; gap: 8px; margin-top: 12px">
 <sc-for list="{{rows}}" as="r" hint-placeholder-count="8">
 <section style="display: flex; flex-direction: column; gap: 8px; padding-top: 14px; border-top: 1px solid #2a2a2a">
 <h2 style="margin: 0; display: flex; align-items: baseline; gap: 12px; font-size: 13px; font-weight: 700">{{r.title}}<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 400; color: #8b8b94">{{r.source}}</span></h2>
@@ -33,7 +33,7 @@ body{margin:0}
 </div>
 </main>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1290,"height":1970}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1290,"height":1890}}'>
 class Component extends DCLogic {
   renderVals() {
     const subagents = [{ name: '再送の仕様を調べる', time: '2m 30s' }];

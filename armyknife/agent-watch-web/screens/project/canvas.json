@@ -365,7 +365,7 @@
       "x": 0,
       "y": 0,
       "w": 2360,
-      "h": 6720,
+      "h": 7040,
       "title": "仕様のまとめ",
       "page": "inbox"
     },
@@ -4010,6 +4010,22 @@
       "w": 390,
       "h": 844,
       "page": "conversation"
+    },
+    "ConversationQueuedTwo.dc.html": {
+      "x": 1990,
+      "y": 42460,
+      "w": 1440,
+      "h": 900,
+      "title": "会話 · 2 件が Queued で、2 件目にファイルと画像がある",
+      "page": "conversation"
+    },
+    "PhoneChatQueuedTwo.dc.html": {
+      "x": 3510,
+      "y": 42460,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 2 件が Queued で、2 件目にファイルと画像がある",
+      "page": "conversation"
     }
   },
   "order": [
@@ -4515,7 +4531,9 @@
     "ConversationSendWhenIdle.dc.html",
     "PhoneChatSendWhenIdle.dc.html",
     "ConversationQueued.dc.html",
-    "PhoneChatQueued.dc.html"
+    "PhoneChatQueued.dc.html",
+    "ConversationQueuedTwo.dc.html",
+    "PhoneChatQueuedTwo.dc.html"
   ],
   "pages": [
     {
@@ -5240,7 +5258,7 @@
       "y": 42160,
       "text": "送ったが、エージェントがまだ読んでいないメッセージ",
       "kind": "title1",
-      "maxW": 1910,
+      "maxW": 3900,
       "page": "conversation"
     }
   },

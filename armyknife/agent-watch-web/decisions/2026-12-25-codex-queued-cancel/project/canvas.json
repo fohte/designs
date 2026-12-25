@@ -1,0 +1,65 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-25T12:36:19Z"
+  },
+  "title": "Codex で取り消せない Queued の Cancel をどうするか",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "codex-queued-cancel-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1110,
+      "h": 180,
+      "title": "今の図 (Codex では Cancel が効かない)"
+    },
+    "codex-queued-cancel-sendonly.dc.html": {
+      "x": 0,
+      "y": 300,
+      "w": 1110,
+      "h": 180,
+      "title": "Cancel を出さず、Send now だけにする"
+    },
+    "codex-queued-cancel-stop.dc.html": {
+      "x": 0,
+      "y": 600,
+      "w": 1110,
+      "h": 180,
+      "title": "Cancel and stop にして、今の作業も止める"
+    },
+    "codex-queued-cancel-disabled.dc.html": {
+      "x": 0,
+      "y": 900,
+      "w": 1110,
+      "h": 180,
+      "title": "Cancel を薄く出し、押すと理由を出す"
+    },
+    "QueuedRows.dc.html": {
+      "x": 0,
+      "y": 1200,
+      "w": 640,
+      "h": 300
+    }
+  },
+  "order": [
+    "QueuedRows.dc.html",
+    "codex-queued-cancel-current.dc.html",
+    "codex-queued-cancel-disabled.dc.html",
+    "codex-queued-cancel-sendonly.dc.html",
+    "codex-queued-cancel-stop.dc.html"
+  ],
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-12-23T12:52:59Z"
+    }
+  ]
+}

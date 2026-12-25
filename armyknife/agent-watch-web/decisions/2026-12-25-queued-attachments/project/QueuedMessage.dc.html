@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Queued message with attachments</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<article aria-label="Your message" style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: {{fs}}; line-height: 1.55">
+<div style="display: flex; align-items: center; gap: 6px; min-height: {{labelH}}; font-size: 12px; color: #8b8b94"><span>You · Queued</span><sc-if value="{{buttons}}" hint-placeholder-val="{{ true }}"><button type="button" style="height: {{labelH}}; margin-left: 8px; padding: 0 {{rowPad}}; border: 0; background: transparent; color: #fafafa; font-family: inherit; font-size: {{rowFs}}">Send now</button><button type="button" style="height: {{labelH}}; padding: 0 {{rowPad}}; border: 0; background: transparent; color: #a1a1aa; font-family: inherit; font-size: {{rowFs}}">Cancel</button></sc-if></div>
+<div style="box-sizing: border-box; max-width: {{maxW}}; display: flex; flex-direction: column; align-items: {{align}}; gap: {{gap}}; padding: {{outPad}}; border: {{outBorder}}">
+<sc-if value="{{hasText}}" hint-placeholder-val="{{ true }}">
+<div style="box-sizing: border-box; max-width: 100%; padding: {{pad}}; border: {{border}}; background: {{bg}}">この画面と同じ並びにして。設定の値は添付のファイルにあります。</div>
+<div style="box-sizing: border-box; max-width: 100%; padding: {{pad}}; border: {{border}}; background: {{bg}}; overflow-wrap: anywhere">sample-settings.json</div>
+</sc-if>
+<div style="box-sizing: border-box; width: {{imgW}}; max-width: 100%; border: {{imgBorder}}"><dc-import name="SentImage" hint-size="560px,350px"></dc-import></div>
+</div>
+</article>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"form":{"editor":"enum","options":["pc","phone"],"default":"pc"},"mode":{"editor":"enum","options":["filled","each","whole","noimage"],"default":"each"},"text":{"editor":"boolean","default":true},"$preview":{"width":640,"height":500}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // mode: filled = the app before the outline. each = one outline per part. whole = one outline for the message. noimage = outlines on the text and file only.
+    const phone = this.props.form === 'phone';
+    const mode = this.props.mode ?? 'each';
+    const dash = '1px dashed #71717a';
+    const whole = mode === 'whole', filled = mode === 'filled';
+    return {
+      fs: phone ? '15px' : '14px',
+      buttons: !filled,
+      labelH: filled ? '0' : phone ? '44px' : '24px', rowPad: phone ? '10px' : '4px', rowFs: phone ? '13px' : '12px',
+      maxW: phone ? '92%' : '100%',
+      align: whole ? 'flex-start' : filled ? 'stretch' : 'flex-end',
+      gap: whole ? '10px' : '4px',
+      outPad: whole ? '10px 14px 14px' : '0', outBorder: whole ? dash : '0',
+      hasText: this.props.text ?? true,
+      pad: whole ? '0' : '10px 14px', border: whole || filled ? '0' : dash, bg: filled ? '#1f1f1f' : 'transparent',
+      imgW: mode === 'each' ? '562px' : '560px', imgBorder: mode === 'each' ? dash : '0'
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-25T12:36:19Z"
+  },
+  "title": "Queued が 2 件以上あるときの Send now をどう出すか",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "queued-send-all-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1110,
+      "h": 380,
+      "title": "どれにも Send now を出す (今の図)"
+    },
+    "queued-send-all-last.dc.html": {
+      "x": 0,
+      "y": 500,
+      "w": 1110,
+      "h": 380,
+      "title": "最後の 1 件だけに Send all 3 now を出す"
+    },
+    "queued-send-all-eachall.dc.html": {
+      "x": 0,
+      "y": 1000,
+      "w": 1110,
+      "h": 380,
+      "title": "どれにも Send all 3 now を出す"
+    },
+    "QueuedRows.dc.html": {
+      "x": 0,
+      "y": 1500,
+      "w": 640,
+      "h": 300
+    }
+  },
+  "order": [
+    "QueuedRows.dc.html",
+    "queued-send-all-current.dc.html",
+    "queued-send-all-eachall.dc.html",
+    "queued-send-all-last.dc.html"
+  ],
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-12-23T12:52:59Z"
+    }
+  ]
+}

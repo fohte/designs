@@ -1,0 +1,42 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-25T12:37:37Z"
+  },
+  "title": "引用で始まるメッセージの、帯と目盛りに出す文",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "quoted-first-line-quote.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1110,
+      "h": 300,
+      "title": "引用も含めた最初の行を出す"
+    },
+    "quoted-first-line-skip.dc.html": {
+      "x": 0,
+      "y": 420,
+      "w": 1110,
+      "h": 300,
+      "title": "引用を飛ばして、自分が書いた最初の行を出す"
+    }
+  },
+  "order": [
+    "quoted-first-line-quote.dc.html",
+    "quoted-first-line-skip.dc.html"
+  ],
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-12-23T12:52:59Z"
+    }
+  ]
+}

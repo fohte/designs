@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Queued messages</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="display: flex; flex-direction: column; gap: 16px; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: {{fs}}; line-height: 1.55">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="2">
+<article aria-label="Your message" style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px">
+<div style="display: flex; align-items: center; gap: 6px; min-height: {{labelH}}; font-size: 12px; color: #8b8b94"><span style="margin-right: 8px">You · Queued</span><sc-for list="{{r.btns}}" as="b" hint-placeholder-count="2"><button type="button" aria-disabled="{{b.off}}" style="height: {{labelH}}; padding: 0 {{rowPad}}; border: 0; background: transparent; color: {{b.c}}; font-family: inherit; font-size: {{rowFs}}">{{b.t}}</button></sc-for></div>
+<div style="box-sizing: border-box; max-width: {{maxW}}; padding: 10px 14px; border: 1px dashed #71717a">{{r.text}}</div>
+<sc-if value="{{r.note}}" hint-placeholder-val="{{ false }}"><div role="status" style="font-size: 12.5px; color: #a1a1aa">{{r.note}}</div></sc-if>
+</article>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"form":{"editor":"enum","options":["pc","phone"],"default":"pc"},"mode":{"editor":"enum","options":["current","sendonly","disabled","stop","each","last","eachall"],"default":"current"},"$preview":{"width":640,"height":300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // One queued message on Codex: current, sendonly, disabled, stop. Three queued messages: each, last, eachall.
+    const phone = this.props.form === 'phone';
+    const mode = this.props.mode ?? 'current';
+    const send = (t) => ({ t, c: '#fafafa', off: 'false' });
+    const cancel = { t: 'Cancel', c: '#a1a1aa', off: 'false' };
+    const one = 'PR の説明に計測値の例も足して。';
+    const three = [one, 'テストの名前も揃えておいて。', '終わったら main に追従して。'];
+    const rows = {
+      current: [{ text: one, btns: [send('Send now'), cancel] }],
+      sendonly: [{ text: one, btns: [send('Send now')] }],
+      disabled: [{ text: one, btns: [send('Send now'), { t: 'Cancel', c: '#52525b', off: 'true' }], note: "Codex can't cancel a queued message." }],
+      stop: [{ text: one, btns: [send('Send now'), { t: 'Cancel and stop', c: '#a1a1aa', off: 'false' }] }],
+      each: three.map((text) => ({ text, btns: [send('Send now'), cancel] })),
+      last: three.map((text, i) => ({ text, btns: i === 2 ? [send('Send all 3 now'), cancel] : [cancel] })),
+      eachall: three.map((text) => ({ text, btns: [send('Send all 3 now'), cancel] }))
+    }[mode];
+    return {
+      rows: rows.map((r) => ({ note: '', ...r })),
+      fs: phone ? '15px' : '14px', maxW: phone ? '92%' : '80%',
+      labelH: phone ? '44px' : '24px', rowPad: phone ? '10px' : '4px', rowFs: phone ? '13px' : '12px'
+    };
+  }
+}
+</script>
+</body>
+</html>

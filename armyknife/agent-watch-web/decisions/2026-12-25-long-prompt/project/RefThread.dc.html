@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>RefThread: messages with references to tq, GitHub, sessions, cards and files</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; height: {{h}}; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; overflow: hidden; padding: {{pad}}; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: {{fs}}; line-height: 1.65">
+<sc-for list="{{talk}}" as="m" hint-placeholder-count="4"><article style="flex: none; align-self: {{m.side}}; max-width: {{m.max}}; padding: {{m.pad}}; background: {{m.bg}}; color: {{m.color}}; overflow-wrap: anywhere"><sc-for list="{{m.lines}}" as="l" hint-placeholder-count="3"><div style="margin-top: {{l.top}}; padding: {{l.pad}}; background: {{l.bg}}"><sc-for list="{{l.parts}}" as="p" hint-placeholder-count="3"><sc-if value="{{p.t}}" hint-placeholder-val="{{ true }}"><span>{{p.t}}</span></sc-if><sc-if value="{{p.k}}" hint-placeholder-val="{{ false }}"><code style="padding: {{p.pad}}; background: {{p.bg}}; font-family: 'JetBrains Mono', monospace; font-size: 0.9em"><a href="#" style="color: #fafafa; text-decoration: underline dotted #a1a1aa; text-underline-offset: 4px">{{p.k}}</a>{{p.rest}}</code></sc-if><sc-if value="{{p.r}}" hint-placeholder-val="{{ false }}"><span style="position: relative"><a href="#" style="color: #fafafa; text-decoration: underline dotted #a1a1aa; text-underline-offset: 4px"><svg role="img" aria-label="{{p.label}}" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; color: {{p.dc}}; vertical-align: -2px"><path d="{{p.d}}"></path></svg><sc-if value="{{p.id}}" hint-placeholder-val="{{ true }}"><span style="font-family: 'JetBrains Mono', monospace; font-size: 0.9em">{{p.id}}</span></sc-if><sc-if value="{{p.name}}" hint-placeholder-val="{{ false }}"><span style="margin-left: {{p.gap}}"><sc-for list="{{p.words}}" as="w" hint-placeholder-count="1"><sc-if value="{{w.c}}" hint-placeholder-val="{{ false }}"><code style="padding: 1px 4px; background: #2a2a2e; font-family: 'JetBrains Mono', monospace; font-size: 0.9em">{{w.c}}</code></sc-if><sc-if value="{{w.t}}" hint-placeholder-val="{{ true }}">{{w.t}}</sc-if></sc-for></span></sc-if></a><sc-if value="{{p.hover}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; z-index: 5; left: 0; top: calc(100% + 8px); display: block; width: 340px"><dc-import name="RefCard" kind="{{p.kind}}" hint-size="340px,150px"></dc-import></span></sc-if></span></sc-if></sc-for></div></sc-for></article>
+<sc-if value="{{m.file}}" hint-placeholder-val="{{ false }}"><div style="flex: none; border: 1px solid #3f3f46"><dc-import name="FileView" form="inline" phone="{{phone}}" h="{{fileH}}" hint-size="100%,242px"></dc-import></div></sc-if></sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"scene":{"editor":"enum","options":["refs","hover","file","states","plain","title"],"default":"refs"},"form":{"editor":"enum","options":["pc","phone"],"default":"pc"},"$preview":{"width":740,"height":560}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const scene = this.props.scene ?? 'refs';
+    const phone = this.props.form === 'phone';
+    const PR = 'M9 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM21 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0z';
+    const BOX = 'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z';
+    const RING = 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0z';
+    const BUB = 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z';
+    const PROP = 'M6 3v12M21 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM18 9a9 9 0 0 1-9 9';
+    const TODO = 'M3 17l2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8';
+    const CHECK = 'M8 12l3 3 5-6';
+    const HASH = 'M4 9h16M4 15h16M10 3L8 21M16 3l-2 18';
+    const [W, G, Y, E, B, N, V] = ['#fafafa', '#4ade80', '#fbbf24', '#f87171', '#60a5fa', '#a1a1aa', '#a371f7'];
+    // 状態ごとの [形, 色, 名前]。色が見分けられなくても形で分かるようにする。
+    const S = {
+      file: ['M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7zM14 2v4a2 2 0 0 0 2 2h4M10 12.5 8 15l2 2.5M14 12.5l2 2.5-2 2.5', N, 'File'],
+      tqTodo: [BOX, W, 'To do'], tqDone: [BOX + CHECK, G, 'Completed'], tqNot: [BOX + 'M9 9l6 6M15 9l-6 6', N, 'Not planned'], tqDup: ['M20 8h-8a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2zM4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2', N, 'Duplicate'],
+      prOpen: [PR + 'M13 6h3a2 2 0 0 1 2 2v7M6 9v12', G, 'Open'], prDraft: [PR + 'M6 9v12M18 5.5V6M18 10.5v1', N, 'Draft'], prMerged: [PR + 'M6 21V9a9 9 0 0 0 9 9', V, 'Merged'], prClosed: [PR + 'M6 9v12M21 3l-6 6M21 9l-6-6M18 12v3', E, 'Closed'],
+      isOpen: [RING + 'M13 12a1 1 0 1 1-2 0 1 1 0 0 1 2 0z', G, 'Open'], isClosed: [RING + CHECK, V, 'Closed'],
+      sesWork: [BUB + 'M8 10h.01M12 10h.01M16 10h.01', B, 'Working'], sesQuestion: [BUB + 'M10 7.5a2.2 2.2 0 1 1 3 2c-.7.3-1 .7-1 1.2M12 13.5h.01', Y, 'Question'], sesError: [BUB + 'M12 6.5v4M12 13.5h.01', E, 'Error'], sesClosed: [BUB + 'M9.5 7.5l5 5M14.5 7.5l-5 5', N, 'Closed'],
+      propWait: [PROP, Y, 'Waiting for you'], propDone: [RING + CHECK, W, 'Answered'], propGone: [RING + 'M5 5l14 14', N, 'Withdrawn'],
+      tqNone: [BOX, N, 'tq task'], ghNone: [HASH, N, 'GitHub'], sesNone: [BUB, N, 'Session'], propNone: [PROP, N, 'Proposal'], todoNone: [TODO, N, 'To-do'],
+      todoWait: [TODO, Y, 'Waiting for you'], todoDone: [RING + CHECK, G, 'Done'], todoGone: [RING + 'M5 5l14 14', N, 'Withdrawn']
+    };
+    const link = (s, kind, id, name, hover) => ({ r: true, d: S[s][0], dc: S[s][1], label: S[s][2], kind, id, name: name ?? '', words: (name ?? '').split(/(`[^`]+`)/).filter(Boolean).map((s) => s[0] === '`' ? { c: s.slice(1, -1) } : { t: s }), gap: id ? '6px' : '0', hover: !!hover });
+    const t = (s) => ({ t: s });
+    const p = (...parts) => ({ parts, top: '0', pad: '0', bg: 'transparent' });
+    const li = (...parts) => ({ parts: [t('・'), ...parts], top: '6px', pad: '0', bg: 'transparent' });
+    const you = (...parts) => ({ lines: [p(...parts)], side: 'flex-end', max: phone ? '92%' : '80%', pad: '10px 14px', bg: '#1f1f1f', color: '#fafafa' });
+    const it = (lines, file) => ({ lines, side: 'stretch', max: '100%', pad: '0', bg: 'transparent', color: '#d4d4d8', file: !!file });
+    const row = (kind, id, name, keys) => keys.map((k) => ({ parts: [link(k, kind, id, name), t('  ' + S[k][2])], top: '4px', pad: '0', bg: 'transparent' }));
+    // コードの中は字の並びを変えないため、アイコンと題名を付けない。
+    const code = (k) => ({ k, rest: '', pad: '0.1em 0.35em', bg: '#262626' });
+    const pre = (k, rest) => ({ parts: [{ k, rest, pad: '0', bg: 'transparent' }], top: '10px', pad: '10px 12px', bg: '#131313' });
+    const head = (s) => ({ parts: [t(s)], top: '18px', pad: '0', bg: 'transparent' });
+    const none = (s, kind, id) => ({ parts: [link(s, kind, id, '')], top: '4px', pad: '0', bg: 'transparent' });
+    const talk = {
+      plain: [it([
+        p(t('取得中と、取得に失敗したとき')), none('tqNone', 'tq', 'tq-2048'), none('ghNone', 'pr', 'example/web#61'), none('sesNone', 'session', '3f2a91c0'), none('propNone', 'proposal', 'proposal-4'), none('todoNone', 'todo', 'todo-2'),
+        head('対象が存在しないとき'), li(t('tq-9999 は見つかりません。')),
+        head('コードの中'), li(code('tq-2048'), t(' の上限を直します。')), li(link('file', 'file', 'src/notify/retry.ts:12-14'), t(' の待ち時間です。')), pre('tq-2048', '  retry limit')
+      ])],
+      states: [it([
+        ...row('tq', 'tq-2048', '再送の上限', ['tqTodo', 'tqDone', 'tqNot', 'tqDup']), ...row('pr', 'example/web#61', '再送', ['prOpen', 'prDraft', 'prMerged', 'prClosed']), ...row('issue', 'example/web#50', '通知漏れ', ['isOpen', 'isClosed']),
+        ...row('session', '', '保存期間を決める', ['sesWork', 'sesQuestion', 'sesError', 'sesClosed']), ...row('proposal', 'proposal-4', '再送の上限', ['propWait', 'propDone', 'propGone']), ...row('todo', 'todo-2', '再送を試す', ['todoWait', 'todoDone', 'todoGone'])
+      ])],
+      title: [it([p(t('決めてほしいのは '), link('propWait', 'proposal', 'proposal-4', '`retry()` の上限を example/service#2061 に入れるか、tq-2048 に分けるか'), t(' です。'))])],
+      file: [
+        you(t('待ち時間はどこで決めていますか?')),
+        it([p(link('file', 'file', 'src/notify/retry.ts:12-14'), t(' です。1 回目は 2 秒で、失敗するたびに倍にします。'))], true),
+        it([p(t('上限は設定から渡します。送信先ごとに変えることもできます。'))])
+      ]
+    }[scene] ?? [
+      you(t('再送まわりの残りを教えて。')),
+      it([
+        p(t('残りは 3 つです。')),
+        li(link('tqTodo', 'tq', 'tq-2048', '再送の上限を設定から渡せるようにする'), t(' は回数だけ決まっていません。')),
+        li(link('prOpen', 'pr', 'example/service#2061', '通知の再送処理を retry() にまとめる', scene === 'hover' && !phone), t(' は CI が通りました。見てほしいのは '), link('file', 'file', 'src/notify/retry.ts:12-14'), t(' の待ち時間です。')),
+        li(t('保存期間は '), link('sesQuestion', 'session', '', '配信ログの保存期間を決める'), t(' が進めています。'))
+      ]),
+      you(link('propDone', 'proposal', 'proposal-4', '再送の上限'), t(' chose 3 回で止める')),
+      it([p(t('3 回で止めるようにして、'), link('tqTodo', 'tq', 'tq-2048', '再送の上限を設定から渡せるようにする'), t(' を進めます。動きの確認は '), link('todoWait', 'todo', 'todo-2', 'ステージングで再送を試す'), t(' に足しました。'))])
+    ];
+    return { phone, talk, h: '100%', fs: phone ? '15px' : '14px', pad: phone ? '18px 16px' : '24px max(24px, calc((100% - 672px) / 2))', fileH: phone ? '254px' : '242px' };
+  }
+}
+</script>
+</body>
+</html>

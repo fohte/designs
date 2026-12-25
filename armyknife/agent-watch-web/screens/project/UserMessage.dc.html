@@ -16,7 +16,10 @@ body{margin:0}
 <div style="width: 100%; box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-end; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: {{fs}}; line-height: 1.55">
 <article aria-label="{{aria}}" style="max-width: {{maxW}}; min-width: {{minW}}; display: flex; flex-direction: column; gap: 4px">
 <div style="display: {{labelDisplay}}; justify-content: flex-end; gap: 8px; text-align: right; font-size: 12px; color: #8b8b94">You · {{time}}</div>
-<div style="padding: 10px 14px; background: #1f1f1f; color: {{bubbleColor}}; overflow-wrap: anywhere">{{text}}</div>
+<div style="background: #1f1f1f; color: {{bubbleColor}}; overflow-wrap: anywhere">
+<div style="padding: 10px 14px; white-space: pre-wrap">{{text}}</div>
+<sc-if value="{{foldLabel}}" hint-placeholder-val="{{ false }}"><button type="button" aria-expanded="{{isOpen}}" style="width: 100%; height: {{foldH}}; display: flex; align-items: center; gap: 6px; padding: 0 14px; border: 0; border-top: 1px solid #3f3f46; background: transparent; color: #a1a1aa; font-family: inherit; font-size: 12.5px; text-align: left"><span aria-hidden="true" style="color: #8b8b94">{{foldMark}}</span>{{foldLabel}}</button></sc-if>
+</div>
 <sc-if value="{{hasBand}}" hint-placeholder-val="{{ false }}">
 <div role="status" style="margin-top: -4px; box-sizing: border-box; display: flex; flex-direction: {{bandDir}}; align-items: {{bandAlign}}; gap: {{bandGap}}; padding: {{bandPad}}; border: 1px solid #5b2323; border-top: 0; background: #1a1111; font-size: {{smallFs}}">
 <div style="flex: 1; min-width: 0; display: flex; align-items: flex-start; gap: 8px">
@@ -39,11 +42,13 @@ body{margin:0}
 <script type="text/x-dc" data-dc-script data-props='{"form":{"editor":"enum","options":["pc","phone"],"default":"pc"},"m":{"editor":null},"$preview":{"width":640,"height":120}}'>
 class Component extends DCLogic {
   renderVals() {
-    // m: a timeline entry { you, time, undelivered, count }.
+    // m: a timeline entry { you, time, undelivered, count, open }. Past 12 lines only the first 10 show, unless open.
     // undelivered: no | resend (the session runs again: Resend / Discard) | resumeResend (the session has ended: one button resumes it, then resends)
     // | resending (after Resume and resend) | grouped (one of several undelivered messages; the band and buttons sit under the last one, which carries count).
     const m = this.props.m ?? { you: 'PR の説明に計測値の例も足して。', time: '14:31', undelivered: 'resend' };
     const phone = (this.props.form ?? 'pc') === 'phone';
+    const lines = m.you.split('\n');
+    const long = lines.length > 12;
     const u = m.undelivered ?? 'no';
     const count = m.count ?? 1;
     const many = count > 1;
@@ -62,7 +67,9 @@ class Component extends DCLogic {
       maxW: phone ? '92%' : '80%',
       minW: hasBand ? (phone ? '100%' : '420px') : '0',
       aria: off && u !== 'resending' ? 'Your message, not delivered' : 'Your message',
-      text: m.you, time: m.time,
+      text: long && !m.open ? lines.slice(0, 10).join('\n') : m.you, time: m.time,
+      foldLabel: long ? (m.open ? 'Show less' : `Show all ${lines.length} lines`) : '',
+      foldMark: m.open ? '▾' : '▸', isOpen: m.open ? 'true' : 'false', foldH: phone ? '44px' : '32px',
       bubbleColor: off && u !== 'resending' ? '#d4d4d8' : '#fafafa',
       hasBand,
       bandHead: T.head, bandText: T.text,

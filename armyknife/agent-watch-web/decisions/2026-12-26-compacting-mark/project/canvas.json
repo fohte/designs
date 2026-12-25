@@ -1,0 +1,64 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-25T18:40:00Z"
+  },
+  "title": "要約中の印",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "compacting-mark-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1110,
+      "h": 560,
+      "title": "今のまま"
+    },
+    "compacting-mark-same.dc.html": {
+      "x": 1190,
+      "y": 0,
+      "w": 1110,
+      "h": 560,
+      "title": "帯も一覧と同じ印のままにする"
+    },
+    "compacting-mark-blue.dc.html": {
+      "x": 0,
+      "y": 680,
+      "w": 1110,
+      "h": 560,
+      "title": "一覧も青い丸にする"
+    },
+    "Marks.dc.html": {
+      "x": 1190,
+      "y": 680,
+      "w": 612,
+      "h": 500
+    },
+    "StatusBand.dc.html": {
+      "x": 1890,
+      "y": 680,
+      "w": 760,
+      "h": 60
+    }
+  },
+  "order": [
+    "Marks.dc.html",
+    "StatusBand.dc.html",
+    "compacting-mark-blue.dc.html",
+    "compacting-mark-current.dc.html",
+    "compacting-mark-same.dc.html"
+  ],
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-12-23T12:52:59Z"
+    }
+  ]
+}

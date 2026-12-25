@@ -3811,6 +3811,22 @@
       "h": 844,
       "page": "inbox",
       "title": "iPhone · 返信の入力中に、ほかの画面で答えた"
+    },
+    "PaletteNewSessionDirDrop.dc.html": {
+      "x": 6550,
+      "y": 1620,
+      "w": 1440,
+      "h": 900,
+      "title": "⌘K · New session · ディレクトリを探しているあいだにファイルを持ってきた",
+      "page": "palette"
+    },
+    "PaletteNewSessionDrop.dc.html": {
+      "x": 8070,
+      "y": 1620,
+      "w": 1440,
+      "h": 900,
+      "title": "⌘K · New session · フォームにファイルを持ってきた",
+      "page": "palette"
     }
   },
   "order": [
@@ -4290,7 +4306,9 @@
     "PhoneChatMergeList.dc.html",
     "MergeBandStates.dc.html",
     "InboxItemSettled.dc.html",
-    "PhoneInboxItemSettled.dc.html"
+    "PhoneInboxItemSettled.dc.html",
+    "PaletteNewSessionDirDrop.dc.html",
+    "PaletteNewSessionDrop.dc.html"
   ],
   "pages": [
     {
@@ -4467,7 +4485,7 @@
       "y": 1320,
       "text": "⌘K · 新しいセッション · ディレクトリを選ぶと、同じダイアログの中でフォームに進んで始める",
       "kind": "title1",
-      "maxW": 6470,
+      "maxW": 9510,
       "page": "palette"
     },
     "rowPartsDialogs": {

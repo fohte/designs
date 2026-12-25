@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>A file opened from the conversation</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<section aria-label="{{path}}" style="position: relative; width: 100%; height: {{h}}; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; background: #0f0f0f; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 14px; line-height: 1.55">
+<header style="flex: none; min-height: {{headH}}; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 {{headPad}}; border-bottom: 1px solid #2a2a2a">
+<div style="flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px"><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap"><span style="color: #a1a1aa">{{dir}}</span><strong>{{name}}</strong></span><span style="flex: none; color: #a1a1aa">{{lines}}</span></div>
+<sc-if value="{{toggle}}" hint-placeholder-val="{{ false }}"><div role="group" aria-label="View" style="flex: none; display: flex; border: 1px solid #3f3f46"><button type="button" aria-pressed="true" style="height: {{ctl}}; padding: 0 10px; border: 0; background: #3f3f46; color: #fafafa; font-family: inherit; font-size: 12.5px">Preview</button><button type="button" aria-pressed="false" style="height: {{ctl}}; padding: 0 10px; border: 0; background: transparent; color: #d4d4d8; font-family: inherit; font-size: 12.5px">Source</button></div></sc-if>
+<sc-if value="{{inline}}" hint-placeholder-val="{{ false }}"><button type="button" aria-label="Open the whole file" title="Open the whole file" style="flex: none; width: {{tap}}; height: {{tap}}; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: #d4d4d8"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg></button></sc-if>
+<button type="button" aria-label="Close" title="Close (Esc)" style="flex: none; width: {{tap}}; height: {{tap}}; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: #d4d4d8"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+</header>
+<sc-if value="{{isCode}}" hint-placeholder-val="{{ true }}"><div style="flex: 1; min-height: 0; overflow: hidden; padding: 8px 0; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 21px"><sc-for list="{{code}}" as="c" hint-placeholder-count="20"><div style="display: flex; gap: 14px; min-height: 21px; padding-right: 14px; background: {{c.bg}}; box-shadow: {{c.edge}}; white-space: pre"><span style="flex: none; width: {{gutter}}; text-align: right; color: {{c.nc}}">{{c.n}}</span><span><sc-for list="{{c.parts}}" as="t" hint-placeholder-count="2"><span style="color: {{t.c}}">{{t.t}}</span></sc-for></span></div></sc-for></div></sc-if>
+<sc-if value="{{isMd}}" hint-placeholder-val="{{ false }}"><article style="flex: 1; min-height: 0; overflow: hidden; padding: 18px 24px; color: #d4d4d8"><h1 style="margin: 0 0 10px; color: #fafafa; font-size: 20px">通知の再送</h1><p style="margin: 0 0 16px">送信に失敗した通知を、間隔をあけて送り直します。</p><h2 style="margin: 0 0 8px; color: #fafafa; font-size: 16px">上限</h2><div style="margin: 0 -10px; padding: 8px 10px; background: #2a2a2e; box-shadow: inset 2px 0 0 #60a5fa"><p style="margin: 0">上限は 3 回です。3 回とも失敗した通知は、理由を付けて記録に残します。</p></div><h2 style="margin: 18px 0 8px; color: #fafafa; font-size: 16px">間隔</h2><ul style="margin: 0; padding-left: 20px"><li>1 回目は 2 秒</li><li>2 回目は 4 秒</li><li>3 回目は 8 秒</li></ul></article></sc-if>
+<sc-if value="{{missing}}" hint-placeholder-val="{{ false }}"><div role="status" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 24px; text-align: center"><strong style="font-size: 15px">This file no longer exists</strong><span style="color: #a1a1aa">It may have been moved or deleted since the message was written.</span></div></sc-if>
+<sc-if value="{{loading}}" hint-placeholder-val="{{ false }}"><div role="status" aria-label="Loading" style="flex: 1; min-height: 0; overflow: hidden; padding: 8px 14px"><sc-for list="{{bars}}" as="b" hint-placeholder-count="9"><div style="height: 21px; display: flex; align-items: center"><span style="width: {{b.w}}; height: 10px; margin-left: {{b.x}}; background: #2a2a2e"></span></div></sc-for></div></sc-if>
+<sc-if value="{{failed}}" hint-placeholder-val="{{ false }}"><div role="status" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 24px; text-align: center"><strong style="font-size: 15px">Could not load the file</strong><span style="color: #a1a1aa">Close it and open it again to retry.</span></div></sc-if>
+<sc-if value="{{jump}}" hint-placeholder-val="{{ false }}"><button type="button" style="position: absolute; right: 16px; bottom: 16px; height: {{pillH}}; display: inline-flex; align-items: center; gap: 6px; padding: 0 14px; border: 1px solid #3f3f46; background: #1f1f1f; box-shadow: 0 8px 24px rgb(0 0 0 / 45%); color: #fafafa; font-family: inherit; font-size: 12.5px">Back to lines 12–14<span aria-hidden="true">↑</span></button></sc-if>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"kind":{"editor":"enum","options":["code","long","markdown","missing","loading","failed"],"default":"code"},"form":{"editor":"enum","options":["overlay","inline"],"default":"overlay"},"phone":{"editor":"boolean","default":false},"h":{"editor":"text","default":"640px"},"$preview":{"width":760,"height":640}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const kind = this.props.kind ?? 'code';
+    const form = this.props.form ?? 'overlay';
+    const phone = this.props.phone ?? false;
+    const inline = form === 'inline';
+    const KW = /^(import|from|export|async|function|return|await|for|let|const|try|catch|throw|if|new)$/;
+    const color = (t) => KW.test(t) ? '#ff7b72' : /^'.*'$/.test(t) ? '#a5d6ff' : /^\d+$/.test(t) ? '#79c0ff' : /^\/\//.test(t) ? '#8b949e' : '#d4d4d8';
+    const parts = (s) => (s.match(/\/\/.*|'[^']*'|\w+|\W/g) ?? []).map((t) => ({ t, c: color(t) }));
+    const src = [
+      "import { sleep } from '../lib/sleep'", "import { recordFailure } from './record'", '',
+      "const FIRST_WAIT_MS = 2000", '',
+      'export type Send = () => Promise<Response>', '', '// 上限は設定から渡す', '',
+      'export async function retry(send: Send, limit: number) {', '  for (let i = 1; ; i++) {',
+      '    try { return await send() }', '    catch (e) { if (i >= limit) throw e }', '    await sleep(FIRST_WAIT_MS * 2 ** (i - 1))',
+      '  }', '}', '',
+      'export async function retryAll(items: Item[], limit: number) {', '  const failed: Item[] = []', '  for (const item of items) {',
+      '    try {', '      await retry(() => item.send(), limit)', '    } catch (e) {', '      failed.push(item)', '      await recordFailure(item, e)', '    }', '  }', '  return failed', '}', '',
+      '// 送信先ごとに上限を変えるときに使う', 'export function limitFor(target: Target, config: Config) {', '  return config.limits[target.id] ?? config.limit', '}', '',
+      'export function isRetryable(res: Response) {', '  return res.status >= 500 || res.status === 429', '}'
+    ];
+    const row = (n, s) => { const on = n >= 12 && n <= 14; return { n, parts: parts(s), bg: on ? '#2a2a2e' : 'transparent', edge: on ? 'inset 2px 0 0 #60a5fa' : 'none', nc: on ? '#fafafa' : '#8b8b94' }; };
+    let code = src.map((s, i) => row(i + 1, s));
+    if (inline) code = code.slice(8, 17);
+    if (kind === 'long') code = src.slice(17).map((s, i) => row(i + 218, s));
+    const md = kind === 'markdown';
+    return {
+      h: this.props.h ?? '640px', phone,
+      path: md ? 'docs/retry.md' : 'src/notify/retry.ts', dir: md ? 'docs/' : 'src/notify/', name: md ? 'retry.md' : 'retry.ts', lines: kind === 'missing' ? '' : md ? 'line 7' : phone ? '12–14' : 'lines 12–14',
+      toggle: md, isCode: kind === 'code' || kind === 'long', isMd: md, missing: kind === 'missing', loading: kind === 'loading', failed: kind === 'failed', bars: [['58%', '0px'], ['50%', '20px'], ['34%', '40px'], ['44%', '40px'], ['52%', '40px'], ['8%', '20px'], ['4%', '0px'], ['0%', '0px'], ['62%', '0px']].map(([w, x]) => ({ w, x })), jump: kind === 'long', inline, code,
+      headH: phone ? '48px' : inline ? '36px' : '44px', headPad: phone ? '4px 0 14px' : '8px 0 14px', tap: phone ? '44px' : '30px', ctl: phone ? '36px' : '26px', pillH: phone ? '44px' : '32px', gutter: phone ? '30px' : '42px'
+    };
+  }
+}
+</script>
+</body>
+</html>

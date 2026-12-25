@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Actions over the list</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1460px; height: 540px; box-sizing: border-box; padding: 20px; display: flex; gap: 60px; background: #000000; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 15px; line-height: 1.55">
+<div style="width: 680px"><div style="height: 36px">タスクの行で → を押したとき</div><dc-import name="PickDialog" mode="tasks" menu="over" h="460px" hint-size="680px,460px"></dc-import></div>
+<div style="width: 680px"><div style="height: 36px">セッションの行で → を押したとき</div><dc-import name="PickDialog" mode="sessions" menu="over" h="460px" hint-size="680px,460px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1460,"height":540}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

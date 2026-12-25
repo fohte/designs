@@ -1,0 +1,82 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-25T08:46:09Z"
+  },
+  "title": "⌘K でタスクやプロジェクトを選んだとき",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "palette-open-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1460,
+      "h": 440,
+      "title": "今 · Enter で Board を開いていた"
+    },
+    "ShowSessions.dc.html": {
+      "x": 0,
+      "y": 560,
+      "w": 1460,
+      "h": 440,
+      "title": "選ぶと、⌘K の中がそのセッションの一覧に変わる"
+    },
+    "NoTaskRows.dc.html": {
+      "x": 0,
+      "y": 1120,
+      "w": 1460,
+      "h": 440,
+      "title": "タスクとプロジェクトの行をなくす"
+    },
+    "PickDialog.dc.html": {
+      "x": 0,
+      "y": 1680,
+      "w": 680,
+      "h": 360,
+      "title": "部品 · ⌘K のダイアログ"
+    },
+    "SessionRow.dc.html": {
+      "x": 760,
+      "y": 1680,
+      "w": 460,
+      "h": 76,
+      "title": "部品 · セッションの行"
+    },
+    "ActionsOver.dc.html": {
+      "x": 1540,
+      "y": 0,
+      "w": 1460,
+      "h": 540,
+      "title": "操作の一覧を、右下に重ねて出す"
+    },
+    "ActionsPage.dc.html": {
+      "x": 1540,
+      "y": 660,
+      "w": 1460,
+      "h": 540,
+      "title": "操作の一覧に入れ替える (今のアプリ)"
+    }
+  },
+  "order": [
+    "palette-open-current.dc.html",
+    "ShowSessions.dc.html",
+    "NoTaskRows.dc.html",
+    "PickDialog.dc.html",
+    "SessionRow.dc.html",
+    "ActionsOver.dc.html",
+    "ActionsPage.dc.html"
+  ],
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-12-25T08:46:09Z"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Part: palette dialog</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div role="dialog" aria-label="Jump to" style="position: relative; width: 680px; height: {{h}}; box-sizing: border-box; display: flex; flex-direction: column; background: #161616; border: 1px solid #3f3f46; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 13px; line-height: 1.55">
+<div style="flex: none; height: 54px; display: flex; align-items: center; gap: 12px; padding: 0 16px; border-bottom: 1px solid #2a2a2a">
+<span aria-hidden="true" style="color: #8b8b94; font-size: 16px">⌕</span>
+<sc-if value="{{picked}}" hint-placeholder-val="{{ false }}"><span style="flex: none; height: 24px; display: inline-flex; align-items: center; gap: 4px; padding: 0 0 0 8px; background: #3f3f46; font-size: 12px"><span><span style="font-family: 'JetBrains Mono', monospace">tq-2048</span> 通知の信頼性を上げる</span><button type="button" aria-label="Remove tq-2048" style="width: 24px; height: 24px; padding: 0; border: 0; background: transparent; color: #a1a1aa; font-size: 13px">×</button></span></sc-if>
+<input aria-label="Jump to" value="{{query}}" placeholder="{{placeholder}}" style="flex: 1; min-width: 0; border: 0; outline: none; background: transparent; color: #fafafa; font-family: inherit; font-size: 15px">
+<kbd style="padding: 1px 6px; border: 1px solid #3f3f46; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #a1a1aa">esc</kbd>
+</div>
+<div role="tablist" aria-label="Scope" style="flex: none; height: 34px; display: flex; align-items: stretch; gap: 16px; padding: 0 16px; border-bottom: 1px solid #2a2a2a; font-size: 12px">
+<sc-for list="{{scopes}}" as="s" hint-placeholder-count="5">
+<button type="button" role="tab" aria-selected="{{s.selected}}" style="padding: 0; border: 0; border-bottom: 2px solid {{s.underline}}; background: transparent; color: {{s.color}}; font-family: inherit; font-size: 12px; font-weight: {{s.weight}}">{{s.label}}</button>
+</sc-for>
+</div>
+<sc-if value="{{page}}" hint-placeholder-val="{{ false }}"><div role="menu" aria-label="Actions" style="flex: 1; min-height: 0; overflow: hidden; padding: 4px 0">
+<h2 style="height: 28px; display: flex; align-items: center; margin: 0; padding: 0 16px; font-size: 11.5px; font-weight: 700; color: #8b8b94">{{target}}</h2>
+<sc-for list="{{actions}}" as="a" hint-placeholder-count="2"><button type="button" role="menuitem" style="width: 100%; min-height: 40px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; border: 0; background: {{a.bg}}; color: #d4d4d8; font: inherit; text-align: left">{{a.label}}<kbd style="font: inherit; font-size: 11.5px; color: #a1a1aa">{{a.key}}</kbd></button></sc-for>
+</div></sc-if>
+<sc-if value="{{list}}" hint-placeholder-val="{{ true }}"><div role="listbox" style="flex: 1; min-height: 0; overflow: hidden; padding: 4px 0">
+<h2 style="height: 28px; display: flex; align-items: center; margin: 0; padding: 0 16px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em; color: #8b8b94">{{heading}}</h2>
+<sc-for list="{{items}}" as="it" hint-placeholder-count="3">
+<sc-if value="{{it.isSession}}" hint-placeholder-val="{{ true }}">
+<div role="option" aria-selected="{{it.selected}}"><dc-import name="SessionRow" s="{{ it }}" density="compact" hint-size="100%,69px"></dc-import></div>
+</sc-if>
+<sc-if value="{{it.isTask}}" hint-placeholder-val="{{ false }}">
+<div role="option" aria-selected="{{it.selected}}" style="min-height: 44px; box-sizing: border-box; display: grid; grid-template-columns: 16px 1fr; align-items: center; gap: 12px; padding: 5px 16px; background: {{it.bg}}">
+<span aria-hidden="true" style="color: #a1a1aa; text-align: center">#</span>
+<div style="min-width: 0"><div style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #fafafa">{{it.title}}</div><div style="font-size: 11.5px; color: #a1a1aa">{{it.sub}}</div></div>
+</div>
+</sc-if>
+</sc-for>
+</div>
+</sc-if>
+<div style="flex: none; height: 36px; display: flex; align-items: center; gap: 14px; padding: 0 16px; border-top: 1px solid #2a2a2a; font-size: 11.5px; color: #8b8b94">
+<sc-for list="{{keys}}" as="k" hint-placeholder-count="4"><span>{{k}}</span></sc-for><span style="margin-left: auto; font-family: 'JetBrains Mono', monospace">{{prefixes}}</span>
+</div>
+<sc-if value="{{over}}" hint-placeholder-val="{{ false }}"><div role="menu" aria-label="Actions" style="position: absolute; right: 8px; bottom: 44px; width: 300px; box-sizing: border-box; padding: 6px 0; background: #1f1f1f; border: 1px solid #3f3f46; box-shadow: 0 12px 36px rgb(0 0 0 / 45%)">
+<div style="padding: 2px 12px 6px; font-size: 11.5px; color: #8b8b94; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{target}}</div>
+<sc-for list="{{actions}}" as="a" hint-placeholder-count="2"><button type="button" role="menuitem" style="width: 100%; height: 32px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; border: 0; background: {{a.bg}}; color: #d4d4d8; font: inherit; text-align: left">{{a.label}}<kbd style="font: inherit; font-size: 11.5px; color: #a1a1aa">{{a.key}}</kbd></button></sc-for>
+</div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["tasks","picked","plain","sessions"],"default":"tasks"},"menu":{"editor":"enum","options":["none","over","page"],"default":"none"},"h":{"editor":null},"$preview":{"width":680,"height":360}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // mode: tasks は # で tq タスクに絞ったところ、picked はタスクを選んだあと、plain はタスクとプロジェクトの行がない ⌘K、sessions はセッションに絞ったところ。
+    // menu: → で開く操作。over は一覧の上に重ね、page は一覧と入れ替える。
+    const mode = this.props.mode ?? 'tasks';
+    const on = mode === 'tasks' ? 'tasks' : ['picked', 'sessions'].includes(mode) ? 'sessions' : 'all';
+    const menu = this.props.menu ?? 'none';
+    const actions = (mode === 'tasks' ? [['Show sessions', '↵'], ['Open in tq', '⌘↵']] : [['Open session', '↵'], ['Open beside', '⌘↵'], ['Later', ''], ['Copy session ID', ''], ['Open in terminal', ''], ['Close this session', ''], ['Restart session', ''], ['Restart when idle', '']])
+      .map(([label, key], i) => ({ label, key, bg: i === 0 ? '#3f3f46' : 'transparent' }));
+    const scopes = [['all', 'All'], ['sessions', 'Sessions'], ['tasks', 'tq tasks #'], ['projects', 'Projects @'], ['commands', 'Commands >']]
+      .filter(([id]) => mode !== 'plain' || !['tasks', 'projects'].includes(id))
+      .map(([id, label]) => ({ label, selected: String(id === on), color: id === on ? '#fafafa' : '#a1a1aa', weight: id === on ? 700 : 400, underline: id === on ? '#fafafa' : 'transparent' }));
+    const row = (o, i) => ({ ...o, selected: String(i === 0), bg: i === 0 ? '#2a2a2e' : 'transparent' });
+    const task = (title, sub) => ({ isTask: true, isSession: false, title, sub });
+    const ses = (status, unread, title, age, engine) => ({ isSession: true, isTask: false, pad: '6px 16px 7px', w: 680, status, unread, title, age, role: 'development', engine, taskRef: 'P1 tq-2048', taskTitle: '通知の信頼性を上げる', repo: 'example/service' });
+    const items = (mode === 'tasks' ? [
+      task('tq-2048 通知の信頼性を上げる', 'P1 · 3 sessions'),
+      task('tq-2050 配信チェックを入れる', 'P2 · 1 session'),
+      task('tq-2055 監視を整える', 'P3 · 2 sessions')
+    ] : [
+      ses('Question', true, '通知の再送処理を見直す', '8s', 'claude'),
+      ses('Working', false, '再送の記録を残す', '30s', 'codex'),
+      ses('Done', false, '送信キューを分ける', '1h', 'claude')
+    ]).map(row);
+    return {
+      actions, over: menu === 'over', page: menu === 'page', list: menu !== 'page', target: mode === 'tasks' ? 'tq-2048 通知の信頼性を上げる' : '通知の再送処理を見直す', h: this.props.h ?? '360px',
+      scopes, items, picked: mode === 'picked', heading: mode === 'tasks' ? 'TQ TASKS' : 'SESSIONS',
+      query: mode === 'tasks' ? '#20' : mode === 'plain' ? '2048' : '',
+      placeholder: mode === 'picked' ? 'Search its sessions' : '',
+      keys: menu !== 'none' ? ['↵ Run', '← Back'] : mode === 'tasks' ? ['↵ Show sessions', '⌘↵ Open in tq', '→ Actions', 'Tab Scope'] : mode === 'picked' ? ['↵ Open', '⌘↵ Open beside', '→ Actions', '⌫ Back'] : ['↵ Open', '⌘↵ Open beside', '→ Actions', 'Tab Scope'],
+      prefixes: mode === 'plain' ? '> command' : mode === 'picked' ? '' : '#  task · @ project · > command'
+    };
+  }
+}
+</script>
+</body>
+</html>

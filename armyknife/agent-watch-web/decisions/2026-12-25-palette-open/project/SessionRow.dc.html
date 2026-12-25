@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Session row</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 100%; box-sizing: border-box; display: flex; gap: 8px; padding: {{pad}}; background: {{bg}}; border-bottom: {{border}}; box-shadow: {{bar}}; opacity: {{opacity}}; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: {{titleSize}}; line-height: 1.5; text-align: left">
+<sc-if value="{{hasCaret}}" hint-placeholder-val="{{ false }}"><span style="width: 10px; flex: none; color: #71717a; font-size: 10px; margin-top: 3px">{{caret}}</span></sc-if>
+<span style="display: inline-flex; margin-top: {{iconTop}}">
+<sc-if value="{{isKind}}" hint-placeholder-val="{{ true }}"><span role="img" aria-label="{{status}}" title="{{status}}" style="display: inline-flex; flex: none; color: {{kindColor}}">
+<sc-if value="{{isQuestion}}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: {{iconPx}}; height: {{iconPx}}"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"></path><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></svg></sc-if>
+<sc-if value="{{isReview}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: {{iconPx}}; height: {{iconPx}}"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"></path><circle cx="12" cy="12" r="3"></circle></svg></sc-if>
+<sc-if value="{{isError}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: {{iconPx}}; height: {{iconPx}}"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg></sc-if>
+<sc-if value="{{isPlan}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: {{iconPx}}; height: {{iconPx}}"><path d="M3 5h.01"></path><path d="M3 12h.01"></path><path d="M3 19h.01"></path><path d="M8 5h13"></path><path d="M8 12h13"></path><path d="M8 19h13"></path></svg></sc-if>
+<sc-if value="{{isApprove}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: {{iconPx}}; height: {{iconPx}}"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="M9.1 9a3 3 0 0 1 5.82 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></svg></sc-if>
+<sc-if value="{{isProposal}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: {{iconPx}}; height: {{iconPx}}"><path d="M12 13v8"></path><path d="M12 3v3"></path><path d="M18 6a2 2 0 0 1 1.387.56l2.307 2.22a1 1 0 0 1 0 1.44l-2.307 2.22A2 2 0 0 1 18 13H6a2 2 0 0 1-1.387-.56l-2.306-2.22a1 1 0 0 1 0-1.44l2.306-2.22A2 2 0 0 1 6 6z"></path></svg></sc-if>
+<sc-if value="{{isTodo}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: {{iconPx}}; height: {{iconPx}}"><rect width="18" height="18" x="3" y="3" rx="2"></rect></svg></sc-if>
+</span></sc-if>
+<sc-if value="{{isWorking}}" hint-placeholder-val="{{ false }}"><span role="img" aria-label="Working" title="Working" style="display: inline-grid; place-items: center; flex: none; width: {{iconPx}}; height: {{iconPx}}"><span style="width: 7px; height: 7px; border-radius: 50%; background: #60a5fa"></span></span></sc-if>
+<sc-if value="{{isWaiting}}" hint-placeholder-val="{{ false }}"><span role="img" aria-label="Waiting" title="Waiting" style="display: inline-flex; flex: none; color: #a1a1aa"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: {{iconPx}}; height: {{iconPx}}"><path d="M5 22h14"></path><path d="M5 2h14"></path><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"></path><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"></path></svg></span></sc-if>
+<sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}"><span role="img" aria-label="Done" title="Done" style="display: inline-grid; place-items: center; flex: none; width: {{iconPx}}; height: {{iconPx}}; color: #71717a; font-size: 11px">✓</span></sc-if>
+</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<span style="display: flex; align-items: center; gap: 8px"><span title="{{title}}" style="min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: {{titleSize}}; color: {{titleColor}}; font-weight: {{titleWeight}}">{{title}}</span><sc-if value="{{vibeIcon}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="{{zapFill}}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="{{vibeLabel}}" style="flex: none; margin-left: -4px; color: #a1a1aa"><title>{{vibeLabel}}</title><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"></path></svg></sc-if><span style="margin-left: auto"></span><span style="flex: none; font-family: 'JetBrains Mono', monospace; font-size: {{metaSize}}; color: #8b8b94">{{age}}</span></span>
+<sc-if value="{{hasPreview}}" hint-placeholder-val="{{ true }}"><span style="min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: {{previewSize}}; color: {{previewColor}}">{{preview}}</span></sc-if>
+<span style="display: flex; align-items: center; gap: 6px; font-size: {{metaSize}}; color: #8b8b94; white-space: nowrap">
+<span title="{{taskTip}}" style="flex: 0 1 auto; min-width: 0; display: flex; align-items: center; gap: 5px; overflow: hidden">
+<sc-if value="{{hasWt}}" hint-placeholder-val="{{ true }}"><span role="img" aria-label="{{roleLabel}}" title="{{roleLabel}}" style="display: inline-grid; place-items: center; flex: none; width: {{rolePx}}; height: {{rolePx}}; color: {{wtColor}}"><svg viewBox="{{wtVb}}" fill="currentColor" aria-hidden="true" style="width: {{rolePx}}; height: {{rolePx}}"><path d="{{wtD}}"></path></svg></span></sc-if>
+<sc-if value="{{wtSlot}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="flex: none; width: {{rolePx}}"></span></sc-if>
+<sc-if value="{{hasEngine}}" hint-placeholder-val="{{ true }}"><span title="{{engineName}}" style="font-family: 'JetBrains Mono', monospace; font-size: {{metaSize}}; color: #8b8b94; white-space: nowrap">{{engine}}</span><span>·</span></sc-if>
+<span style="flex: 0 1 auto; min-width: 0; display: flex; flex-wrap: wrap; column-gap: 0.3em; height: 1.5em; line-height: 1.5; white-space: nowrap; overflow: hidden"><sc-if value="{{hasTask}}" hint-placeholder-val="{{ true }}"><span style="flex: none; font-family: 'JetBrains Mono', monospace; color: #a1a1aa">{{taskRef}}</span><span style="flex: 1 1 2.5em; min-width: 2.5em; overflow: hidden; text-overflow: ellipsis">{{taskTitle}}</span></sc-if><sc-if value="{{noTask}}" hint-placeholder-val="{{ false }}"><span>— No task</span></sc-if></span>
+</span>
+<sc-if value="{{repoInline}}" hint-placeholder-val="{{ true }}"><span title="{{repo}}" style="display: flex; flex: 1 1 0; max-width: max-content; min-width: 10ch; margin-left: auto; overflow: hidden; font-family: 'JetBrains Mono', monospace"><span style="{{orgStyle}}">{{org}}</span><span style="{{orgStyle}}">/</span><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis">{{repoName}}</span></span></sc-if>
+</span>
+<sc-if value="{{repoOwnLine}}" hint-placeholder-val="{{ false }}"><span style="display: flex; align-items: center; gap: 6px; overflow: hidden; font-family: 'JetBrains Mono', monospace; font-size: {{metaSize}}; color: #8b8b94; white-space: nowrap"><span title="{{repo}}" style="display: flex; flex: 0 1 auto; min-width: 0; overflow: hidden"><span style="{{orgStyle}}">{{org}}</span><span style="{{orgStyle}}">/</span><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis">{{repoName}}</span></span><sc-if value="{{hasBranch}}" hint-placeholder-val="{{ false }}"><span title="{{branch}}" style="display: flex; gap: 6px; flex: 1 1 0; max-width: max-content; min-width: 7ch; overflow: hidden"><span style="flex: none">⑂</span><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis">{{branch}}</span></span></sc-if></span></sc-if>
+<sc-if value="{{closing}}" hint-placeholder-val="{{ false }}"><span role="status" style="display: flex; align-items: center; gap: 6px; margin-top: 2px; font-size: {{previewSize}}; color: #a1a1aa"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56"></path></svg>Closing…</span></sc-if>
+<sc-if value="{{closeFailed}}" hint-placeholder-val="{{ false }}"><span role="alert" style="display: flex; align-items: center; gap: 8px; margin-top: 2px; font-size: {{previewSize}}; color: #f87171"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></svg><span style="min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Close failed · {{closeReason}}</span><button type="button" style="flex: none; margin-left: auto; min-height: {{retryH}}; padding: 0 10px; border: 1px solid #f87171; background: transparent; color: #fafafa; font-family: inherit; font-size: 12px">Retry</button></span></sc-if>
+</span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"s":{"editor":null},"density":{"editor":"enum","options":["full","phone","compact","compact-phone"],"default":"full"},"$preview":{"width":460,"height":76}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // full: Inbox. phone: the phone Inbox. compact: every other session list (no preview, repo on its own line). compact-phone: compact at the phone's sizes.
+    const density = this.props.density ?? 'full';
+    const s = this.props.s ?? { status: 'Question', unread: true, title: '通知の再送処理を見直す', age: '8s', preview: '再試行は 3 回で止めてよいですか?', role: 'development', engine: 'claude', taskRef: 'P1 tq-2048', taskTitle: '通知の信頼性を上げる', repo: 'example/service' };
+    const D = {
+      full: { pad: '8px 18px 9px 14px', border: '1px solid #1a1a1a', icon: '14px', top: '2px', title: '13.5px', meta: '11.5px', preview: '12.5px', role: '12.5px' },
+      phone: { pad: '10px 16px', border: '1px solid #1a1a1a', icon: '16px', top: '3px', title: '15px', meta: '12.5px', preview: '13.5px', role: '13.5px' },
+      compact: { pad: '6px 12px 7px', border: '0', icon: '14px', top: '2px', title: '13px', meta: '11.5px', preview: '12.5px', role: '12.5px' },
+      'compact-phone': { pad: '10px 16px', border: '0', icon: '16px', top: '3px', title: '15px', meta: '12.5px', preview: '13.5px', role: '13.5px' }
+    }[density];
+    const st = s.status;
+    const kinds = ['Question', 'Review', 'Error', 'Plan', 'Approve', 'Proposal', 'Todo'];
+    // Codicons, as the app gets them by the config's icon name.
+    const ICONS = {
+      code: ['0 0 16 16', 'M9.80307 3.0431C10.0554 3.15525 10.1691 3.45073 10.0569 3.70307L6.05691 12.7031C5.94475 12.9554 5.64927 13.0691 5.39693 12.9569C5.14459 12.8448 5.03094 12.5493 5.14309 12.2969L9.14309 3.29693C9.25525 3.04459 9.55073 2.93094 9.80307 3.0431ZM4.33218 5.3763C4.53857 5.55976 4.55716 5.87579 4.3737 6.08218L2.66898 8L4.3737 9.91782C4.55716 10.1242 4.53857 10.4402 4.33218 10.6237C4.12579 10.8072 3.80975 10.7886 3.6263 10.5822L1.6263 8.33218C1.4579 8.14274 1.4579 7.85726 1.6263 7.66782L3.6263 5.41782C3.80975 5.21143 4.12579 5.19284 4.33218 5.3763ZM11.6678 5.3763C11.8742 5.19284 12.1902 5.21143 12.3737 5.41782L14.3737 7.66782C14.5421 7.85726 14.5421 8.14274 14.3737 8.33218L12.3737 10.5822C12.1902 10.7886 11.8742 10.8072 11.6678 10.6237C11.4614 10.4402 11.4428 10.1242 11.6263 9.91782L13.331 8L11.6263 6.08218C11.4428 5.87579 11.4614 5.55976 11.6678 5.3763Z'],
+      search: ['0 0 16 16', 'M10.0195 10.7266C9.06578 11.5217 7.83875 12 6.5 12C3.46243 12 1 9.53757 1 6.5C1 3.46243 3.46243 1 6.5 1C9.53757 1 12 3.46243 12 6.5C12 7.83875 11.5217 9.06578 10.7266 10.0195L13.8535 13.1464C14.0488 13.3417 14.0488 13.6583 13.8535 13.8536C13.6583 14.0488 13.3417 14.0488 13.1464 13.8536L10.0195 10.7266ZM11 6.5C11 4.01472 8.98528 2 6.5 2C4.01472 2 2 4.01472 2 6.5C2 8.98528 4.01472 11 6.5 11C8.98528 11 11 8.98528 11 6.5Z'],
+      debug: ['0 0 24 24', 'M21.75 12H19.5V9C19.5 8.445 19.347 7.9245 19.083 7.4775L20.7795 5.781C21.072 5.4885 21.072 5.013 20.7795 4.7205C20.487 4.428 20.0115 4.428 19.719 4.7205L18.0225 6.417C17.5755 6.153 17.055 6 16.5 6C16.5 3.519 14.481 1.5 12 1.5C9.519 1.5 7.5 3.519 7.5 6C6.945 6 6.4245 6.153 5.9775 6.417L4.281 4.7205C3.9885 4.428 3.513 4.428 3.2205 4.7205C2.928 5.013 2.928 5.4885 3.2205 5.781L4.917 7.4775C4.653 7.9245 4.5 8.445 4.5 9V12H2.25C1.836 12 1.5 12.336 1.5 12.75C1.5 13.164 1.836 13.5 2.25 13.5H4.5C4.5 15.2985 5.136 16.95 6.195 18.2445L3.594 20.8455C3.3015 21.138 3.3015 21.6135 3.594 21.906C3.741 22.053 3.933 22.125 4.125 22.125C4.317 22.125 4.509 22.0515 4.656 21.906L7.257 19.305C8.55 20.364 10.203 21 12.0015 21C13.8 21 15.4515 20.364 16.746 19.305L19.347 21.906C19.494 22.053 19.686 22.125 19.878 22.125C20.07 22.125 20.262 22.0515 20.409 21.906C20.7015 21.6135 20.7015 21.138 20.409 20.8455L17.808 18.2445C18.867 16.9515 19.503 15.2985 19.503 13.5H21.753C22.167 13.5 22.503 13.164 22.503 12.75C22.503 12.336 22.167 12 21.753 12H21.75ZM12 3C13.6545 3 15 4.3455 15 6H9C9 4.3455 10.3455 3 12 3ZM18 13.5C18 16.809 15.309 19.5 12 19.5C8.691 19.5 6 16.809 6 13.5V9C6 8.172 6.672 7.5 7.5 7.5H16.5C17.328 7.5 18 8.172 18 9V13.5ZM14.781 11.031L13.062 12.75L14.781 14.469C15.0735 14.7615 15.0735 15.237 14.781 15.5295C14.634 15.6765 14.442 15.7485 14.25 15.7485C14.058 15.7485 13.866 15.675 13.719 15.5295L12 13.8105L10.281 15.5295C10.134 15.6765 9.942 15.7485 9.75 15.7485C9.558 15.7485 9.366 15.675 9.219 15.5295C8.9265 15.237 8.9265 14.7615 9.219 14.469L10.938 12.75L9.219 11.031C8.9265 10.7385 8.9265 10.263 9.219 9.9705C9.5115 9.678 9.987 9.678 10.2795 9.9705L11.9985 11.6895L13.7175 9.9705C14.01 9.678 14.4855 9.678 14.778 9.9705C15.0705 10.263 15.0705 10.7385 14.778 11.031H14.781Z'],
+      paintcan: ['0 0 16 16', 'M7.49998 1C7.77613 1 7.99998 1.22386 7.99998 1.5V2.42763C8.15702 2.4998 8.30415 2.60053 8.43355 2.72983L12.1458 6.43921C12.7319 7.02493 12.7321 7.97499 12.1462 8.56093L7.0781 13.629C6.48218 14.2249 5.51243 14.2131 4.93123 13.6028L1.31095 9.80152C0.749447 9.21194 0.760786 8.28209 1.3365 7.70638L6.31263 2.73023C6.50977 2.53309 6.74814 2.4023 6.99998 2.33785V1.5C6.99998 1.22386 7.22384 1 7.49998 1ZM6.99998 4.5V3.4571L2.45709 8H11.2929L11.4391 7.85383C11.6344 7.65851 11.6343 7.34182 11.4389 7.14658L7.99998 3.71027V4.5C7.99998 4.77614 7.77613 5 7.49998 5C7.22384 5 6.99998 4.77614 6.99998 4.5ZM1.95461 9C1.97565 9.03992 2.00247 9.07761 2.03509 9.11187L5.65537 12.9132C5.8491 13.1166 6.17235 13.1205 6.37099 12.9219L10.2929 9H1.95461ZM12.9211 10.222C12.6981 9.96719 12.3018 9.96719 12.0789 10.222L10.9285 11.5367C9.74705 12.8869 10.7059 15 12.5 15C14.2941 15 15.2529 12.8869 14.0715 11.5367L12.9211 10.222ZM11.681 12.1952L12.5 11.2593L13.3189 12.1952C13.9346 12.8989 13.4349 14 12.5 14C11.5651 14 11.0654 12.8989 11.681 12.1952Z'],
+      organization: ['0 0 16 16', 'M6.00195 4.00002C6.00195 2.89655 6.89649 2.00201 7.99995 2.00201C9.10342 2.00201 9.99796 2.89655 9.99796 4.00002C9.99796 5.10348 9.10342 5.99802 7.99995 5.99802C6.89649 5.99802 6.00195 5.10348 6.00195 4.00002ZM7.99995 3.00201C7.44877 3.00201 7.00195 3.44883 7.00195 4.00002C7.00195 4.5512 7.44877 4.99802 7.99995 4.99802C8.55114 4.99802 8.99796 4.5512 8.99796 4.00002C8.99796 3.44883 8.55114 3.00201 7.99995 3.00201ZM11 4.5C11 3.67157 11.6716 3 12.5 3C13.3284 3 14 3.67157 14 4.5C14 5.32843 13.3284 6 12.5 6C11.6716 6 11 5.32843 11 4.5ZM12.5 4C12.2239 4 12 4.22386 12 4.5C12 4.77614 12.2239 5 12.5 5C12.7761 5 13 4.77614 13 4.5C13 4.22386 12.7761 4 12.5 4ZM3.5 3C2.67157 3 2 3.67157 2 4.5C2 5.32843 2.67157 6 3.5 6C4.32843 6 5 5.32843 5 4.5C5 3.67157 4.32843 3 3.5 3ZM3 4.5C3 4.22386 3.22386 4 3.5 4C3.77614 4 4 4.22386 4 4.5C4 4.77614 3.77614 5 3.5 5C3.22386 5 3 4.77614 3 4.5ZM4.26756 6.99969C4.09739 7.29387 4 7.63541 4 7.99969L2 7.99969V10.5C2 11.3285 2.67157 12 3.5 12C3.71194 12 3.91361 11.9561 4.09639 11.8768C4.1705 12.2082 4.28572 12.524 4.43643 12.8187C4.14721 12.9356 3.83112 13 3.5 13C2.11929 13 1 11.8807 1 10.5V7.99969C1 7.44741 1.44772 6.99969 2 6.99969H4.26756ZM11.5636 12.8187C11.8528 12.9356 12.1689 13 12.5 13C13.8807 13 15 11.8807 15 10.5V7.99969C15 7.44741 14.5523 6.99969 14 6.99969H11.7324C11.9026 7.29387 12 7.63541 12 7.9997L14 7.99969V10.5C14 11.3285 13.3284 12 12.5 12C12.2881 12 12.0864 11.9561 11.9036 11.8768C11.8295 12.2082 11.7143 12.524 11.5636 12.8187ZM6 6.99969C5.44772 6.99969 5 7.44741 5 7.99969V11C5 12.6569 6.34315 14 8 14C9.65685 14 11 12.6569 11 11V7.99969C11 7.44741 10.5523 6.99969 10 6.99969H6ZM6 7.99969L10 7.99969V11C10 12.1046 9.10457 13 8 13C6.89543 13 6 12.1046 6 11V7.99969Z'],
+      ellipsis: ['0 0 16 16', 'M5 8C5 8.55229 4.55228 9 4 9C3.44772 9 3 8.55229 3 8C3 7.44772 3.44772 7 4 7C4.55228 7 5 7.44772 5 8ZM9 8C9 8.55229 8.55229 9 8 9C7.44772 9 7 8.55229 7 8C7 7.44772 7.44772 7 8 7C8.55229 7 9 7.44772 9 8ZM12 9C12.5523 9 13 8.55229 13 8C13 7.44772 12.5523 7 12 7C11.4477 7 11 7.44772 11 8C11 8.55229 11.4477 9 12 9Z']
+    };
+    // The work types in the config: each gives a name, an icon and a color. '' is a session without a role, which takes agent.work_type_fallback.
+    const TYPES = {
+      development: ['code', '#34d399'], research: ['search', '#a78bfa'], 'debug-flow': ['debug', '#fb923c'],
+      designer: ['paintcan', '#f472b6'], PM: ['organization', '#38bdf8'], '': ['ellipsis', 'gray']
+    };
+    // s.role null: neither the role nor the fallback gives a valid icon. The row keeps the icon's width blank.
+    const wt = s.role === null ? null : TYPES[s.role || ''] ?? TYPES[''];
+    // Only a #RRGGBB color is used; a named or 256-color index is gray on the web.
+    const wtColor = wt && /^#[0-9a-fA-F]{6}$/.test(wt[1]) ? wt[1] : '#8b8b94';
+    const compact = density === 'compact' || density === 'compact-phone';
+    const slash = (s.repo ?? '').indexOf('/');
+    const org = slash < 0 ? '' : s.repo.slice(0, slash);
+    const repoName = slash < 0 ? (s.repo ?? '') : s.repo.slice(slash + 1);
+    // Stands in for the app's measuring whether the whole repo fits: rough text widths, CJK = 1em, monospace = 0.6em, other Latin = 0.55em.
+    // s.w: the row's width when it is not the usual one for its density (Inbox 460px, iPhone 390px, navigation 240px).
+    const tw = (t, px, mono) => [...(t ?? '')].reduce((n, c) => n + (c.charCodeAt(0) > 0x2e80 ? px : px * (mono ? 0.6 : 0.55)), 0);
+    const m = parseFloat(D.meta);
+    const [, padR = 0, , padL = padR] = (s.pad ?? D.pad).split(' ').map(parseFloat);
+    const avail = (s.w ?? { full: 460, phone: 390, compact: 240, 'compact-phone': 390 }[density]) - padL - padR - parseFloat(D.icon) - 8 - (s.caret !== undefined ? 18 : 0);
+    const lead = parseFloat(D.role) + 5 + (s.engine ? tw(s.engine, m, true) + tw(' · ', m) + 5 : 0) + (s.taskRef ? tw(s.taskRef, m, true) + tw(' ' + (s.taskTitle ?? ''), m) : tw('— No task', m));
+    const need = compact ? tw(s.repo, m, true) + (s.branch ? 6 + 4.2 * m : 0) : lead + 6 + tw(s.repo, m, true);
+    const orgShort = s.orgShort ?? (!!org && need > avail);
+    return {
+      pad: s.pad ?? D.pad, bg: s.bg ?? 'transparent', border: D.border, bar: s.bar ?? 'none', opacity: s.opacity ?? 1,
+      hasCaret: s.caret !== undefined, caret: s.caret ?? '',
+      iconTop: D.top, iconPx: D.icon, rolePx: D.role, titleSize: D.title, metaSize: D.meta, previewSize: D.preview,
+      status: st, isKind: kinds.includes(st), kindColor: st === 'Error' ? '#f87171' : '#fbbf24',
+      isQuestion: st === 'Question', isReview: st === 'Review', isError: st === 'Error',
+      isPlan: st === 'Plan', isApprove: st === 'Approve', isProposal: st === 'Proposal', isTodo: st === 'Todo',
+      isWorking: st === 'Working', isDone: st === 'Done',
+      // Waiting: activityStatus 'waiting', a session stopped to wait on something else such as a PR merge or CI. s.preview says what it waits on.
+      isWaiting: st === 'Waiting',
+      title: s.title, age: s.age,
+      titleColor: s.unread ? '#fafafa' : '#d4d4d8', titleWeight: s.unread ? 700 : 400,
+      hasPreview: !compact && !!s.preview, preview: s.preview ?? '', previewColor: s.previewColor ?? '#a1a1aa',
+      roleLabel: s.role || 'no role', hasWt: !!wt, wtSlot: !wt, wtColor,
+      wtVb: wt ? ICONS[wt[0]][0] : '0 0 16 16', wtD: wt ? ICONS[wt[0]][1] : '',
+      engine: s.engine, hasEngine: !!s.engine, engineName: s.engine === 'codex' ? 'Codex' : s.engine === 'claude' ? 'Claude Code' : '',
+      hasTask: !!s.taskRef, noTask: !s.taskRef, taskRef: s.taskRef ?? '', taskTitle: s.taskTitle ?? '',
+      // The repo and the branch give way before the task: the branch down to "⑂ fix-…", the repo down to 10 characters.
+      // When the whole repo does not fit, the org shows as one … and the repo name keeps the rest.
+      repo: s.repo, org: orgShort ? '…' : org, repoName, orgStyle: org ? 'flex: none' : 'display: none',
+      repoInline: !compact, repoOwnLine: compact,
+      branch: s.branch ?? '', hasBranch: compact && !!s.branch,
+      taskTip: s.taskRef ? `${s.taskRef} ${s.taskTitle ?? ''}` : '',
+      // s.close: 'closing' | 'failed' while a confirmed close runs in the background; a closed session leaves the list.
+      closing: s.close === 'closing', closeFailed: s.close === 'failed', closeReason: s.closeReason ?? '',
+      retryH: density === 'phone' || density === 'compact-phone' ? '44px' : '24px',
+      // s.vibe: 'on' | 'inherited' | 'off'. A session whose repository does not allow vibe mode is 'off' here.
+      vibeIcon: s.vibe === 'on' || s.vibe === 'inherited',
+      vibeLabel: s.vibe === 'inherited' ? 'Vibe mode on, inherited from a parent session' : 'Vibe mode on',
+      zapFill: s.vibe === 'inherited' ? 'none' : 'currentColor'
+    };
+  }
+}
+</script>
+</body>
+</html>

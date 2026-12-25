@@ -365,7 +365,7 @@
       "x": 0,
       "y": 0,
       "w": 2360,
-      "h": 5640,
+      "h": 6480,
       "title": "仕様のまとめ",
       "page": "inbox"
     },
@@ -3899,6 +3899,46 @@
       "h": 844,
       "title": "iPhone · 返信を書いているとき · 上の行と再起動待ちの帯を隠す",
       "page": "inbox"
+    },
+    "PaletteTaskActions.dc.html": {
+      "x": 4560,
+      "y": 300,
+      "w": 1440,
+      "h": 900,
+      "title": "⌘K · tq タスクの行で → を押した · 操作の一覧が右下に重なる",
+      "page": "palette"
+    },
+    "PhonePaletteTaskActions.dc.html": {
+      "x": 6080,
+      "y": 300,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · tq タスクの行を長押しした",
+      "page": "palette"
+    },
+    "PaletteTaskSessions.dc.html": {
+      "x": 6550,
+      "y": 300,
+      "w": 1440,
+      "h": 900,
+      "title": "⌘K · tq タスクの行で ↵ を押した · そのセッションの一覧に変わる",
+      "page": "palette"
+    },
+    "PhonePaletteTaskSessions.dc.html": {
+      "x": 8070,
+      "y": 300,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · tq タスクの行を押した",
+      "page": "palette"
+    },
+    "PaletteSessionActions.dc.html": {
+      "x": 8540,
+      "y": 300,
+      "w": 1440,
+      "h": 900,
+      "title": "⌘K · セッションの行で → を押した",
+      "page": "palette"
     }
   },
   "order": [
@@ -4389,7 +4429,12 @@
     "FocusImage.dc.html",
     "FocusCancel.dc.html",
     "FocusTabs.dc.html",
-    "StatusBandKinds.dc.html"
+    "StatusBandKinds.dc.html",
+    "PaletteTaskActions.dc.html",
+    "PhonePaletteTaskActions.dc.html",
+    "PaletteTaskSessions.dc.html",
+    "PhonePaletteTaskSessions.dc.html",
+    "PaletteSessionActions.dc.html"
   ],
   "pages": [
     {
@@ -4552,9 +4597,9 @@
     "rowPaletteBasic": {
       "x": 0,
       "y": 0,
-      "text": "⌘K · 開く、# で絞る、Close this session",
+      "text": "⌘K · 開く、# で絞る、Close this session、→ で操作を選ぶ",
       "kind": "title1",
-      "maxW": 4480,
+      "maxW": 9980,
       "page": "palette"
     },
     "rowPaletteNewSession": {

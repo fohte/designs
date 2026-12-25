@@ -13,7 +13,7 @@
 body{margin:0}
 </style>
 </helmet>
-<div style="width: 2360px; height: 5640px; box-sizing: border-box; padding: 72px 96px; display: flex; flex-direction: column; gap: 40px; background: #0a0a0a; color: #d4d4d8; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 15px; line-height: 1.7">
+<div style="width: 2360px; height: 6480px; box-sizing: border-box; padding: 72px 96px; display: flex; flex-direction: column; gap: 40px; background: #0a0a0a; color: #d4d4d8; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 15px; line-height: 1.7">
 <header>
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; color: #fafafa"><span style="margin-right: 10px; color: #ef4444">&gt;</span>agent watch</div>
 <h1 style="margin: 12px 0 0; font-size: 32px; font-weight: 700; color: #fafafa">いまの画面の仕様</h1>
@@ -31,7 +31,7 @@ body{margin:0}
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2360,"height":5640}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2360,"height":6480}}'>
 class Component extends DCLogic {
   renderVals() {
     return {
@@ -191,6 +191,8 @@ class Component extends DCLogic {
         { title: '⌘K', items: [
           'tq タスクの番号は、どの画面でも tq-2048 と書きます。幅が足りないときは、番号を最後まで残してタスク名を縮め、2 文字分もなければタスク名を出しません。',
           '⌘K はセッション、tq タスク (#)、プロジェクト (@)、コマンド (>) を探して開きます。',
+          'tq タスクかプロジェクトの行で ↵ (iPhone は押す) を押すと、同じダイアログがそのセッションの一覧に変わります。選んだものは入力のチップになり、× か、入力が空のときの ⌫ で元の一覧に戻ります。チップがあるあいだは Sessions のタブが選ばれ、Tab は効きません。ほかのタブを押すと、チップを外してその一覧に移ります。',
+          '→ で、選んでいる行の操作の一覧を右下に重ねて開きます。後ろの一覧は残し、← で閉じます。先頭が ↵ と同じ操作です。tq タスクの行は Show sessions と、tq でそのタスクを開く Open in tq (一覧を開かなくても ⌘↵ で動く)、プロジェクトの行は Show sessions だけ、コマンドの行は Run command だけです。下のキーの案内は、選んでいる行で効くものに変わります。iPhone では行を長押しすると、同じ操作のシートが下から出ます。',
           'コマンドの Close this session は開いている会話を閉じ、Done 以外では確認を出します。Close all done は Done だけを確認なしで閉じます。',
           'コマンドの Restart all sessions now と Restart all sessions when idle は、確認ダイアログ (iPhone は下からのシート) を出します。Engine で対象を絞り、起動中の Claude Code と Codex、停止中の Claude Code の件数と、それぞれに起きることを表に出します。',
           'Update to the latest model (既定はオフ) をオンにすると、Claude Code のセッションを同じ系統の最新モデルに更新します。起動中のセッションは再起動したときに変わります。停止中のセッションは起動せず、次に再開したときに変わります。Engine が Codex のときは選べず、Codex のモデルは変わりません。別の Engine に戻すと、元のオン / オフに戻ります。',

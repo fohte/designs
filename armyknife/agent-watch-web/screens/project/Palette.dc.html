@@ -18,10 +18,11 @@ body{margin:0}
 <div style="flex: 1; min-width: 0"><dc-import name="Conversation" variant="question" hint-size="100%,900px"></dc-import></div>
 
 <div style="position: absolute; inset: 0; display: flex; justify-content: center; padding-top: 96px; box-sizing: border-box; background: rgba(0, 0, 0, 0.58)">
-<div role="dialog" aria-label="Jump to" style="width: 680px; height: 660px; box-sizing: border-box; display: flex; flex-direction: column; background: #161616; border: 1px solid #3f3f46">
+<div role="dialog" aria-label="Jump to" style="position: relative; width: 680px; height: 660px; box-sizing: border-box; display: flex; flex-direction: column; background: #161616; border: 1px solid #3f3f46">
 <div style="flex: none; height: 54px; display: flex; align-items: center; gap: 12px; padding: 0 16px; border-bottom: 1px solid #2a2a2a">
 <span aria-hidden="true" style="color: #8b8b94; font-size: 16px">⌕</span>
-<input aria-label="Jump to" value="{{query}}" placeholder="Jump to a session, tq task or project, or type &gt; for commands" style="flex: 1; min-width: 0; border: 0; outline: none; background: transparent; color: #fafafa; font-family: inherit; font-size: 15px">
+<sc-if value="{{picked}}" hint-placeholder-val="{{ false }}"><span style="flex: none; height: 24px; display: inline-flex; align-items: center; padding: 0 0 0 8px; background: #3f3f46; font-size: 12px"><span><span style="font-family: 'JetBrains Mono', monospace">tq-2048</span> 通知の信頼性を上げる</span><button type="button" aria-label="Remove tq-2048" style="width: 24px; height: 24px; padding: 0; border: 0; background: transparent; color: #a1a1aa; font-size: 13px">×</button></span></sc-if>
+<input aria-label="Jump to" value="{{query}}" placeholder="{{placeholder}}" style="flex: 1; min-width: 0; border: 0; outline: none; background: transparent; color: #fafafa; font-family: inherit; font-size: 15px">
 <kbd style="padding: 1px 6px; border: 1px solid #3f3f46; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #a1a1aa">esc</kbd>
 </div>
 <div role="tablist" aria-label="Scope" style="flex: none; height: 34px; display: flex; align-items: stretch; gap: 16px; padding: 0 16px; border-bottom: 1px solid #2a2a2a; font-size: 12px">
@@ -46,21 +47,27 @@ body{margin:0}
 </sc-for>
 </div>
 <div style="flex: none; height: 36px; display: flex; align-items: center; gap: 14px; padding: 0 16px; border-top: 1px solid #2a2a2a; font-size: 11.5px; color: #8b8b94">
-<span>↵ Open</span><span>⌘↵ Open beside</span><span>→ Actions</span><span>Tab Scope</span><span style="margin-left: auto; font-family: 'JetBrains Mono', monospace">#  task · @ project · &gt; command</span>
+<sc-for list="{{keys}}" as="k" hint-placeholder-count="4"><span>{{k}}</span></sc-for><span style="margin-left: auto; font-family: 'JetBrains Mono', monospace">{{prefixes}}</span>
 </div>
+<sc-if value="{{menu}}" hint-placeholder-val="{{ false }}"><div role="menu" aria-label="Actions" style="position: absolute; right: 8px; bottom: 44px; width: 300px; box-sizing: border-box; padding: 6px 0; background: #1f1f1f; border: 1px solid #3f3f46; box-shadow: 0 12px 36px rgb(0 0 0 / 45%)">
+<div style="padding: 2px 12px 6px; font-size: 11.5px; color: #8b8b94; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{target}}</div>
+<sc-for list="{{actions}}" as="a" hint-placeholder-count="2"><button type="button" role="menuitem" style="width: 100%; height: 32px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; border: 0; background: {{a.bg}}; color: #d4d4d8; font: inherit; text-align: left">{{a.label}}<kbd style="font: inherit; font-size: 11.5px; color: #a1a1aa">{{a.key}}</kbd></button></sc-for>
+</div></sc-if>
 </div>
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"scope":{"editor":"enum","options":["all","tasks","close"],"default":"all"},"$preview":{"width":1440,"height":900}}'>
+<script type="text/x-dc" data-dc-script data-props='{"scope":{"editor":"enum","options":["all","tasks","close","picked"],"default":"all"},"menu":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":900}}'>
 class Component extends DCLogic {
   renderVals() {
     const scope = this.props.scope ?? 'all';
     const tasks = scope === 'tasks';
     const close = scope === 'close';
+    // picked: the list after ↵ on tq-2048, holding only its sessions. menu: → opened the actions of the selected row.
+    const picked = scope === 'picked', menu = this.props.menu ?? false;
     const scopes = [['all', 'All'], ['sessions', 'Sessions'], ['tasks', 'tq tasks #'], ['projects', 'Projects @'], ['commands', 'Commands >']]
       .map(([id, label]) => {
-        const on = id === scope || (close && id === 'commands');
+        const on = id === scope || (close && id === 'commands') || (picked && id === 'sessions');
         return { label, selected: on ? 'true' : 'false', color: on ? '#fafafa' : '#a1a1aa', weight: on ? 700 : 400, underline: on ? '#fafafa' : 'transparent' };
       });
     let first = true;
@@ -72,7 +79,13 @@ class Component extends DCLogic {
     const ses = (status, unread, title, age, role, engine, taskRef, taskTitle, repo) =>
       pick({ isSession: true, isOther: false, pad: '6px 16px 7px', w: 680, status, unread, title, age, role, engine, taskRef, taskTitle, repo });
     // Close this session acts on the open conversation; only a Done session closes without asking.
-    const groups = close ? [
+    const groups = picked ? [
+      { title: 'SESSIONS', items: [
+        ses('Question', true, '通知の再送処理を見直す', '8s', 'development', 'claude', 'P1 tq-2048', '通知の信頼性を上げる', 'example/service'),
+        ses('Working', false, '再送の記録を残す', '30s', 'development', 'codex', 'P1 tq-2048', '通知の信頼性を上げる', 'example/service'),
+        ses('Done', false, '送信キューを分ける', '1h', 'development', 'claude', 'P1 tq-2048', '通知の信頼性を上げる', 'example/service')
+      ] }
+    ] : close ? [
       { title: 'COMMANDS', items: [
         it('›', 'Close this session', '通知の再送処理を見直す · Question · Asks before closing'),
         it('›', 'Close all done', 'Close every done session')
@@ -98,7 +111,16 @@ class Component extends DCLogic {
         it('›', 'Close all done', '')
       ] }
     ];
-    return { query: tasks ? '#20' : close ? '>close' : '', scopes, groups };
+    const actions = (tasks ? [['Show sessions', '↵'], ['Open in tq', '⌘↵']]
+      : [['Open session', '↵'], ['Open beside', '⌘↵'], ['Later', ''], ['Copy session ID', ''], ['Open in terminal', ''], ['Close this session', ''], ['Restart session', ''], ['Restart when idle', '']])
+      .map(([label, key], i) => ({ label, key, bg: i === 0 ? '#3f3f46' : 'transparent' }));
+    return {
+      query: tasks ? '#20' : close ? '>close' : '', scopes, groups, picked, menu, actions,
+      placeholder: picked ? 'Search its sessions' : 'Jump to a session, tq task or project, or type > for commands',
+      target: tasks ? 'tq-2048 通知の信頼性を上げる' : '通知の再送処理を見直す',
+      keys: menu ? ['↵ Run', '← Back'] : tasks ? ['↵ Show sessions', '⌘↵ Open in tq', '→ Actions', 'Tab Scope'] : ['↵ Open', '⌘↵ Open beside', '→ Actions', picked ? '⌫ Back' : 'Tab Scope'],
+      prefixes: picked ? '' : '#  task · @ project · > command'
+    };
   }
 }
 </script>

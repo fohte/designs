@@ -14,13 +14,14 @@ body{margin:0}
 a{color:#ef4444}
 </style>
 </helmet>
-<div style="width: 390px; height: 4000px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; padding: 40px 16px; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 15px; line-height: 1.55">
+<div style="width: 390px; height: 4770px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; padding: 40px 16px; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 15px; line-height: 1.55">
 
-<div style="font-size: 12.5px; color: #a1a1aa"><strong style="display: block; color: #fafafa; font-size: 13px">User</strong>Right-aligned, max 92%.</div>
-<article style="align-self: flex-end; max-width: 92%; display: flex; flex-direction: column; gap: 4px; margin-bottom: 24px">
-<div style="text-align: right; font-size: 12px; color: #8b8b94">You · 10:02</div>
-<div style="padding: 10px 14px; background: #1f1f1f">通知の再送処理を見直して。</div>
-</article>
+<div style="font-size: 12.5px; color: #a1a1aa"><strong style="display: block; color: #fafafa; font-size: 13px">User</strong>Right-aligned, max 92%. Past 12 lines, wrapped lines counted, only the first 10 show. Show all N lines opens the rest in place and turns into Show less, which folds it again.</div>
+<div style="align-self: stretch; display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px">
+<dc-import name="UserMessage" form="phone" m="{{short}}" hint-size="100%,66px"></dc-import>
+<dc-import name="UserMessage" form="phone" m="{{folded}}" hint-size="100%,290px"></dc-import>
+<dc-import name="UserMessage" form="phone" m="{{unfolded}}" hint-size="100%,360px"></dc-import>
+</div>
 
 <div style="font-size: 12.5px; color: #a1a1aa"><strong style="display: block; color: #fafafa; font-size: 13px">Assistant</strong>Markdown with no bubble. A code block has a bar with its language and Copy.</div>
 <article style="color: #d4d4d8; margin-bottom: 24px">
@@ -124,12 +125,16 @@ a{color:#ef4444}
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":4000}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":4770}}'>
 class Component extends DCLogic {
   renderVals() {
+    const you = ['通知の再送を直してほしい。', '', '今の動き', '- 失敗すると 5 秒待って送り直す', '- 何回でも続く', '', '直したあとの動き', '- 待ち時間は倍にしていく', '- 上限の回数で止める', '- 4xx は送り直さない', '- 止まった理由を出す', '', '終わったら変えたファイルを教えて。'].join('\n');
     const ok = { isTool: true, mark: '✓', color: '#a1a1aa', markLabel: 'Succeeded' };
     const long = 'queue.ts と client.ts がそれぞれ別に再送している。queue.ts は失敗すると固定で 5 秒待って送り直すので、相手のサーバーが落ちている間も同じ間隔で叩き続けてしまう。client.ts には回数の上限がない。retry() を 1 つ作って両方から呼び、待ち時間は試行ごとに倍にする。4xx は送り直しても通らないので、再送は 5xx とタイムアウトだけにする。';
     return {
+      short: { you: '通知の再送処理を見直して。', time: '10:02' },
+      folded: { you, time: '10:03' },
+      unfolded: { you, time: '10:03', open: true },
       rows: [
         { isThoughtClosed: true, text: 'まず再送がどこで行われているかを確かめる。' },
         { cmd: 'ok' },

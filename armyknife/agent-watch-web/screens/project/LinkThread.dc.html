@@ -15,6 +15,13 @@ a{color:#ef4444}
 </style>
 </helmet>
 <div style="position: absolute; inset: 0; display: flex; flex-direction: column; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: {{fs}}; line-height: 1.55">
+<sc-if value="{{band}}" hint-placeholder-val="{{ false }}">
+<div style="flex: none; box-sizing: border-box; display: flex; align-items: center; height: {{bandH}}; padding: 0 {{bandR}} 0 {{bandL}}; border-bottom: 1px solid #2a2a2a; background: #141414">
+<button type="button" aria-label="Go to this message: {{band.text}}" style="flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; gap: 10px; padding: 0; border: 0; background: transparent; color: #fafafa; font-family: inherit; font-size: 13px; text-align: left"><span style="flex: none; color: #8b8b94; font-size: 12px">You · {{band.time}}</span><span style="min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{band.text}}</span></button>
+<button type="button" aria-label="Previous message of mine" title="Previous message of mine" style="flex: none; width: {{bandH}}; height: 100%; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: #d4d4d8"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg></button>
+<button type="button" aria-label="Next message of mine" title="Next message of mine" style="flex: none; width: {{bandH}}; height: 100%; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: #d4d4d8"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg></button>
+</div>
+</sc-if>
 <div style="position: relative; flex: 1; min-height: 0; overflow: hidden">
 <div aria-live="polite" style="height: 100%; box-sizing: border-box; display: flex; flex-direction: column; justify-content: {{justify}}; gap: 14px; padding: {{pad}}">
 <sc-for list="{{items}}" as="it" hint-placeholder-count="5">
@@ -92,13 +99,14 @@ a{color:#ef4444}
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"form":{"editor":"enum","options":["pc","phone"],"default":"pc"},"scene":{"editor":"enum","options":["landed","loading","latest","missing","copy","ticks"],"default":"landed"},"$preview":{"width":740,"height":560}}'>
+<script type="text/x-dc" data-dc-script data-props='{"form":{"editor":"enum","options":["pc","phone"],"default":"pc"},"scene":{"editor":"enum","options":["landed","loading","latest","missing","copy","ticks","sticky"],"default":"landed"},"$preview":{"width":740,"height":560}}'>
 class Component extends DCLogic {
   renderVals() {
     const phone = (this.props.form ?? 'pc') === 'phone';
     // landed: opened from the link, the first 1.5 s. loading: scrolled down into the gap. latest: after Back to latest.
     // missing: the linked message is gone, so it opens at the latest. copy: the pointer is on a message (PC), or the message was tapped (iPhone; long-press stays text selection).
     // ticks: the pointer (PC) or the finger, while scrolling (iPhone), is on a tick of OwnMessageTicks. The other PC scenes draw the ticks at rest.
+    // sticky: scrolled down a long reply. band: your message that the top of the screen answers, while it is hidden above.
     const scene = this.props.scene ?? 'landed';
     const copyOn = scene === 'copy';
     const you = (time, text) => ({ isYou: true, time, text });
@@ -121,6 +129,16 @@ class Component extends DCLogic {
       tools('Edit client.rs · Edit queue.rs · Shell ×2'),
       text('残りは上限の回数だけです。決めてください。')
     ];
+    const reply = [
+      text('試行回数と待ち時間をログに出すようにしました。上限に達したときは、最後に失敗した理由も 1 行で出します。テストは全部通っています。'), tools('Edit client.rs · Edit queue.rs · Shell ×2'),
+      text('続けて、配信ログの保存期間も同じ設定から読むようにします。'), tools('Edit config.rs · Shell ×1'),
+      text('保存期間は 30 日のままにしています。変えるときは設定の 1 行だけで済みます。'), tools('Read ×2'),
+      text('呼び出し元をもう一度調べたところ、管理画面からの再送も同じ関数を通っていました。こちらも上限で止まります。')
+    ];
+    const band = scene === 'sticky' ? { time: '11:30', text: 'ログの出力もそろえておいて。上限に達したときの理由も 1 行で出して。管理画面からの再送も同じ形にしてほしい。終わったら、変えたファイルの一覧も教えて。' }
+      : scene === 'landed' ? (phone ? { time: '10:38', text: '再送の動きをステージングで測って。' } : null)
+      : scene === 'loading' ? null
+      : phone ? null : { time: '10:57', text: '上限は設定から渡せるようにして。' };
     // The 34 messages between the linked one and the latest; scrolling into it loads them in place.
     const gap = (loading) => ({ isGap: true, loading, idle: !loading });
     const S = {
@@ -130,7 +148,8 @@ class Component extends DCLogic {
       latest: { justify: 'flex-end', items: latest },
       missing: { justify: 'flex-end', items: latest },
       copy: { justify: 'flex-end', items: latest },
-      ticks: { justify: 'flex-end', items: latest }
+      ticks: { justify: 'flex-end', items: latest },
+      sticky: { justify: 'flex-start', items: reply }
     }[scene];
     const pcX = 'max(24px, calc((100% - 672px) / 2))';
     const missing = scene === 'missing';
@@ -159,7 +178,8 @@ class Component extends DCLogic {
       barLabeled: phone,
       gapHint: !phone,
       missing,
-      form: phone ? 'phone' : 'pc', ticks: !phone || scene === 'ticks', ticksOpen: scene === 'ticks', ticksView: scene === 'landed' ? 58 : scene === 'loading' ? 66 : 88,
+      band, bandH: phone ? '44px' : '36px', bandL: phone ? '16px' : pcX, bandR: phone ? '0' : pcX,
+      form: phone ? 'phone' : 'pc', ticks: !phone || scene === 'ticks', ticksOpen: scene === 'ticks', ticksView: scene === 'sticky' ? 80 : scene === 'landed' ? 58 : scene === 'loading' ? 66 : 88,
       ovX: phone ? '12px' : pcX,
       ovPad: phone ? '6px 4px 6px 12px' : '10px 10px 10px 14px',
       pill: scene === 'landed' || scene === 'loading',

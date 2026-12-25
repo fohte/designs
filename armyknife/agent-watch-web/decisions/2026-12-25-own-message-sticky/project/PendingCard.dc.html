@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>An open item in the waiting list</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="box-sizing: border-box; width: 100%; padding: {{pad}}; display: flex; flex-direction: column; gap: 10px; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: {{fs}}; line-height: 1.55">
+<sc-if value="{{it.detail}}" hint-placeholder-val="{{ true }}"><div style="font-size: {{detailFs}}; color: #d4d4d8">{{it.detail}}</div></sc-if>
+<sc-if value="{{it.place}}" hint-placeholder-val="{{ false }}"><dc-import name="DetailsPlace" place="{{it.place}}" form="{{form}}" hint-size="100%,260px"></dc-import></sc-if>
+<sc-if value="{{isProposal}}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; gap: 7px">
+<sc-for list="{{options}}" as="o" hint-placeholder-count="2">
+<label style="display: grid; grid-template-columns: 15px 1fr; gap: 10px; padding: {{optPad}}; background: #141414; outline: {{o.outline}}; outline-offset: -2px">
+<span style="width: 15px; height: 15px; box-sizing: border-box; margin-top: 3px; border-radius: 50%; border: {{o.radio}}"></span>
+<span style="display: flex; flex-direction: column; gap: 3px">
+<span style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><strong>{{o.label}}</strong><sc-if value="{{o.recommended}}" hint-placeholder-val="{{ false }}"><span style="padding: 0 6px; border: 1px solid #a1a1aa; font-size: 11px; color: #a1a1aa">Recommended</span></sc-if></span>
+<span style="font-size: {{detailFs}}; color: #d4d4d8">{{o.desc}}</span>
+<sc-if value="{{o.pro}}" hint-placeholder-val="{{ true }}"><span style="font-size: 12.5px; color: #a1a1aa">+ {{o.pro}}</span></sc-if>
+<sc-if value="{{o.con}}" hint-placeholder-val="{{ true }}"><span style="font-size: 12.5px; color: #a1a1aa">− {{o.con}}</span></sc-if>
+</span>
+</label>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{hasComment}}" hint-placeholder-val="{{ true }}"><textarea aria-label="Comment" rows="{{rows}}" placeholder="Comment (optional)" style="display: block; width: 100%; box-sizing: border-box; padding: {{taPad}}; border: 1px solid {{taLine}}; outline: none; background: #141414; color: #fafafa; font-family: inherit; font-size: {{taFs}}; line-height: 1.5; resize: none" value="{{it.comment}}"></textarea></sc-if>
+<div style="display: flex; align-items: center; gap: 8px">
+<button type="button" style="flex: {{btnFlex}}; height: {{btnH}}; padding: 0 12px; border: 1px solid #fafafa; background: #fafafa; color: #0a0a0a; font-family: inherit; font-size: {{btnFs}}; font-weight: 700; white-space: nowrap">{{main}}</button>
+<sc-if value="{{sub}}" hint-placeholder-val="{{ true }}"><button type="button" style="flex: {{btnFlex}}; height: {{btnH}}; padding: 0 12px; border: 1px solid #3f3f46; background: transparent; color: #d4d4d8; font-family: inherit; font-size: {{btnFs}}; white-space: nowrap">{{sub}}</button></sc-if>
+<sc-if value="{{keys}}" hint-placeholder-val="{{ false }}"><span style="margin-left: auto; font-size: 11.5px; color: #8b8b94">1 / 2 to pick · ⌘↵ to send</span></sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"item":{"editor":null},"phone":{"editor":"boolean","default":false},"$preview":{"width":672,"height":140}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const phone = this.props.phone ?? false;
+    // item: an entry of the lists in Pending. chosen: the option it was answered with, if it was. place: its text is a Markdown sample drawn by DetailsPlace.
+    const it = { detail: '', place: '', comment: '', options: [], ...(this.props.item ?? { kind: 'To-do', detail: '次の通知が届いたときに、音が鳴るかを確かめてください。' }) };
+    const proposal = it.kind === 'Proposal', todo = it.kind === 'To-do', review = it.kind === 'Review';
+    return {
+      it, form: phone ? 'phone' : 'desktop',
+      isProposal: proposal, hasComment: !review, keys: proposal && !phone,
+      options: it.options.map((o, i) => ({ pro: '', con: '', recommended: false, ...o, outline: (it.chosen == null ? o.recommended : i === it.chosen) ? '2px solid #fafafa' : 'none', radio: (it.chosen == null ? o.recommended : i === it.chosen) ? '5px solid #fafafa' : '1px solid #71717a' })),
+      main: proposal ? 'Choose' : todo ? 'Mark done' : 'Review in crit →',
+      sub: proposal ? 'Ask for another option' : todo ? 'Reject' : '',
+      pad: phone ? '2px 14px 14px' : '2px 16px 14px', fs: phone ? '15px' : '14px', detailFs: phone ? '14px' : '13px',
+      optPad: phone ? '12px' : '10px', rows: phone || it.comment ? 2 : 1, taPad: phone ? '8px 10px' : '6px 8px', taFs: phone ? '16px' : '13px', taLine: it.comment ? '#fafafa' : '#3f3f46',
+      btnH: phone ? '44px' : '28px', btnFs: phone ? '13.5px' : '12px', btnFlex: phone ? '1 1 auto' : 'none'
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -3968,6 +3968,20 @@
       "w": 480,
       "h": 560,
       "page": "components"
+    },
+    "ConversationSticky.dc.html": {
+      "x": 0,
+      "y": 39820,
+      "w": 1440,
+      "h": 900,
+      "page": "conversation"
+    },
+    "PhoneChatSticky.dc.html": {
+      "x": 1520,
+      "y": 39820,
+      "w": 390,
+      "h": 844,
+      "page": "conversation"
     }
   },
   "order": [
@@ -4467,7 +4481,9 @@
     "PeerMessage.dc.html",
     "OwnMessageTicks.dc.html",
     "ConversationTicks.dc.html",
-    "PhoneChatTicks.dc.html"
+    "PhoneChatTicks.dc.html",
+    "ConversationSticky.dc.html",
+    "PhoneChatSticky.dc.html"
   ],
   "pages": [
     {
@@ -5167,6 +5183,14 @@
       "x": 0,
       "y": 38200,
       "text": "会話の全体での自分のメッセージの位置 · 目盛りに乗せると前後の文を出し、押すとそこへ移る",
+      "kind": "title1",
+      "maxW": 1910,
+      "page": "conversation"
+    },
+    "rowSticky": {
+      "x": 0,
+      "y": 39520,
+      "text": "長い返事を読んでいるとき · もとの自分のメッセージを上に 1 行で貼り、↑ ↓ で前後へ移る",
       "kind": "title1",
       "maxW": 1910,
       "page": "conversation"

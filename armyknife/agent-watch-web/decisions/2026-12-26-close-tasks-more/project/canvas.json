@@ -1,0 +1,64 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-25T16:50:20Z"
+  },
+  "title": "止まっていないほかの状態で、残ったタスクを確認に出すか",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "close-tasks-more-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1110,
+      "h": 900,
+      "title": "今のまま"
+    },
+    "close-tasks-more-add.dc.html": {
+      "x": 1190,
+      "y": 0,
+      "w": 1110,
+      "h": 1440,
+      "title": "いつもの文の下に足す"
+    },
+    "close-tasks-more-replace.dc.html": {
+      "x": 2380,
+      "y": 0,
+      "w": 1110,
+      "h": 1340,
+      "title": "見出しと文を替える"
+    },
+    "CloseMore.dc.html": {
+      "x": 0,
+      "y": 1560,
+      "w": 612,
+      "h": 900
+    },
+    "ConfirmDialog.dc.html": {
+      "x": 700,
+      "y": 1560,
+      "w": 380,
+      "h": 200
+    }
+  },
+  "order": [
+    "CloseMore.dc.html",
+    "ConfirmDialog.dc.html",
+    "close-tasks-more-add.dc.html",
+    "close-tasks-more-current.dc.html",
+    "close-tasks-more-replace.dc.html"
+  ],
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-12-23T12:52:59Z"
+    }
+  ]
+}

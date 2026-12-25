@@ -13,11 +13,11 @@
 body{margin:0}
 </style>
 </helmet>
-<div style="width: 1440px; height: 1340px; box-sizing: border-box; display: grid; grid-template-columns: repeat(3, 380px); grid-auto-rows: min-content; justify-content: center; align-content: center; gap: 40px 56px; padding: 48px; background: #050505; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 13px; line-height: 1.55">
+<div style="width: 1840px; height: 1400px; box-sizing: border-box; display: grid; grid-template-columns: repeat(4, 380px); grid-auto-rows: min-content; justify-content: center; align-content: center; gap: 40px 56px; padding: 48px; background: #050505; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 13px; line-height: 1.55">
 <sc-for list="{{kinds}}" as="k" hint-placeholder-count="9">
 <div style="display: flex; flex-direction: column; gap: 10px">
 <span style="font-size: 12px; color: #a1a1aa">{{k.label}}</span>
-<dc-import name="ConfirmDialog" form="modal" head="{{k.head}}" body="{{k.body}}" action="{{k.action}}" session="{{ k.session }}" groups="{{ k.groups }}" hint-size="100%,200px"></dc-import>
+<dc-import name="ConfirmDialog" form="modal" head="{{k.head}}" body="{{k.body}}" more="{{k.more}}" action="{{k.action}}" session="{{ k.session }}" groups="{{ k.groups }}" hint-size="100%,200px"></dc-import>
 </div>
 </sc-for>
 <div style="display: flex; flex-direction: column; gap: 10px">
@@ -26,10 +26,17 @@ body{margin:0}
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1340}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1840,"height":1400}}'>
 class Component extends DCLogic {
   renderVals() {
     const s = (state, dot, round, title) => ({ state, dot, round, color: dot, title });
+    const running = [
+      { text: 'Background tasks (2)', items: [{ name: 'ベンチマークを回す', time: '4m 10s' }, { name: '開発サーバー', time: '12m 40s' }] },
+      { text: 'Subagents (1)', items: [{ name: '使われていない設定を探す', time: '1m 52s' }] }
+    ];
+    const waiting = { session: s('Waiting', '#a1a1aa', true, '古い設定を洗い出す'), head: 'Stop and close this session?', body: 'These are still running. Closing stops them and ends the session.', action: 'Stop and close' };
+    // Every other state keeps its own copy and adds this line and the list when something is still running.
+    const more = 'These are still running too. Closing also stops them.';
     // The heading names what closing throws away: the work in progress for Working, the pending ask for the rest.
     return {
       kinds: [
@@ -42,10 +49,11 @@ class Component extends DCLogic {
         { label: 'Needs action · Error', session: s('Error', '#f87171', false, '統合テストの失敗を直す'), head: 'Close with the error unresolved?', body: 'Its last run failed (the test exited with code 101). Closing ends the session without fixing it.', action: 'Close session' },
         { label: 'Later', session: s('Later', '#a1a1aa', true, 'ログの保存期間を見直す'), head: 'Close this session?', body: 'You set it aside for later. Closing ends the session, and it leaves Later.', action: 'Close session' },
         { label: 'Waiting', session: s('Waiting', '#a1a1aa', true, 'README の手順を直す'), head: 'Close this session?', body: 'It is waiting for your next message. Closing ends the session.', action: 'Close session' },
-        { label: 'Waiting · Background tasks and subagents still running', session: s('Waiting', '#a1a1aa', true, '古い設定を洗い出す'), head: 'Stop and close this session?', body: 'These are still running. Closing stops them and ends the session.', action: 'Stop and close', groups: [
-          { text: 'Background tasks (2)', items: [{ name: 'ベンチマークを回す', time: '4m 10s' }, { name: '開発サーバー', time: '12m 40s' }] },
-          { text: 'Subagents (1)', items: [{ name: '使われていない設定を探す', time: '1m 52s' }] }
-        ] }
+        { label: 'Waiting · Background tasks and subagents still running', ...waiting, groups: running },
+        { label: 'Loading what is still running', ...waiting, groups: [{ text: 'Background tasks (2)', bones: [{ w: '46%' }, { w: '30%' }] }, { text: 'Subagents (1)', bones: [{ w: '56%' }] }] },
+        { label: 'What is still running could not be loaded', ...waiting, groups: [{ fail: 'Could not load what is still running.' }] },
+        { label: 'Needs action · Question, with something still running', session: s('Question', '#fbbf24', false, '通知の再送処理を見直す'), head: 'Close without answering?', body: 'It is waiting for your answer to a question. Closing ends the session, and the question stays unanswered.', action: 'Close session', more, groups: running },
+        { label: 'Working, with something still running', session: s('Working · 18s', '#60a5fa', true, '配信メトリクスを追加する'), head: 'Stop and close this session?', body: 'It is working now. Closing stops the work in progress and ends the session.', action: 'Stop and close', more, groups: running }
       ]
     };
   }

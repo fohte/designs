@@ -1,0 +1,56 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-25T16:50:20Z"
+  },
+  "title": "残ったタスクの一覧を読み込む間と、読めなかったとき",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "close-tasks-unread-bones.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1110,
+      "h": 1260,
+      "title": "見出しと灰色の仮の行"
+    },
+    "close-tasks-unread-spin.dc.html": {
+      "x": 1190,
+      "y": 0,
+      "w": 1110,
+      "h": 1160,
+      "title": "読み込み中の 1 行"
+    },
+    "CloseMore.dc.html": {
+      "x": 0,
+      "y": 1560,
+      "w": 612,
+      "h": 900
+    },
+    "ConfirmDialog.dc.html": {
+      "x": 700,
+      "y": 1560,
+      "w": 380,
+      "h": 200
+    }
+  },
+  "order": [
+    "CloseMore.dc.html",
+    "ConfirmDialog.dc.html",
+    "close-tasks-unread-bones.dc.html",
+    "close-tasks-unread-spin.dc.html"
+  ],
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-12-23T12:52:59Z"
+    }
+  ]
+}

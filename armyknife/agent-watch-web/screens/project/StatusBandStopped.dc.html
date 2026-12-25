@@ -13,11 +13,11 @@
 body{margin:0}
 </style>
 </helmet>
-<main style="width: 1290px; height: 1040px; box-sizing: border-box; padding: 32px 40px; overflow: hidden; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 14px; line-height: 1.55">
+<main style="width: 1290px; height: 1240px; box-sizing: border-box; padding: 32px 40px; overflow: hidden; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 14px; line-height: 1.55">
 <h1 style="margin: 0; font-size: 18px; font-weight: 700">A stopped session</h1>
 <p style="margin: 6px 0 0; color: #a1a1aa; font-size: 13px">The square has the color the navigation gives the session, and the label names why it stopped. The text stays as the session wrote it. The hourglass is only for a session that waits for other work.</p>
 <div style="display: flex; flex-direction: column; gap: 24px; margin-top: 20px">
-<sc-for list="{{rows}}" as="r" hint-placeholder-count="7">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="9">
 <section style="display: flex; flex-direction: column; gap: 8px; padding-top: 14px; border-top: 1px solid #2a2a2a">
 <h2 style="margin: 0; font-size: 13px; font-weight: 700">{{r.title}}</h2>
 <div style="display: grid; grid-template-columns: 760px 390px; column-gap: 60px; align-items: start">
@@ -29,7 +29,7 @@ body{margin:0}
 </div>
 </main>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1290,"height":1040}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1290,"height":1240}}'>
 class Component extends DCLogic {
   renderVals() {
     const tasks = [{ name: 'テストを流す', time: '4m 10s' }], none = [];
@@ -37,6 +37,8 @@ class Component extends DCLogic {
       rows: [
         { title: 'Proposal', state: 'proposal', tasks: none, open: false },
         { title: 'To-do', state: 'todo', tasks: none, open: false },
+        { title: 'Plan', state: 'plan', tasks: none, open: false },
+        { title: 'Review', state: 'review', tasks: none, open: false },
         { title: 'Stopped without saying why', state: 'stopped', tasks: none, open: false },
         { title: 'Error', state: 'error', tasks: none, open: false },
         { title: 'Error · tapped', state: 'error', tasks: none, open: true },

@@ -73,7 +73,7 @@ body{margin:0}
 </div>
 </sc-if>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"mark":{"editor":"enum","options":["","waiting","question","error","later","done"],"default":""},"state":{"editor":"enum","options":["working","compacting","background","crit","critBg","drafts","question","permission","proposal","todo","stopped","error","later","waiting","idle"],"default":"crit"},"phone":{"editor":"boolean","default":false},"open":{"editor":"boolean","default":false},"label":{"editor":"text","default":""},"detail":{"editor":"text","default":""},"full":{"editor":"text","default":""},"links":{"editor":null},"targets":{"editor":null},"tasks":{"editor":null},"subagents":{"editor":null},"$preview":{"width":760,"height":60}}'>
+<script type="text/x-dc" data-dc-script data-props='{"mark":{"editor":"enum","options":["","waiting","question","error","later","done"],"default":""},"state":{"editor":"enum","options":["working","compacting","background","crit","critBg","drafts","question","permission","proposal","todo","plan","review","stopped","error","later","waiting","idle"],"default":"crit"},"phone":{"editor":"boolean","default":false},"open":{"editor":"boolean","default":false},"label":{"editor":"text","default":""},"detail":{"editor":"text","default":""},"full":{"editor":"text","default":""},"links":{"editor":null},"targets":{"editor":null},"tasks":{"editor":null},"subagents":{"editor":null},"$preview":{"width":760,"height":60}}'>
 class Component extends DCLogic {
   renderVals() {
     const st = this.props.state ?? 'crit';
@@ -95,6 +95,8 @@ class Component extends DCLogic {
       // A stopped session names what the navigation marks it with. The detail is what the session wrote when it stopped.
       proposal: { kind: 'low', tone: 'neutral', label: 'Proposal', detail: '保存期間の案を 3 つ出しました', font: sans },
       todo: { kind: 'low', tone: 'neutral', label: 'To-do', detail: '実機で通知の音を確かめてください', font: sans },
+      plan: { kind: 'low', tone: 'neutral', label: 'Plan', detail: '保存期間を段階的に変える計画', font: sans },
+      review: { kind: 'low', tone: 'neutral', label: 'Review', detail: '保存期間の変更の PR を出しました', font: sans },
       stopped: { kind: 'low', tone: 'neutral', label: 'Stopped', detail: '文面を 2 か所直しました', font: sans },
       error: { kind: 'low', tone: 'neutral', label: 'Error', detail: 'API Error: Connection reset', font: sans },
       later: { kind: 'low', tone: 'neutral', label: 'Later', detail: 'テストの結果を待っています', font: sans },
@@ -102,7 +104,7 @@ class Component extends DCLogic {
     }[st];
     const tone = T ? T.tone : 'neutral';
     const warn = tone === 'warning';
-    const stoppedColor = { proposal: '#fbbf24', todo: '#fbbf24', stopped: '#fbbf24', error: '#f87171', later: '#a1a1aa' }[st];
+    const stoppedColor = { proposal: '#fbbf24', todo: '#fbbf24', plan: '#fbbf24', review: '#fbbf24', stopped: '#fbbf24', error: '#f87171', later: '#a1a1aa' }[st];
     const crit = !!T && T.kind === 'crit';
     // mark: what the session was doing before /compact. Compacting keeps the mark the navigation shows for it; only a running turn is blue.
     const mark = st === 'compacting' ? this.props.mark ?? '' : '';

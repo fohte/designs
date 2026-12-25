@@ -1,0 +1,49 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-26T00:00:00Z"
+  },
+  "title": "Plan と PR の merge 待ちの帯",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "plan-review-band-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 960,
+      "h": 300,
+      "title": "今のまま"
+    },
+    "plan-review-band-same.dc.html": {
+      "x": 0,
+      "y": 420,
+      "w": 960,
+      "h": 300,
+      "title": "同じ形にし、Plan と Review と出す"
+    },
+    "StatusBand.dc.html": {
+      "x": 0,
+      "y": 840,
+      "w": 760,
+      "h": 60
+    }
+  },
+  "order": [
+    "StatusBand.dc.html",
+    "plan-review-band-current.dc.html",
+    "plan-review-band-same.dc.html"
+  ],
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-12-23T12:52:59Z"
+    }
+  ]
+}

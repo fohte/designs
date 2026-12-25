@@ -15,8 +15,8 @@ body{margin:0}
 </helmet>
 <div style="width: 100%; box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-end; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: {{fs}}; line-height: 1.55">
 <article aria-label="{{aria}}" style="max-width: {{maxW}}; min-width: {{minW}}; display: flex; flex-direction: column; gap: 4px">
-<div style="display: {{labelDisplay}}; justify-content: flex-end; gap: 8px; text-align: right; font-size: 12px; color: #8b8b94">You · {{time}}</div>
-<div style="background: #1f1f1f; color: {{bubbleColor}}; overflow-wrap: anywhere">
+<div style="display: flex; justify-content: flex-end; align-items: center; gap: 6px; min-height: {{labelH}}; font-size: 12px; color: #8b8b94"><span>You · {{time}}</span><sc-if value="{{waits}}" hint-placeholder-val="{{ false }}"><button type="button" style="height: {{labelH}}; margin-left: 8px; padding: 0 {{rowPad}}; border: 0; background: transparent; color: #fafafa; font-family: inherit; font-size: {{rowFs}}">Send now</button><button type="button" style="height: {{labelH}}; padding: 0 {{rowPad}}; border: 0; background: transparent; color: #a1a1aa; font-family: inherit; font-size: {{rowFs}}">Cancel</button></sc-if></div>
+<div style="align-self: {{bubbleAlign}}; border: {{bubbleBorder}}; background: {{bubbleBg}}; color: {{bubbleColor}}; overflow-wrap: anywhere">
 <div style="padding: 10px 14px; white-space: pre-wrap">{{text}}</div>
 <sc-if value="{{foldLabel}}" hint-placeholder-val="{{ false }}"><button type="button" aria-expanded="{{isOpen}}" style="width: 100%; height: {{foldH}}; display: flex; align-items: center; gap: 6px; padding: 0 14px; border: 0; border-top: 1px solid #3f3f46; background: transparent; color: #a1a1aa; font-family: inherit; font-size: 12.5px; text-align: left"><span aria-hidden="true" style="color: #8b8b94">{{foldMark}}</span>{{foldLabel}}</button></sc-if>
 </div>
@@ -45,6 +45,7 @@ class Component extends DCLogic {
     // m: a timeline entry { you, time, undelivered, count, open }. Past 12 lines only the first 10 show, unless open.
     // undelivered: no | resend (the session runs again: Resend / Discard) | resumeResend (the session has ended: one button resumes it, then resends)
     // | resending (after Resume and resend) | grouped (one of several undelivered messages; the band and buttons sit under the last one, which carries count).
+    // time: Queued = sent, but the agent has not read it yet. Sends when idle = held until the session is idle. Both are a dashed outline with Send now and Cancel in the name row.
     const m = this.props.m ?? { you: 'PR の説明に計測値の例も足して。', time: '14:31', undelivered: 'resend' };
     const phone = (this.props.form ?? 'pc') === 'phone';
     const lines = m.you.split('\n');
@@ -59,10 +60,12 @@ class Component extends DCLogic {
     const failed = { head: many ? count + ' messages were not delivered.' : 'Not delivered.', text: 'The session exited before it read ' + (many ? 'them.' : 'this message.') };
     const T = u === 'resending' ? { head: 'Resending…', text: 'It is sent once the session is running.' } : failed;
     const off = u !== 'no';
+    const waits = !off && (m.time === 'Queued' || m.time === 'Sends when idle');
     const hasBand = off && u !== 'grouped';
     return {
       fs: phone ? '15px' : '14px',
-      labelDisplay: phone ? 'block' : 'flex',
+      waits, labelH: waits ? (phone ? '44px' : '24px') : '0', rowPad: phone ? '10px' : '4px', rowFs: phone ? '13px' : '12px',
+      bubbleAlign: waits ? 'flex-end' : 'stretch', bubbleBorder: waits ? '1px dashed #71717a' : '0', bubbleBg: waits ? 'transparent' : '#1f1f1f',
       smallFs: phone ? '13px' : '12.5px',
       maxW: phone ? '92%' : '80%',
       minW: hasBand ? (phone ? '100%' : '420px') : '0',

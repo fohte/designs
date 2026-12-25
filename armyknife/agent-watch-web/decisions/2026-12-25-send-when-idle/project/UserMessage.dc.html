@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Your message</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 100%; box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-end; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: {{fs}}; line-height: 1.55">
+<article aria-label="{{aria}}" style="max-width: {{maxW}}; min-width: {{minW}}; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; justify-content: flex-end; align-items: center; gap: 6px; min-height: {{labelH}}; font-size: 12px; color: {{labelC}}"><sc-if value="{{qClock}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg></sc-if><span>You · {{time}}</span><sc-if value="{{bRow}}" hint-placeholder-val="{{ false }}"><button type="button" style="height: {{labelH}}; margin-left: 8px; padding: 0 {{rowPad}}; border: 0; background: transparent; color: #fafafa; font-family: inherit; font-size: {{heldFs}}">Send now</button><button type="button" style="height: {{labelH}}; padding: 0 {{rowPad}}; border: 0; background: transparent; color: #a1a1aa; font-family: inherit; font-size: {{heldFs}}">Cancel</button></sc-if></div>
+<div style="position: relative; align-self: {{bubbleAlign}}; border: {{bubbleBorder}}; background: {{bubbleBg}}; color: {{bubbleColor}}; overflow-wrap: anywhere">
+<div style="padding: 10px 14px; white-space: pre-wrap">{{text}}</div>
+<sc-if value="{{bStrip}}" hint-placeholder-val="{{ false }}"><div style="display: grid; grid-template-columns: 1fr 1fr; border-top: 1px dashed #71717a"><button type="button" style="height: {{stripH}}; display: flex; align-items: center; justify-content: center; gap: 6px; border: 0; background: transparent; color: #fafafa; font-family: inherit; font-size: {{heldFs}}"><svg width="{{icoS}}" height="{{icoS}}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg>Send now</button><button type="button" style="height: {{stripH}}; display: flex; align-items: center; justify-content: center; gap: 6px; border: 0; border-left: 1px dashed #71717a; background: transparent; color: #a1a1aa; font-family: inherit; font-size: {{heldFs}}"><svg width="{{icoS}}" height="{{icoS}}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>Cancel</button></div></sc-if>
+<sc-if value="{{bIcons}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; top: 0; right: 100%; bottom: 0; display: flex; align-items: center; padding-right: 4px; color: #a1a1aa"><button type="button" aria-label="Cancel" title="Cancel" style="width: {{icoB}}; height: {{icoB}}; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: #a1a1aa"><svg width="{{icoS}}" height="{{icoS}}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button><button type="button" aria-label="Send now" title="Send now" style="width: {{icoB}}; height: {{icoB}}; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: #fafafa"><svg width="{{icoS}}" height="{{icoS}}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg></button></div></sc-if>
+<sc-if value="{{qSpin}}" hint-placeholder-val="{{ false }}"><span role="img" aria-label="Not read yet" style="position: absolute; top: 0; right: 100%; bottom: 0; display: flex; align-items: center; padding-right: 10px; color: #a1a1aa"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56"></path></svg></span></sc-if>
+<sc-if value="{{foldLabel}}" hint-placeholder-val="{{ false }}"><button type="button" aria-expanded="{{isOpen}}" style="width: 100%; height: {{foldH}}; display: flex; align-items: center; gap: 6px; padding: 0 14px; border: 0; border-top: 1px solid #3f3f46; background: transparent; color: #a1a1aa; font-family: inherit; font-size: 12.5px; text-align: left"><span aria-hidden="true" style="color: #8b8b94">{{foldMark}}</span>{{foldLabel}}</button></sc-if>
+</div>
+<sc-if value="{{isHeld}}" hint-placeholder-val="{{ false }}"><div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px"><button type="button" style="height: {{heldH}}; padding: 0 12px; border: 1px solid #3f3f46; background: transparent; color: #fafafa; font-family: inherit; font-size: {{heldFs}}">Send now</button><button type="button" style="height: {{heldH}}; padding: 0 12px; border: 1px solid #3f3f46; background: transparent; color: #fafafa; font-family: inherit; font-size: {{heldFs}}">Cancel</button></div></sc-if>
+<sc-if value="{{hasBand}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="margin-top: -4px; box-sizing: border-box; display: flex; flex-direction: {{bandDir}}; align-items: {{bandAlign}}; gap: {{bandGap}}; padding: {{bandPad}}; border: 1px solid #5b2323; border-top: 0; background: #1a1111; font-size: {{smallFs}}">
+<div style="flex: 1; min-width: 0; display: flex; align-items: flex-start; gap: 8px">
+<span style="flex: none; display: inline-flex; padding-top: 3px; color: {{iconColor}}">
+<sc-if value="{{spin}}" hint-placeholder-val="{{ false }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56"></path></svg></sc-if>
+<sc-if value="{{notSpin}}" hint-placeholder-val="{{ true }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></svg></sc-if>
+</span>
+<span style="min-width: 0"><strong style="color: {{headColor}}">{{bandHead}}</strong> <span style="color: #d4d4d8">{{bandText}}</span></span>
+</div>
+<sc-if value="{{hasBtns}}" hint-placeholder-val="{{ true }}">
+<div style="flex: none; display: {{btnDisplay}}; grid-template-columns: 1fr 1fr; gap: 8px">
+<sc-for list="{{btns}}" as="b" hint-placeholder-count="2"><button type="button" style="min-height: {{btnH}}; padding: 0 12px; border: 1px solid {{b.border}}; background: {{b.bg}}; color: {{b.color}}; font-family: inherit; font-size: {{btnFs}}; font-weight: {{b.weight}}; white-space: nowrap">{{b.label}}</button></sc-for>
+</div>
+</sc-if>
+</div>
+</sc-if>
+</article>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"form":{"editor":"enum","options":["pc","phone"],"default":"pc"},"m":{"editor":null},"$preview":{"width":640,"height":120}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // m: a timeline entry { you, time, undelivered, count, open }. Past 12 lines only the first 10 show, unless open.
+    // undelivered: no | resend (the session runs again: Resend / Discard) | resumeResend (the session has ended: one button resumes it, then resends)
+    // | resending (after Resume and resend) | grouped (one of several undelivered messages; the band and buttons sit under the last one, which carries count).
+    const m = this.props.m ?? { you: 'PR の説明に計測値の例も足して。', time: '14:31', undelivered: 'resend' };
+    const phone = (this.props.form ?? 'pc') === 'phone';
+    const lines = m.you.split('\n');
+    const long = lines.length > 12;
+    const u = m.undelivered ?? 'no';
+    const count = m.count ?? 1;
+    const many = count > 1;
+    const n = many ? ' ' + count : '';
+    const primary = (label) => ({ label, border: '#fafafa', bg: '#fafafa', color: '#0a0a0a', weight: '700' });
+    const discard = { label: 'Discard' + n, border: '#3f3f46', bg: 'transparent', color: '#d4d4d8', weight: '400' };
+    const btns = { resend: [primary('Resend' + n), discard], resumeResend: [primary('Resume and resend' + n), discard] }[u] ?? [];
+    const failed = { head: many ? count + ' messages were not delivered.' : 'Not delivered.', text: 'The session exited before it read ' + (many ? 'them.' : 'this message.') };
+    const T = u === 'resending' ? { head: 'Resending…', text: 'It is sent once the session is running.' } : failed;
+    const off = u !== 'no';
+    // held: waits until the session is idle; btn: where Send now and Cancel sit. queued: how a message the agent has not read yet looks.
+    const b = m.held ? (m.btn ?? 'box') : '', q = m.queued ?? '', dashed = !!m.held || q === 'dashed';
+    const hasBand = off && u !== 'grouped';
+    return {
+      fs: phone ? '15px' : '14px',
+      labelDisplay: phone ? 'block' : 'flex',
+      smallFs: phone ? '13px' : '12.5px',
+      maxW: phone ? '92%' : '80%',
+      minW: hasBand ? (phone ? '100%' : '420px') : '0',
+      aria: off && u !== 'resending' ? 'Your message, not delivered' : 'Your message',
+      text: long && !m.open ? lines.slice(0, 10).join('\n') : m.you, time: m.time,
+      foldLabel: long ? (m.open ? 'Show less' : `Show all ${lines.length} lines`) : '',
+      foldMark: m.open ? '▾' : '▸', isOpen: m.open ? 'true' : 'false', foldH: phone ? '44px' : '32px',
+      bubbleColor: q === 'dim' ? '#8b8b94' : off && u !== 'resending' ? '#d4d4d8' : '#fafafa',
+      bubbleAlign: b === 'row' ? 'flex-end' : 'stretch', bubbleBorder: dashed ? '1px dashed #71717a' : q === 'dim' ? '1px solid #2a2a2a' : '0', bubbleBg: dashed || q === 'dim' ? 'transparent' : '#1f1f1f', isHeld: b === 'box', bRow: b === 'row', bStrip: b === 'strip', bIcons: b === 'icons', qClock: q === 'dim', qSpin: q === 'spin', labelH: b === 'row' ? (phone ? '44px' : '24px') : '0', labelC: '#8b8b94', rowPad: phone ? '10px' : '4px', stripH: phone ? '44px' : '30px', icoB: phone ? '44px' : '28px', icoS: phone ? '16' : '13', heldH: phone ? '44px' : '28px', heldFs: phone ? '13px' : '12px',
+      hasBand,
+      bandHead: T.head, bandText: T.text,
+      headColor: u === 'resending' ? '#d4d4d8' : '#f87171',
+      iconColor: u === 'resending' ? '#a1a1aa' : '#f87171',
+      spin: u === 'resending', notSpin: u !== 'resending',
+      bandDir: phone ? 'column' : 'row',
+      bandAlign: phone ? 'stretch' : 'center',
+      bandGap: phone ? '10px' : '12px',
+      bandPad: phone ? '10px 12px 12px' : '8px 8px 8px 12px',
+      hasBtns: btns.length > 0,
+      btns,
+      btnDisplay: phone ? 'grid' : 'flex',
+      btnH: phone ? '44px' : '28px',
+      btnFs: phone ? '14px' : '12px'
+    };
+  }
+}
+</script>
+</body>
+</html>

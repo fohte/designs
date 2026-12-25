@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>まだ読まれていないメッセージ: dashed</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1200px; height: 400px; box-sizing: border-box; display: flex; gap: 48px; padding: 24px; background: #0a0a0a; color: #d4d4d8; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 14px; line-height: 1.55">
+<div style="flex: none; width: 672px; display: flex; flex-direction: column; justify-content: flex-end; gap: 14px">
+<sc-for list="{{items}}" as="t" hint-placeholder-count="3"><sc-if value="{{t.you}}" hint-placeholder-val="{{ true }}"><div style="flex: none"><dc-import name="UserMessage" form="pc" m="{{ t }}" hint-size="100%,56px"></dc-import></div></sc-if><sc-if value="{{t.text}}" hint-placeholder-val="{{ false }}"><div>{{t.text}}</div></sc-if></sc-for>
+</div>
+<div style="flex: none; width: 390px; box-sizing: border-box; padding: 0 16px; border-left: 1px solid #2a2a2a; border-right: 1px solid #2a2a2a; display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; font-size: 15px">
+<sc-for list="{{items}}" as="t" hint-placeholder-count="3"><sc-if value="{{t.you}}" hint-placeholder-val="{{ true }}"><div style="flex: none"><dc-import name="UserMessage" form="phone" m="{{ t }}" hint-size="100%,56px"></dc-import></div></sc-if><sc-if value="{{t.text}}" hint-placeholder-val="{{ false }}"><div>{{t.text}}</div></sc-if></sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":400}}'>
+class Component extends DCLogic {
+  renderVals() { return { items: [{ you: '再送のテストも足して。', time: '14:31' }, { text: 'テストを足しています。' }, { you: '待ち時間のログも出して。', time: 'Queued', queued: 'dashed' }] }; }
+}
+</script>
+</body>
+</html>

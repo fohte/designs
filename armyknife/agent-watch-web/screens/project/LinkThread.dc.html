@@ -83,7 +83,7 @@ a{color:#ef4444}
 </sc-for>
 </div>
 
-<sc-if value="{{ticks}}" hint-placeholder-val="{{ true }}"><dc-import name="OwnMessageTicks" form="{{form}}" open="{{ticksOpen}}" view="{{ticksView}}" hint-size="100%,100%"></dc-import></sc-if>
+<sc-if value="{{ticks}}" hint-placeholder-val="{{ true }}"><dc-import name="OwnMessageTicks" low="{{ticksLow}}" form="{{form}}" open="{{ticksOpen}}" view="{{ticksView}}" hint-size="100%,100%"></dc-import></sc-if>
 
 <sc-if value="{{missing}}" hint-placeholder-val="{{ false }}">
 <div role="status" style="position: absolute; top: 12px; left: {{ovX}}; right: {{ovX}}; display: flex; align-items: flex-start; gap: 10px; padding: {{ovPad}}; border: 1px solid #3f3f46; background: #1f1f1f; box-shadow: 0 8px 24px rgb(0 0 0 / 18%); font-size: 13px; color: #fafafa">
@@ -179,6 +179,7 @@ class Component extends DCLogic {
       gapHint: !phone,
       missing,
       band, bandH: phone ? '44px' : '36px', bandL: phone ? '16px' : pcX, bandR: phone ? '0' : pcX,
+      ticksLow: !band,
       form: phone ? 'phone' : 'pc', ticks: !phone || scene === 'ticks', ticksOpen: scene === 'ticks', ticksView: scene === 'sticky' ? 80 : scene === 'landed' ? 58 : scene === 'loading' ? 66 : 88,
       ovX: phone ? '12px' : pcX,
       ovPad: phone ? '6px 4px 6px 12px' : '10px 10px 10px 14px',

@@ -406,7 +406,7 @@
       "y": 10600,
       "w": 1440,
       "h": 900,
-      "title": "新しいセッション · ↵ でディレクトリがチップになり、同じ入力にメッセージを打つ",
+      "title": "新しいセッション · ディレクトリを選んだ直後 · メッセージにフォーカスが移る",
       "page": "inbox"
     },
     "NewSessionModel.dc.html": {
@@ -414,7 +414,7 @@
       "y": 11920,
       "w": 1440,
       "h": 900,
-      "title": "新しいセッション · ↓ で Model の行に移り、→ で borealis-5 に変えた",
+      "title": "新しいセッション · Model を開き、↓ で borealis-5 に移った (選択中は atlas-5)",
       "page": "inbox"
     },
     "NewSessionPicker.dc.html": {
@@ -422,7 +422,7 @@
       "y": 10600,
       "w": 1440,
       "h": 900,
-      "title": "新しいセッション · c か + で開いた直後 · 1 本の入力に打つとディレクトリの候補",
+      "title": "新しいセッション · c か + で開いた直後 · ディレクトリを探す",
       "page": "inbox"
     },
     "Palette.dc.html": {
@@ -446,7 +446,7 @@
       "y": 1620,
       "w": 1440,
       "h": 900,
-      "title": "⌘K · New session · ディレクトリで Tab を押すと ⌘K の中で書ける (+ の画面と同じ箱)",
+      "title": "⌘K · New session · ↵ でディレクトリを選ぶと、同じダイアログにフォームが出る",
       "page": "palette"
     },
     "PaletteQuery.dc.html": {
@@ -825,7 +825,7 @@
       "y": 10600,
       "w": 390,
       "h": 844,
-      "title": "iPhone · メッセージを打った · engine の行を押すと始まる",
+      "title": "iPhone · ディレクトリを選んだ直後",
       "page": "inbox"
     },
     "PhoneNewSessionModel.dc.html": {
@@ -833,7 +833,7 @@
       "y": 11920,
       "w": 390,
       "h": 844,
-      "title": "iPhone · Model の borealis-5 を押した",
+      "title": "iPhone · Model を開いた",
       "page": "inbox"
     },
     "PhoneNewSessionPicker.dc.html": {
@@ -841,7 +841,7 @@
       "y": 10600,
       "w": 390,
       "h": 844,
-      "title": "iPhone · + で開いた直後 · ディレクトリの候補",
+      "title": "iPhone · + で開いた直後 · ディレクトリを探す",
       "page": "inbox"
     },
     "PhonePaletteNewSession.dc.html": {
@@ -1825,7 +1825,7 @@
       "y": 22240,
       "w": 1440,
       "h": 900,
-      "title": "新しいセッション · 画像を 3 枚貼った (箱の上にサムネイル、下の行の左に +、右に送信)",
+      "title": "新しいセッション · 画像を 3 枚貼った (メッセージの上にサムネイル)",
       "page": "inbox"
     },
     "PhoneNewSessionImages.dc.html": {
@@ -1841,7 +1841,7 @@
       "y": 22240,
       "w": 1440,
       "h": 900,
-      "title": "新しいセッション · ディレクトリを選ぶ前に画像を貼った (画像は残り、送信は灰色で押せない)",
+      "title": "新しいセッション · ディレクトリを選ぶ前に画像を貼った",
       "page": "inbox"
     },
     "PhoneNewSessionPickerImage.dc.html": {
@@ -1889,7 +1889,7 @@
       "y": 1620,
       "w": 1440,
       "h": 900,
-      "title": "⌘K · New session · ディレクトリを選び、↵ でディレクトリの入った + の画面へ移る",
+      "title": "⌘K · New session · ディレクトリを探す",
       "page": "palette"
     },
     "Composer.dc.html": {
@@ -3580,6 +3580,150 @@
       "title": "iPhone · Restart when idle を予約したセッションの項目",
       "page": "inbox"
     },
+    "NewSessionDirChange.dc.html": {
+      "x": 0,
+      "y": 30640,
+      "w": 1440,
+      "h": 900,
+      "title": "新しいセッション · Directory の Change を押し、別のディレクトリを探す",
+      "page": "inbox"
+    },
+    "PhoneNewSessionDirChange.dc.html": {
+      "x": 1520,
+      "y": 30640,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · Directory の Change を押した",
+      "page": "inbox"
+    },
+    "NewSessionCodex.dc.html": {
+      "x": 1990,
+      "y": 30640,
+      "w": 1440,
+      "h": 900,
+      "title": "新しいセッション · Codex に変えた · worktree なし (フォーカスは Engine)",
+      "page": "inbox"
+    },
+    "PhoneNewSessionCodex.dc.html": {
+      "x": 3510,
+      "y": 30640,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · Codex に変えた · worktree なし",
+      "page": "inbox"
+    },
+    "NewSessionSkills.dc.html": {
+      "x": 3980,
+      "y": 30640,
+      "w": 1440,
+      "h": 900,
+      "title": "新しいセッション · / で Skill の候補を出した (↑↓ と ↵ は候補に効く)",
+      "page": "inbox"
+    },
+    "PhoneNewSessionSkills.dc.html": {
+      "x": 5500,
+      "y": 30640,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · / で Skill の候補を出した",
+      "page": "inbox"
+    },
+    "NewSessionModelLoading.dc.html": {
+      "x": 0,
+      "y": 31980,
+      "w": 1440,
+      "h": 900,
+      "title": "新しいセッション · Model の一覧を読み込んでいる (このまま始められる)",
+      "page": "inbox"
+    },
+    "PhoneNewSessionModelLoading.dc.html": {
+      "x": 1520,
+      "y": 31980,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · Model の一覧を読み込んでいる",
+      "page": "inbox"
+    },
+    "NewSessionModelFailed.dc.html": {
+      "x": 1990,
+      "y": 31980,
+      "w": 1440,
+      "h": 900,
+      "title": "新しいセッション · Model の一覧を取得できなかった · 開くと理由と Retry",
+      "page": "inbox"
+    },
+    "PhoneNewSessionModelFailed.dc.html": {
+      "x": 3510,
+      "y": 31980,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · Model の一覧を取得できなかった · 開くと理由と Retry",
+      "page": "inbox"
+    },
+    "NewSessionLong.dc.html": {
+      "x": 3980,
+      "y": 31980,
+      "w": 1440,
+      "h": 900,
+      "title": "新しいセッション · 長いメッセージ · Effort を選べない Model",
+      "page": "inbox"
+    },
+    "PhoneNewSessionLong.dc.html": {
+      "x": 5500,
+      "y": 31980,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 長いメッセージ · Effort を選べない Model (フォームごとスクロール)",
+      "page": "inbox"
+    },
+    "NewSessionPreparing.dc.html": {
+      "x": 0,
+      "y": 33320,
+      "w": 1440,
+      "h": 900,
+      "title": "新しいセッション · 始めた直後、画像を準備している (どの設定も変えられない)",
+      "page": "inbox"
+    },
+    "PhoneNewSessionPreparing.dc.html": {
+      "x": 1520,
+      "y": 33320,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 画像を準備している",
+      "page": "inbox"
+    },
+    "NewSessionFailed.dc.html": {
+      "x": 1990,
+      "y": 33320,
+      "w": 1440,
+      "h": 900,
+      "title": "新しいセッション · 始められず、フォームに戻った (入力は残る)",
+      "page": "inbox"
+    },
+    "PhoneNewSessionFailed.dc.html": {
+      "x": 3510,
+      "y": 33320,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone · 始められず、フォームに戻った",
+      "page": "inbox"
+    },
+    "PaletteNewSessionStarting.dc.html": {
+      "x": 3510,
+      "y": 1620,
+      "w": 1440,
+      "h": 900,
+      "title": "⌘K · New session · 始めた直後 (始まるまで設定を変えられない)",
+      "page": "palette"
+    },
+    "PaletteNewSessionFailed.dc.html": {
+      "x": 5030,
+      "y": 1620,
+      "w": 1440,
+      "h": 900,
+      "title": "⌘K · New session · 始められず、フォームに戻った",
+      "page": "palette"
+    },
     "QuotaProxyUnknownOpen.dc.html": {
       "x": 1392,
       "y": 12180,
@@ -4062,6 +4206,24 @@
     "StatusBandRestart.dc.html",
     "InboxItemRestart.dc.html",
     "PhoneInboxItemRestart.dc.html",
+    "NewSessionDirChange.dc.html",
+    "PhoneNewSessionDirChange.dc.html",
+    "NewSessionCodex.dc.html",
+    "PhoneNewSessionCodex.dc.html",
+    "NewSessionSkills.dc.html",
+    "PhoneNewSessionSkills.dc.html",
+    "NewSessionModelLoading.dc.html",
+    "PhoneNewSessionModelLoading.dc.html",
+    "NewSessionModelFailed.dc.html",
+    "PhoneNewSessionModelFailed.dc.html",
+    "NewSessionLong.dc.html",
+    "PhoneNewSessionLong.dc.html",
+    "NewSessionPreparing.dc.html",
+    "PhoneNewSessionPreparing.dc.html",
+    "NewSessionFailed.dc.html",
+    "PhoneNewSessionFailed.dc.html",
+    "PaletteNewSessionStarting.dc.html",
+    "PaletteNewSessionFailed.dc.html",
     "QuotaProxyUnknownOpen.dc.html",
     "PhoneQuotaProxyUnknownOpen.dc.html",
     "QuotaProxyFiveHourOpen.dc.html",
@@ -4216,7 +4378,7 @@
     "rowNewSession": {
       "x": 0,
       "y": 10300,
-      "text": "新しいセッション · ⌘K の New session と同じ 1 本の入力と一覧",
+      "text": "新しいセッション · ディレクトリを探して選び、フォームで設定とメッセージを決めて始める",
       "kind": "title1",
       "maxW": 3900,
       "page": "inbox"
@@ -4224,7 +4386,7 @@
     "rowNewSessionModel": {
       "x": 0,
       "y": 11620,
-      "text": "新しいセッション · engine ごとの Model と Effort、閉じて開き直すと入力が戻る",
+      "text": "新しいセッション · Model を選ぶ、閉じて開き直すと入力が戻る",
       "kind": "title1",
       "maxW": 3900,
       "page": "inbox"
@@ -4240,9 +4402,9 @@
     "rowPaletteNewSession": {
       "x": 0,
       "y": 1320,
-      "text": "⌘K · 新しいセッション · ↵ で + の画面へ移って書き、Tab なら ⌘K の中で書く",
+      "text": "⌘K · 新しいセッション · ディレクトリを選ぶと、同じダイアログの中でフォームに進んで始める",
       "kind": "title1",
-      "maxW": 3430,
+      "maxW": 6470,
       "page": "palette"
     },
     "rowPartsDialogs": {
@@ -4480,7 +4642,7 @@
     "rowPartsNewSession": {
       "x": 0,
       "y": 7400,
-      "text": "新しいセッションの入力と一覧、返信欄の箱 (+ と ⌘K と会話で共通)",
+      "text": "新しいセッションのフォーム (+ と ⌘K で共通)、返信欄の箱",
       "kind": "title1",
       "maxW": 1532,
       "page": "components"
@@ -4488,7 +4650,7 @@
     "rowNewSessionAttach": {
       "x": 0,
       "y": 21940,
-      "text": "新しいセッション · 最初のメッセージに画像を添える · 会話の返信欄と同じ箱",
+      "text": "新しいセッション · 最初のメッセージに画像を添える",
       "kind": "title1",
       "maxW": 5420,
       "page": "inbox"
@@ -4723,6 +4885,30 @@
       "text": "Inbox · 再起動を予約しているあいだ",
       "kind": "title1",
       "maxW": 1910,
+      "page": "inbox"
+    },
+    "rowNewSessionSettings": {
+      "x": 0,
+      "y": 30340,
+      "text": "新しいセッション · ディレクトリと設定を変える、Skill の候補",
+      "kind": "title1",
+      "maxW": 5890,
+      "page": "inbox"
+    },
+    "rowNewSessionStates": {
+      "x": 0,
+      "y": 31680,
+      "text": "新しいセッション · Model の一覧の読み込みと失敗、長いメッセージ",
+      "kind": "title1",
+      "maxW": 5890,
+      "page": "inbox"
+    },
+    "rowNewSessionBusy": {
+      "x": 0,
+      "y": 33020,
+      "text": "新しいセッション · 準備しているあいだ、始められなかったとき",
+      "kind": "title1",
+      "maxW": 3900,
       "page": "inbox"
     }
   },

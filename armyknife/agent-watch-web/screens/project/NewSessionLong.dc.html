@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>New session</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 1440px; height: 900px; display: flex; overflow: hidden; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 13px; line-height: 1.55">
+<div style="flex: none; width: 280px"><dc-import name="Nav" view="none" session="" hint-size="280px,900px"></dc-import></div>
+<div style="flex: 1; min-width: 0"><dc-import name="NewSessionForm" model="3" message="通知の再送処理を見直したい。&#10;&#10;今の動き:&#10;- 配信に失敗すると、その場で 1 回だけ送り直す&#10;- 2 回目も失敗すると、記録を残さず捨てる&#10;- 同じ利用者への失敗が続いても、件数が分からない&#10;&#10;直したいこと:&#10;- 失敗した配信を 3 回まで再送する&#10;- 再送の間隔を 1 分、5 分、30 分と延ばす&#10;- 3 回とも失敗したら、理由と一緒に記録する&#10;- 記録から手で送り直せるようにする&#10;&#10;まず今の処理がどこにあるかを調べて、&#10;直し方の案を出してください。" w="100%" h="900px" hint-size="100%,900px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

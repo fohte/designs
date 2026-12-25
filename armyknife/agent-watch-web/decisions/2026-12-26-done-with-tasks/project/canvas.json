@@ -1,0 +1,64 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-25T14:37:00Z"
+  },
+  "title": "Done を伝えたあとにタスクが残っているときの印",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "done-with-tasks-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1110,
+      "h": 390,
+      "title": "今のまま"
+    },
+    "done-with-tasks-glass.dc.html": {
+      "x": 1190,
+      "y": 0,
+      "w": 1110,
+      "h": 390,
+      "title": "灰色の砂時計にする"
+    },
+    "done-with-tasks-check.dc.html": {
+      "x": 0,
+      "y": 510,
+      "w": 1110,
+      "h": 390,
+      "title": "✓ にする"
+    },
+    "Marks.dc.html": {
+      "x": 1190,
+      "y": 510,
+      "w": 612,
+      "h": 440
+    },
+    "StatusBand.dc.html": {
+      "x": 1890,
+      "y": 510,
+      "w": 760,
+      "h": 60
+    }
+  },
+  "order": [
+    "Marks.dc.html",
+    "StatusBand.dc.html",
+    "done-with-tasks-check.dc.html",
+    "done-with-tasks-current.dc.html",
+    "done-with-tasks-glass.dc.html"
+  ],
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-12-23T12:52:59Z"
+    }
+  ]
+}

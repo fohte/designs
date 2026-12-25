@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Closes</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; line-height: 1.4">
+<span style="padding: 0 {{cap}}; font-size: 12px; color: #a1a1aa">{{device}}</span>
+<sc-for list="{{cases}}" as="c" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="padding: 0 {{cap}}; font-size: 12px; color: #a1a1aa">{{c.note}}</span>
+<div style="width: {{w}}"><dc-import name="ConfirmDialog" form="{{form}}" head="Stop and close this session?" body="{{c.body}}" action="Stop and close" session="{{ c.session }}" hint-size="100%,160px"></dc-import></div>
+</div>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"text":{"editor":"enum","options":["now","kind","name"],"default":"now"},"phone":{"editor":"boolean","default":false},"$preview":{"width":612,"height":620}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const phone = this.props.phone ?? false, text = this.props.text ?? 'now';
+    const now = 'It is working now. Closing stops the work in progress and ends the session.';
+    const T = {
+      now: [now, now, now],
+      kind: ['Its background task is still running. Closing stops it and ends the session.', 'Its subagents are still running. Closing stops them and ends the session.', 'Its background task and subagents are still running. Closing stops them and ends the session.'],
+      name: ['ベンチマークを回す is still running. Closing stops it and ends the session.', '使われていない設定を探す and 1 more are still running. Closing stops them and ends the session.', 'ベンチマークを回す and 2 more are still running. Closing stops them and ends the session.']
+    }[text];
+    const s = (title) => ({ state: 'Waiting', dot: '#a1a1aa', round: true, color: '#a1a1aa', title });
+    return {
+      cap: phone ? '14px' : '0', device: phone ? 'iPhone' : 'PC', form: phone ? 'sheet' : 'modal', w: phone ? '100%' : '420px',
+      cases: [
+        { note: 'background task が 1 つ残っている', body: T[0], session: s('検索の速さを測る') },
+        { note: 'subagent が 2 つ残っている', body: T[1], session: s('古い設定を洗い出す') },
+        { note: 'background task 1 つと subagent 2 つが残っている', body: T[2], session: s('配信の遅れを調べる') }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

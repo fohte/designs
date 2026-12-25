@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>first-message-now</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1110px; height: 440px; box-sizing: border-box; display: flex; gap: 20px; padding: 20px; background: #3f3f46">
+<div style="position: relative; flex: none; width: 660px; background: #0a0a0a"><dc-import name="LinkThread" scene="landed" first="now" form="pc" hint-size="100%,100%"></dc-import></div>
+<div style="position: relative; flex: none; width: 390px; background: #0a0a0a"><dc-import name="LinkThread" scene="landed" first="now" form="phone" hint-size="100%,100%"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1110,"height":440}}'>
+class Component extends DCLogic {
+  renderVals() { return { yes: true }; }
+}
+</script>
+</body>
+</html>

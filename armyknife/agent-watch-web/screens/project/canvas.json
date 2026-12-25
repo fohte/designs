@@ -4026,6 +4026,14 @@
       "h": 844,
       "title": "iPhone · 2 件が Queued で、2 件目にファイルと画像がある",
       "page": "conversation"
+    },
+    "MyMessageMoves.dc.html": {
+      "x": 0,
+      "y": 43703,
+      "w": 2560,
+      "h": 1000,
+      "page": "conversation",
+      "title": "自分のメッセージの間を移る · 読み込み中、移った直後、最初のメッセージ"
     }
   },
   "order": [
@@ -4533,7 +4541,8 @@
     "ConversationQueued.dc.html",
     "PhoneChatQueued.dc.html",
     "ConversationQueuedTwo.dc.html",
-    "PhoneChatQueuedTwo.dc.html"
+    "PhoneChatQueuedTwo.dc.html",
+    "MyMessageMoves.dc.html"
   ],
   "pages": [
     {
@@ -5259,6 +5268,14 @@
       "text": "送ったが、エージェントがまだ読んでいないメッセージ",
       "kind": "title1",
       "maxW": 3900,
+      "page": "conversation"
+    },
+    "rowMyMessageMoves": {
+      "x": 0,
+      "y": 43480,
+      "text": "自分のメッセージの間を移る",
+      "kind": "title1",
+      "maxW": 2560,
       "page": "conversation"
     }
   },

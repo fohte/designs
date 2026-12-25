@@ -1,0 +1,88 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-25T16:59:17Z"
+  },
+  "title": "会話の最初のメッセージへ移ったときの、上の帯との重なり",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "first-message-now.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1110,
+      "h": 440,
+      "title": "今のまま"
+    },
+    "first-message-pad.dc.html": {
+      "x": 1190,
+      "y": 0,
+      "w": 1110,
+      "h": 440,
+      "title": "会話の先頭に余白を足す"
+    },
+    "first-message-noband.dc.html": {
+      "x": 2380,
+      "y": 0,
+      "w": 1110,
+      "h": 440,
+      "title": "帯を出さない"
+    },
+    "LinkThread.dc.html": {
+      "x": 0,
+      "y": 560,
+      "w": 740,
+      "h": 560
+    },
+    "OwnMessageTicks.dc.html": {
+      "x": 820,
+      "y": 560,
+      "w": 480,
+      "h": 560
+    },
+    "first-message-stuck.dc.html": {
+      "x": 0,
+      "y": 1240,
+      "w": 1370,
+      "h": 460,
+      "title": "自分のメッセージが、そのまま上に貼り付く"
+    },
+    "first-message-natural.dc.html": {
+      "x": 1450,
+      "y": 1240,
+      "w": 1370,
+      "h": 460,
+      "title": "吹き出しが隠れてから、帯を出す"
+    },
+    "first-message-arrows.dc.html": {
+      "x": 2900,
+      "y": 1240,
+      "w": 1370,
+      "h": 460,
+      "title": "吹き出しが見えている間は、矢印だけ"
+    }
+  },
+  "order": [
+    "LinkThread.dc.html",
+    "OwnMessageTicks.dc.html",
+    "first-message-arrows.dc.html",
+    "first-message-natural.dc.html",
+    "first-message-noband.dc.html",
+    "first-message-now.dc.html",
+    "first-message-pad.dc.html",
+    "first-message-stuck.dc.html"
+  ],
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-12-23T12:52:59Z"
+    }
+  ]
+}

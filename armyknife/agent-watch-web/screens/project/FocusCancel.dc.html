@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Focus: white Cancel at an edge</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1420px; height: 330px; box-sizing: border-box; padding: 20px; display: grid; grid-template-columns: 680px 680px; gap: 20px; align-content: start; background: #000000; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 13px; line-height: 1.55">
+<sc-for list="{{scenes}}" as="s" hint-placeholder-count="2"><div><div style="height: 28px">{{s.title}}</div>
+<div style="zoom: 2; display: flex; flex-direction: column; gap: 14px">
+<div style="border: 1px solid #262626; background: #131313; color: #e1e4e8">
+<div style="display: flex; align-items: center; min-height: 30px; padding-left: 12px; border-bottom: 1px solid #262626; color: #a1a1aa; font-size: 11.5px"><span style="flex: 1; min-width: 0">in <span style="color: #d4d4d8; font-family: 'JetBrains Mono', monospace">~/src/example</span></span><span style="padding: 0 6px; color: #fafafa">Runs in 3 s</span><button type="button" style="height: 30px; display: inline-flex; align-items: center; gap: 6px; padding: 0 10px; border: 0; background: {{s.bg}}; outline: {{s.ring}}; outline-offset: -4px; color: {{s.fg}}; font: inherit; font-weight: 700"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>Cancel</button></div>
+<pre style="margin: 0; padding: 10px 14px; font-family: 'JetBrains Mono', monospace; font-size: 12.25px; line-height: 20px">bun run test</pre>
+</div>
+<div style="display: flex; align-items: center; min-height: 30px; border: 1px solid #3f3f46; background: #1f1f1f; color: #a1a1aa; font-size: 12px; line-height: 1"><span style="flex: 1; min-width: 0; padding-left: 12px">in <span style="color: #d4d4d8; font-family: 'JetBrains Mono', monospace">~/src/example</span></span><span style="padding: 0 6px; color: #fafafa">Runs in 3 s</span><button type="button" style="height: 30px; display: inline-flex; align-items: center; gap: 6px; padding: 0 12px; border: 0; background: {{s.bg}}; outline: {{s.ring}}; outline-offset: -4px; color: {{s.fg}}; font: inherit; font-weight: 700"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>Cancel</button></div>
+</div></div></sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"look":{"editor":"enum","options":["grey","dim","inner"],"default":"grey"},"$preview":{"width":1420,"height":330}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // look: grey は灰色の背景と白い文字、dim は黒い文字のまま白い背景を暗くする、inner は白い背景の内側に黒い枠。
+    const look = this.props.look ?? 'grey';
+    const off = { bg: '#fafafa', fg: '#0a0a0a', ring: 'none' };
+    const on = { grey: { bg: '#3f3f46', fg: '#fafafa', ring: 'none' }, dim: { bg: '#a1a1aa', fg: '#0a0a0a', ring: 'none' }, inner: { ...off, ring: '2px solid #0a0a0a' } }[look];
+    return { scenes: [{ title: 'ふだん', ...off }, { title: 'キーボードで移ったとき', ...on }] };
+  }
+}
+</script>
+</body>
+</html>

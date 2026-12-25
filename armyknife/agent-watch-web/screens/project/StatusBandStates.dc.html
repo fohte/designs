@@ -20,7 +20,7 @@ body{margin:0}
 <div>Desktop</div>
 <div>Phone</div>
 </div>
-<div style="display: flex; flex-direction: column; gap: 8px; margin-top: 12px">
+<div style="display: flex; flex-direction: column; gap: 5px; margin-top: 8px">
 <sc-for list="{{rows}}" as="r" hint-placeholder-count="8">
 <section style="display: flex; flex-direction: column; gap: 6px; padding-top: 8px; border-top: 1px solid #2a2a2a">
 <h2 style="margin: 0; display: flex; align-items: baseline; gap: 12px; font-size: 13px; font-weight: 700">{{r.title}}<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 400; color: #8b8b94">{{r.source}}</span></h2>
@@ -43,6 +43,7 @@ class Component extends DCLogic {
         { key: 'compacting', title: 'Compacting during a turn', source: 'compacting', open: false },
         { key: 'compacting', title: 'Compacting while waiting', source: "compacting · category 'waiting'", open: false, mark: 'waiting' },
         { key: 'compacting', title: 'Compacting while a question is open', source: 'compacting · needs_action', open: false, mark: 'question' },
+        { key: 'compacting', title: 'Compacting in Later', source: "compacting · category 'later'", open: false, mark: 'later' },
         { key: 'compacting', title: 'Compacting after done', source: "compacting · category 'done'", open: false, mark: 'done' },
         { key: 'background', title: 'Background tasks only', source: 'waitingForBackgroundTasks · backgroundTasks[]', open: false },
         { key: 'background', title: 'Background tasks only · tapped', source: 'the line expands to every task', open: true },

@@ -73,7 +73,7 @@ body{margin:0}
 </div>
 </sc-if>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"mark":{"editor":"enum","options":["","waiting","question","done"],"default":""},"state":{"editor":"enum","options":["working","compacting","background","crit","critBg","drafts","question","permission","waiting","idle"],"default":"crit"},"phone":{"editor":"boolean","default":false},"open":{"editor":"boolean","default":false},"label":{"editor":"text","default":""},"detail":{"editor":"text","default":""},"full":{"editor":"text","default":""},"links":{"editor":null},"targets":{"editor":null},"tasks":{"editor":null},"subagents":{"editor":null},"$preview":{"width":760,"height":60}}'>
+<script type="text/x-dc" data-dc-script data-props='{"mark":{"editor":"enum","options":["","waiting","question","error","later","done"],"default":""},"state":{"editor":"enum","options":["working","compacting","background","crit","critBg","drafts","question","permission","waiting","idle"],"default":"crit"},"phone":{"editor":"boolean","default":false},"open":{"editor":"boolean","default":false},"label":{"editor":"text","default":""},"detail":{"editor":"text","default":""},"full":{"editor":"text","default":""},"links":{"editor":null},"targets":{"editor":null},"tasks":{"editor":null},"subagents":{"editor":null},"$preview":{"width":760,"height":60}}'>
 class Component extends DCLogic {
   renderVals() {
     const st = this.props.state ?? 'crit';
@@ -172,7 +172,7 @@ class Component extends DCLogic {
       hasBg: crit && groups.length > 0,
       bandLine: warn ? '#fbbf24' : '#2a2a2a',
       labelColor: warn ? '#fbbf24' : '#fafafa',
-      dotColor: warn || mark === 'question' ? '#fbbf24' : tone === 'working' ? '#60a5fa' : '#a1a1aa',
+      dotColor: warn || mark === 'question' ? '#fbbf24' : mark === 'error' ? '#f87171' : tone === 'working' && !mark ? '#60a5fa' : '#a1a1aa',
       dotRadius: tone === 'working' && !mark ? '50%' : '0',
       // Waiting, and a turn that ended with only background tasks or subagents left, show the gray hourglass of a waiting session in the navigation. The blue dot is for a turn that is running.
       isHourglass: hourglass, isCheck: mark === 'done', isDot: !hourglass && mark !== 'done',

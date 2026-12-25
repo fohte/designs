@@ -104,8 +104,7 @@ class Component extends DCLogic {
       isWaiting: st === 'Waiting',
       title: s.title, age: s.age,
       titleColor: s.unread ? '#fafafa' : '#d4d4d8', titleWeight: s.unread ? 700 : 400,
-      // A waiting row keeps its preview line in a compact list too, so the Board shows what it waits on.
-      hasPreview: (!compact || st === 'Waiting') && !!s.preview, preview: s.preview ?? '', previewColor: s.previewColor ?? '#a1a1aa',
+      hasPreview: !compact && !!s.preview, preview: s.preview ?? '', previewColor: s.previewColor ?? '#a1a1aa',
       roleLabel: s.role || 'no role', hasWt: !!wt, wtSlot: !wt, wtColor,
       wtVb: wt ? ICONS[wt[0]][0] : '0 0 16 16', wtD: wt ? ICONS[wt[0]][1] : '',
       engine: s.engine, hasEngine: !!s.engine, engineName: s.engine === 'codex' ? 'Codex' : s.engine === 'claude' ? 'Claude Code' : '',

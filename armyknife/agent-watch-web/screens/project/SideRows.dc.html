@@ -27,10 +27,10 @@ body{margin:0}
 </sc-for>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"part":{"editor":"enum","options":["top","list"],"default":"list"},"phone":{"editor":"boolean","default":false},"view":{"editor":"enum","options":["inbox","board","none"],"default":"inbox"},"inboxCount":{"editor":"int","default":7},"session":{"editor":"enum","options":["","question","code","review","waiting","working","drafts","todo"],"default":"question"},"ended":{"editor":"boolean","default":false},"wait":{"editor":"boolean","default":false},"long":{"editor":"boolean","default":false},"opened":{"editor":"boolean","default":false},"folded":{"editor":"boolean","default":false},"calm":{"editor":"boolean","default":false},"merge":{"editor":"boolean","default":false},"$preview":{"width":280,"height":620}}'>
+<script type="text/x-dc" data-dc-script data-props='{"part":{"editor":"enum","options":["top","list"],"default":"list"},"phone":{"editor":"boolean","default":false},"view":{"editor":"enum","options":["inbox","none"],"default":"inbox"},"inboxCount":{"editor":"int","default":7},"session":{"editor":"enum","options":["","question","code","review","waiting","working","drafts","todo"],"default":"question"},"ended":{"editor":"boolean","default":false},"wait":{"editor":"boolean","default":false},"long":{"editor":"boolean","default":false},"opened":{"editor":"boolean","default":false},"folded":{"editor":"boolean","default":false},"calm":{"editor":"boolean","default":false},"merge":{"editor":"boolean","default":false},"$preview":{"width":280,"height":620}}'>
 class Component extends DCLogic {
   renderVals() {
-    // part: top is Inbox and Board, list is Starred and the repositories.
+    // part: top is Inbox, list is Starred and the repositories.
     const part = this.props.part ?? 'list';
     const phone = this.props.phone ?? false;
     // session: the open conversation, by the Conversation variant that draws it. ended: that session has ended; its row stays only while it is open.
@@ -47,7 +47,6 @@ class Component extends DCLogic {
     const ring = (x, y, r) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`;
     const I = {
       inbox: ['M22 12h-6l-2 3h-4l-2-3H2', 'M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z'],
-      board: ['M3 3h18v18H3z', 'M8 7v7', 'M12 7v4', 'M16 7v9'],
       Question: ['M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719', 'M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3', 'M12 17h.01'],
       Review: ['M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0', ring(12, 12, 3)],
       Approve: ['M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z', 'M9.1 9a3 3 0 0 1 5.82 1c0 2-3 3-3 3', 'M12 17h.01'],
@@ -92,8 +91,7 @@ class Component extends DCLogic {
     const stuck = ses('', 'Stopped', 'リクエストの遅延を計測する', '9m');
     const view = this.props.view ?? 'inbox';
     const rows = part === 'top' ? [
-      mk({ ic: 'inbox', name: 'Inbox', meta: String((this.props.inboxCount ?? 7) || ''), metaColor: '#fbbf24', ...(view === 'inbox' ? on : {}) }),
-      mk({ ic: 'board', name: 'Board', ...(view === 'board' ? on : {}) })
+      mk({ ic: 'inbox', name: 'Inbox', meta: String((this.props.inboxCount ?? 7) || ''), metaColor: '#fbbf24', ...(view === 'inbox' ? on : {}) })
     ] : [
       head('Starred'),
       ses('question', 'Question', '通知の再送処理を見直す', '8s', -1),

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Code block in a message</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+.cc-scroll{scrollbar-width:none}
+</style>
+</helmet>
+<div style="position: relative; width: 100%; min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; border: 1px solid #262626; background: #131313; color: #e1e4e8; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: {{headH}}; padding-left: 12px; border-bottom: 1px solid #262626; color: #a1a1aa; font-size: {{headFont}}">
+<sc-if value="{{notCount}}" hint-placeholder-val="{{ true }}"><span style="flex: 1; min-width: 0; font-family: 'JetBrains Mono', monospace">{{lang}}</span></sc-if><sc-if value="{{count}}" hint-placeholder-val="{{ false }}"><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">in <span style="color: #d4d4d8; font-family: 'JetBrains Mono', monospace">{{cwd}}</span></span></sc-if>
+<div style="flex: none; display: flex; align-items: center">
+<sc-if value="{{running}}" hint-placeholder-val="{{ false }}"><span role="status" style="padding: 0 {{headPad}}; color: {{st.c}}; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="{{st.d}}"></path></svg>{{st.t}}</span></sc-if>
+<sc-if value="{{canCancel}}" hint-placeholder-val="{{ false }}"><button type="button" style="min-height: {{headH}}; padding: 0 {{headPad}}; border: 0; background: transparent; color: #fafafa; font-family: inherit; font-size: {{headFont}}; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M18 6 6 18M6 6l12 12"></path></svg>Cancel</button></sc-if>
+<sc-if value="{{ended}}" hint-placeholder-val="{{ false }}"><button type="button" aria-label="{{st.t}}, show output" style="min-height: {{headH}}; padding: 0 6px; border: 0; background: transparent; color: {{st.c}}; font-family: inherit; font-size: {{headFont}}; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="{{st.d}}"></path></svg><span style="text-decoration: underline dotted; text-underline-offset: 3px">{{st.t}}</span></button></sc-if>
+<sc-if value="{{canRun}}" hint-placeholder-val="{{ false }}"><button type="button" style="min-height: {{headH}}; padding: 0 {{headPad}}; border: 0; background: transparent; color: #fafafa; font-family: inherit; font-size: {{headFont}}; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M6 4l14 8-14 8z"></path></svg><strong>Run</strong></button></sc-if>
+<sc-if value="{{count}}" hint-placeholder-val="{{ false }}"><span role="status" style="padding: 0 6px; color: #fafafa; white-space: nowrap">Runs in 3 s</span><button type="button" style="min-height: {{headH}}; padding: 0 {{headPad}}; border: 0; background: #fafafa; color: #0a0a0a; font-family: inherit; font-size: {{headFont}}; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M18 6 6 18M6 6l12 12"></path></svg>Cancel</button></sc-if>
+<sc-if value="{{notCount}}" hint-placeholder-val="{{ true }}"><button type="button" aria-label="{{aria}}" title="Copy code" style="min-height: {{headH}}; display: inline-flex; align-items: center; gap: 6px; padding: 0 {{headPad}}; border: 0; background: transparent; color: #d4d4d8; font-family: inherit; font-size: {{headFont}}"><sc-if value="{{copied}}" hint-placeholder-val="{{ false }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Copied</sc-if><sc-if value="{{idle}}" hint-placeholder-val="{{ true }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>Copy</sc-if></button></sc-if>
+</div>
+</div>
+<div style="position: relative; min-width: 0">
+<div class="cc-scroll" ref="{{ scroller }}" style="overflow-x: auto">
+<pre style="margin: 0; width: max-content; padding: 12px 14px; font-family: 'JetBrains Mono', monospace; font-size: 12.25px; line-height: 20px; white-space: pre"><code><sc-for list="{{lines}}" as="l" hint-placeholder-count="3"><div style="min-height: 20px"><sc-for list="{{l.segs}}" as="s" hint-placeholder-count="2"><span style="color: {{s.c}}">{{s.t}}</span></sc-for></div></sc-for></code></pre>
+</div>
+<sc-if value="{{scrolled}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="position: absolute; left: {{thumbL}}; bottom: 3px; width: {{thumbW}}; height: 4px; border-radius: 2px; background: #71717a"></div></sc-if>
+</div>
+<sc-if value="{{live}}" hint-placeholder-val="{{ false }}"><div style="position: relative; border-top: 1px solid #262626"><pre class="cc-scroll" tabindex="0" aria-label="Output" ref="{{ tail }}" style="margin: 0; max-height: {{outH}}; box-sizing: border-box; overflow-y: auto; padding: 10px 14px; background: #0c0c0c; color: #d4d4d8; font-family: 'JetBrains Mono', monospace; font-size: 12.25px; line-height: 19px; white-space: pre-wrap; overflow-wrap: anywhere">{{output}}</pre><span aria-hidden="true" style="position: absolute; right: 3px; bottom: 6px; width: 4px; height: 70px; border-radius: 2px; background: #52525b"></span></div></sc-if>
+<sc-if value="{{cursor}}" hint-placeholder-val="{{ false }}">
+<svg width="18" height="22" viewBox="0 0 18 22" aria-hidden="true" style="position: absolute; top: 19px; right: -10px; pointer-events: none"><path d="M1 1v17l4.5-4.2 3 6.6 3-1.4-3-6.4H15z" fill="#fafafa" stroke="#0a0a0a" stroke-width="1.4" stroke-linejoin="round"></path></svg>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":672,"height":160},"code":{"editor":"enum","options":["cmd","ts","curl","err","delay","script","bang","agent","log"],"default":"ts"},"phone":{"editor":"boolean","default":false},"hovered":{"editor":"boolean","default":false},"copied":{"editor":"boolean","default":false},"scrolled":{"editor":"boolean","default":false},"run":{"editor":"enum","options":["idle","count","running","cancelling","ok","fail","cancelled"],"default":"idle"},"elapsed":{"editor":"text","default":"1:24"},"cwd":{"editor":"text","default":"~/src/example/service"}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const K = '#f97583', S = '#9ecbff', F = '#b392f0', C = '#79b8ff', P = '#e1e4e8', V = '#ffab70';
+    const seg = (...xs) => ({ segs: xs.map(([t, c]) => ({ t, c: c ?? P })) });
+    const CODE = {
+      cmd: { lang: 'bash', lines: [seg(['bun', F], [' install']), seg(['bun', F], [' run test '], ['--filter', C], [' retry'])] },
+      ts: { lang: 'ts', lines: [
+        seg(['export', K], [' '], ['async', K], [' '], ['function', K], [' '], ['retry', F], ['<T>('], ['send', V], [': () '], ['=>', K], [' Promise<T>, '], ['limit', V], [' '], ['=', K], [' '], ['3', C], [') {']),
+        seg(['  '], ['for', K], [' ('], ['let', K], [' i '], ['=', K], [' '], ['1', C], ['; ; i'], ['++', K], [') {']),
+        seg(['    '], ['try', K], [' { '], ['return', K], [' '], ['await', K], [' '], ['send', F], ['() } '], ['catch', K], [' (e) { '], ['if', K], [' (i '], ['>=', K], [' limit) '], ['throw', K], [' e }']),
+        seg(['  }']),
+        seg(['}'])
+      ] },
+      curl: { lang: 'bash', lines: [
+        seg(['curl', F], [' '], ['-X', C], [' POST https://api.example.com/v1/notifications/resend '], ['-H', C], [' '], ['"Authorization: Bearer $EXAMPLE_TOKEN"', S], [' '], ['-d', C], [' '], ["'{\"id\":\"ntf_0001\",\"limit\":3}'", S]),
+        seg(['echo', F], [' '], ['"exit: $?"', S])
+      ] },
+      err: { lang: 'text', lines: [
+        seg(["TypeError: Cannot read properties of undefined (reading 'limit')"]),
+        seg(['    at retry (src/notify/retry.ts:8:21)'])
+      ] },
+      delay: { lang: 'ts', lines: [seg(['const', K], [' delay '], ['=', K], [' base '], ['*', K], [' '], ['2', C], [' '], ['**', K], [' attempt;'])] },
+      bang: { lang: 'text', run: true, lines: [seg(['! ', '#a1a1aa'], ['cargo test -p service']), seg(['! ', '#a1a1aa'], ['cargo clippy'])] },
+      script: { lang: 'bash', lines: [seg(['cd services/notify']), seg(['cargo build --release']), seg(['./scripts/smoke.sh --env staging'])] },
+      agent: { lang: 'bash', lines: [seg(['bun', F], [' run test'])] },
+      log: { lang: 'text', run: true, lines: [
+        seg(['$ bun run test --filter retry']),
+        seg([' ✓', '#85e89d'], [' src/notify/retry.test.ts (4 tests) 12ms']),
+        seg([' ✓', '#85e89d'], [' src/notify/send.test.ts (6 tests) 31ms']),
+        seg([' Test Files  '], ['2 passed', '#85e89d'], [' (2)']),
+        seg(['      Tests  '], ['10 passed', '#85e89d'], [' (10)'])
+      ] }
+    }[this.props.code ?? 'ts'];
+    const phone = this.props.phone ?? false;
+    const copied = this.props.copied ?? false;
+    const scrolled = this.props.scrolled ?? false;
+    // run: 実行できるコード (shell の言語名か、! や $ で始まる行) だけに出す。count は Run を押してから実行するまでの 3 秒。
+    const can = CODE.run || CODE.lang === 'bash', run = can ? this.props.run ?? 'idle' : '';
+    const st = {
+      running: { t: 'Running ' + (this.props.elapsed ?? '1:24'), c: '#60a5fa', d: 'M21 12a9 9 0 1 1-6.2-8.6' }, cancelling: { t: 'Cancelling…', c: '#a1a1aa', d: 'M21 12a9 9 0 1 1-6.2-8.6' }, ok: { t: 'Ran', c: '#4ade80', d: 'M20 6 9 17l-5-5' },
+      fail: { t: 'Exit 1', c: '#f87171', d: 'M18 6 6 18M6 6l12 12' }, cancelled: { t: 'Cancelled', c: '#a1a1aa', d: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0zM5.6 5.6l12.8 12.8' }
+    }[run];
+    // The run goes on until the server reports that it stopped, so the output stays while cancelling.
+    const going = run === 'running' || run === 'cancelling';
+    return {
+      // Only the tail is kept. It follows new output until you scroll up.
+      live: going, canCancel: run === 'running', outH: phone ? '200px' : '210px', tail: (el) => { if (el) el.scrollTop = el.scrollHeight; },
+      output: [' RUN  v2.1.4', '', ' ✓ src/notify/backoff.test.ts (6 tests) 18ms', ' ✓ src/notify/send.test.ts (6 tests) 31ms', ' ✓ src/notify/queue.test.ts (9 tests) 1.24s', ' ✓ src/notify/limit.test.ts (3 tests) 9ms', ' ✓ src/notify/schedule.test.ts (12 tests) 4.02s', ' ✓ src/notify/format.test.ts (5 tests) 7ms', ' ❯ src/notify/retry.test.ts (3/4)', '   ✓ stops after the limit 3.01s', '   ✓ doubles the wait 6.02s', '   ✓ keeps the order 2.10s'].join('\n'),
+      cwd: this.props.cwd ?? '~/src/example/service', count: run === 'count', notCount: run !== 'count', running: going, ended: !!st && !going, canRun: can && run !== 'count' && !going, st: st ?? {},
+      lines: CODE.lines,
+      lang: CODE.lang,
+      headH: phone ? '44px' : '30px',
+      headPad: phone ? '14px' : '10px',
+      headFont: phone ? '13px' : '11.5px',
+      copied,
+      idle: !copied,
+      aria: copied ? 'Code copied' : 'Copy code',
+      cursor: (this.props.hovered ?? false) && !phone,
+      // The overlay scrollbar macOS and iOS show while scrolling; the screenshot cannot catch the native one.
+      scrolled,
+      thumbL: phone ? '40%' : '26%',
+      thumbW: phone ? '26%' : '54%',
+      scroller: (el) => { if (el && scrolled) el.scrollLeft = Math.round((el.scrollWidth - el.clientWidth) * 0.55); }
+    };
+  }
+}
+</script>
+</body>
+</html>

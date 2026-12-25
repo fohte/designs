@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>切れないようにして、ほかのボタンと同じ枠を出す</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1040px; height: 380px; box-sizing: border-box; padding: 20px; display: grid; grid-template-columns: 490px 490px; gap: 20px; align-content: start; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 13px; line-height: 1.55">
+<sc-for list="{{scenes}}" as="s" hint-placeholder-count="2"><div><div style="height: 28px">{{s.title}}</div>
+<div style="zoom: 2; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; padding: 14px 10px 10px; border: 1px solid #3f3f46; background: #141414">
+<ul aria-label="Attachments" style="display: flex; gap: 14px; margin: 0; padding: 4px 6px; list-style: none">
+<sc-for list="{{s.images}}" as="i" hint-placeholder-count="2"><li style="position: relative; flex: none; width: 64px; height: 64px"><button type="button" aria-label="Open {{i.name}}" style="position: relative; display: block; width: 64px; height: 64px; padding: 0; border: 0; background: transparent; outline: {{i.ring}}; outline-offset: {{i.offset}}"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true" style="display: block"><rect width="64" height="64" fill="{{i.ground}}"></rect><rect x="8" y="10" width="48" height="5" fill="{{i.a}}"></rect><rect x="8" y="22" width="34" height="4" fill="{{i.b}}"></rect><rect x="8" y="31" width="42" height="4" fill="{{i.b}}"></rect><rect x="8" y="44" width="20" height="9" fill="{{i.a}}"></rect></svg><sc-if value="{{i.shade}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position: absolute; inset: 0; display: grid; place-items: center; background: rgba(10, 10, 10, 0.68); color: #fafafa"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"></path><path d="m21 3-7 7"></path><path d="m3 21 7-7"></path><path d="M9 21H3v-6"></path></svg></span></sc-if></button><button type="button" aria-label="Remove {{i.name}}" style="position: absolute; top: -5px; right: -5px; width: 24px; height: 24px; box-sizing: border-box; display: grid; place-items: center; padding: 0; border: 2px solid #141414; background: #fafafa; color: #0a0a0a"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></li></sc-for>
+</ul>
+<div style="padding: 4px 6px; color: #fafafa; font-size: 14px">この画面の文言を直して</div>
+</div></div></sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"look":{"editor":"enum","options":["ring","shade","inner"],"default":"ring"},"$preview":{"width":1040,"height":380}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // look: ring は画像の外側の枠、shade は画像を暗くして拡大の印、inner は画像の内側の枠。
+    const look = this.props.look ?? 'ring';
+    const light = { name: 'screenshot-1.png', ground: '#e4e4e7', a: '#71717a', b: '#a1a1aa' };
+    const dark = { name: 'screenshot-2.png', ground: '#27272a', a: '#a1a1aa', b: '#52525b' };
+    const at = (i, on) => ({
+      ...i, shade: on && look === 'shade',
+      ring: !on || look === 'shade' ? 'none' : look === 'inner' ? '3px solid #fafafa' : '2px solid #a1a1aa',
+      offset: look === 'inner' ? '-3px' : '2px'
+    });
+    return { scenes: [
+      { title: '明るい画像に移ったとき', images: [at(light, true), at(dark, false)] },
+      { title: '暗い画像に移ったとき', images: [at(light, false), at(dark, true)] }
+    ] };
+  }
+}
+</script>
+</body>
+</html>

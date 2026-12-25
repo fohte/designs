@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Messages between sessions</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: {{gap}}; background: #0a0a0a; color: #a1a1aa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: {{fs}}; line-height: 1.55">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="2">
+<div style="min-height: {{rowH}}; display: flex; align-items: center; gap: 8px">
+<span style="flex: none; width: 54px; align-self: {{dirAlign}}; display: flex; align-items: center; gap: 5px; color: {{r.dirFg}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="{{r.arrow}}"></path></svg>{{r.word}}</span>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: {{rowDir}}; gap: {{rowGap}}">
+<a href="#" style="flex: 0 1 auto; max-width: {{linkMax}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #fafafa; text-decoration: underline dotted #a1a1aa; text-underline-offset: 4px"><svg role="img" aria-label="{{r.state}}" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; color: {{r.stateFg}}; vertical-align: -2px"><path d="{{r.stateD}}"></path></svg>{{r.who}}</a>
+<span style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: {{r.textFg}}">{{r.first}}</span>
+</div>
+<button type="button" aria-expanded="{{r.openStr}}" aria-label="Show the full message" style="flex: none; min-height: {{rowH}}; display: flex; align-items: center; gap: 8px; padding: 0; border: 0; background: transparent; color: #8b8b94; font-family: inherit; font-size: {{fs}}"><sc-if value="{{r.failed}}" hint-placeholder-val="{{ false }}"><span style="color: #f87171">Failed</span></sc-if>{{r.time}}<span aria-hidden="true">{{r.caret}}</span></button>
+</div>
+<sc-if value="{{r.open}}" hint-placeholder-val="{{ false }}"><div style="margin: 2px 0 8px; padding: 2px 0 2px 14px; border-left: 1px solid #3f3f46; color: #d4d4d8; white-space: pre-wrap; overflow-wrap: anywhere">{{r.body}}</div></sc-if>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"form":{"editor":"enum","options":["pc","phone"],"default":"pc"},"m":{"editor":null},"$preview":{"width":672,"height":300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // m: messages in a row { to, who, state: working | question | closed, time, body, failed, open }. to: sent from this session.
+    const phone = (this.props.form ?? 'pc') === 'phone';
+    const list = this.props.m ?? [
+      { to: true, who: '配信メトリクスを追加する', state: 'working', time: '11:06', body: '計測値の名前は notify_ から始めてください。単位はミリ秒にそろえます。' },
+      { who: '配信メトリクスを追加する', state: 'working', time: '11:21', open: true, body: 'PR を出しました。計測値は 3 つとも notify_ から始まる名前にしています。\n\n確認したこと:\n- 単体テスト 24 件が通った\n- ステージングで値が出ている' },
+      { who: '統合テストの失敗を直す', state: 'question', time: '11:24', body: '期待値を 3 回に直し、統合テストは全部通りました。' },
+      { to: true, failed: true, who: '配信の遅れを調べる', state: 'closed', time: '11:25', body: '計測値の名前が決まりました。notify_ から始まる 3 つを使ってください。' }
+    ];
+    const bubble = 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z';
+    const states = {
+      working: ['Working', '#60a5fa', bubble + 'M8 10h.01M12 10h.01M16 10h.01'],
+      question: ['Question', '#fbbf24', bubble + 'M10 7.5a2.2 2.2 0 1 1 3 2c-.7.3-1 .7-1 1.2M12 13.5h.01'],
+      closed: ['Closed', '#a1a1aa', bubble + 'M9.5 7.5l5 5M14.5 7.5l-5 5']
+    };
+    const rows = list.map((m) => {
+      const [state, stateFg, stateD] = states[m.state ?? 'working'];
+      return {
+        ...m, state, stateFg, stateD,
+        word: m.to ? 'To' : 'From',
+        arrow: m.to ? 'M7 17 17 7M8 7h9v9' : 'M17 7 7 17M16 17H7V8',
+        dirFg: m.to ? '#8b8b94' : '#fafafa',
+        textFg: m.to ? '#a1a1aa' : '#d4d4d8',
+        first: m.body.split('\n')[0],
+        openStr: String(!!m.open), caret: m.open ? '▾' : '▸'
+      };
+    });
+    return {
+      rows,
+      fs: phone ? '13px' : '12.5px', rowH: phone ? '44px' : '24px', gap: phone ? '8px' : '0',
+      rowDir: phone ? 'column' : 'row', rowGap: phone ? '0' : '10px', linkMax: phone ? '100%' : '46%', dirAlign: phone ? 'flex-start' : 'center'
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>CloseMore: confirmations with something still running</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; line-height: 1.4">
+<span style="padding: 0 {{cap}}; font-size: 12px; color: #a1a1aa">{{device}}</span>
+<sc-for list="{{cases}}" as="c" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="padding: 0 {{cap}}; font-size: 12px; color: #a1a1aa">{{c.note}}</span>
+<div style="width: {{w}}"><dc-import name="ConfirmDialog" form="{{form}}" head="{{c.head}}" body="{{c.body}}" more="{{c.more}}" action="{{c.action}}" session="{{ c.session }}" groups="{{ c.groups }}" hint-size="100%,220px"></dc-import></div>
+</div>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"show":{"editor":"enum","options":["add","replace","now","bones","spin"],"default":"add"},"phone":{"editor":"boolean","default":false},"$preview":{"width":612,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const phone = this.props.phone ?? false, show = this.props.show ?? 'add';
+    const s = (state, dot, round, title) => ({ state, dot, round, color: dot, title });
+    const k = (name, time) => ({ name, time });
+    const list = [{ text: 'Background tasks (2)', items: [k('ベンチマークを回す', '4m 10s'), k('開発サーバー', '12m 40s')] }, { text: 'Subagents (1)', items: [k('使われていない設定を探す', '1m 52s')] }];
+    const stop = { head: 'Stop and close this session?', body: 'These are still running. Closing stops them and ends the session.', action: 'Stop and close', more: '' };
+    let cases;
+    if (show === 'bones' || show === 'spin') {
+      const session = s('Waiting', '#a1a1aa', true, '古い設定を洗い出す');
+      const loading = show === 'spin' ? [{ load: 'Loading what is still running…' }] : [{ text: 'Background tasks (2)', bones: [{ w: '46%' }, { w: '30%' }] }, { text: 'Subagents (1)', bones: [{ w: '56%' }] }];
+      cases = [
+        { note: '読み込んでいる間', ...stop, session, groups: loading },
+        { note: '読み終わったあと', ...stop, session, groups: list },
+        { note: '読めなかったとき', ...stop, session, groups: [{ fail: 'Could not load what is still running.' }] }
+      ];
+    } else {
+      const more = show === 'add' ? 'These are still running too. Closing also stops them.' : '';
+      const base = [
+        { note: 'Needs action (Question)', session: s('Question', '#fbbf24', false, '通知の再送処理を見直す'), head: 'Close without answering?', body: 'It is waiting for your answer to a question. Closing ends the session, and the question stays unanswered.', action: 'Close session' },
+        { note: 'Later', session: s('Later', '#a1a1aa', true, 'ログの保存期間を見直す'), head: 'Close this session?', body: 'You set it aside for later. Closing ends the session, and it leaves Later.', action: 'Close session' },
+        { note: 'Working', session: s('Working · 18s', '#60a5fa', true, '配信メトリクスを追加する'), head: 'Stop and close this session?', body: 'It is working now. Closing stops the work in progress and ends the session.', action: 'Stop and close' }
+      ];
+      cases = base.map((c) => ({ ...c, ...(show === 'replace' ? stop : {}), more, groups: show === 'now' ? [] : list }));
+    }
+    return { cases, device: phone ? 'iPhone' : 'PC', cap: phone ? '14px' : '0', form: phone ? 'sheet' : 'modal', w: phone ? '100%' : '420px' };
+  }
+}
+</script>
+</body>
+</html>

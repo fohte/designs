@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>再起動の予約中だけ件数を足す</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1210px; height: 240px; box-sizing: border-box; padding: 16px 20px; background: #27272a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 13px; line-height: 1.55">
+<div style="margin-bottom: 14px"><div style="height: 26px">再起動の予約中</div><div style="display: flex; align-items: flex-start; gap: 20px"><div style="width: 760px"><dc-import name="RestartBand" phone="{{ false }}" hint-size="100%,46px"></dc-import><dc-import name="StatusBand" phone="{{ false }}" state="waiting" detail="保存期間を決める proposal の回答を待っています。決まったら設定ファイルに書き、テストを足して PR を更新します" tasks="{{ none }}" subagents="{{ sa }}" counted="{{ true }}" hint-size="100%,50px"></dc-import></div><div style="width: 390px"><dc-import name="RestartBand" phone="{{ true }}" hint-size="100%,46px"></dc-import><dc-import name="StatusBand" phone="{{ true }}" state="waiting" detail="保存期間を決める proposal の回答を待っています。決まったら設定ファイルに書き、テストを足して PR を更新します" tasks="{{ none }}" subagents="{{ sa }}" counted="{{ true }}" hint-size="100%,50px"></dc-import></div></div></div>
+<div style="margin-bottom: 14px"><div style="height: 26px">予約していないとき</div><div style="display: flex; align-items: flex-start; gap: 20px"><div style="width: 760px"><dc-import name="StatusBand" phone="{{ false }}" state="waiting" detail="保存期間を決める proposal の回答を待っています。決まったら設定ファイルに書き、テストを足して PR を更新します" tasks="{{ none }}" subagents="{{ sa }}" counted="{{ false }}" hint-size="100%,50px"></dc-import></div><div style="width: 390px"><dc-import name="StatusBand" phone="{{ true }}" state="waiting" detail="保存期間を決める proposal の回答を待っています。決まったら設定ファイルに書き、テストを足して PR を更新します" tasks="{{ none }}" subagents="{{ sa }}" counted="{{ false }}" hint-size="100%,50px"></dc-import></div></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1210,"height":240}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      bt: [{ name: 'ベンチマークを回す', time: '4m 10s' }, { name: '依存の更新を確かめる', time: '1m 02s' }],
+      sa: [{ name: '再送の処理を調べる', time: '2m 05s' }], none: [],
+      pr: [{ kind: 'pr', id: 'example/service#2049', title: '配信前のチェックを追加する', wait: 'merge' }]
+    };
+  }
+}
+</script>
+</body>
+</html>

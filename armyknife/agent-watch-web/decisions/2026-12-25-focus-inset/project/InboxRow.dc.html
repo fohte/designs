@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Inbox row</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 100%; background: {{r.bg}}; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: {{fs}}; line-height: 1.5">
+<button type="button" aria-current="{{r.current}}" style="width: 100%; box-sizing: border-box; display: flex; gap: 12px; padding: {{rowPad}} {{padX}}; border: 0; background: transparent; color: #fafafa; font-family: inherit; font-size: inherit; line-height: 1.5; text-align: left">
+<span style="flex: none; width: 62px; color: {{r.kindColor}}; font-size: 12.5px; line-height: {{kindLh}}">{{r.kind}}</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px"><strong title="{{r.title}}" style="color: {{r.titleColor}}; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{r.title}}</strong><span title="{{r.full}}" style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #a1a1aa; font-size: 12.5px">{{r.session}} · <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px">{{r.repo}}</span></span><sc-if value="{{r.note}}" hint-placeholder-val="{{ false }}"><span style="color: {{r.noteColor}}; font-size: 12.5px">{{r.note}}</span></sc-if><sc-if value="{{r.closing}}" hint-placeholder-val="{{ false }}"><span role="status" style="display: flex; align-items: center; gap: 6px; color: #a1a1aa; font-size: 12.5px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56"></path></svg>Closing…</span></sc-if></span>
+<span style="flex: none; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; line-height: {{kindLh}}; color: #8b8b94">{{r.age}}</span>
+</button>
+<sc-if value="{{r.closeFailed}}" hint-placeholder-val="{{ false }}"><div role="alert" style="display: flex; align-items: center; gap: 8px; padding: 0 {{padX}} {{rowPad}} {{failL}}; color: #f87171; font-size: 12.5px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg><span title="{{r.closeReason}}" style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Close failed · {{r.closeReason}}</span><button type="button" style="flex: none; height: {{retryH}}; padding: 0 8px; border: 1px solid #f87171; background: transparent; color: #fafafa; font-family: inherit; font-size: 12px">Retry</button></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"r":{"editor":null},"phone":{"editor":"boolean","default":false},"$preview":{"width":460,"height":59}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // r: one item that waits for an answer. note: why it is back in the Inbox.
+    const phone = this.props.phone ?? false;
+    const r = { kind: 'Question', title: '再試行は 3 回で止めてよいですか?', session: '通知の再送処理を見直す', repo: 'service', age: '8s', note: '', noteColor: '#d4d4d8', closing: false, closeFailed: false, closeReason: '', current: 'false', bg: phone ? '#0a0a0a' : '#0c0c0c', ...(this.props.r ?? {}) };
+    return {
+      r: { ...r, full: r.session + ' · example/' + r.repo, titleColor: r.settled ? '#a1a1aa' : '#fafafa', kind: r.settled || r.kind, kindColor: r.settled ? '#a1a1aa' : r.kind === 'Error' ? '#f87171' : '#fbbf24' },
+      fs: phone ? '15px' : '14px', padX: phone ? '16px' : '18px', rowPad: phone ? '10px' : '9px', kindLh: phone ? '22px' : '21px', failL: phone ? '90px' : '92px', retryH: phone ? '36px' : '24px'
+    };
+  }
+}
+</script>
+</body>
+</html>

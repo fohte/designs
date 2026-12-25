@@ -1,0 +1,72 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-25T12:34:46Z"
+  },
+  "title": "読まれていないメッセージの添付を、点線の枠でどう囲むか",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "queued-attachments-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1110,
+      "h": 960,
+      "title": "今のアプリ (灰色の塗り)"
+    },
+    "queued-attachments-each.dc.html": {
+      "x": 1190,
+      "y": 0,
+      "w": 1110,
+      "h": 960,
+      "title": "文、ファイル、画像を 1 つずつ囲む"
+    },
+    "queued-attachments-whole.dc.html": {
+      "x": 0,
+      "y": 1080,
+      "w": 1110,
+      "h": 960,
+      "title": "メッセージ全体を 1 つの枠で囲む"
+    },
+    "queued-attachments-noimage.dc.html": {
+      "x": 1190,
+      "y": 1080,
+      "w": 1110,
+      "h": 960,
+      "title": "文とファイルだけを囲み、画像は囲まない"
+    },
+    "QueuedMessage.dc.html": {
+      "x": 0,
+      "y": 2160,
+      "w": 640,
+      "h": 500
+    },
+    "SentImage.dc.html": {
+      "x": 720,
+      "y": 2160,
+      "w": 560,
+      "h": 350
+    }
+  },
+  "order": [
+    "QueuedMessage.dc.html",
+    "SentImage.dc.html",
+    "queued-attachments-current.dc.html",
+    "queued-attachments-each.dc.html",
+    "queued-attachments-noimage.dc.html",
+    "queued-attachments-whole.dc.html"
+  ],
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-12-23T12:52:59Z"
+    }
+  ]
+}

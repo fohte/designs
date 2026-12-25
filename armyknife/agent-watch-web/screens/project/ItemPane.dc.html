@@ -16,17 +16,17 @@ body{margin:0}
 <section aria-label="{{it.title}}" style="position: relative; width: 100%; height: {{h}}; box-sizing: border-box; display: flex; flex-direction: column; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: {{fs}}; line-height: 1.55">
 <header style="flex: none; height: 48px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 {{barX}}; border-bottom: 1px solid #2a2a2a; font-size: 13px; color: #a1a1aa">
 <sc-if value="{{phone}}" hint-placeholder-val="{{ false }}"><button type="button" aria-label="Back to Inbox" style="width: 40px; height: 44px; border: 0; background: transparent; color: #fafafa; font-size: 22px">‹</button></sc-if>
-<span>{{it.n}} of {{total}}</span>
+<span>{{place}}</span>
 <span style="margin-left: auto; display: flex; gap: 4px"><button type="button" aria-label="Previous item" style="width: {{btn}}; height: {{btn}}; border: 0; background: transparent; color: #a1a1aa; font-size: 13px">↑</button><button type="button" aria-label="Next item" style="width: {{btn}}; height: {{btn}}; border: 0; background: transparent; color: #a1a1aa; font-size: 13px">↓</button></span>
 </header>
 <div style="flex: 1; min-height: 0; overflow-y: auto; padding: {{bodyPad}}">
 <div style="max-width: 712px; margin: 0 auto">
 <div style="padding: 0 {{x}} 14px">
 <div style="font-size: 12.5px; color: {{it.color}}">{{it.kind}}</div>
-<h2 style="margin: 2px 0 6px; font-size: 20px; line-height: 1.4">{{it.title}}</h2>
+<h2 style="color: {{titleColor}}; margin: 2px 0 6px; font-size: 20px; line-height: 1.4">{{it.title}}</h2>
 <div style="font-size: 13px; color: #a1a1aa">{{it.session}} · <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px">example/{{it.repo}}</span> · {{it.age}}</div>
 </div>
-<sc-if value="{{isCard}}" hint-placeholder-val="{{ false }}"><dc-import name="PendingCard" item="{{ it.card }}" phone="{{ phone }}" hint-size="100%,200px"></dc-import></sc-if>
+<sc-if value="{{isCard}}" hint-placeholder-val="{{ false }}"><fieldset disabled="{{ settled }}" style="min-width: 0; margin: 0; padding: 0; border: 0; opacity: {{cardOpacity}}"><dc-import name="PendingCard" item="{{ it.card }}" phone="{{ phone }}" hint-size="100%,200px"></dc-import></fieldset></sc-if>
 <sc-if value="{{isQuestion}}" hint-placeholder-val="{{ false }}"><div style="padding: 0 {{x}} 14px">
 <sc-for list="{{choices}}" as="c" hint-placeholder-count="3"><button type="button" style="width: 100%; min-height: {{rowH}}; box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 0 14px; border: 1px solid #2a2a2a; border-bottom-width: {{c.bw}}; background: transparent; color: #fafafa; font-family: inherit; font-size: inherit; text-align: left"><kbd style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #a1a1aa">{{c.key}}</kbd>{{c.label}}</button></sc-for>
 <textarea aria-label="Or enter your own answer" rows="1" placeholder="Or enter your own answer" style="display: block; width: 100%; box-sizing: border-box; margin: 10px 0; padding: 6px 8px; border: 1px solid #3f3f46; background: #141414; color: #fafafa; font-family: inherit; font-size: {{taFs}}; line-height: 1.5; resize: none"></textarea>
@@ -53,10 +53,11 @@ body{margin:0}
 </div>
 </div>
 <sc-if value="{{restart}}" hint-placeholder-val="{{ false }}"><div style="flex: none; width: {{restartW}}; margin: {{restartM}}"><dc-import name="RestartBand" phone="{{ phone }}" hint-size="100%,46px"></dc-import></div></sc-if>
-<div style="flex: none; padding: {{botPad}}; border-top: 1px solid #2a2a2a; background: #0a0a0a"><div style="max-width: 680px; margin: 0 auto"><dc-import name="Composer" form="{{form}}" msg="" placeholder="Reply to this session" images="{{ 0 }}" rows="{{ 1 }}" send="dim" hint="↵ Send · ⇧↵ / ⌥↵ New line" hint-size="100%,90px"></dc-import></div></div>
+<sc-if value="{{settled}}" hint-placeholder-val="{{ false }}"><div style="flex: none; border-top: 1px solid #2a2a2a; background: #0f0f0f"><div style="max-width: 680px; height: {{bandH}}; box-sizing: border-box; margin: 0 auto; padding: 0 {{bandX}}; display: flex; align-items: center; gap: 8px; font-size: 13px; color: #d4d4d8"><span role="status" style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px"><span style="flex: none; display: flex; color: #a1a1aa"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M20 6 9 17l-5-5"></path></svg></span><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap"><strong>{{it.kind}}</strong> · {{outcome}}</span></span><button type="button" style="flex: none; height: {{btnH}}; padding: 0 12px; border: 1px solid #3f3f46; background: transparent; color: #fafafa; font-family: inherit; font-size: 12px">Next item</button></div></div></sc-if>
+<div style="flex: none; padding: {{botPad}}; border-top: 1px solid #2a2a2a; background: #0a0a0a"><div style="max-width: 680px; margin: 0 auto"><dc-import name="Composer" form="{{form}}" msg="{{msg}}" placeholder="Reply to this session" images="{{ 0 }}" rows="{{ 1 }}" send="{{send}}" hint="↵ Send · ⇧↵ / ⌥↵ New line" hint-size="100%,90px"></dc-import></div></div>
 </section>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"phone":{"editor":"boolean","default":false},"kind":{"editor":"enum","options":["Proposal","To-do","Review","Error","Approve","Question","Merge"],"default":"Question"},"n":{"editor":"int","default":0},"total":{"editor":"int","default":7},"title":{"editor":"text","default":""},"repo":{"editor":"text","default":""},"age":{"editor":"text","default":""},"h":{"editor":null},"restart":{"editor":"boolean","default":false},"merge":{"editor":"enum","options":["idle","merging","failed"],"default":"idle"},"$preview":{"width":700,"height":900}}'>
+<script type="text/x-dc" data-dc-script data-props='{"outcome":{"editor":"text","default":""},"msg":{"editor":"text","default":""},"phone":{"editor":"boolean","default":false},"kind":{"editor":"enum","options":["Proposal","To-do","Review","Error","Approve","Question","Merge"],"default":"Question"},"n":{"editor":"int","default":0},"total":{"editor":"int","default":7},"title":{"editor":"text","default":""},"repo":{"editor":"text","default":""},"age":{"editor":"text","default":""},"h":{"editor":null},"restart":{"editor":"boolean","default":false},"merge":{"editor":"enum","options":["idle","merging","failed"],"default":"idle"},"$preview":{"width":700,"height":900}}'>
 class Component extends DCLogic {
   renderVals() {
     // n, title, repo, age: replace those of the sample item where the list beside it differs.
@@ -74,12 +75,15 @@ class Component extends DCLogic {
     }[kind];
     const free = kind === 'Error', mergeState = this.props.merge ?? 'idle';
     const p = this.props;
+    // outcome: how the item was settled elsewhere while an input here has the cursor, such as "answered 14:32 · <the chosen option>". msg: the text in the reply box.
+    const outcome = p.outcome ?? '', settled = !!outcome, msg = p.msg ?? '';
     return {
-      total: p.total ?? 7,
+      outcome, settled, titleColor: settled ? '#a1a1aa' : '#fafafa', cardOpacity: settled ? 0.45 : 1, bandH: phone ? '56px' : '40px', bandX: phone ? '14px' : '0',
+      msg, send: msg ? 'on' : 'dim', place: settled ? '' : (p.n || it.n) + ' of ' + (p.total ?? 7),
       // restart: Restart when idle is pending for the session. The reply box stays.
       restart: p.restart ?? false, restartW: phone ? '100%' : 'min(712px, calc(100% - 48px))', restartM: phone ? '0' : '12px auto',
       phone, form: phone ? 'phone' : 'pc', h: p.h ?? (phone ? '844px' : '900px'), fs: phone ? '15px' : '14px',
-      it: { ...it, n: p.n || it.n, title: p.title || it.title, repo: p.repo || it.repo, age: p.age || it.age, kind, color: kind === 'Error' ? '#f87171' : '#fbbf24' },
+      it: { ...it, card: settled && it.card ? { ...it.card, chosen: 1 } : it.card, title: p.title || it.title, repo: p.repo || it.repo, age: p.age || it.age, kind, color: settled ? '#a1a1aa' : kind === 'Error' ? '#f87171' : '#fbbf24' },
       isCard: ['Proposal', 'To-do', 'Review'].includes(kind), isQuestion: kind === 'Question', isApprove: kind === 'Approve',
       // merge: what Merge did after its confirmation. A merged PR leaves the list, so it has no state here.
       isMerge: kind === 'Merge', canMerge: mergeState === 'idle', mergeResult: mergeState !== 'idle', mergeState, mergeForm: phone ? 'phone' : 'row',

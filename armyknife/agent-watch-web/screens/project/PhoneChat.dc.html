@@ -161,7 +161,7 @@ body{margin:0}
 </sc-if>
 <sc-if value="{{hasPending}}" hint-placeholder-val="{{ false }}"><div style="flex: none; position: relative; z-index: 5"><dc-import name="Pending" set="{{pending}}" open="{{pendingOpen}}" shown="{{pendingShown}}" phone="{{ true }}" hint-size="100%,45px"></dc-import></div></sc-if>
 <sc-if value="{{notStarting}}" hint-placeholder-val="{{ true }}"><div style="flex: none"><dc-import name="StatusBand" state="{{bandState}}" phone="{{ true }}" detail="{{bandDetail}}" targets="{{ bandTargets }}" tasks="{{ bandTasks }}" subagents="{{ bandSubagents }}" hint-size="100%,110px"></dc-import></div></sc-if>
-<div style="flex: none; padding: 10px 10px 8px; border-top: 1px solid #2a2a2a; background: #141414"><dc-import name="Composer" form="phone" place="conversation" msg="{{composerText}}" placeholder="{{placeholder}}" images="{{composerImages}}" rows="{{composerRows}}" send="{{composerSend}}" hint-size="100%,110px"></dc-import></div>
+<div style="flex: none; padding: 10px 10px 8px; border-top: 1px solid #2a2a2a; background: #141414"><dc-import name="Composer" form="phone" msg="{{composerText}}" placeholder="{{placeholder}}" images="{{composerImages}}" rows="{{composerRows}}" send="{{composerSend}}" hint-size="100%,110px"></dc-import></div>
 </sc-if>
 <sc-if value="{{notStarting}}" hint-placeholder-val="{{ true }}"><div style="flex: none; padding: 0 14px 24px; background: #141414"><dc-import name="SessionUsage" engine="claude" phone="{{ true }}" role="{{role}}" hint-size="100%,36px"></dc-import></div></sc-if>
 <sc-if value="{{isStarting}}" hint-placeholder-val="{{ false }}"><div style="flex: none; height: max(24px, env(safe-area-inset-bottom)); background: #141414"></div></sc-if>

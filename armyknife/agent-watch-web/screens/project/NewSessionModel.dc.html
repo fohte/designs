@@ -15,7 +15,7 @@ body{margin:0}
 </helmet>
 <div style="position: relative; width: 1440px; height: 900px; display: flex; overflow: hidden; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 13px; line-height: 1.55">
 <div style="flex: none; width: 280px"><dc-import name="Nav" view="none" session="" hint-size="280px,900px"></dc-import></div>
-<div style="flex: 1; min-width: 0"><dc-import name="NewSessionForm" step="message" hl="model" model="1" w="100%" h="900px" hint-size="100%,900px"></dc-import></div>
+<div style="flex: 1; min-width: 0"><dc-import name="NewSessionForm" focus="model" open="{{ true }}" cursor="1" w="100%" h="900px" hint-size="100%,900px"></dc-import></div>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>

@@ -20,7 +20,7 @@ body{margin:0}
 <article style="flex: none; color: #d4d4d8">再送処理をまとめて PR #2050 を作りました。上限は 3 回です。crit で差分を見てください。</article>
 </div>
 <sc-if value="{{composer}}" hint-placeholder-val="{{ true }}">
-<div style="flex: none; padding: 10px 10px 8px; border-top: 1px solid #2a2a2a; background: #141414"><dc-import name="Composer" form="phone" place="conversation" msg="{{text}}" placeholder="Message PR 2050" images="{{images}}" rows="{{rows}}" send="{{send}}" hint-size="100%,110px"></dc-import></div>
+<div style="flex: none; padding: 10px 10px 8px; border-top: 1px solid #2a2a2a; background: #141414"><dc-import name="Composer" form="phone" msg="{{text}}" placeholder="Message PR 2050" images="{{images}}" rows="{{rows}}" send="{{send}}" hint-size="100%,110px"></dc-import></div>
 </sc-if>
 <sc-if value="{{isCard}}" hint-placeholder-val="{{ false }}"><div style="flex: none"><dc-import name="Pending" part="list" set="typing" open="{{ 1 }}" phone="{{ true }}" hint-size="100%,260px"></dc-import></div></sc-if>
 </main>

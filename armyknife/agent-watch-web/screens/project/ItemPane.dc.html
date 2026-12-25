@@ -53,7 +53,7 @@ body{margin:0}
 </div>
 </div>
 <sc-if value="{{restart}}" hint-placeholder-val="{{ false }}"><div style="flex: none; width: {{restartW}}; margin: {{restartM}}"><dc-import name="RestartBand" phone="{{ phone }}" hint-size="100%,46px"></dc-import></div></sc-if>
-<div style="flex: none; padding: {{botPad}}; border-top: 1px solid #2a2a2a; background: #0a0a0a"><div style="max-width: 680px; margin: 0 auto"><dc-import name="Composer" form="{{form}}" place="conversation" msg="" placeholder="Reply to this session" images="{{ 0 }}" rows="{{ 1 }}" send="dim" hint="↵ Send · ⇧↵ / ⌥↵ New line" hint-size="100%,90px"></dc-import></div></div>
+<div style="flex: none; padding: {{botPad}}; border-top: 1px solid #2a2a2a; background: #0a0a0a"><div style="max-width: 680px; margin: 0 auto"><dc-import name="Composer" form="{{form}}" msg="" placeholder="Reply to this session" images="{{ 0 }}" rows="{{ 1 }}" send="dim" hint="↵ Send · ⇧↵ / ⌥↵ New line" hint-size="100%,90px"></dc-import></div></div>
 </section>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"phone":{"editor":"boolean","default":false},"kind":{"editor":"enum","options":["Proposal","To-do","Review","Error","Approve","Question","Merge"],"default":"Question"},"n":{"editor":"int","default":0},"total":{"editor":"int","default":7},"title":{"editor":"text","default":""},"repo":{"editor":"text","default":""},"age":{"editor":"text","default":""},"h":{"editor":null},"restart":{"editor":"boolean","default":false},"merge":{"editor":"enum","options":["idle","merging","failed"],"default":"idle"},"$preview":{"width":700,"height":900}}'>

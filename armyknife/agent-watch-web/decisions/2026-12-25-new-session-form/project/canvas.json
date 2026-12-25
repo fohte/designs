@@ -1,0 +1,274 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-25T01:50:42.676Z"
+  },
+  "title": "New session のフォーム",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "new-session-form-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1530,
+      "h": 800,
+      "title": "今のまま (比べるため)"
+    },
+    "LayoutTop.dc.html": {
+      "x": 0,
+      "y": 920,
+      "w": 1530,
+      "h": 800,
+      "title": "設定を上、メッセージを下に置く"
+    },
+    "LayoutTopMany.dc.html": {
+      "x": 1610,
+      "y": 920,
+      "w": 1530,
+      "h": 800,
+      "title": "設定を上、メッセージを下に置く · モデルが多く、名前が長い"
+    },
+    "LayoutBottom.dc.html": {
+      "x": 0,
+      "y": 1840,
+      "w": 1530,
+      "h": 800,
+      "title": "メッセージを上、設定を下に置く"
+    },
+    "LayoutBottomMany.dc.html": {
+      "x": 1610,
+      "y": 1840,
+      "w": 1530,
+      "h": 800,
+      "title": "メッセージを上、設定を下に置く · モデルが多く、名前が長い"
+    },
+    "LayoutSide.dc.html": {
+      "x": 0,
+      "y": 2760,
+      "w": 1530,
+      "h": 800,
+      "title": "メッセージを左、設定を右の列に置く"
+    },
+    "LayoutSideMany.dc.html": {
+      "x": 1610,
+      "y": 2760,
+      "w": 1530,
+      "h": 800,
+      "title": "メッセージを左、設定を右の列に置く · モデルが多く、名前が長い"
+    },
+    "NewSessionForm.dc.html": {
+      "x": 3300,
+      "y": 0,
+      "w": 740,
+      "h": 520,
+      "title": "NewSessionForm (部品)"
+    },
+    "Composer.dc.html": {
+      "x": 3300,
+      "y": 640,
+      "w": 712,
+      "h": 200,
+      "title": "Composer (部品)"
+    },
+    "SelectInBox.dc.html": {
+      "x": 0,
+      "y": 3680,
+      "w": 1530,
+      "h": 800,
+      "title": "設定をメッセージの欄の中に 1 行で置く"
+    },
+    "SelectInBoxOpen.dc.html": {
+      "x": 1610,
+      "y": 3680,
+      "w": 1530,
+      "h": 800,
+      "title": "設定をメッセージの欄の中に 1 行で置く · 長い名前の Model を選び、一覧を開いた"
+    },
+    "SelectTop.dc.html": {
+      "x": 0,
+      "y": 4600,
+      "w": 1530,
+      "h": 800,
+      "title": "設定をメッセージの上に置く"
+    },
+    "SelectTopOpen.dc.html": {
+      "x": 1610,
+      "y": 4600,
+      "w": 1530,
+      "h": 800,
+      "title": "設定をメッセージの上に置く · 長い名前の Model を選び、一覧を開いた"
+    },
+    "SelectBottom.dc.html": {
+      "x": 0,
+      "y": 5520,
+      "w": 1530,
+      "h": 800,
+      "title": "設定をメッセージの下に置く"
+    },
+    "SelectBottomOpen.dc.html": {
+      "x": 1610,
+      "y": 5520,
+      "w": 1530,
+      "h": 800,
+      "title": "設定をメッセージの下に置く · 長い名前の Model を選び、一覧を開いた"
+    },
+    "StartOut.dc.html": {
+      "x": 0,
+      "y": 7260,
+      "w": 1530,
+      "h": 700,
+      "title": "Start session を欄の外に置く"
+    },
+    "StartIn.dc.html": {
+      "x": 0,
+      "y": 8080,
+      "w": 1530,
+      "h": 700,
+      "title": "Start session を欄の中の右端に置く"
+    },
+    "StartIcon.dc.html": {
+      "x": 0,
+      "y": 8900,
+      "w": 1530,
+      "h": 700,
+      "title": "今のまま、欄の中の右端に ↑ を置く"
+    },
+    "FocusRing.dc.html": {
+      "x": 0,
+      "y": 9920,
+      "w": 1530,
+      "h": 900,
+      "title": "2px の白い枠で囲む"
+    },
+    "FocusBlue.dc.html": {
+      "x": 0,
+      "y": 10940,
+      "w": 1530,
+      "h": 900,
+      "title": "2px の青い枠で囲む"
+    },
+    "FocusFill.dc.html": {
+      "x": 0,
+      "y": 11960,
+      "w": 1530,
+      "h": 900,
+      "title": "枠線を白くし、背景を明るくする"
+    },
+    "DirReplace.dc.html": {
+      "x": 0,
+      "y": 12740,
+      "w": 1530,
+      "h": 660,
+      "title": "フォームと入れ替えて、最初と同じ検索の画面を出す"
+    },
+    "DirDrop.dc.html": {
+      "x": 0,
+      "y": 13520,
+      "w": 1530,
+      "h": 660,
+      "title": "Directory の欄で検索し、候補を下に重ねる"
+    },
+    "DirDialog.dc.html": {
+      "x": 0,
+      "y": 14300,
+      "w": 1530,
+      "h": 660,
+      "title": "フォームの上に検索のダイアログを重ねる"
+    },
+    "PaletteForm.dc.html": {
+      "x": 0,
+      "y": 15080,
+      "w": 1500,
+      "h": 670,
+      "title": "⌘K の中で、フォームまで進んで始める"
+    },
+    "PaletteMove.dc.html": {
+      "x": 0,
+      "y": 15870,
+      "w": 1500,
+      "h": 670,
+      "title": "⌘K では選ぶだけにし、+ の画面に移る"
+    },
+    "PaletteBoth.dc.html": {
+      "x": 0,
+      "y": 16660,
+      "w": 2240,
+      "h": 670,
+      "title": "今のまま、↵ は + の画面、Tab は ⌘K の中"
+    },
+    "FirstForm.dc.html": {
+      "x": 0,
+      "y": 17450,
+      "w": 1530,
+      "h": 660,
+      "title": "最初からフォームを出し、Directory の欄を開いておく"
+    },
+    "FirstSearch.dc.html": {
+      "x": 0,
+      "y": 18230,
+      "w": 1530,
+      "h": 660,
+      "title": "最初は検索だけを出し、選ぶとフォームになる"
+    },
+    "FailBelow.dc.html": {
+      "x": 0,
+      "y": 19010,
+      "w": 1530,
+      "h": 600,
+      "title": "メッセージの欄の下に赤い文と Retry を出す"
+    },
+    "FailMenu.dc.html": {
+      "x": 0,
+      "y": 19730,
+      "w": 1530,
+      "h": 600,
+      "title": "Model の枠を赤くし、開くと理由と Retry を出す"
+    }
+  },
+  "order": [
+    "new-session-form-current.dc.html",
+    "LayoutTop.dc.html",
+    "LayoutTopMany.dc.html",
+    "LayoutBottom.dc.html",
+    "LayoutBottomMany.dc.html",
+    "LayoutSide.dc.html",
+    "LayoutSideMany.dc.html",
+    "NewSessionForm.dc.html",
+    "Composer.dc.html",
+    "SelectInBox.dc.html",
+    "SelectInBoxOpen.dc.html",
+    "SelectTop.dc.html",
+    "SelectTopOpen.dc.html",
+    "SelectBottom.dc.html",
+    "SelectBottomOpen.dc.html",
+    "StartOut.dc.html",
+    "StartIn.dc.html",
+    "StartIcon.dc.html",
+    "FocusRing.dc.html",
+    "FocusBlue.dc.html",
+    "FocusFill.dc.html",
+    "DirReplace.dc.html",
+    "DirDrop.dc.html",
+    "DirDialog.dc.html",
+    "PaletteForm.dc.html",
+    "PaletteMove.dc.html",
+    "PaletteBoth.dc.html",
+    "FirstForm.dc.html",
+    "FirstSearch.dc.html",
+    "FailBelow.dc.html",
+    "FailMenu.dc.html"
+  ],
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-12-23T12:52:59Z"
+    }
+  ]
+}

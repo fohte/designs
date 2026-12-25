@@ -1,0 +1,56 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-25T16:27:22Z"
+  },
+  "title": "一番新しい自分のメッセージから、さらに ↓ を押したとき",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "down-to-latest-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1110,
+      "h": 460,
+      "title": "今のまま (↓ は押せない)"
+    },
+    "down-to-latest-on.dc.html": {
+      "x": 1190,
+      "y": 0,
+      "w": 1110,
+      "h": 460,
+      "title": "会話の最新へ移る"
+    },
+    "LinkThread.dc.html": {
+      "x": 0,
+      "y": 580,
+      "w": 740,
+      "h": 560
+    },
+    "OwnMessageTicks.dc.html": {
+      "x": 820,
+      "y": 580,
+      "w": 480,
+      "h": 560
+    }
+  },
+  "order": [
+    "LinkThread.dc.html",
+    "OwnMessageTicks.dc.html",
+    "down-to-latest-current.dc.html",
+    "down-to-latest-on.dc.html"
+  ],
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-12-23T12:52:59Z"
+    }
+  ]
+}

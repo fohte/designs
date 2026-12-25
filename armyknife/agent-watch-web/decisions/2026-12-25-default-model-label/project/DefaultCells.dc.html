@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>DefaultCells</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1910px; height: 800px; box-sizing: border-box; padding: 20px; display: flex; gap: 30px; background: #000000; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 17px; line-height: 1.55">
+<div style="width: 1420px; display: grid; grid-template-columns: 700px 700px; column-gap: 20px; align-content: start">
+<div><div style="height: 40px">何も選んでいない · Model を開いた</div><div style="height: 430px; overflow: hidden"><div style="margin-top: -200px"><dc-import name="NewSessionForm" def="{{def}}" focus="model" open="{{ true }}" message="通知の再送処理を見直したい。" w="700px" h="680px" hint-size="700px,680px"></dc-import></div></div></div>
+<div><div style="height: 40px">何も選んでいない · Effort を開いた</div><div style="height: 430px; overflow: hidden"><div style="margin-top: -200px"><dc-import name="NewSessionForm" def="{{def}}" focus="effort" open="{{ true }}" message="通知の再送処理を見直したい。" w="700px" h="680px" hint-size="700px,680px"></dc-import></div></div></div>
+<div style="padding-top: 20px"><div style="height: 40px">既定と同じ値を、自分で選んだ</div><div style="height: 230px; overflow: hidden"><div style="margin-top: -200px"><dc-import name="NewSessionForm" def="{{def}}" focus="none" model="0" effort="2" message="通知の再送処理を見直したい。" w="700px" h="680px" hint-size="700px,680px"></dc-import></div></div></div>
+<div style="padding-top: 20px"><div style="height: 40px">既定の中身が分からない</div><div style="height: 230px; overflow: hidden"><div style="margin-top: -200px"><dc-import name="NewSessionForm" def="{{def}}" known="{{ false }}" focus="none" message="通知の再送処理を見直したい。" w="700px" h="680px" hint-size="700px,680px"></dc-import></div></div></div>
+</div>
+<div style="width: 390px"><div style="height: 40px">iPhone · 何も選んでいない</div><dc-import name="NewSessionForm" form="phone" def="{{def}}" focus="none" message="通知の再送処理を見直したい。" w="390px" h="700px" hint-size="390px,700px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"def":{"editor":"enum","options":["now","row","name","tag"],"default":"now"},"$preview":{"width":1910,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() { return { def: this.props.def ?? 'now' }; }
+}
+</script>
+</body>
+</html>

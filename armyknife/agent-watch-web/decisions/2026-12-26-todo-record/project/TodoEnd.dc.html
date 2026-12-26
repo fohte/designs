@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>To-do ended</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="box-sizing: border-box; padding: 16px; display: flex; flex-direction: column; gap: 18px; background: #0a0a0a; color: #d4d4d8; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: {{fs}}; line-height: 1.55">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+<sc-if value="{{r.say}}" hint-placeholder-val="{{ true }}"><div>{{r.say}}</div></sc-if>
+<sc-if value="{{r.old}}" hint-placeholder-val="{{ false }}"><div style="align-self: center; max-width: 100%; overflow-wrap: anywhere; text-align: center; color: #8b8b94; font-size: {{fsOld}}">{{r.old}} · {{r.time}}</div></sc-if>
+<sc-if value="{{r.now}}" hint-placeholder-val="{{ false }}"><div style="align-self: center; max-width: 100%; display: flex; gap: 6px; color: #8b8b94; font-size: 11px"><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{r.now}}</span><span style="flex: none; font-size: 10px">· {{r.time}}</span></div></sc-if>
+<sc-if value="{{r.bubble}}" hint-placeholder-val="{{ false }}">
+<article style="align-self: flex-end; max-width: {{maxW}}; display: flex; flex-direction: column; gap: 4px">
+<div style="text-align: right; font-size: 12px; color: #8b8b94">You · {{r.time}}</div>
+<div style="padding: 10px 14px; background: #1f1f1f; color: #fafafa; overflow-wrap: anywhere">
+<div><a href="#" style="color: #d4d4d8; text-decoration: underline dotted #a1a1aa; text-underline-offset: 4px"><span style="white-space: nowrap"><svg role="img" aria-label="{{r.word}}" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="{{r.c}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: -2px"><path d="{{r.d}}"></path></svg><span style="font-family: 'JetBrains Mono', monospace; font-size: 0.9em">{{r.id}}</span></span> {{r.title}}</a> <span style="color: {{r.c}}">{{r.word}}</span></div>
+<sc-if value="{{r.note}}" hint-placeholder-val="{{ true }}"><div style="margin-top: 8px; white-space: pre-wrap">{{r.note}}</div></sc-if>
+</div>
+</article>
+</sc-if>
+<sc-if value="{{r.caption}}" hint-placeholder-val="{{ false }}">
+<article style="align-self: flex-end; max-width: {{maxW}}; display: flex; flex-direction: column; align-items: flex-end; gap: 5px">
+<div style="text-align: right; font-size: {{fsHead}}; color: #8b8b94; overflow-wrap: anywhere"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="{{r.c}}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 5px; vertical-align: -2px"><path d="{{r.dm}}"></path></svg><span style="color: {{r.c}}">{{r.Word}}</span> <a href="#" style="color: #a1a1aa; text-decoration: underline dotted #71717a; text-underline-offset: 4px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 0.92em">{{r.id}}</span> {{r.title}}</a> <span style="white-space: nowrap">· {{r.time}}</span></div>
+<sc-if value="{{r.note}}" hint-placeholder-val="{{ true }}"><div style="padding: 10px 14px; background: #1f1f1f; color: #fafafa; white-space: pre-wrap; overflow-wrap: anywhere">{{r.note}}</div></sc-if>
+</article>
+</sc-if>
+<sc-if value="{{r.block}}" hint-placeholder-val="{{ false }}">
+<article style="align-self: flex-end; max-width: {{maxW}}; overflow-wrap: anywhere">
+<div style="display: flex; gap: 8px; padding: 8px 14px; background: #141414; font-size: {{fsHead}}; color: #8b8b94"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="{{r.c}}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 4px"><path d="{{r.dm}}"></path></svg><div style="flex: 1; min-width: 0"><span style="color: {{r.c}}">{{r.Word}}</span> <a href="#" style="color: #d4d4d8; text-decoration: underline dotted #a1a1aa; text-underline-offset: 4px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 0.92em">{{r.id}}</span> {{r.title}}</a></div><span style="flex: none">{{r.time}}</span></div>
+<sc-if value="{{r.note}}" hint-placeholder-val="{{ true }}"><div style="padding: 10px 14px; background: #1f1f1f; color: #fafafa; white-space: pre-wrap">{{r.note}}</div></sc-if>
+</article>
+</sc-if>
+<sc-if value="{{r.rail}}" hint-placeholder-val="{{ false }}">
+<article style="align-self: flex-end; max-width: {{maxW}}; display: grid; grid-template-columns: minmax(0, 1fr) 20px; column-gap: 10px; overflow-wrap: anywhere">
+<div style="text-align: right; font-size: {{fsHead}}; line-height: 20px; color: #8b8b94"><span style="color: {{r.c}}">{{r.Word}}</span> <a href="#" style="color: #a1a1aa; text-decoration: underline dotted #71717a; text-underline-offset: 4px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 0.92em">{{r.id}}</span> {{r.title}}</a> <span style="white-space: nowrap">· {{r.time}}</span></div>
+<div style="grid-column: 2; grid-row: 1 / span 2; display: flex; flex-direction: column; align-items: center; gap: 4px"><svg aria-hidden="true" width="14" height="20" viewBox="0 0 24 24" fill="none" stroke="{{r.c}}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="{{r.dm}}"></path></svg><sc-if value="{{r.note}}" hint-placeholder-val="{{ true }}"><span style="flex: 1; width: 2px; background: #3f3f46"></span></sc-if></div>
+<sc-if value="{{r.note}}" hint-placeholder-val="{{ true }}"><div style="grid-column: 1; justify-self: end; padding: 6px 0 2px; color: #fafafa; white-space: pre-wrap">{{r.note}}</div></sc-if>
+</article>
+</sc-if>
+<sc-if value="{{r.frame}}" hint-placeholder-val="{{ false }}">
+<section style="border: 1px solid #262626; background: #131313; color: #fafafa; overflow-wrap: anywhere">
+<div style="padding: 7px 14px; font-size: {{fsHead}}"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="{{r.c}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px; vertical-align: -2px"><path d="{{r.dm}}"></path></svg><span style="color: {{r.c}}">{{r.Word}}</span>&nbsp; <a href="#" style="color: #d4d4d8; text-decoration: underline dotted #a1a1aa; text-underline-offset: 4px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 0.9em">{{r.id}}</span> {{r.title}}</a>&nbsp; <span style="color: #a1a1aa; font-size: 12px">{{r.time}}</span></div>
+<sc-if value="{{r.note}}" hint-placeholder-val="{{ true }}"><div style="padding: 10px 14px; border-top: 1px solid #262626; background: #0c0c0c; white-space: pre-wrap">{{r.note}}</div></sc-if>
+</section>
+</sc-if>
+<sc-if value="{{r.rule}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: grid; grid-template-columns: 1fr minmax(0, auto) 1fr; align-items: center; column-gap: 12px; color: #a1a1aa; font-size: {{fsRule}}; line-height: 1.5"><span style="height: 1px; background: #2a2a2a"></span><p style="margin: 0; text-align: center; overflow-wrap: anywhere"><span style="color: {{r.c}}">{{r.Word}}</span> <a href="#" style="color: #d4d4d8; text-decoration: underline; text-decoration-color: #52525b; text-underline-offset: 3px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 0.92em">{{r.id}}</span> {{r.title}}</a><span style="color: #71717a"> · {{r.time}}</span></p><span style="height: 1px; background: #2a2a2a"></span></div>
+<sc-if value="{{r.note}}" hint-placeholder-val="{{ true }}"><div style="align-self: flex-end; max-width: {{maxW}}; padding: 10px 14px; background: #1f1f1f; color: #fafafa; white-space: pre-wrap; overflow-wrap: anywhere">{{r.note}}</div></sc-if>
+</div>
+</sc-if>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"option":{"editor":"enum","options":["now","bubble","caption","block","rail","frame","rule"],"default":"bubble"},"phone":{"editor":"boolean","default":false},"$preview":{"width":740,"height":640}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const o = this.props.option ?? 'bubble', phone = this.props.phone ?? false;
+    const RING = 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0z';
+    const end = (done, id, title, note, time) => ({
+      [o]: o === 'now' ? `The user ${done ? 'completed' : 'rejected'} the to-do: ${title}。 ${(note || '').replace(/\n+/g, ' ')}` : true,
+      id, title, note, time, word: done ? 'done' : 'rejected', Word: done ? 'Done' : 'Rejected', c: done ? '#4ade80' : '#f87171',
+      d: RING + (done ? 'M8 12l3 3 5-6' : 'M15 9l-6 6M9 9l6 6'), dm: done ? 'M20 6 9 17l-5-5' : 'M18 6 6 18M6 6l12 12'
+    });
+    const oldText = 'The user rejected the to-do: 古いキューを消す。まだ使っている処理があるので、消すのは来月にしてください。先に、どの処理が使っているかを一覧にしてほしいです。';
+    return {
+      fs: phone ? '15px' : '14px', fsHead: phone ? '14px' : '13px', fsRule: phone ? '13px' : '12px', fsOld: phone ? '13px' : '12px', maxW: phone ? '92%' : '80%',
+      rows: [
+        { say: '通知が届かないので、開発用サーバーの起動をお願いします。' },
+        end(false, 'todo-3', '開発用サーバーを起動し直す', 'これはもう不要なはずです。昨日、設定を直したときに起動し直しました。\n\n先にログを確かめてください。', '18:20'),
+        { say: 'ログを確かめ、送信先の設定が古いことが分かったので直しました。' },
+        end(true, 'todo-4', '実機で通知の音を確かめる', '', '18:42'),
+        end(true, 'todo-5', '再送の上限を設定ファイルから渡せるようにした変更を、開発環境に入れて動きを確かめる', '3 回で止まりました。', '19:05'),
+        o === 'now' ? { now: oldText, time: '09:12' } : { old: oldText, time: '09:12' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

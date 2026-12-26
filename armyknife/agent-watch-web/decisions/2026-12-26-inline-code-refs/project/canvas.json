@@ -1,0 +1,102 @@
+{
+  "title": "agent watch UI",
+  "boards": {
+    "RefThread.dc.html": {
+      "x": 0,
+      "y": 1500,
+      "w": 740,
+      "h": 560
+    },
+    "RefCard.dc.html": {
+      "x": 820,
+      "y": 1500,
+      "w": 340,
+      "h": 270
+    },
+    "FileView.dc.html": {
+      "x": 1240,
+      "y": 1500,
+      "w": 760,
+      "h": 640
+    },
+    "TitleText.dc.html": {
+      "x": 2080,
+      "y": 1500,
+      "w": 672,
+      "h": 60
+    },
+    "inline-code-refs-current-pc.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 241,
+      "title": "今のまま"
+    },
+    "inline-code-refs-current-phone.dc.html": {
+      "x": 720,
+      "y": 0,
+      "w": 390,
+      "h": 263,
+      "title": "今のまま (iPhone)"
+    },
+    "inline-code-refs-same-pc.dc.html": {
+      "x": 0,
+      "y": 440,
+      "w": 640,
+      "h": 241,
+      "title": "普通に書いたときと同じ"
+    },
+    "inline-code-refs-same-phone.dc.html": {
+      "x": 720,
+      "y": 440,
+      "w": 390,
+      "h": 313,
+      "title": "普通に書いたときと同じ (iPhone)"
+    },
+    "inline-code-refs-icon-pc.dc.html": {
+      "x": 0,
+      "y": 900,
+      "w": 640,
+      "h": 241,
+      "title": "アイコンと番号だけ"
+    },
+    "inline-code-refs-icon-phone.dc.html": {
+      "x": 720,
+      "y": 900,
+      "w": 390,
+      "h": 263,
+      "title": "アイコンと番号だけ (iPhone)"
+    }
+  },
+  "order": [
+    "FileView.dc.html",
+    "RefCard.dc.html",
+    "RefThread.dc.html",
+    "TitleText.dc.html",
+    "inline-code-refs-current-pc.dc.html",
+    "inline-code-refs-current-phone.dc.html",
+    "inline-code-refs-icon-pc.dc.html",
+    "inline-code-refs-icon-phone.dc.html",
+    "inline-code-refs-same-pc.dc.html",
+    "inline-code-refs-same-phone.dc.html"
+  ],
+  "pages": [],
+  "notes": {},
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-26T00:00:00Z"
+  },
+  "launch": {
+    "view": "canvas"
+  },
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-12-23T12:52:59Z"
+    }
+  ]
+}

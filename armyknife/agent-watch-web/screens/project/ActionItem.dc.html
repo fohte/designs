@@ -143,6 +143,12 @@ class Component extends DCLogic {
       starting: { icon: 'spin', title: 'Starting session', line: 'Starting ' + (a.engine ?? 'session') + (a.repo ? ' in ' + a.repo : '') + '…', lineMsg: 'You can leave this page. We’ll let you know when it starts.' },
       started: { icon: 'ok', title: 'Session started', line: 'Session started' },
       startFailed: { icon: 'err', title: 'Could not start session', line: 'Could not start session' },
+      // The tq task made or linked from Later until, when ⌘K was closed before it finished. a.task: the linked task.
+      taskCreated: { icon: 'ok', title: 'Created tq-2064', line: '' },
+      taskLinked: { icon: 'ok', title: 'Linked ' + (a.task ?? ''), line: '' },
+      taskFailed: { icon: 'err', title: 'Could not create the tq task', line: '' },
+      taskNotLinked: { icon: 'err', title: 'Created tq-2064, but could not link it to this session', line: '' },
+      taskLinkFailed: { icon: 'err', title: 'Could not link ' + (a.task ?? ''), line: '' },
       // Later until something else is done. a.what: what it waits for, worded for the result ('PR #2051 is merged', 'PR #2051 was merged').
       // The conversation shows these as its own divider, so they have no line form.
       waitSet: { icon: 'queue', title: 'Later until ' + (a.what ?? ''), line: '' },
@@ -205,6 +211,7 @@ class Component extends DCLogic {
       cancel: { ...B.retry, label: 'Cancel', weight: 700 },
       terminal: B.terminal, details: B.details,
       openDraft: { ...B.keep, label: 'Open draft' },
+      pickWait: { ...B.keep, label: 'Choose what to wait for' },
       compare: { ...B.keep, label: 'Compare', aria: 'Compare with the latest in the Review panel' }
     };
     const sets = {
@@ -215,6 +222,8 @@ class Component extends DCLogic {
       deleteFailed: { toast: ['retryMain', 'details'], row: ['retryMain'], line: ['retryMain'] },
       prConflict: { toast: ['compare'], row: ['compare'], line: ['compare'] },
       draftChanged: { toast: [], row: [], line: [] },
+      taskCreated: { toast: ['pickWait'], row: ['pickWait'], line: [] },
+      taskLinked: { toast: ['pickWait'], row: ['pickWait'], line: [] },
       editorStop: { toast: ['openDraft'], row: ['openDraft'], line: ['openDraft'] }
     };
     const names = sets[a.result]?.[form] ?? null;

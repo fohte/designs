@@ -1,0 +1,72 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-26T00:00:00Z"
+  },
+  "title": "最初のメッセージで止まる位置",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "first-message-top-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1320,
+      "h": 340,
+      "title": "今のまま"
+    },
+    "first-message-top-move.dc.html": {
+      "x": 0,
+      "y": 460,
+      "w": 1320,
+      "h": 340,
+      "title": "移ったときに、会話の一番上まで出す"
+    },
+    "first-message-top-press.dc.html": {
+      "x": 0,
+      "y": 920,
+      "w": 1320,
+      "h": 340,
+      "title": "さらに ⌥↑ を押したときに、一番上まで出す"
+    },
+    "first-message-top-dip.dc.html": {
+      "x": 0,
+      "y": 1380,
+      "w": 1320,
+      "h": 340,
+      "title": "視差効果を減らす設定でも、少し下げて戻す"
+    },
+    "LinkThread.dc.html": {
+      "x": 0,
+      "y": 1840,
+      "w": 740,
+      "h": 560
+    },
+    "OwnMessageTicks.dc.html": {
+      "x": 820,
+      "y": 1840,
+      "w": 480,
+      "h": 560
+    }
+  },
+  "order": [
+    "LinkThread.dc.html",
+    "OwnMessageTicks.dc.html",
+    "first-message-top-current.dc.html",
+    "first-message-top-dip.dc.html",
+    "first-message-top-move.dc.html",
+    "first-message-top-press.dc.html"
+  ],
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-12-23T12:52:59Z"
+    }
+  ]
+}

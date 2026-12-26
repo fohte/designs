@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>first-message-top-current</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1320px; height: 340px; box-sizing: border-box; padding: 16px; background: #3f3f46; display: grid; grid-template-columns: 1fr 1fr 340px; gap: 16px; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif">
+<div style="display: flex; flex-direction: column; gap: 8px; min-width: 0"><div style="font-size: 13px; color: #fafafa">PC: 最初のメッセージへ移った直後</div><div style="position: relative; flex: 1; min-height: 0; background: #0a0a0a"><dc-import name="LinkThread" scene="first" wait="" form="pc" hint-size="100%,100%"></dc-import></div></div>
+<div style="display: flex; flex-direction: column; gap: 8px; min-width: 0"><div style="font-size: 13px; color: #fafafa">PC: さらに ⌥↑ を押したとき</div><div style="position: relative; flex: 1; min-height: 0; background: #0a0a0a"><dc-import name="LinkThread" scene="first" wait="" form="pc" hint-size="100%,100%"></dc-import></div></div>
+<div style="display: flex; flex-direction: column; gap: 8px; min-width: 0"><div style="font-size: 13px; color: #fafafa">iPhone: 最初のメッセージへ移った直後</div><div style="position: relative; flex: 1; min-height: 0; background: #0a0a0a"><dc-import name="LinkThread" scene="first" wait="" form="phone" hint-size="100%,100%"></dc-import></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1320,"height":340}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

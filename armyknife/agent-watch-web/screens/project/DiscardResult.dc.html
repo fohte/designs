@@ -65,7 +65,7 @@ class Component extends DCLogic {
       ended: result === 'deleted' ? 'ended' : 'no',
       inboxCount: result === 'deleted' ? 6 : 7,
       session, branch, path,
-      activity: { count: '1', tone: failed ? 'failure' : result === 'deleting' ? 'running' : 'idle' },
+      activity: { count: failed || result === 'deleting' ? '1' : '', tone: failed ? 'failure' : result === 'deleting' ? 'running' : 'idle' },
       line: a,
       // The dialog covers the toast it was opened from; it stays underneath.
       toasts: [a],

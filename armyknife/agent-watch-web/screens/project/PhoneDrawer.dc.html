@@ -37,8 +37,8 @@ body{margin:0}
 <script type="text/x-dc" data-dc-script data-props='{"activity":{"editor":null},"activityOpen":{"editor":"boolean","default":false},"activityItems":{"editor":null},"wait":{"editor":"boolean","default":false},"long":{"editor":"boolean","default":false},"h":{"editor":null},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
   renderVals() {
-    // activity: { count, tone: 'running' | 'failure' | 'idle' }. Unset shows the idle entry after earlier actions finished.
-    const activity = this.props.activity ?? { count: 3, tone: 'idle' };
+    // activity: { count, tone: 'running' | 'failure' | 'idle' }. Only running and failure carry a count. Unset shows the idle entry after earlier actions finished.
+    const activity = this.props.activity ?? { count: '', tone: 'idle' };
     // wait, long: see SideRows.
     const wait = this.props.wait ?? false;
     const activityOpen = this.props.activityOpen ?? false;

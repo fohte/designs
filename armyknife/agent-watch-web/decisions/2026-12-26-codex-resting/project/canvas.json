@@ -1,0 +1,104 @@
+{
+  "title": "Codex の待機の表示",
+  "boards": {
+    "StatusBand.dc.html": {
+      "x": 1300,
+      "y": 0,
+      "w": 760,
+      "h": 60
+    },
+    "RestTalk.dc.html": {
+      "x": 1300,
+      "y": 1400,
+      "w": 740,
+      "h": 380
+    },
+    "codex-resting-current-band.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1210,
+      "h": 216,
+      "title": "帯 · 今のまま"
+    },
+    "codex-resting-band-dot.dc.html": {
+      "x": 0,
+      "y": 320,
+      "w": 1210,
+      "h": 216,
+      "title": "帯 · 青い丸と Resting"
+    },
+    "codex-resting-band-hourglass.dc.html": {
+      "x": 0,
+      "y": 640,
+      "w": 1210,
+      "h": 216,
+      "title": "帯 · 灰色の砂時計と Resting"
+    },
+    "codex-resting-band-working.dc.html": {
+      "x": 0,
+      "y": 960,
+      "w": 1210,
+      "h": 216,
+      "title": "帯 · Working を残す"
+    },
+    "codex-resting-current-talk.dc.html": {
+      "x": 0,
+      "y": 1400,
+      "w": 1210,
+      "h": 450,
+      "title": "会話 · 今のまま"
+    },
+    "codex-resting-talk-tool.dc.html": {
+      "x": 0,
+      "y": 1960,
+      "w": 1210,
+      "h": 450,
+      "title": "会話 · 道具の行の中"
+    },
+    "codex-resting-talk-line.dc.html": {
+      "x": 0,
+      "y": 2520,
+      "w": 1210,
+      "h": 450,
+      "title": "会話 · 線で区切る"
+    },
+    "codex-resting-talk-none.dc.html": {
+      "x": 0,
+      "y": 3080,
+      "w": 1210,
+      "h": 450,
+      "title": "会話 · 出さない"
+    }
+  },
+  "order": [
+    "RestTalk.dc.html",
+    "StatusBand.dc.html",
+    "codex-resting-band-dot.dc.html",
+    "codex-resting-band-hourglass.dc.html",
+    "codex-resting-band-working.dc.html",
+    "codex-resting-current-band.dc.html",
+    "codex-resting-current-talk.dc.html",
+    "codex-resting-talk-line.dc.html",
+    "codex-resting-talk-none.dc.html",
+    "codex-resting-talk-tool.dc.html"
+  ],
+  "pages": [],
+  "notes": {},
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-26T00:00:00Z"
+  },
+  "launch": {
+    "view": "canvas"
+  },
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-12-23T12:52:59Z"
+    }
+  ]
+}

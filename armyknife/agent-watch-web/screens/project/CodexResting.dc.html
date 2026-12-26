@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Codex resting</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<main style="width: 1290px; height: 1130px; box-sizing: border-box; padding: 32px 40px; overflow: hidden; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 14px; line-height: 1.55">
+<h1 style="margin: 0; font-size: 18px; font-weight: 700">Codex rests in Persistent mode</h1>
+<p style="margin: 6px 0 0; color: #a1a1aa; font-size: 13px">Codex sleeps between checks, up to 12 hours at a time, and goes on by itself. The turn is still running: the session stays in Working and keeps the blue dot in the navigation, and Interrupt works. A message resumes it at once. In the conversation a rest is one of the tool calls, and its length leads the closed line.</p>
+<div style="display: grid; grid-template-columns: 760px 390px; column-gap: 60px; margin-top: 20px; font-size: 12px; color: #8b8b94">
+<div>Desktop</div>
+<div>Phone</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 20px; margin-top: 8px">
+<sc-for list="{{bands}}" as="b" hint-placeholder-count="2">
+<section style="display: flex; flex-direction: column; gap: 8px; padding-top: 12px; border-top: 1px solid #2a2a2a">
+<h2 style="margin: 0; font-size: 13px; font-weight: 700">{{b.title}}</h2>
+<div style="display: grid; grid-template-columns: 760px 390px; column-gap: 60px; align-items: start">
+<div style="width: 760px"><dc-import name="StatusBand" state="resting" open="{{b.open}}" hint-size="100%,33px"></dc-import></div>
+<div style="width: 390px"><dc-import name="StatusBand" state="resting" phone="{{ true }}" open="{{b.open}}" hint-size="100%,45px"></dc-import></div>
+</div>
+</section>
+</sc-for>
+<sc-for list="{{talks}}" as="k" hint-placeholder-count="4">
+<section style="display: flex; flex-direction: column; gap: 8px; padding-top: 12px; border-top: 1px solid #2a2a2a">
+<h2 style="margin: 0; font-size: 13px; font-weight: 700">{{k.title}}</h2>
+<div style="display: grid; grid-template-columns: 712px 358px; column-gap: 92px; align-items: start; padding-left: 24px">
+<sc-for list="{{k.forms}}" as="f" hint-placeholder-count="2">
+<div style="min-width: 0; color: #a1a1aa; font-size: {{f.fs}}">
+<sc-if value="{{k.closed}}" hint-placeholder-val="{{ true }}">
+<button type="button" aria-expanded="false" style="width: 100%; min-height: {{f.tap}}; display: flex; align-items: center; gap: 6px; padding: 0; border: 0; background: transparent; color: #a1a1aa; font-family: inherit; font-size: {{f.fs}}; text-align: left"><span style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{k.closed}}</span><span aria-hidden="true" style="flex: none; color: #71717a">›</span></button>
+</sc-if>
+<sc-if value="{{k.head}}" hint-placeholder-val="{{ false }}">
+<button type="button" aria-expanded="true" style="width: 100%; min-height: {{f.tap}}; display: flex; align-items: center; gap: 6px; padding: 0; border: 0; background: transparent; color: #a1a1aa; font-family: inherit; font-size: {{f.fs}}; text-align: left"><span>{{k.head}}</span><span style="margin-left: auto; color: #71717a; white-space: nowrap">‹ Collapse</span></button>
+<ul style="display: grid; gap: 3px; margin: 6px 0 0; padding: 0 0 0 14px; border-left: 1px solid #3f3f46; list-style: none">
+<sc-for list="{{k.items}}" as="t" hint-placeholder-count="3">
+<li style="min-height: {{f.li}}; display: grid; min-width: 0; grid-template-columns: 56px minmax(0, 1fr) 16px; align-items: center; gap: 3px 12px"><span style="color: #8b8b94">{{t.name}}</span><span style="min-width: 0; overflow: hidden; color: #d4d4d8; font-family: {{t.font}}; font-size: 12px; white-space: nowrap; text-overflow: ellipsis">{{t.arg}}</span><span role="img" aria-label="Succeeded" style="color: #a1a1aa">✓</span></li>
+</sc-for>
+</ul>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</section>
+</sc-for>
+</div>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1290,"height":1130}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const mono = "'JetBrains Mono', monospace";
+    const forms = [{ fs: '12.5px', tap: '22px', li: '20px' }, { fs: '13px', tap: '44px', li: '44px' }];
+    const shell = [{ name: 'Edit', arg: 'package.json', font: mono }, { name: 'Shell', arg: 'gh run view --json status', font: mono }];
+    return {
+      bands: [
+        { title: 'The band while it rests', open: false },
+        { title: 'The band · tapped', open: true }
+      ],
+      talks: [
+        { title: 'In the conversation while it rests', closed: 'Resting until 14:32', forms },
+        { title: 'After the rest', closed: 'Rested 30m · Edit package.json · Shell ×1', forms },
+        { title: 'After the rest · opened', head: 'Rested 30m · 2 tool calls', items: [{ name: 'Rest', arg: '30m · 14:02 to 14:32', font: 'inherit' }, ...shell], forms },
+        { title: 'A message resumed it early: the length is how long it really rested', head: 'Rested 12m · 2 tool calls', items: [{ name: 'Rest', arg: '12m · 14:02 to 14:14', font: 'inherit' }, ...shell], forms }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

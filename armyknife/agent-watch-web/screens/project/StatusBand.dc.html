@@ -73,7 +73,7 @@ body{margin:0}
 </div>
 </sc-if>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"mark":{"editor":"enum","options":["","waiting","question","error","later","done"],"default":""},"state":{"editor":"enum","options":["working","compacting","background","crit","critBg","drafts","question","permission","proposal","todo","plan","review","stopped","error","later","waiting","idle"],"default":"crit"},"phone":{"editor":"boolean","default":false},"open":{"editor":"boolean","default":false},"label":{"editor":"text","default":""},"detail":{"editor":"text","default":""},"full":{"editor":"text","default":""},"links":{"editor":null},"targets":{"editor":null},"tasks":{"editor":null},"subagents":{"editor":null},"$preview":{"width":760,"height":60}}'>
+<script type="text/x-dc" data-dc-script data-props='{"mark":{"editor":"enum","options":["","waiting","question","error","later","done"],"default":""},"state":{"editor":"enum","options":["working","resting","compacting","background","crit","critBg","drafts","question","permission","proposal","todo","plan","review","stopped","error","later","waiting","idle"],"default":"crit"},"phone":{"editor":"boolean","default":false},"open":{"editor":"boolean","default":false},"label":{"editor":"text","default":""},"detail":{"editor":"text","default":""},"full":{"editor":"text","default":""},"links":{"editor":null},"targets":{"editor":null},"tasks":{"editor":null},"subagents":{"editor":null},"$preview":{"width":760,"height":60}}'>
 class Component extends DCLogic {
   renderVals() {
     const st = this.props.state ?? 'crit';
@@ -84,6 +84,8 @@ class Component extends DCLogic {
     // idle (stopped or done) has no entry: the band is not drawn.
     const T = {
       working: { kind: 'low', tone: 'working', label: 'Working · 1m 12s', detail: 'Bash  cargo test -p logship', font: mono },
+      // Codex in Persistent mode, asleep until a set time. The turn goes on, so the navigation keeps the blue dot of a working session.
+      resting: { kind: 'low', tone: 'neutral', label: 'Resting', detail: 'Resumes at 14:32 · in 18m', full: 'Resting since 14:02. Resumes at 14:32, or as soon as you send a message.', font: sans },
       compacting: { kind: 'low', tone: 'working', label: 'Compacting…', detail: '古い会話を要約しています', font: sans },
       background: { kind: 'low', tone: 'neutral', label: 'Background tasks (2)', detail: 'ベンチマークを回す · 4m 10s', full: 'ベンチマークを回す · 4m 10s\n依存の更新を確かめる · 1m 02s', font: sans },
       crit: { kind: 'crit', tone: 'warning', label: 'Waiting for your review', detail: 'crit · PR #318 · 4m', font: sans },
@@ -109,7 +111,7 @@ class Component extends DCLogic {
     // mark: what the session was doing before /compact. Compacting keeps the mark the navigation shows for it; only a running turn is blue.
     // A session put in Later after an error takes mark="error": its square stays red.
     const mark = st === 'compacting' || st === 'later' ? this.props.mark ?? '' : '';
-    const hourglass = st === 'waiting' || st === 'background' || mark === 'waiting';
+    const hourglass = st === 'resting' || st === 'waiting' || st === 'background' || mark === 'waiting';
     // targets: [{ kind: 'pr' | 'issue' | 'task', id, title, wait: 'merge' | 'approval' | 'close' | 'completion', done, failed }], what the session registered to wait for.
     // failed: 'Changes requested' | 'Closed without merging' | 'Not found'. The session resumes after a failure too.
     // tasks and subagents: [{ name, time }], what runs while it waits. Every band counts the two kinds apart.
@@ -184,7 +186,7 @@ class Component extends DCLogic {
       labelColor: warn ? '#fbbf24' : st === 'later' ? '#fafafa' : stoppedColor ?? '#fafafa',
       dotColor: st === 'later' && mark === 'error' ? '#f87171' : stoppedColor ? stoppedColor : warn || mark === 'question' ? '#fbbf24' : mark === 'error' ? '#f87171' : tone === 'working' && !mark ? '#60a5fa' : '#a1a1aa',
       dotRadius: tone === 'working' && !mark ? '50%' : '0',
-      // Waiting, and a turn that ended with only background tasks or subagents left, show the gray hourglass of a waiting session in the navigation. The blue dot is for a turn that is running.
+      // Waiting, and a turn that ended with only background tasks or subagents left, show the gray hourglass of a waiting session in the navigation. A resting Codex shows it too, only in the band. The blue dot is for a turn that is running.
       isHourglass: hourglass, isCheck: mark === 'done', isDot: !hourglass && mark !== 'done',
       iconPx: phone ? '16px' : '14px',
       fullIndent: hourglass || mark === 'done' ? (phone ? '24px' : '22px') : '15px',

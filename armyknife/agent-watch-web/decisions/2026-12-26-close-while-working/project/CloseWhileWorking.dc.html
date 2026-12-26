@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Close while working</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1270px; height: 340px; box-sizing: border-box; display: grid; grid-template-columns: 380px 380px 390px; gap: 12px 24px; align-content: start; align-items: start; padding: 24px 36px; background: #050505; color: #a1a1aa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 13px; line-height: 1.55">
+<span>{{pcAsk}}</span><span>{{pcLater}}</span><span>{{phoneAsk}}</span>
+<dc-import name="ConfirmDialog" form="modal" head="{{a.head}}" body="{{a.body}}" more="{{a.more}}" action="{{a.action}}" session="{{ ask }}" hint-size="100%,200px"></dc-import>
+<dc-import name="ConfirmDialog" form="modal" head="{{l.head}}" body="{{l.body}}" more="{{l.more}}" action="{{l.action}}" session="{{ later }}" hint-size="100%,200px"></dc-import>
+<dc-import name="ConfirmDialog" form="sheet" head="{{a.head}}" body="{{a.body}}" more="{{a.more}}" action="{{a.action}}" session="{{ ask }}" hint-size="100%,220px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"option":{"editor":"enum","options":["now","add","working","both"],"default":"now"},"$preview":{"width":1270,"height":340}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const o = this.props.option ?? 'now';
+    const more = 'It is still working too. Closing also stops the work in progress.';
+    const ask = { head: 'Close without choosing?', body: 'It is waiting for you to choose a proposal. Closing ends the session.', action: 'Close session', more: o === 'add' ? more : '' };
+    const later = { head: 'Close this session?', body: 'You set it aside for later. Closing ends the session, and it leaves Later.', action: 'Close session', more: o === 'add' ? more : '' };
+    const stop = (body) => ({ head: 'Stop and close this session?', body, action: 'Stop and close', more: '' });
+    const working = stop('It is working now. Closing stops the work in progress and ends the session.');
+    return {
+      pcAsk: 'PC · 返事待ち (Proposal)', pcLater: 'PC · Later', phoneAsk: 'iPhone · 返事待ち (Proposal)',
+      ask: { state: 'Proposal', dot: '#fbbf24', color: '#fbbf24', round: false, title: 'アラートの送り先を決める' },
+      later: { state: 'Later', dot: '#a1a1aa', color: '#a1a1aa', round: true, title: 'ログの保存期間を見直す' },
+      a: o === 'working' ? working : o === 'both' ? stop('It is working now, and it is waiting for you to choose a proposal. Closing stops the work in progress and ends the session.') : ask,
+      l: o === 'working' ? working : o === 'both' ? stop('It is working now, and you set it aside for later. Closing stops the work in progress and ends the session, and it leaves Later.') : later
+    };
+  }
+}
+</script>
+</body>
+</html>

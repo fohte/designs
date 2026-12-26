@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>The user's answer to a to-do, in the conversation</title>
+<title>The user's answer to a to-do or a proposal, in the conversation</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -12,9 +12,9 @@
 body{margin:0}
 </style>
 </helmet>
-<main style="width: 1290px; height: 1890px; box-sizing: border-box; padding: 32px 40px; overflow: hidden; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 14px; line-height: 1.55">
-<h1 style="margin: 0; font-size: 18px; font-weight: 700">The user rejected or finished a to-do</h1>
-<p style="margin: 6px 0 0; color: #a1a1aa; font-size: 13px">One block on the user's side, at the time of the action. The dark strip is the record: the result, a link to the to-do with its whole title, and the time. The comment sits under it in the colour of the user's messages. Without a comment only the strip shows.</p>
+<main style="width: 1290px; height: 2370px; box-sizing: border-box; padding: 32px 40px; overflow: hidden; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 14px; line-height: 1.55">
+<h1 style="margin: 0; font-size: 18px; font-weight: 700">The user rejected or finished a to-do, or answered a proposal</h1>
+<p style="margin: 6px 0 0; color: #a1a1aa; font-size: 13px">One block on the user's side, at the time of the action. The dark strip is the record: the result, a link to the to-do or proposal with its whole title, and the time. For a proposal the chosen option is in the strip too, in bold. The comment sits under it in the colour of the user's messages. Without a comment only the strip shows.</p>
 <div style="display: grid; grid-template-columns: 712px 358px; column-gap: 92px; margin-top: 20px; font-size: 12px; color: #8b8b94">
 <div>Desktop</div>
 <div>Phone</div>
@@ -29,7 +29,7 @@ body{margin:0}
 <sc-if value="{{k.old}}" hint-placeholder-val="{{ false }}"><p style="align-self: center; max-width: 100%; margin: 0; overflow-wrap: anywhere; text-align: center; color: #8b8b94; font-size: {{f.fsOld}}">{{k.old}} · {{k.time}}</p></sc-if>
 <sc-if value="{{k.word}}" hint-placeholder-val="{{ true }}">
 <article style="align-self: flex-end; max-width: {{f.maxW}}; overflow-wrap: anywhere">
-<div style="display: flex; gap: 8px; padding: 8px 14px; background: #141414; font-size: {{f.fsHead}}; color: #8b8b94"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="{{k.color}}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 4px"><path d="{{k.mark}}"></path></svg><div style="flex: 1; min-width: 0"><span style="color: {{k.color}}">{{k.word}}</span> <a href="#" style="color: #d4d4d8; text-decoration: underline dotted #a1a1aa; text-underline-offset: 4px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 0.92em">{{k.id}}</span> {{k.title}}</a></div><span style="flex: none">{{k.time}}</span></div>
+<div style="display: flex; gap: 8px; padding: 8px 14px; background: #141414; font-size: {{f.fsHead}}; color: #8b8b94"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="{{k.color}}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 4px"><path d="{{k.mark}}"></path></svg><div style="flex: 1; min-width: 0"><span style="color: {{k.color}}">{{k.word}}</span> <a href="#" style="color: #d4d4d8; text-decoration: underline dotted #a1a1aa; text-underline-offset: 4px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 0.92em">{{k.id}}</span> {{k.title}}</a><sc-if value="{{k.pick}}" hint-placeholder-val="{{ false }}"><div style="margin-top: 2px; color: #fafafa; font-weight: 700">{{k.pick}}</div></sc-if></div><span style="flex: none">{{k.time}}</span></div>
 <sc-if value="{{k.body}}" hint-placeholder-val="{{ true }}"><div style="background: #1f1f1f; color: #fafafa">
 <sc-if value="{{k.note}}" hint-placeholder-val="{{ true }}"><div style="padding: 10px 14px; white-space: pre-wrap">{{k.note}}</div></sc-if>
 <sc-if value="{{k.fold}}" hint-placeholder-val="{{ false }}"><button type="button" aria-expanded="{{k.open}}" style="width: 100%; height: {{f.foldH}}; display: flex; align-items: center; gap: 6px; padding: 0 14px; border: 0; border-top: 1px solid #3f3f46; background: transparent; color: #a1a1aa; font-family: inherit; font-size: 12.5px; text-align: left"><span aria-hidden="true" style="color: #8b8b94">{{k.foldMark}}</span>{{k.fold}}</button></sc-if>
@@ -45,7 +45,7 @@ body{margin:0}
 </div>
 </main>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1290,"height":1890}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1290,"height":2370}}'>
 class Component extends DCLogic {
   renderVals() {
     const forms = [
@@ -63,6 +63,8 @@ class Component extends DCLogic {
       };
     };
     const rejected = answer(false), done = answer(true);
+    // pick: the chosen option, '' when none of the options fit.
+    const proposal = (name, id, title, pick, note, time) => ({ ...answer(!!pick)(name, id, title, note, time), pick, word: pick ? 'Chose' : 'None fit' });
     const steps = ['先に、送信の記録を見てください。', '', '- 送った時刻', '- 宛先', '- 返ってきた状態', '- 再送した回数', '', '記録がなければ、送る前に止まっています。', 'そのときは設定を見直します。', '', '見直すところは 3 つです。', '- 送信先', '- 上限', '- 間隔'].join('\n');
     return {
       cases: [
@@ -72,6 +74,9 @@ class Component extends DCLogic {
         done('Done, with a comment and a long title: the title wraps', 'todo-5', '再送の上限を設定ファイルから渡せるようにした変更を、開発環境に入れて動きを確かめる', '3 回で止まりました。', '19:05'),
         rejected('A comment over 12 lines: the first 10, then Show all', 'todo-7', '通知を送り直す', steps, '19:12'),
         done('A comment with an image', 'todo-8', '設定の画面を確かめる', 'この並びで出ました。', '19:20', true),
+        proposal('A proposal, no comment', 'proposal-4', '再送の上限をどこで決めるか', '設定ファイルで決める', '', '15:10'),
+        proposal('A proposal, with a comment', 'proposal-5', '再送の上限に達したことを、画面のどこに出すか', '一覧の行に赤い印で出す', '印だけだと気づかないので、件数も出してください。', '15:24'),
+        proposal('None of the options fit', 'proposal-6', '件数をどこに出すか', '', 'どれも場所を取りすぎます。見出しの横に小さく出せませんか。', '15:40'),
         { name: 'A record from before this change: the whole text on wrapped lines, in the middle', old: 'The user rejected the to-do: 古いキューを消す。まだ使っている処理があるので、消すのは来月にしてください。先に、どの処理が使っているかを一覧にしてほしいです。', time: '09:12', forms }
       ]
     };

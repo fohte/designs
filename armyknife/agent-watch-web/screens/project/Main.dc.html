@@ -167,8 +167,7 @@ class Component extends DCLogic {
           'to-do や proposal を 1 件ずつ後に回すボタンはありません。セッションが登録時に後で確かめる印を付けた to-do だけは、later · set by the session と添えてそのセッションの項目の最後に並べ、件数は 1 later と分けて数えます。この印の付いた to-do は Inbox に出しません。待ちの to-do がこれだけのセッションは Needs action とその数から外し、返信欄の上の 1 行を灰色の To-do · later とタイトルにします。',
           'セッションが終わると、サーバーが答えていない to-do と proposal を取り下げます。会話のカードは To-do · withdrawn · session ended 14:32 (Proposal は Proposal · withdrawn · …) の見出しとタイトルだけになり、ボタンを出しません。自分で押した操作ではないので、トーストも Activity も出しません。Resume しても取り下げたものは戻らず、答えるには頼み直します。PC と iPhone で同じ部品を使います。',
           '回答のないまま終わった質問は、灰色の Question ended · No answer と質問文の 1 行に畳みます。一部だけ回答していたら Question ended · 1 of 2 answered とします。押すと質問と選択肢を開きますが、選択肢は薄くして押せません。',
-          'auto mode が判定せずに止め、Claude が自分で再実行して済んだ操作は、✓ Not reviewed · Retried by Claude とコマンドの灰色の 1 行にします。何もしなくてよいので、ボタンは出しません。押すと理由とコマンドを出します。',
-          'セッションが止まらずに決めたことは Decision として灰色の行で出し、あとから OK か Change… で返します。'
+          'auto mode が判定せずに止め、Claude が自分で再実行して済んだ操作は、✓ Not reviewed · Retried by Claude とコマンドの灰色の 1 行にします。何もしなくてよいので、ボタンは出しません。押すと理由とコマンドを出します。'
         ] },
         { title: 'タブと情報の列', items: [
           'セッションが web UI (crit、Storybook、canvas など) や draft を開いているあいだだけ、ヘッダーの下にタブの行を出します。先頭はいつも Conversation で、web UI は 1 つにつき 1 つ、draft はまとめて 1 つのタブにします。draft のタブの名前は、1 件なら種類 (PR draft、Issue comment など)、複数なら Drafts 4、全部が新しい issue なら Issues 6 です。何も開いていなければタブの行を出しません。',
@@ -176,8 +175,8 @@ class Component extends DCLogic {
           'web UI のタブの上の行には URL と、ブラウザの新しいタブで開く ↗、全画面にする Full screen を置きます。会話へ戻るには Conversation のタブを押します。タブを閉じるボタンはなく、セッションが web UI の登録を外すか draft を閉じると、タブも消えます。消えたタブを見ていたときは Conversation に戻します。',
           'Full screen を押すと、web UI の上の行だけを一番上に残し、残りの画面いっぱいに web UI を出します。サイドバー、ヘッダー、タブの行、右端の点の列は隠します。同じ場所のボタンが Exit full screen に変わり、押すと元のタブに戻ります。切り替えても web UI は読み込み直さず、開いていた場所や書きかけの入力を残します。会話や別の web UI へは、全画面を終えてから移ります。全画面のあいだは ⌥1、⌥2… も効きません。見ていた web UI の登録が外れたら、全画面を終えて Conversation に戻します。draft のタブには Full screen を置きません。iPhone も同じです。',
           'タブは ⌥1、⌥2… で左から順に選びます。⌥1 はいつも Conversation です。返信を書いている途中でも効き、文字は入れません。タブにマウスを載せるとキーを出します。crit などの web UI の中をクリックしたあとは、キーが web UI に届くのでタブを押して戻ります。タブの行にフォーカスがあるときは ← / → でも移れます。',
-          '情報の列には、上から Pull requests、Decisions、Running、Tasks、Tree を並べ、細い線だけで区切ります。中身のない区分は出しません。区分を切り替えるタブは持たず、縦にスクロールして全部を見ます。',
-          'Decisions、Running、完了したタスクは、行を押すとその場で開きます。Decision は理由と OK、Change…、会話の中の位置へ移る Show in conversation を、Running のコマンドは出力を出します。開く行は 1 つだけです。',
+          '情報の列には、上から Pull requests、Running、Tasks、Tree を並べ、細い線だけで区切ります。中身のない区分は出しません。区分を切り替えるタブは持たず、縦にスクロールして全部を見ます。',
+          'Running、完了したタスクは、行を押すとその場で開きます。Running のコマンドは出力を出します。開く行は 1 つだけです。',
           'iPhone では題名を押すと、同じ情報を下からのシートで開きます。× か下へのスワイプで閉じます。どのタブを見ているときも開けます。行の高さは 44px です。',
           'Tasks はこのセッションの tq タスクを並べ、Make primary で主タスクを変えます。主タスクは会話のヘッダーと Inbox の Later に出します。ほかにもタスクがあるときは、ヘッダーの主タスクの右に +N を出します。押すと情報の列 (iPhone は情報のシート) を出し、Tasks の位置まで送ります。',
           'Tree は親子のセッションを字下げで並べます。1 行に、状態の色の印、タイトル、最後に動いてからの時間だけを出し、今のセッションを太字にします。子のある行の先頭の ▾ / ▸ で子を畳み、数は畳んだ分も含めます。Tree にフォーカスがあるときは j / k で行を移り、← で畳むか親へ、→ で開くか子へ移り、↵ でその会話を開きます。',

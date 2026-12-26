@@ -28,7 +28,7 @@ body{margin:0}
 </section>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"parent":{"editor":"text","default":"通知まわりの改修"},"repo":{"editor":"text","default":"example/service"},"branch":{"editor":"text","default":"fix-retry-limit"},"tip":{"editor":"enum","options":["","branch"],"default":""},"title":{"editor":"text","default":"通知の再送処理を見直す"},"open":{"editor":"enum","options":["","prs","decisions","running","tasks"],"default":""},"tasks":{"editor":"enum","options":["one","linked","many"],"default":"one"},"prDone":{"editor":"int","default":1},"mergeState":{"editor":"enum","options":["idle","merging","merged","alreadyMerged","queued","failed"],"default":"idle"},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"parent":{"editor":"text","default":"通知まわりの改修"},"repo":{"editor":"text","default":"example/service"},"branch":{"editor":"text","default":"fix-retry-limit"},"tip":{"editor":"enum","options":["","branch"],"default":""},"title":{"editor":"text","default":"通知の再送処理を見直す"},"open":{"editor":"enum","options":["","prs","running","tasks"],"default":""},"tasks":{"editor":"enum","options":["one","linked","many"],"default":"one"},"prDone":{"editor":"int","default":1},"mergeState":{"editor":"enum","options":["idle","merging","merged","alreadyMerged","queued","failed"],"default":"idle"},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
   renderVals() {
     // Slides up over any of the session's tabs when the title is tapped; swiping it down or × closes it.

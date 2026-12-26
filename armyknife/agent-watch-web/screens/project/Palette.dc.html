@@ -30,7 +30,7 @@ body{margin:0}
 <button type="button" role="tab" aria-selected="{{s.selected}}" style="padding: 0; border: 0; border-bottom: 2px solid {{s.underline}}; background: transparent; color: {{s.color}}; font-family: inherit; font-size: 12px; font-weight: {{s.weight}}">{{s.label}}</button>
 </sc-for>
 </div>
-<div role="listbox" style="flex: 1; min-height: 0; overflow-y: auto; padding: 4px 0">
+<div role="listbox" style="flex: 1; min-height: 0; overflow-y: auto; padding: 4px 0"><div style="height: 0; margin-top: {{shift}}"></div>
 <sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
 <h2 style="height: 28px; display: flex; align-items: center; margin: 0; padding: 0 16px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em; color: #8b8b94">{{g.title}}</h2>
 <sc-for list="{{g.items}}" as="it" hint-placeholder-count="3">
@@ -108,13 +108,18 @@ class Component extends DCLogic {
       ] },
       { title: 'COMMANDS', items: [
         it('+', 'New session', 'Start Claude Code or Codex in a directory'),
-        it('›', 'Close all done', '')
+        it('›', 'Close all done', 'Close every done session'),
+        it('›', 'Restart all sessions now', 'Restart every live session immediately'),
+        it('›', 'Restart all sessions when idle', 'Restart every live session after it becomes idle'),
+        it('›', 'Cancel all scheduled restarts', 'Cancel every restart scheduled for when idle')
       ] }
     ];
     const actions = (tasks ? [['Show sessions', '↵'], ['Open in tq', '⌘↵']]
       : [['Open session', '↵'], ['Open beside', '⌘↵'], ['Later', ''], ['Copy session ID', ''], ['Open in terminal', ''], ['Close this session', ''], ['Restart session', ''], ['Restart when idle', '']])
       .map(([label, key], i) => ({ label, key, bg: i === 0 ? '#3f3f46' : 'transparent' }));
     return {
+      // 一覧をスクロールした位置。図で下のほうの行を見せるときに使う。
+      shift: this.props.shift ?? '0px',
       query: tasks ? '#20' : close ? '>close' : '', scopes, groups, picked, menu, actions,
       placeholder: picked ? 'Search its sessions' : 'Jump to a session, tq task or project, or type > for commands',
       target: tasks ? 'tq-2048 通知の信頼性を上げる' : '通知の再送処理を見直す',

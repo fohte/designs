@@ -242,9 +242,9 @@ class Component extends DCLogic {
     const branch = this.props.branch ?? 'fix-retry-limit';
     const pressed = this.props.tip === 'branch' && !!branch;
     const VB = {
-      on: { text: 'Vibe on', sub: '', head: 'Vibe mode is on', body: 'This session may merge PRs and submit without human review in ' + repo + '. Its child sessions launched with --vibe inherit it.', action: 'Turn off' },
+      on: { text: 'Vibe on', sub: '', head: 'Vibe mode is on', body: 'This session may merge PRs and submit without human review in ' + repo + '. Child sessions it launches while vibe mode is on inherit it.', action: 'Turn off' },
       inherited: { text: 'Vibe on · inherited', sub: 'from ' + parent, head: 'Vibe mode is on · inherited', body: 'Inherited from the parent session ' + parent + '. Turn it on here too to keep it on after that session turns it off.', action: 'Turn on here' },
-      off: { text: 'Vibe off', sub: '', head: 'Vibe mode is off', body: 'Turn it on to let this session merge PRs and submit without human review in ' + repo + '. Its child sessions launched with --vibe inherit it.', action: 'Turn on' },
+      off: { text: 'Vibe off', sub: '', head: 'Vibe mode is off', body: 'Turn it on to let this session merge PRs and submit without human review in ' + repo + '. Child sessions it launches while vibe mode is on inherit it.', action: 'Turn on' },
       onParent: { text: 'Vibe on', sub: 'also on in ' + parent, head: 'Vibe mode is on', body: 'Set on this session. ' + parent + ' also has it on, so after you turn it off here it stays on (inherited).', action: 'Turn off here' },
       unavailable: { text: 'Vibe unavailable', sub: repo + ' does not allow it', head: 'Vibe mode is unavailable', body: repo + ' does not allow vibe mode, so it cannot be turned on here. Change the repository setting to allow it.', action: '' }
     }[vibe];

@@ -1,0 +1,72 @@
+{
+  "title": "agent watch UI",
+  "boards": {
+    "ConfirmDialog.dc.html": {
+      "x": 0,
+      "y": 2000,
+      "w": 380,
+      "h": 200
+    },
+    "CloseWhileWorking.dc.html": {
+      "x": 0,
+      "y": 2400,
+      "w": 1270,
+      "h": 340
+    },
+    "close-while-working-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1270,
+      "h": 340,
+      "title": "今のまま"
+    },
+    "close-while-working-add.dc.html": {
+      "x": 0,
+      "y": 410,
+      "w": 1270,
+      "h": 340,
+      "title": "1 文足す"
+    },
+    "close-while-working-working.dc.html": {
+      "x": 0,
+      "y": 820,
+      "w": 1270,
+      "h": 340,
+      "title": "作業中と同じ文"
+    },
+    "close-while-working-both.dc.html": {
+      "x": 0,
+      "y": 1230,
+      "w": 1270,
+      "h": 340,
+      "title": "1 つの文にまとめる"
+    }
+  },
+  "order": [
+    "CloseWhileWorking.dc.html",
+    "ConfirmDialog.dc.html",
+    "close-while-working-add.dc.html",
+    "close-while-working-both.dc.html",
+    "close-while-working-current.dc.html",
+    "close-while-working-working.dc.html"
+  ],
+  "pages": [],
+  "notes": {},
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-26T00:00:00Z"
+  },
+  "launch": {
+    "view": "canvas"
+  },
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-12-23T12:52:59Z"
+    }
+  ]
+}

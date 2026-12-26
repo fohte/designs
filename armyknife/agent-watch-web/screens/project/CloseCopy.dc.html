@@ -52,6 +52,7 @@ class Component extends DCLogic {
         { label: 'Waiting · Background tasks and subagents still running', ...waiting, groups: running },
         { label: 'Loading what is still running', ...waiting, groups: [{ text: 'Background tasks (2)', bones: [{ w: '46%' }, { w: '30%' }] }, { text: 'Subagents (1)', bones: [{ w: '56%' }] }] },
         { label: 'What is still running could not be loaded', ...waiting, groups: [{ fail: 'Could not load what is still running.' }] },
+        { label: 'Needs action or Later, while working', session: s('Proposal', '#fbbf24', false, 'アラートの送り先を決める'), head: 'Close without choosing?', body: 'It is waiting for you to choose a proposal. Closing ends the session.', action: 'Close session', more: 'It is still working too. Closing also stops the work in progress.' },
         { label: 'Needs action · Question, with something still running', session: s('Question', '#fbbf24', false, '通知の再送処理を見直す'), head: 'Close without answering?', body: 'It is waiting for your answer to a question. Closing ends the session, and the question stays unanswered.', action: 'Close session', more, groups: running },
         { label: 'Working, with something still running', session: s('Working · 18s', '#60a5fa', true, '配信メトリクスを追加する'), head: 'Stop and close this session?', body: 'It is working now. Closing stops the work in progress and ends the session.', action: 'Stop and close', more, groups: running }
       ]

@@ -1,0 +1,65 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-26T00:00:00Z"
+  },
+  "title": "承認カードがある Plan の帯",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "plan-card-band-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 960,
+      "h": 210,
+      "title": "今のまま"
+    },
+    "plan-card-band-ask.dc.html": {
+      "x": 0,
+      "y": 330,
+      "w": 960,
+      "h": 210,
+      "title": "Plan と出し、Question の帯と同じにする"
+    },
+    "plan-card-band-grey.dc.html": {
+      "x": 0,
+      "y": 660,
+      "w": 960,
+      "h": 210,
+      "title": "灰色の線のまま、↑ でカードへ移る"
+    },
+    "plan-card-band-open.dc.html": {
+      "x": 0,
+      "y": 990,
+      "w": 960,
+      "h": 210,
+      "title": "▸ で全文を開く"
+    },
+    "StatusBand.dc.html": {
+      "x": 0,
+      "y": 1320,
+      "w": 760,
+      "h": 60
+    }
+  },
+  "order": [
+    "StatusBand.dc.html",
+    "plan-card-band-ask.dc.html",
+    "plan-card-band-current.dc.html",
+    "plan-card-band-grey.dc.html",
+    "plan-card-band-open.dc.html"
+  ],
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-12-23T12:52:59Z"
+    }
+  ]
+}

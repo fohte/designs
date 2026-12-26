@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>plan-card-band-open</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<main style="width: 960px; height: 210px; box-sizing: border-box; padding: 24px; display: grid; grid-template-columns: 500px 370px; gap: 14px 40px; align-content: start; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif; font-size: 13px">
+<span style="color: #a1a1aa">PC</span><span style="color: #a1a1aa">iPhone</span>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="2">
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="color: #a1a1aa">{{r.title}}</span><dc-import name="StatusBand" state="{{r.state}}" label="{{r.label}}" up="{{ r.up }}" detail="{{r.detail}}" hint-size="100%,33px"></dc-import></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="color: #a1a1aa">{{r.title}}</span><dc-import name="StatusBand" state="{{r.state}}" label="{{r.label}}" up="{{ r.up }}" detail="{{r.detail}}" phone="{{ true }}" hint-size="100%,45px"></dc-import></div>
+</sc-for>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":960,"height":210}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const up = false;
+    return { rows: [
+      { title: 'Plan の確認待ち', state: 'plan', label: 'Plan', up, detail: '保存期間を段階的に変える計画を立てました' },
+      { title: '比べるための Question', state: 'question', label: 'Question', up: false, detail: '既定の保存期間は 30 日でよいですか?' }
+    ] };
+  }
+}
+</script>
+</body>
+</html>

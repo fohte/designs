@@ -1,0 +1,64 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-26T00:00:00Z"
+  },
+  "title": "Later に入れたエラーの印",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "later-error-band-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1110,
+      "h": 410,
+      "title": "今のまま"
+    },
+    "later-error-band-band.dc.html": {
+      "x": 0,
+      "y": 530,
+      "w": 1110,
+      "h": 410,
+      "title": "帯の四角を赤にする"
+    },
+    "later-error-band-list.dc.html": {
+      "x": 0,
+      "y": 1060,
+      "w": 1110,
+      "h": 410,
+      "title": "左の一覧の印を灰色にする"
+    },
+    "Marks.dc.html": {
+      "x": 0,
+      "y": 1590,
+      "w": 612,
+      "h": 640
+    },
+    "StatusBand.dc.html": {
+      "x": 700,
+      "y": 1590,
+      "w": 760,
+      "h": 60
+    }
+  },
+  "order": [
+    "Marks.dc.html",
+    "StatusBand.dc.html",
+    "later-error-band-band.dc.html",
+    "later-error-band-current.dc.html",
+    "later-error-band-list.dc.html"
+  ],
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-12-23T12:52:59Z"
+    }
+  ]
+}

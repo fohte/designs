@@ -95,7 +95,7 @@ class Component extends DCLogic {
       // A stopped session names what the navigation marks it with. The detail is what the session wrote when it stopped.
       proposal: { kind: 'low', tone: 'neutral', label: 'Proposal', detail: '保存期間の案を 3 つ出しました', font: sans },
       todo: { kind: 'low', tone: 'neutral', label: 'To-do', detail: '実機で通知の音を確かめてください', font: sans },
-      plan: { kind: 'low', tone: 'neutral', label: 'Plan', detail: '保存期間を段階的に変える計画', font: sans },
+      plan: { kind: 'ask', tone: 'warning', label: 'Plan', detail: '保存期間を段階的に変える計画を立てました', font: sans },
       review: { kind: 'low', tone: 'neutral', label: 'Review', detail: '保存期間の変更の PR を出しました', font: sans },
       stopped: { kind: 'low', tone: 'neutral', label: 'Stopped', detail: '文面を 2 か所直しました', font: sans },
       error: { kind: 'low', tone: 'neutral', label: 'Error', detail: 'API Error: Connection reset', font: sans },
@@ -104,10 +104,11 @@ class Component extends DCLogic {
     }[st];
     const tone = T ? T.tone : 'neutral';
     const warn = tone === 'warning';
-    const stoppedColor = { proposal: '#fbbf24', todo: '#fbbf24', plan: '#fbbf24', review: '#fbbf24', stopped: '#fbbf24', error: '#f87171', later: '#a1a1aa' }[st];
+    const stoppedColor = { proposal: '#fbbf24', todo: '#fbbf24', review: '#fbbf24', stopped: '#fbbf24', error: '#f87171', later: '#a1a1aa' }[st];
     const crit = !!T && T.kind === 'crit';
     // mark: what the session was doing before /compact. Compacting keeps the mark the navigation shows for it; only a running turn is blue.
-    const mark = st === 'compacting' ? this.props.mark ?? '' : '';
+    // A session put in Later after an error takes mark="error": its square stays red.
+    const mark = st === 'compacting' || st === 'later' ? this.props.mark ?? '' : '';
     const hourglass = st === 'waiting' || st === 'background' || mark === 'waiting';
     // targets: [{ kind: 'pr' | 'issue' | 'task', id, title, wait: 'merge' | 'approval' | 'close' | 'completion', done, failed }], what the session registered to wait for.
     // failed: 'Changes requested' | 'Closed without merging' | 'Not found'. The session resumes after a failure too.
@@ -172,7 +173,7 @@ class Component extends DCLogic {
       phoneBand: crit && phone,
       label: onlySubagents || (hasCounts && st === 'background') ? labels[0] : hasCounts && phone ? 'Working' : this.props.label || (isWait && !many ? waits[0].wait : allDone ? count : T ? T.label : ''),
       detail,
-      // Question and permission jump back to their card in the conversation instead of expanding.
+      // Question, permission and plan jump back to their card in the conversation instead of expanding.
       showFull: !!T && T.kind === 'low' && open && !hasCounts,
       hasCounts, noCounts: !hasCounts, counts, countsOpen: hasCounts && open, turn: st === 'working' ? detail : '', runTasks, runTasksLabel, subagents, subagentsLabel,
       chev: T && T.kind === 'ask' ? '↑' : open ? '▾' : '▸',
@@ -181,7 +182,7 @@ class Component extends DCLogic {
       hasBg: crit && groups.length > 0,
       bandLine: warn ? '#fbbf24' : '#2a2a2a',
       labelColor: warn ? '#fbbf24' : st === 'later' ? '#fafafa' : stoppedColor ?? '#fafafa',
-      dotColor: stoppedColor ? stoppedColor : warn || mark === 'question' ? '#fbbf24' : mark === 'error' ? '#f87171' : tone === 'working' && !mark ? '#60a5fa' : '#a1a1aa',
+      dotColor: st === 'later' && mark === 'error' ? '#f87171' : stoppedColor ? stoppedColor : warn || mark === 'question' ? '#fbbf24' : mark === 'error' ? '#f87171' : tone === 'working' && !mark ? '#60a5fa' : '#a1a1aa',
       dotRadius: tone === 'working' && !mark ? '50%' : '0',
       // Waiting, and a turn that ended with only background tasks or subagents left, show the gray hourglass of a waiting session in the navigation. The blue dot is for a turn that is running.
       isHourglass: hourglass, isCheck: mark === 'done', isDot: !hourglass && mark !== 'done',

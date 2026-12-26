@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Rest rows in the conversation</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="box-sizing: border-box; padding: 16px; display: flex; flex-direction: column; gap: 14px; background: #0a0a0a; color: #d4d4d8; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 14px; line-height: 1.55">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+<sc-if value="{{r.say}}" hint-placeholder-val="{{ true }}"><div>{{r.say}}</div></sc-if>
+<sc-if value="{{r.sum}}" hint-placeholder-val="{{ false }}"><button type="button" aria-expanded="false" style="width: 100%; min-height: {{tap}}; margin: {{pull}} 0; display: flex; align-items: center; gap: 6px; padding: 0; border: 0; background: transparent; color: #a1a1aa; font-family: inherit; font-size: 12.5px; text-align: left"><span>{{r.sum}}</span><span aria-hidden="true" style="color: #71717a">›</span></button></sc-if>
+<sc-if value="{{r.line}}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 10px; font-size: 12px; color: #a1a1aa"><span style="flex: 1; height: 1px; background: #2a2a2a"></span>{{r.line}}<span style="flex: 1; height: 1px; background: #2a2a2a"></span></div></sc-if>
+<sc-if value="{{r.open}}" hint-placeholder-val="{{ false }}"><div style="font-size: 12.5px; color: #a1a1aa"><button type="button" aria-expanded="true" style="width: 100%; min-height: {{tap}}; display: flex; align-items: center; padding: 0; border: 0; background: transparent; color: #a1a1aa; font-family: inherit; font-size: 12.5px; text-align: left"><span>{{r.head}}</span><span style="margin-left: auto; color: #71717a">‹ Collapse</span></button><ul style="display: grid; gap: 3px; margin: 6px 0 0; padding: 0 0 0 14px; border-left: 1px solid #3f3f46; list-style: none"><sc-for list="{{r.open}}" as="t" hint-placeholder-count="3"><li style="min-height: {{li}}; display: grid; min-width: 0; grid-template-columns: 56px minmax(0, 1fr) 16px; align-items: center; gap: 3px 12px"><span style="color: #8b8b94">{{t.name}}</span><span style="min-width: 0; overflow: hidden; color: #d4d4d8; font-family: {{t.font}}; font-size: 12px; white-space: nowrap; text-overflow: ellipsis">{{t.arg}}</span><span role="img" aria-label="Succeeded" style="color: #a1a1aa">✓</span></li></sc-for></ul></div></sc-if>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"option":{"editor":"enum","options":["now","tool","line","none"],"default":"now"},"phone":{"editor":"boolean","default":false},"$preview":{"width":740,"height":380}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const o = this.props.option ?? 'now', phone = this.props.phone ?? false;
+    const mono = "'JetBrains Mono', monospace";
+    const shell = [{ name: 'Edit', arg: 'package.json', font: mono }, { name: 'Shell', arg: 'gh run view --json status', font: mono }];
+    const first = { say: '依存の更新を 3 つ入れました。CI が終わるのを待ちます。' }, second = { say: 'テストが 1 つ落ちていたので直しました。もう一度待ちます。' };
+    return {
+      tap: phone ? '44px' : '22px', pull: phone ? '-10px' : '0', li: phone ? '44px' : '20px',
+      rows: {
+        now: [first, { head: '3 tool calls', open: [{ name: 'sleep', arg: '{"duration_ms":1800000}', font: mono }, ...shell] }, second, { sum: '1 action' }],
+        tool: [first, { head: 'Rested 30m · 2 tool calls', open: [{ name: 'Rest', arg: '30m · 13:20 to 13:50', font: 'inherit' }, ...shell] }, second, { sum: 'Resting until 14:32' }],
+        line: [first, { line: 'Rested 30m · 13:50' }, { sum: 'Edit package.json · Shell ×1' }, second, { line: 'Resting until 14:32' }],
+        none: [first, { sum: 'Edit package.json · Shell ×1' }, second]
+      }[o]
+    };
+  }
+}
+</script>
+</body>
+</html>

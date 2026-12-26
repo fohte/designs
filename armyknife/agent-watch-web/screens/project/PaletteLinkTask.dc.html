@@ -12,40 +12,42 @@
 body{margin:0}
 </style>
 </helmet>
-<div style="width: 3830px; height: 1190px; box-sizing: border-box; padding: 24px; display: flex; align-items: flex-start; gap: 40px; overflow: hidden; background: #0a0a0a; color: #d4d4d8; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 14px; line-height: 1.55">
+<div style="width: 5390px; height: 1190px; box-sizing: border-box; padding: 24px; display: flex; align-items: flex-start; gap: 40px; overflow: hidden; background: #0a0a0a; color: #d4d4d8; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 14px; line-height: 1.55">
 <sc-for list="{{cols}}" as="c" hint-placeholder-count="3">
 <div style="flex: none; width: 660px; display: flex; flex-direction: column; gap: 28px">
 <sc-for list="{{c}}" as="k" hint-placeholder-count="3">
-<div style="display: flex; flex-direction: column; gap: 8px"><p style="margin: 0">{{k.label}}</p><dc-import name="WaitPalette" form="pc" step="{{ k.step }}" sub="{{ k.sub }}" early="{{ k.early }}" hint-size="660px,310px"></dc-import></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><p style="margin: 0">{{k.label}}</p><dc-import name="WaitPalette" form="pc" step="{{ k.step }}" list="{{ k.list }}" sub="{{ k.sub }}" early="{{ k.early }}" hint-size="660px,310px"></dc-import></div>
 </sc-for>
 </div>
 </sc-for>
-<div style="flex: none; width: 360px; display: flex; flex-direction: column; gap: 16px"><p style="margin: 0">終わる前に ⌘K を閉じたときのトースト</p>
+<div style="flex: none; width: 360px; display: flex; flex-direction: column; gap: 16px"><p style="margin: 0">⌘K を閉じたあとのトースト (上 2 つは途中)</p>
 <sc-for list="{{toasts}}" as="t" hint-placeholder-count="5">
 <dc-import name="ActionItem" a="{{ t }}" form="toast" hint-size="360px,110px"></dc-import>
 </sc-for>
 </div>
 <sc-for list="{{phones}}" as="k" hint-placeholder-count="3">
-<div style="flex: none; width: 390px; display: flex; flex-direction: column; gap: 8px"><p style="margin: 0">{{k.label}}</p><div style="height: 844px; outline: 1px solid #2a2a2a; overflow: hidden"><dc-import name="WaitPalette" form="phone" step="{{ k.step }}" sub="{{ k.sub }}" early="{{ k.early }}" hint-size="390px,844px"></dc-import></div></div>
+<div style="flex: none; width: 390px; display: flex; flex-direction: column; gap: 8px"><p style="margin: 0">{{k.label}}</p><div style="height: 844px; outline: 1px solid #2a2a2a; overflow: hidden"><dc-import name="WaitPalette" form="phone" step="{{ k.step }}" list="{{ k.list }}" sub="{{ k.sub }}" early="{{ k.early }}" hint-size="390px,844px"></dc-import></div></div>
 </sc-for>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":3830,"height":1190}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":5390,"height":1190}}'>
 class Component extends DCLogic {
   renderVals() {
-    const k = (label, step, sub = '', early = '') => ({ label, step, sub, early });
+    const k = (label, step, sub = '', early = '', list = '') => ({ label, step, sub, early, list });
     const session = '配信ログの保存期間を決める', reason = 'tq did not respond in time.', task = 'tq-2061';
     return {
       cols: [
-        [k('Link an existing task… を押したところ (↵ か押した行の tq task をすぐつなぐ)', 'link'), k('Create a tq task for it を押した直後 (裏で作っている)', 'open', '', 'creating')],
-        [k('つなぐ行を押した直後 (裏でつないでいる)', 'open', '', 'linking'), k('リポジトリのないセッション', 'noTask', 'norepo')],
-        [k('作れなかった', 'noTask', 'failed'), k('作れたが、つなげなかった', 'noTask', 'partial'), k('選んだ tq task をつなげなかった', 'noTask', 'linkFailed')]
+        [k('Link an existing task… を押したところ (↵ か押した行の tq task をすぐつなぐ)', 'link'), k('Create a tq task for it を押し、裏で作っているあいだに 2 つ選んだ', 'chosen', '', 'creating')],
+        [k('つなぐ行を押し、裏でつないでいるあいだに 2 つ選んだ', 'chosen', '', 'linking'), k('リポジトリのないセッション', 'noTask', 'norepo')],
+        [k('作れなかった', 'noTask', 'failed'), k('作れたが、つなげなかった', 'noTask', 'partial'), k('選んだ tq task をつなげなかった', 'noTask', 'linkFailed')],
+        [k('つなぐ一覧を読み込んでいる', 'link', '', '', 'loading'), k('開いている tq task がない', 'link', '', '', 'none'), k('検索に一致しない', 'link', '', '', 'noMatch'), k('一覧を読み込めなかった', 'link', '', '', 'failed')]
       ],
       toasts: [
+        { result: 'taskCreating', session }, { result: 'taskLinking', session, task },
         { result: 'taskCreated', session }, { result: 'taskLinked', session, task },
         { result: 'taskFailed', session, reason }, { result: 'taskNotLinked', session, reason }, { result: 'taskLinkFailed', session, reason, task }
       ],
-      phones: [k('iPhone · つなぐ tq task を選ぶ', 'link'), k('iPhone · 裏で作っている', 'open', '', 'creating'), k('iPhone · 作れたが、つなげなかった', 'noTask', 'partial')]
+      phones: [k('iPhone · つなぐ tq task を選ぶ', 'link'), k('iPhone · つなぐ一覧を読み込んでいる', 'link', '', '', 'loading'), k('iPhone · 開いている tq task がない', 'link', '', '', 'none'), k('iPhone · 裏で作っているあいだに 2 つ選んだ', 'chosen', '', 'creating'), k('iPhone · 作れたが、つなげなかった', 'noTask', 'partial')]
     };
   }
 }

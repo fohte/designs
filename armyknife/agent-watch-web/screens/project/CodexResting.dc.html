@@ -13,9 +13,9 @@
 body{margin:0}
 </style>
 </helmet>
-<main style="width: 1290px; height: 1130px; box-sizing: border-box; padding: 32px 40px; overflow: hidden; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 14px; line-height: 1.55">
+<main style="width: 1290px; height: 1850px; box-sizing: border-box; padding: 32px 40px; overflow: hidden; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 14px; line-height: 1.55">
 <h1 style="margin: 0; font-size: 18px; font-weight: 700">Codex rests in Persistent mode</h1>
-<p style="margin: 6px 0 0; color: #a1a1aa; font-size: 13px">Codex sleeps between checks, up to 12 hours at a time, and goes on by itself. The turn is still running: the session stays in Working and keeps the blue dot in the navigation, and Interrupt works. A message resumes it at once. In the conversation a rest is one of the tool calls, and its length leads the closed line.</p>
+<p style="margin: 6px 0 0; color: #a1a1aa; font-size: 13px">Codex sleeps between checks, up to 12 hours at a time, and goes on by itself. The turn is still running: the session stays in Working and keeps the blue dot in the navigation, and Interrupt works. A message resumes it at once. In the conversation a rest is one of the tool calls, and its length leads the closed line, added up when there are several.</p>
 <div style="display: grid; grid-template-columns: 760px 390px; column-gap: 60px; margin-top: 20px; font-size: 12px; color: #8b8b94">
 <div>Desktop</div>
 <div>Phone</div>
@@ -43,7 +43,7 @@ body{margin:0}
 <button type="button" aria-expanded="true" style="width: 100%; min-height: {{f.tap}}; display: flex; align-items: center; gap: 6px; padding: 0; border: 0; background: transparent; color: #a1a1aa; font-family: inherit; font-size: {{f.fs}}; text-align: left"><span>{{k.head}}</span><span style="margin-left: auto; color: #71717a; white-space: nowrap">‹ Collapse</span></button>
 <ul style="display: grid; gap: 3px; margin: 6px 0 0; padding: 0 0 0 14px; border-left: 1px solid #3f3f46; list-style: none">
 <sc-for list="{{k.items}}" as="t" hint-placeholder-count="3">
-<li style="min-height: {{f.li}}; display: grid; min-width: 0; grid-template-columns: 56px minmax(0, 1fr) 16px; align-items: center; gap: 3px 12px"><span style="color: #8b8b94">{{t.name}}</span><span style="min-width: 0; overflow: hidden; color: #d4d4d8; font-family: {{t.font}}; font-size: 12px; white-space: nowrap; text-overflow: ellipsis">{{t.arg}}</span><span role="img" aria-label="Succeeded" style="color: #a1a1aa">✓</span></li>
+<li style="min-height: {{f.li}}; display: grid; min-width: 0; grid-template-columns: 56px minmax(0, 1fr) 16px; align-items: center; gap: 3px 12px"><span style="color: #8b8b94">{{t.name}}</span><span style="min-width: 0; overflow: hidden; color: #d4d4d8; font-family: {{t.font}}; font-size: 12px; white-space: nowrap; text-overflow: ellipsis">{{t.arg}}</span><span role="img" aria-label="{{t.aria}}" style="color: #a1a1aa">{{t.mark}}</span></li>
 </sc-for>
 </ul>
 </sc-if>
@@ -55,12 +55,15 @@ body{margin:0}
 </div>
 </main>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1290,"height":1130}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1290,"height":1850}}'>
 class Component extends DCLogic {
   renderVals() {
     const mono = "'JetBrains Mono', monospace";
     const forms = [{ fs: '12.5px', tap: '22px', li: '20px' }, { fs: '13px', tap: '44px', li: '44px' }];
-    const shell = [{ name: 'Edit', arg: 'package.json', font: mono }, { name: 'Shell', arg: 'gh run view --json status', font: mono }];
+    const ok = { mark: '✓', aria: 'Succeeded' };
+    const rest = (arg, end = ok) => ({ name: 'Rest', arg, font: 'inherit', ...end });
+    const ci = { name: 'Shell', arg: 'gh run view --json status', font: mono, ...ok };
+    const shell = [{ name: 'Edit', arg: 'package.json', font: mono, ...ok }, ci];
     return {
       bands: [
         { title: 'The band while it rests', open: false },
@@ -68,9 +71,13 @@ class Component extends DCLogic {
       ],
       talks: [
         { title: 'In the conversation while it rests', closed: 'Resting until 14:32', forms },
+        { title: 'While it rests, after other tools: the rest leads the same line', closed: 'Resting until 14:32 · Edit package.json · Shell ×1', forms },
         { title: 'After the rest', closed: 'Rested 30m · Edit package.json · Shell ×1', forms },
-        { title: 'After the rest · opened', head: 'Rested 30m · 2 tool calls', items: [{ name: 'Rest', arg: '30m · 14:02 to 14:32', font: 'inherit' }, ...shell], forms },
-        { title: 'A message resumed it early: the length is how long it really rested', head: 'Rested 12m · 2 tool calls', items: [{ name: 'Rest', arg: '12m · 14:02 to 14:14', font: 'inherit' }, ...shell], forms }
+        { title: 'After the rest · opened', head: 'Rested 30m · 2 tool calls', items: [rest('30m · 14:02 to 14:32'), ...shell], forms },
+        { title: 'A message resumed it early: the length is how long it really rested', head: 'Rested 12m · 2 tool calls', items: [rest('12m · 14:02 to 14:14'), ...shell], forms },
+        { title: 'It rested twice: the line shows the total', closed: 'Rested 1h 15m · Shell ×2', forms },
+        { title: 'It rested twice · opened: each rest has its own row', head: 'Rested 1h 15m · 2 tool calls', items: [rest('30m · 13:00 to 13:30'), ci, rest('45m · 13:31 to 14:16'), ci], forms },
+        { title: 'Interrupt stopped it: a grey ⊘ and how long it really rested', head: 'Rested 12m · 1 tool call', items: [ci, rest('12m · 14:02 to 14:14', { mark: '⊘', aria: 'Interrupted' })], forms }
       ]
     };
   }

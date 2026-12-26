@@ -1,0 +1,82 @@
+{
+  "title": "Codex の待機の細部",
+  "boards": {
+    "RestMore.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 740,
+      "h": 300
+    },
+    "rest-sum.dc.html": {
+      "x": 0,
+      "y": 420,
+      "w": 1210,
+      "h": 410
+    },
+    "rest-each.dc.html": {
+      "x": 0,
+      "y": 950,
+      "w": 1210,
+      "h": 410
+    },
+    "rest-below.dc.html": {
+      "x": 0,
+      "y": 1480,
+      "w": 1210,
+      "h": 200
+    },
+    "rest-lead.dc.html": {
+      "x": 0,
+      "y": 1800,
+      "w": 1210,
+      "h": 170
+    },
+    "rest-ok.dc.html": {
+      "x": 0,
+      "y": 2090,
+      "w": 1210,
+      "h": 270
+    },
+    "rest-stop.dc.html": {
+      "x": 0,
+      "y": 2480,
+      "w": 1210,
+      "h": 270
+    },
+    "rest-fail.dc.html": {
+      "x": 0,
+      "y": 2870,
+      "w": 1210,
+      "h": 270
+    }
+  },
+  "order": [
+    "RestMore.dc.html",
+    "rest-below.dc.html",
+    "rest-each.dc.html",
+    "rest-fail.dc.html",
+    "rest-lead.dc.html",
+    "rest-ok.dc.html",
+    "rest-stop.dc.html",
+    "rest-sum.dc.html"
+  ],
+  "pages": [],
+  "notes": {},
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-26T00:00:00Z"
+  },
+  "launch": {
+    "view": "canvas"
+  },
+  "designSystems": [
+    {
+      "title": "agent watch",
+      "namespace": "agentwatch",
+      "artifact": "armyknife/agent-watch-web/design-system",
+      "version": null,
+      "copiedAt": "2026-12-23T12:52:59Z"
+    }
+  ]
+}

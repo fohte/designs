@@ -13,7 +13,7 @@
 body{margin:0}
 </style>
 </helmet>
-<div style="width: 2360px; height: 7240px; box-sizing: border-box; padding: 72px 96px; display: flex; flex-direction: column; gap: 40px; background: #0a0a0a; color: #d4d4d8; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 15px; line-height: 1.7">
+<div style="width: 2360px; height: 7400px; box-sizing: border-box; padding: 72px 96px; display: flex; flex-direction: column; gap: 40px; background: #0a0a0a; color: #d4d4d8; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 15px; line-height: 1.7">
 <header>
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; color: #fafafa"><span style="margin-right: 10px; color: #ef4444">&gt;</span>agent watch</div>
 <h1 style="margin: 12px 0 0; font-size: 32px; font-weight: 700; color: #fafafa">いまの画面の仕様</h1>
@@ -31,7 +31,7 @@ body{margin:0}
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2360,"height":7240}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2360,"height":7400}}'>
 class Component extends DCLogic {
   renderVals() {
     return {
@@ -104,7 +104,7 @@ class Component extends DCLogic {
           '送信や Interrupt などの操作に失敗したときは、返信欄の下に赤い文字の 1 行で出します。Interrupt を送っても Claude Code が止まらなければ「Claude Code is still running after the interrupt. Try again, or open it in the terminal.」、止まったか確かめられなければ「Could not confirm that Claude Code stopped. Open it in the terminal to check.」と出します。',
           '終わったセッションの Resume から 20 秒たってもエージェントから返事がなければ、This session has ended に戻さず、黄色の枠の帯で Session hasn\'t started と Resumed at <時刻> · no reply after 20 s を出します。止まっている (paused) セッションにメッセージを送って自動で再開したときも、20 秒たって返事がなければ返信欄の代わりに同じ帯を出し、2 行目はメッセージを送った時刻で Sent at <時刻> · no reply after 20 s にします。帯には Show pane、Retry、Close session (PC は Open in terminal も) を置きます。Show pane で帯の中、返信欄の位置に tmux の pane の画面を開き、ボタンを Hide pane にします。会話をスクロールしても画面は動きません。画面は capture-pane の文字を色を付けずに等幅で出し、横に長い行は枠の中で横にスクロールします。サーバーは Show pane で開いたとき、Refresh を押したとき、セッションの状態が変わった通知 (SSE) が届いたときに pane を撮り、撮り続けて流すことはしません。見出しの右に撮った時刻 Updated <時刻> (iPhone は時刻だけ) と Refresh を置きます。Refresh を押すと、新しい画面が届くまで前の画面を残し、ボタンを Refreshing… にします。Retry は止まった pane を閉じて再開をやり直し、終わったセッションでは帯を Resuming… に戻します。Close session は Close と同じ確認を通ります。pane にキーを送る操作は置かず、直すのは端末でします。',
           'メッセージの中のリンクの URL が登録済みの web UI の URL なら、リンクの後ろに開く先のタブ名のチップ (canvas など) を出します。押すとそのタブを開き、会話の代わりに web UI を出します。iPhone も同じです。ブラウザの新しいタブへは、web UI の上の行の ↗ からだけ開きます。',
-          'メッセージの中の参照は、状態のアイコン、ID、題名を並べた点線の下線のリンクにします。背景は付けません。対象は tq-1234、owner/repo#123、セッションの ID、proposal-4、todo-2 (ほかのセッションのものは <セッションの ID>/proposal-4)、ファイルのパスと行 (src/retry.ts:12-14) です。題名は 1 つのメッセージで最初に出たときだけ添えます。セッションは ID の代わりに題名を出し、ファイルには題名も状態も付けません。題名と状態が届くまでと、取得できなかったときは、種類の灰色のアイコンと ID だけのリンクにします。セッションは ID の先頭 8 字、PR か Issue か分からない GitHub の番号は # のアイコンです。対象が存在しないものは、リンクにせず文字のまま残します。バッククォートとコードブロックの中では、アイコンも題名も足さず、点線の下線とホバーだけを付けます。ファイルのパスだけを囲んだバッククォートは、コードの背景を外してファイルのリンクにします。',
+          'メッセージの中の参照は、状態のアイコン、ID、題名を並べた点線の下線のリンクにします。背景は付けません。対象は tq-1234、owner/repo#123、セッションの ID、proposal-4、todo-2 (ほかのセッションのものは <セッションの ID>/proposal-4)、ファイルのパスと行 (src/retry.ts:12-14) です。題名は 1 つのメッセージで最初に出たときだけ添えます。セッションは ID の代わりに題名を出し、ファイルには題名も状態も付けません。題名と状態が届くまでと、取得できなかったときは、種類の灰色のアイコンと ID だけのリンクにします。セッションは ID の先頭 8 字、PR か Issue か分からない GitHub の番号は # のアイコンです。対象が存在しないものは、リンクにせず文字のまま残します。バッククォートの中身が参照 1 つだけなら、コードの背景を外して本文と同じ見た目にします。ほかの字もあるバッククォートとコードブロックの中では、アイコンも題名も足さず、点線の下線とホバーだけを付けます。ファイルのパスだけを囲んだバッククォートは、コードの背景を外してファイルのリンクにします。',
           'Proposal と To-do のタイトルでも、バッククォートのコードと参照を本文と同じ見た目にします。参照は、行を押して開閉する場所 (待ちの一覧の閉じた行と、返信欄の上の 1 行) も含めて、いつも ID と題名の両方を出します。会話の中のカードと、一覧で開いた行のタイトルでは、参照を押せる点線の下線のリンクにします。開いた行では、参照を押すと参照を開き、それ以外の部分を押すと行を閉じます。閉じた行と返信欄の上の 1 行では下線を付けず、どこを押しても行や一覧の開閉だけをします。proposal-4 や todo-2 へのリンクの題名とホバーのカードの題名では、中の参照を ID の文字だけにします。',
           '参照の状態は、アイコンの形と色の両方で表します。GitHub の Merged の PR と Closed の Issue は紫 (#a371f7) です。merge せずに Closed になった PR は、Merged と見分けられるように赤 (#f87171) にします。状態の名前は aria-label とホバーのカードに出します。',
           '参照にマウスを載せると、題名、状態、詳細のカードを出します。押すと、tq と GitHub はブラウザの新しいタブ、セッションはその会話を開きます (⌘ を押しながらなら隣に開く)。返事を待つ Proposal と To-do は返信欄の上の一覧で開き、終わったものは会話の中のカードまで移ります。iPhone では、タップすると同じカードを下からのシートで出し、カードのボタンで開きます。',

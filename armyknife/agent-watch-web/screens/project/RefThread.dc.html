@@ -50,7 +50,7 @@ class Component extends DCLogic {
     const you = (...parts) => ({ lines: [p(...parts)], side: 'flex-end', max: phone ? '92%' : '80%', pad: '10px 14px', bg: '#1f1f1f', color: '#fafafa' });
     const it = (lines, file) => ({ lines, side: 'stretch', max: '100%', pad: '0', bg: 'transparent', color: '#d4d4d8', file: !!file });
     const row = (kind, id, name, keys) => keys.map((k) => ({ parts: [link(k, kind, id, name), t('  ' + S[k][2])], top: '4px', pad: '0', bg: 'transparent' }));
-    // コードの中は字の並びを変えないため、アイコンと題名を付けない。
+    // 参照のほかの字もあるコードは字の並びを変えないため、アイコンと題名を付けない。参照だけのコードは link で描く。
     const code = (k) => ({ k, rest: '', pad: '0.1em 0.35em', bg: '#262626' });
     const pre = (k, rest) => ({ parts: [{ k, rest, pad: '0', bg: 'transparent' }], top: '10px', pad: '10px 12px', bg: '#131313' });
     const head = (s) => ({ parts: [t(s)], top: '18px', pad: '0', bg: 'transparent' });
@@ -59,7 +59,7 @@ class Component extends DCLogic {
       plain: [it([
         p(t('取得中と、取得に失敗したとき')), none('tqNone', 'tq', 'tq-2048'), none('ghNone', 'pr', 'example/web#61'), none('sesNone', 'session', '3f2a91c0'), none('propNone', 'proposal', 'proposal-4'), none('todoNone', 'todo', 'todo-2'),
         head('対象が存在しないとき'), li(t('tq-9999 は見つかりません。')),
-        head('コードの中'), li(code('tq-2048'), t(' の上限を直します。')), li(link('file', 'file', 'src/notify/retry.ts:12-14'), t(' の待ち時間です。')), pre('tq-2048', '  retry limit')
+        head('コードの中'), li(link('tqTodo', 'tq', 'tq-2048', '再送の上限を設定から渡せるようにする'), t(' の上限を直します。')), li({ ...code('tq-2048'), rest: ' --dry-run' }, t(' で試しました。')), li(link('file', 'file', 'src/notify/retry.ts:12-14'), t(' の待ち時間です。')), pre('tq-2048', '  retry limit')
       ])],
       states: [it([
         ...row('tq', 'tq-2048', '再送の上限', ['tqTodo', 'tqDone', 'tqNot', 'tqDup']), ...row('pr', 'example/web#61', '再送', ['prOpen', 'prDraft', 'prMerged', 'prClosed']), ...row('issue', 'example/web#50', '通知漏れ', ['isOpen', 'isClosed']),

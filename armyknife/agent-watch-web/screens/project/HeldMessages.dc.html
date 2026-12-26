@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Messages held after a failed turn</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1310px; height: 1728px; display: flex; flex-direction: column; gap: 40px; overflow: hidden; background: #3a3a3f">
+<sc-for list="{{cases}}" as="k" hint-placeholder-count="2">
+<div style="flex: none; height: 844px; display: flex; gap: 40px"><div style="position: relative; flex: none; width: 880px; height: 844px; overflow: hidden"><div style="position: absolute; left: 0; right: 0; bottom: 0; height: 900px"><dc-import name="Conversation" variant="code" band="{{ k.band }}" timeline="{{ k.timeline }}" hint-size="880px,900px"></dc-import></div></div><div style="flex: none; width: 390px; height: 844px; overflow: hidden"><dc-import name="PhoneChat" h="844px" state="code" band="{{ k.band }}" timeline="{{ k.timeline }}" hint-size="390px,844px"></dc-import></div></div>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1310,"height":1728}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const held = (you, more) => ({ you, time: 'Not sent yet', ...more });
+    return {
+      cases: [
+        // The turn has just failed.
+        {
+          band: { state: 'error', detail: 'API Error: Connection reset' },
+          timeline: [held('終わったら PR を出して。説明には再送の上限を変えた理由も書いておいて。', { why: 'This will be sent after the next turn finishes.' })]
+        },
+        // The session was restarted, so the error band is gone. With several, only the last one says why.
+        {
+          band: { state: 'idle' },
+          timeline: [held('CHANGELOG にも 1 行書いて。'), held('この画面と同じ並びにして。', { file: 'sample-settings.json', image: true, why: 'These 2 will be sent in order after the next turn finishes.' })]
+        }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

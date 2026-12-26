@@ -144,6 +144,8 @@ class Component extends DCLogic {
       started: { icon: 'ok', title: 'Session started', line: 'Session started' },
       startFailed: { icon: 'err', title: 'Could not start session', line: 'Could not start session' },
       // The tq task made or linked from Later until, when ⌘K was closed before it finished. a.task: the linked task.
+      taskCreating: { icon: 'spin', title: 'Creating the tq task', line: '' },
+      taskLinking: { icon: 'spin', title: 'Linking ' + (a.task ?? ''), line: '' },
       taskCreated: { icon: 'ok', title: 'Created tq-2064', line: '' },
       taskLinked: { icon: 'ok', title: 'Linked ' + (a.task ?? ''), line: '' },
       taskFailed: { icon: 'err', title: 'Could not create the tq task', line: '' },

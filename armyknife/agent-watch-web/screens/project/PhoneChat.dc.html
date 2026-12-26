@@ -13,7 +13,7 @@
 body{margin:0}
 </style>
 </helmet>
-<main style="position: relative; width: 100%; height: 100vh; box-sizing: border-box; display: flex; flex-direction: column; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 15px; line-height: 1.55">
+<main style="position: relative; width: 100%; height: {{viewH}}; box-sizing: border-box; display: flex; flex-direction: column; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 15px; line-height: 1.55">
 <sc-if value="{{isStarting}}" hint-placeholder-val="{{ false }}">
 <header style="flex: none; display: flex; align-items: center; gap: 8px; min-height: 50px; padding: max(8px, env(safe-area-inset-top)) 16px 6px; border-bottom: 1px solid #2a2a2a"><button type="button" aria-label="Back to Inbox" style="width: 44px; height: 44px; margin-left: -14px; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: #d4d4d8"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button><h1 style="margin: 0; font-size: 15px; white-space: nowrap">New session</h1>
 <button type="button" aria-haspopup="listbox" aria-expanded="false" aria-disabled="true" style="margin-left: auto; min-width: 0; height: 32px; display: inline-flex; align-items: center; gap: 6px; padding: 0 10px; border: 1px solid #3f3f46; background: transparent; color: #a1a1aa; font-family: 'JetBrains Mono', monospace; font-size: 12px; white-space: nowrap; overflow: hidden"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path></svg><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis">notification-service</span> ▾</button></header>
@@ -268,6 +268,7 @@ class Component extends DCLogic {
     const navFailed = this.props.activity?.tone === 'failure' || [this.props.actionLine, ...toasts].some((a) => ['mergeFailed', 'closeFailed', 'commandFailed', 'deleteChanged', 'deleteBlocked', 'deleteFailed', 'waitFailed', 'draftChanged', 'editorStop'].includes(a?.result));
     const draft = this.props.draft ?? false;
     return {
+      viewH: this.props.h ?? '100vh',
       // update: a new version is ready; the band sits right under the header.
       update: this.props.update ?? false,
       composerText: draft ? (this.props.composerText ?? '上限は 5 回にしてください。待ち時間は 1 秒から倍にしていき、最後に失敗したときだけ') : '',

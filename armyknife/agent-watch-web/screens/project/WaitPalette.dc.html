@@ -16,17 +16,17 @@ body{margin:0}
 <section role="dialog" aria-label="Later until done: {{sessionTitle}}" style="width: 100%; height: {{h}}; box-sizing: border-box; display: flex; flex-direction: column; background: {{bg}}; border: {{border}}; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: {{fs}}; line-height: 1.55">
 
 <sc-if value="{{phone}}" hint-placeholder-val="{{ false }}">
-<header style="flex: none; min-height: 50px; display: flex; align-items: center; gap: 8px; padding: 8px 8px 6px 16px; border-bottom: 1px solid #2a2a2a"><span aria-hidden="true" style="color: #8b8b94">⌕</span><input aria-label="Search tq tasks, issues, PRs and sessions" value="{{query}}" placeholder="Search tasks, issues, PRs" style="flex: 1; min-width: 0; border: 0; outline: none; background: transparent; color: #fafafa; font-family: inherit; font-size: 16px"><button type="button" style="height: 44px; padding: 0 8px; border: 0; background: transparent; color: #d4d4d8; font-family: inherit; font-size: 16px">Cancel</button></header>
+<header style="flex: none; min-height: 50px; display: flex; align-items: center; gap: 8px; padding: 8px 8px 6px 16px; border-bottom: 1px solid #2a2a2a"><sc-if value="{{back}}" hint-placeholder-val="{{ false }}"><button type="button" aria-label="Back" style="width: 44px; height: 44px; margin-left: -16px; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: #d4d4d8"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button></sc-if><sc-if value="{{notBack}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="color: #8b8b94">⌕</span></sc-if><input aria-label="{{ph}}" value="{{query}}" placeholder="{{phPhone}}" style="flex: 1; min-width: 0; border: 0; outline: none; background: transparent; color: #fafafa; font-family: inherit; font-size: 16px"><button type="button" style="height: 44px; padding: 0 8px; border: 0; background: transparent; color: #d4d4d8; font-family: inherit; font-size: 16px">Cancel</button></header>
 </sc-if>
 
 <div style="flex: none; min-height: {{chipRowH}}; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 16px; border-bottom: 1px solid #2a2a2a">
-<span style="flex: none; height: {{chipH}}; display: inline-flex; align-items: center; padding: 0 8px; background: #2a2a2e; font-size: 12px">› Later until done…</span>
+<span style="flex: none; height: {{chipH}}; display: inline-flex; align-items: center; padding: 0 8px; background: #2a2a2e; font-size: 12px">{{chip0}}</span>
 <span style="flex: none; max-width: 100%; height: {{chipH}}; display: inline-flex; align-items: center; gap: 6px; padding: 0 8px; background: #2a2a2e; font-size: 12px; white-space: nowrap; overflow: hidden"><span aria-hidden="true" style="flex: none; width: 7px; height: 7px; background: #fbbf24"></span>{{sessionTitle}}</span>
 <sc-for list="{{chips}}" as="c" hint-placeholder-count="2">
 <span style="flex: none; height: {{chipH}}; display: inline-flex; align-items: center; gap: 4px; padding: 0 0 0 8px; background: #3f3f46; font-family: 'JetBrains Mono', monospace; font-size: 12px">{{c.label}}<button type="button" aria-label="Remove {{c.label}}" style="width: {{chipX}}; height: {{chipH}}; padding: 0; border: 0; background: transparent; color: #a1a1aa; font-size: 13px">×</button></span>
 </sc-for>
 <sc-if value="{{pcSearch}}" hint-placeholder-val="{{ true }}">
-<input aria-label="Search tq tasks, issues, PRs and sessions" value="{{query}}" placeholder="Search tq tasks, issues, PRs and sessions" style="flex: 1 1 60px; min-width: 0; border: 0; outline: none; background: transparent; color: #fafafa; font-family: inherit; font-size: 15px">
+<input aria-label="{{ph}}" value="{{query}}" placeholder="{{ph}}" style="flex: 1 1 60px; min-width: 0; border: 0; outline: none; background: transparent; color: #fafafa; font-family: inherit; font-size: 15px">
 <kbd style="padding: 1px 6px; border: 1px solid #3f3f46; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #a1a1aa">esc</kbd>
 </sc-if>
 </div>
@@ -35,15 +35,16 @@ body{margin:0}
 <div style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; padding: 16px">
 <p style="margin: 0; font-weight: 700">This session has no tq task</p>
 <p style="margin: 0; color: #a1a1aa; font-size: {{subFs}}">What it waits for is saved on its tq task, so every session of that task waits with it. Create or link a task first.</p>
+<sc-if value="{{err}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; font-size: {{subFs}}"><span style="color: #f87171">{{errText}}</span><span style="display: block; color: #a1a1aa">{{errWhy}}</span></p></sc-if>
 <div style="display: grid; grid-template-columns: {{noTaskCols}}; justify-content: start; gap: 8px">
-<button type="button" style="min-height: {{btnH}}; padding: 0 12px; border: 1px solid #fafafa; background: #fafafa; color: #0a0a0a; font-family: inherit; font-size: {{subFs}}; font-weight: 700">Create a tq task for it</button>
+<button type="button" style="min-height: {{btnH}}; padding: 0 12px; border: 1px solid #fafafa; background: #fafafa; color: #0a0a0a; font-family: inherit; font-size: {{subFs}}; font-weight: 700">{{createLabel}}</button>
 <button type="button" style="min-height: {{btnH}}; padding: 0 12px; border: 1px solid #3f3f46; background: transparent; color: #d4d4d8; font-family: inherit; font-size: {{subFs}}">Link an existing task…</button>
 </div>
-<p style="margin: 0; color: #8b8b94; font-size: {{metaFs}}">The new task is titled {{sessionTitle}} in example/service. Then you pick what to wait for.</p>
+<p style="margin: 0; color: #8b8b94; font-size: {{metaFs}}">{{foot}}</p>
 </div>
 </sc-if>
 
-<sc-if value="{{pcList}}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{pcScopes}}" hint-placeholder-val="{{ true }}">
 <div role="tablist" aria-label="Scope" style="flex: none; height: 34px; display: flex; align-items: stretch; gap: 16px; padding: 0 16px; border-bottom: 1px solid #2a2a2a; font-size: 12px">
 <sc-for list="{{scopes}}" as="s" hint-placeholder-count="4">
 <button type="button" role="tab" aria-selected="{{s.selected}}" style="padding: 0; border: 0; border-bottom: 2px solid {{s.underline}}; background: transparent; color: {{s.color}}; font-family: inherit; font-size: 12px; font-weight: {{s.weight}}">{{s.label}}</button>
@@ -79,6 +80,7 @@ body{margin:0}
 </div>
 </sc-if>
 
+<sc-if value="{{hasEarly}}" hint-placeholder-val="{{ false }}"><div role="status" style="flex: none; padding: 8px 16px; border-top: 1px solid #2a2a2a; font-size: {{metaFs}}; color: #a1a1aa">{{earlyText}}</div></sc-if>
 <sc-if value="{{hasSummary}}" hint-placeholder-val="{{ false }}">
 <div style="flex: none; padding: 8px 16px; border-top: 1px solid #2a2a2a; font-size: {{metaFs}}"><div style="color: #fafafa">Waits until PR #2051 is <span style="position: relative; display: inline-flex"><button type="button" aria-haspopup="menu" aria-label="Wait until PR #2051 is {{cond}}" style="min-height: {{condH}}; display: inline-flex; align-items: center; gap: 4px; padding: 0 7px; border: 1px solid #52525b; background: transparent; color: #fafafa; font-family: inherit; font-size: inherit; font-weight: 700">{{cond}}<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="m6 9 6 6 6-6"></path></svg></button><sc-if value="{{menu}}" hint-placeholder-val="{{ false }}"><span role="menu" aria-label="Wait until PR #2051 is" style="position: absolute; z-index: 5; bottom: calc(100% + 4px); left: 0; width: 190px; box-sizing: border-box; display: flex; flex-direction: column; border: 1px solid #3f3f46; background: #1f1f1f; box-shadow: 0 12px 36px rgb(0 0 0 / 45%); font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif"><button type="button" role="menuitemradio" aria-checked="{{mOn}}" style="min-height: {{optH}}; display: grid; grid-template-columns: 16px 1fr; align-items: center; gap: 8px; padding: 0 12px; border: 0; background: transparent; color: #fafafa; font-family: inherit; font-size: {{subFs}}; text-align: left"><span aria-hidden="true">{{mTick}}</span>merged</button><button type="button" role="menuitemradio" aria-checked="{{aOn}}" style="min-height: {{optH}}; display: grid; grid-template-columns: 16px 1fr; align-items: center; gap: 8px; padding: 0 12px; border: 0; background: #2a2a2e; color: #fafafa; font-family: inherit; font-size: {{subFs}}; text-align: left"><span aria-hidden="true">{{aTick}}</span>approved</button></span></sc-if></span> and tq-58 is closed</div><div style="color: #8b8b94">Saved on tq-2048, so both of its sessions go to Later.</div></div>
 </sc-if>
@@ -91,12 +93,16 @@ body{margin:0}
 </div>
 </sc-if>
 
+<sc-if value="{{pcLinkFoot}}" hint-placeholder-val="{{ false }}">
+<div style="flex: none; height: 40px; display: flex; align-items: center; gap: 14px; padding: 0 8px 0 16px; border-top: 1px solid #2a2a2a; font-size: 11.5px; color: #8b8b94"><span>↑↓ Move</span><span>↵ Link</span><span>Esc Back</span></div>
+</sc-if>
+
 <sc-if value="{{phoneList}}" hint-placeholder-val="{{ false }}">
 <div style="flex: none; padding: 10px 16px max(30px, env(safe-area-inset-bottom)); border-top: 1px solid #2a2a2a"><button type="button" aria-disabled="{{disabledStr}}" style="width: 100%; height: 48px; border: 0; background: #fafafa; color: #0a0a0a; font-family: inherit; font-size: 16px; font-weight: 700; opacity: {{actionOpacity}}">{{action}}</button></div>
 </sc-if>
 </section>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"form":{"editor":"enum","options":["pc","phone"],"default":"pc"},"step":{"editor":"enum","options":["open","chosen","noTask"],"default":"open"},"cond":{"editor":"enum","options":["merged","approved"],"default":"merged"},"menu":{"editor":"boolean","default":false},"$preview":{"width":680,"height":660}}'>
+<script type="text/x-dc" data-dc-script data-props='{"form":{"editor":"enum","options":["pc","phone"],"default":"pc"},"step":{"editor":"enum","options":["open","chosen","noTask","link"],"default":"open"},"sub":{"editor":"enum","options":["","failed","partial","linkFailed","norepo"],"default":""},"early":{"editor":"enum","options":["","creating","linking"],"default":""},"cond":{"editor":"enum","options":["merged","approved"],"default":"merged"},"menu":{"editor":"boolean","default":false},"$preview":{"width":680,"height":660}}'>
 class Component extends DCLogic {
   renderVals() {
     const phone = (this.props.form ?? 'pc') === 'phone';
@@ -106,6 +112,8 @@ class Component extends DCLogic {
     const step = this.props.step ?? 'open';
     const chosen = step === 'chosen';
     const noTask = step === 'noTask';
+    // sub: why this screen came back after creating or linking the task failed (norepo: a session without a repository). early: the list is already open while the task is still being created or linked, so only Wait is off.
+    const link = step === 'link', sub = this.props.sub ?? '', early = this.props.early ?? '';
     const cond = this.props.cond ?? 'merged';
     const repo = 'example/service';
     const ses = (o) => ({ isSession: true, isOther: false, s: { pad: phone ? '10px 0 10px 16px' : '6px 0 7px 16px', repo, ...o } });
@@ -115,6 +123,10 @@ class Component extends DCLogic {
       p2051: oth('pr', 'PR #2051', '配信のリトライを直す', 'PR · service · CI running · waits until it is ' + cond),
       p2047: oth('pr', 'PR #2047', '再送処理を retry() にまとめる', 'PR · service · by this session'),
       t2050: oth('task', 'tq-2050', '配信チェックを入れる', 'tq task · P2'),
+      t2061: oth('task', 'tq-2061', '配信ログの保存期間を見直す', 'tq task · P2 · service · 2h ago'),
+      t2048: oth('task', 'tq-2048', '通知の信頼性を上げる', 'tq task · P1 · service · 5h ago'),
+      t2055: oth('task', 'tq-2055', '監視を整える', 'tq task · P3 · observability · 1d ago'),
+      t2063: oth('task', 'tq-2063', 'ステージングの設定を見直す', 'tq task · service · 3d ago'),
       i2039: oth('issue', 'issue #2039', '再送が二重に走る', 'Issue · service · open'),
       // Picking a session waits for its tq task, so the row names that task.
       child: { ...ses({ status: 'Working', title: '再送キューを作り直す', age: '2m', role: 'development', engine: 'codex', taskRef: 'P1 tq-58', taskTitle: '再送キューを作り直す' }), note: 'waits for tq-58', noteColor: '#a1a1aa' },
@@ -131,12 +143,12 @@ class Component extends DCLogic {
       if (focus) first = false;
       return {
         ...it, picked, hasNote: !!it.note, note: it.note ?? '', noteColor: it.noteColor ?? '#a1a1aa',
-        hasKey: focus, key: focus ? 'Space' : '',
+        hasKey: focus, key: focus ? (link ? '↵' : 'Space') : '',
         selectedStr: picked || focus ? 'true' : 'false', disabledStr: it.disabled ? 'true' : 'false',
         bg: focus ? '#2a2a2e' : picked ? '#202024' : 'transparent', opacity: it.disabled ? 0.55 : 1
       };
     };
-    const groups = noTask ? [] : chosen ? [
+    const groups = noTask ? [] : link ? [{ title: 'OPEN TQ TASKS', items: ['t2061', 't2048', 't2055', 't2063'].map(row) }] : early ? [{ title: 'RECENT', items: ['t2050', 'p2051', 'child', 'p2047', 'i2039'].map(row) }] : chosen ? [
       { title: 'TQ TASKS', items: ['t58'].map(row) },
       { title: 'ISSUES AND PRS', items: ['p2051', 'p2047', 'i2039'].map(row) },
       { title: 'SESSIONS', items: ['child'].map(row) }
@@ -152,15 +164,21 @@ class Component extends DCLogic {
     const chips = chosen ? [{ label: 'PR #2051' }, { label: 'tq-58' }] : [];
     const n = chips.length;
     return {
-      phone, pcSearch: !phone && !noTask, pcList: !phone && !noTask, phoneList: phone && !noTask, hasList: !noTask, noTask,
-      sessionTitle: noTask ? '配信ログの保存期間を決める' : '通知の再送処理を見直す',
+      phone, pcSearch: !phone && !noTask, pcScopes: !phone && !noTask && !link, pcList: !phone && !noTask && !link, pcLinkFoot: !phone && link, phoneList: phone && !noTask && !link, hasList: !noTask, noTask,
+      chip0: link ? '› Link a tq task…' : '› Later until done…', back: phone && link, notBack: !(phone && link),
+      ph: link ? 'Search tq tasks' : 'Search tq tasks, issues, PRs and sessions', phPhone: link ? 'Search tq tasks' : 'Search tasks, issues, PRs',
+      createLabel: sub === 'partial' ? 'Link tq-2064' : 'Create a tq task for it',
+      err: ['failed', 'partial', 'linkFailed'].includes(sub), errText: sub === 'linkFailed' ? 'Could not link tq-2061' : sub === 'partial' ? 'Created tq-2064, but could not link it to this session' : 'Could not create the tq task', errWhy: 'tq did not respond in time.',
+      foot: sub === 'partial' ? 'Links the task that was already created. Then you pick what to wait for.' : 'The new task is titled 配信ログの保存期間を決める' + (sub === 'norepo' ? '' : ' in example/service') + '. Then you pick what to wait for.',
+      hasEarly: !!early, earlyText: early === 'linking' ? 'Linking tq-2061 to this session…' : 'Creating the tq task for this session…',
+      sessionTitle: noTask || link || early ? '配信ログの保存期間を決める' : '通知の再送処理を見直す',
       query: chosen ? '再送' : '',
       chips, groups, scopes,
       hasSummary: chosen,
       cond, menu: this.props.menu ?? false, condH: phone ? '44px' : '22px', optH: phone ? '44px' : '30px',
       mOn: String(cond === 'merged'), aOn: String(cond === 'approved'), mTick: cond === 'merged' ? '✓' : '', aTick: cond === 'approved' ? '✓' : '',
       action: n ? 'Wait for ' + n : 'Wait', disabledStr: n ? 'false' : 'true', actionOpacity: n ? 1 : 0.4,
-      h: phone ? '844px' : noTask ? '260px' : '660px', bg: phone ? '#0a0a0a' : '#161616', border: phone ? '0' : '1px solid #3f3f46',
+      h: phone ? '844px' : noTask ? (sub && sub !== 'norepo' ? '310px' : '260px') : link ? '330px' : early ? '460px' : '660px', bg: phone ? '#0a0a0a' : '#161616', border: phone ? '0' : '1px solid #3f3f46',
       fs: phone ? '15px' : '13px', subFs: phone ? '14px' : '12.5px', metaFs: phone ? '12.5px' : '11.5px', rowH: phone ? '60px' : '44px',
       chipRowH: phone ? '56px' : '54px', chipH: phone ? '32px' : '24px', chipX: phone ? '36px' : '20px',
       btnH: phone ? '48px' : '30px', noTaskCols: phone ? '1fr' : 'auto auto',

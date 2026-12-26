@@ -15,13 +15,14 @@ body{margin:0}
 </helmet>
 <div style="width: 100%; box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-end; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: {{fs}}; line-height: 1.55">
 <article aria-label="{{aria}}" style="max-width: {{maxW}}; min-width: {{minW}}; display: flex; flex-direction: column; gap: 4px">
-<div style="display: flex; justify-content: flex-end; align-items: center; gap: 6px; min-height: {{labelH}}; font-size: 12px; color: #8b8b94"><span>You · {{time}}</span><sc-if value="{{waits}}" hint-placeholder-val="{{ false }}"><span style="width: 2px"></span><sc-if value="{{sendLabel}}" hint-placeholder-val="{{ true }}"><button type="button" style="height: {{labelH}}; padding: 0 {{rowPad}}; border: 0; background: transparent; color: #fafafa; font-family: inherit; font-size: {{rowFs}}">{{sendLabel}}</button></sc-if><button type="button" style="height: {{labelH}}; padding: 0 {{rowPad}}; border: 0; background: transparent; color: #a1a1aa; font-family: inherit; font-size: {{rowFs}}">Cancel</button></sc-if></div>
+<div style="display: flex; justify-content: flex-end; align-items: center; gap: 6px; min-height: {{labelH}}; font-size: 12px; color: #8b8b94"><span>You · <span style="color: {{timeColor}}">{{time}}</span></span><sc-if value="{{waits}}" hint-placeholder-val="{{ false }}"><span style="width: 2px"></span><sc-if value="{{sendLabel}}" hint-placeholder-val="{{ true }}"><button type="button" style="height: {{labelH}}; padding: 0 {{rowPad}}; border: 0; background: transparent; color: #fafafa; font-family: inherit; font-size: {{rowFs}}">{{sendLabel}}</button></sc-if><button type="button" style="height: {{labelH}}; padding: 0 {{rowPad}}; border: 0; background: transparent; color: #a1a1aa; font-family: inherit; font-size: {{rowFs}}">Cancel</button></sc-if></div>
 <div style="box-sizing: border-box; max-width: 100%; align-self: {{bubbleAlign}}; border: {{bubbleBorder}}; background: {{bubbleBg}}; color: {{bubbleColor}}; overflow-wrap: anywhere">
 <sc-if value="{{text}}" hint-placeholder-val="{{ true }}"><div style="padding: 10px 14px; white-space: pre-wrap">{{text}}</div></sc-if>
 <sc-if value="{{foldLabel}}" hint-placeholder-val="{{ false }}"><button type="button" aria-expanded="{{isOpen}}" style="width: 100%; height: {{foldH}}; display: flex; align-items: center; gap: 6px; padding: 0 14px; border: 0; border-top: 1px solid #3f3f46; background: transparent; color: #a1a1aa; font-family: inherit; font-size: 12.5px; text-align: left"><span aria-hidden="true" style="color: #8b8b94">{{foldMark}}</span>{{foldLabel}}</button></sc-if>
 <sc-if value="{{file}}" hint-placeholder-val="{{ false }}"><div style="padding: {{fileTop}} 14px 10px">{{file}}</div></sc-if>
 <sc-if value="{{image}}" hint-placeholder-val="{{ false }}"><div style="box-sizing: border-box; width: 588px; max-width: 100%; padding: {{imageTop}} 14px 14px"><dc-import name="SentImage" hint-size="100%,336px"></dc-import></div></sc-if>
 </div>
+<sc-if value="{{why}}" hint-placeholder-val="{{ false }}"><div role="status" style="align-self: flex-end; text-align: right; font-size: {{smallFs}}; color: #d4d4d8"><span style="color: #f87171">The turn failed.</span> {{why}}</div></sc-if>
 <sc-if value="{{hasBand}}" hint-placeholder-val="{{ false }}">
 <div role="status" style="margin-top: -4px; box-sizing: border-box; display: flex; flex-direction: {{bandDir}}; align-items: {{bandAlign}}; gap: {{bandGap}}; padding: {{bandPad}}; border: 1px solid #5b2323; border-top: 0; background: #1a1111; font-size: {{smallFs}}">
 <div style="flex: 1; min-width: 0; display: flex; align-items: flex-start; gap: 8px">
@@ -48,7 +49,7 @@ class Component extends DCLogic {
     // undelivered: no | resend (the session runs again: Resend / Discard) | resumeResend (the session has ended: one button resumes it, then resends)
     // | resending (after Resume and resend) | grouped (one of several undelivered messages; the band and buttons sit under the last one, which carries count).
     // file, image: attachments of a waiting message, drawn inside the same outline. send: the label of Send now; '' hides it (only the last of several queued messages sends them all).
-    // time: Queued = sent, but the agent has not read it yet. Sends when idle = held until the session is idle. Both are a dashed outline with Send now and Cancel in the name row.
+    // time: Queued = sent, but the agent has not read it yet. Sends when idle = held until the session is idle. Not sent yet = still held because the turn failed; why, under the last of them, says when they are sent. All are a dashed outline with Send now and Cancel in the name row.
     const m = this.props.m ?? { you: 'PR の説明に計測値の例も足して。', time: '14:31', undelivered: 'resend' };
     const phone = (this.props.form ?? 'pc') === 'phone';
     const lines = m.you.split('\n');
@@ -63,10 +64,11 @@ class Component extends DCLogic {
     const failed = { head: many ? count + ' messages were not delivered.' : 'Not delivered.', text: 'The session exited before it read ' + (many ? 'them.' : 'this message.') };
     const T = u === 'resending' ? { head: 'Resending…', text: 'It is sent once the session is running.' } : failed;
     const off = u !== 'no';
-    const waits = !off && (m.time === 'Queued' || m.time === 'Sends when idle');
+    const waits = !off && (['Queued', 'Sends when idle', 'Not sent yet'].includes(m.time));
     const hasBand = off && u !== 'grouped';
     return {
       fs: phone ? '15px' : '14px',
+      why: m.why ?? '', timeColor: m.time === 'Not sent yet' ? '#fbbf24' : '#8b8b94',
       sendLabel: m.send ?? 'Send now',
       file: waits ? m.file : '', image: waits && !!m.image,
       fileTop: m.you ? '0' : '10px', imageTop: m.you || m.file ? '0' : '10px',

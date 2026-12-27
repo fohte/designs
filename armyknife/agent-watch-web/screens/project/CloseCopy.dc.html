@@ -13,7 +13,7 @@
 body{margin:0}
 </style>
 </helmet>
-<div style="width: 1840px; height: 2700px; box-sizing: border-box; display: grid; grid-template-columns: repeat(4, 380px); grid-auto-rows: min-content; justify-content: center; align-content: center; gap: 40px 56px; padding: 48px; background: #050505; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 13px; line-height: 1.55">
+<div style="width: 1840px; height: 2900px; box-sizing: border-box; display: grid; grid-template-columns: repeat(4, 380px); grid-auto-rows: min-content; justify-content: center; align-content: center; gap: 40px 56px; padding: 48px; background: #050505; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 13px; line-height: 1.55">
 <sc-for list="{{kinds}}" as="k" hint-placeholder-count="9">
 <div style="display: flex; flex-direction: column; gap: 10px">
 <span style="font-size: 12px; color: #a1a1aa">{{k.label}}</span>
@@ -36,7 +36,7 @@ body{margin:0}
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1840,"height":2700}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1840,"height":2900}}'>
 class Component extends DCLogic {
   renderVals() {
     const s = (state, dot, round, title) => ({ state, dot, round, color: dot, title });
@@ -80,8 +80,6 @@ class Component extends DCLogic {
         { label: 'Working, with something still running', session: s('Working · 18s', '#60a5fa', true, '配信メトリクスを追加する'), head: 'Stop and close this session?', body: 'It is working now. Closing stops the work in progress and ends the session.', action: 'Stop and close', more, groups: running },
         { label: 'Done, 3 to-dos set aside for later', ...later3 },
         { label: 'Done, 1 to-do set aside for later', ...later, head: 'Close with a to-do left?', body: 'You set this to-do aside for later. Closing ends the session and withdraws it.', groups: [{ items: [first] }] },
-        { label: 'Done, loading the other to-dos', ...later, groups: [{ items: [first] }, { mt: '0', bones: [{ w: '58%', t: '0' }, { w: '44%', t: '0' }] }] },
-        { label: 'Done, the other to-dos could not be loaded', ...later, groups: [{ items: [first] }, { mt: '4px', fail: 'Could not load the other 2 to-dos.' }] },
         { label: 'Done, child sessions still open', ...children },
         { label: 'Done, one child session still open', ...children, head: 'Close with a child session still open?', body: 'This session is done, but the session it started is still open. Close all also closes the sessions it started.', groups: [{ text: 'Child sessions (1)', items: [kids[0]] }] }
       ]

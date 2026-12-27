@@ -13,20 +13,30 @@
 body{margin:0}
 </style>
 </helmet>
-<div style="width: 1840px; height: 1400px; box-sizing: border-box; display: grid; grid-template-columns: repeat(4, 380px); grid-auto-rows: min-content; justify-content: center; align-content: center; gap: 40px 56px; padding: 48px; background: #050505; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 13px; line-height: 1.55">
+<div style="width: 1840px; height: 2700px; box-sizing: border-box; display: grid; grid-template-columns: repeat(4, 380px); grid-auto-rows: min-content; justify-content: center; align-content: center; gap: 40px 56px; padding: 48px; background: #050505; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 13px; line-height: 1.55">
 <sc-for list="{{kinds}}" as="k" hint-placeholder-count="9">
 <div style="display: flex; flex-direction: column; gap: 10px">
 <span style="font-size: 12px; color: #a1a1aa">{{k.label}}</span>
-<dc-import name="ConfirmDialog" form="modal" head="{{k.head}}" body="{{k.body}}" more="{{k.more}}" action="{{k.action}}" session="{{ k.session }}" groups="{{ k.groups }}" hint-size="100%,200px"></dc-import>
+<dc-import name="ConfirmDialog" form="modal" head="{{k.head}}" body="{{k.body}}" more="{{k.more}}" action="{{k.action}}" session="{{ k.session }}" groups="{{ k.groups }}" list="{{k.list}}" other="{{k.other}}" hint-size="100%,200px"></dc-import>
 </div>
 </sc-for>
 <div style="display: flex; flex-direction: column; gap: 10px">
-<span style="font-size: 12px; color: #a1a1aa">Done, nothing still running</span>
+<span style="font-size: 12px; color: #a1a1aa">Done, with nothing still running, no to-dos left and no child session open</span>
 <div style="box-sizing: border-box; padding: 16px; border: 1px dashed #3f3f46; border-radius: 8px; color: #d4d4d8; font-size: 12px">No confirmation. Close ends the session right away.</div>
+</div>
+<sc-for list="{{sheets}}" as="k" hint-placeholder-count="2">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 12px; color: #a1a1aa">{{k.label}}</span>
+<dc-import name="ConfirmDialog" form="sheet" head="{{k.head}}" body="{{k.body}}" action="{{k.action}}" session="{{ k.session }}" groups="{{ k.groups }}" list="{{k.list}}" other="{{k.other}}" hint-size="100%,360px"></dc-import>
+</div>
+</sc-for>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 12px; color: #a1a1aa">iPhone · Long press on a row</span>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="3"><dc-import name="PhoneRowMenu" session="{{ r.session }}" hint-size="100%,170px"></dc-import></sc-for>
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1840,"height":1400}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1840,"height":2700}}'>
 class Component extends DCLogic {
   renderVals() {
     const s = (state, dot, round, title) => ({ state, dot, round, color: dot, title });
@@ -37,8 +47,19 @@ class Component extends DCLogic {
     const waiting = { session: s('Waiting', '#a1a1aa', true, '古い設定を洗い出す'), head: 'Stop and close this session?', body: 'These are still running. Closing stops them and ends the session.', action: 'Stop and close' };
     // Every other state keeps its own copy and adds this line and the list when something is still running.
     const more = 'These are still running too. Closing also stops them.';
+    const done = { state: 'Done', check: true, color: '#a1a1aa', title: '配信メトリクスを追加する' };
+    const todoList = { list: 'To-dos', action: 'Close session' };
+    const first = { name: 'ステージングで再送を 1 回試す' };
+    const later = { session: done, ...todoList, head: 'Close with 3 to-dos left?', body: 'You set these to-dos aside for later. Closing ends the session and withdraws them.' };
+    const later3 = { ...later, groups: [{ items: [first, { name: '通知のメールの文面を確かめる' }, { name: '古い API キーを無効にする' }] }] };
+    const child = (name, state, dot, round) => ({ name, state, dot, round });
+    const kids = [child('再送のテストを足す', 'Working', '#60a5fa', true), child('設定の画面を直す', 'Question', '#fbbf24', false)];
+    const ways = { list: 'Child sessions', action: 'Close only this one', other: 'Close all' };
+    const children = { session: done, ...ways, head: 'Close with 2 child sessions still open?', body: 'This session is done, but the sessions it started are still open. Close all also closes the sessions they started.', groups: [{ text: 'Child sessions (2)', items: kids }] };
     // The heading names what closing throws away: the work in progress for Working, the pending ask for the rest.
     return {
+      sheets: [{ label: 'iPhone · Done, to-dos set aside for later', ...later3 }, { label: 'iPhone · Done, child sessions still open', ...children }],
+      rows: [{ session: s('To-do', '#fbbf24', false, '通知の再送処理を見直す') }, { session: s('Stopped', '#fbbf24', false, '古い設定を洗い出す') }, { session: done }],
       kinds: [
         { label: 'Working', session: s('Working · 18s', '#60a5fa', true, '配信メトリクスを追加する'), head: 'Stop and close this session?', body: 'It is working now. Closing stops the work in progress and ends the session.', action: 'Stop and close' },
         { label: 'Needs action · Question', session: s('Question', '#fbbf24', false, '通知の再送処理を見直す'), head: 'Close without answering?', body: 'It is waiting for your answer to a question. Closing ends the session, and the question stays unanswered.', action: 'Close session' },
@@ -47,6 +68,8 @@ class Component extends DCLogic {
         { label: 'Needs action · Review', session: s('Review', '#fbbf24', false, '配信チェックの PR を確認する'), head: 'Close before reviewing?', body: 'It is waiting for your review of PR #2049. Closing ends the session; the PR stays open.', action: 'Close session' },
         { label: 'Needs action · Plan', session: s('Plan', '#fbbf24', false, '段階的な公開の計画を立てる'), head: 'Close without confirming the plan?', body: 'It is waiting for you to confirm its plan. Closing ends the session before any of the plan is carried out.', action: 'Close session' },
         { label: 'Needs action · Error', session: s('Error', '#f87171', false, '統合テストの失敗を直す'), head: 'Close with the error unresolved?', body: 'Its last run failed (the test exited with code 101). Closing ends the session without fixing it.', action: 'Close session' },
+        { label: 'Needs action · To-do', session: s('To-do', '#fbbf24', false, '通知の再送処理を見直す'), ...todoList, head: 'Close before doing the to-do?', body: 'It is waiting for you to do this to-do. Closing ends the session and withdraws it.', groups: [{ items: [first] }] },
+        { label: 'Needs action · Stopped', session: s('Stopped', '#fbbf24', false, '古い設定を洗い出す'), head: 'Close this session?', body: 'It stopped without asking you anything. Closing ends the session.', action: 'Close session' },
         { label: 'Later', session: s('Later', '#a1a1aa', true, 'ログの保存期間を見直す'), head: 'Close this session?', body: 'You set it aside for later. Closing ends the session, and it leaves Later.', action: 'Close session' },
         { label: 'Waiting', session: s('Waiting', '#a1a1aa', true, 'README の手順を直す'), head: 'Close this session?', body: 'It is waiting for your next message. Closing ends the session.', action: 'Close session' },
         { label: 'Waiting · Background tasks and subagents still running', ...waiting, groups: running },
@@ -54,7 +77,13 @@ class Component extends DCLogic {
         { label: 'What is still running could not be loaded', ...waiting, groups: [{ fail: 'Could not load what is still running.' }] },
         { label: 'Needs action or Later, while working', session: s('Proposal', '#fbbf24', false, 'アラートの送り先を決める'), head: 'Close without choosing?', body: 'It is waiting for you to choose a proposal. Closing ends the session.', action: 'Close session', more: 'It is still working too. Closing also stops the work in progress.' },
         { label: 'Needs action · Question, with something still running', session: s('Question', '#fbbf24', false, '通知の再送処理を見直す'), head: 'Close without answering?', body: 'It is waiting for your answer to a question. Closing ends the session, and the question stays unanswered.', action: 'Close session', more, groups: running },
-        { label: 'Working, with something still running', session: s('Working · 18s', '#60a5fa', true, '配信メトリクスを追加する'), head: 'Stop and close this session?', body: 'It is working now. Closing stops the work in progress and ends the session.', action: 'Stop and close', more, groups: running }
+        { label: 'Working, with something still running', session: s('Working · 18s', '#60a5fa', true, '配信メトリクスを追加する'), head: 'Stop and close this session?', body: 'It is working now. Closing stops the work in progress and ends the session.', action: 'Stop and close', more, groups: running },
+        { label: 'Done, 3 to-dos set aside for later', ...later3 },
+        { label: 'Done, 1 to-do set aside for later', ...later, head: 'Close with a to-do left?', body: 'You set this to-do aside for later. Closing ends the session and withdraws it.', groups: [{ items: [first] }] },
+        { label: 'Done, loading the other to-dos', ...later, groups: [{ items: [first] }, { mt: '0', bones: [{ w: '58%', t: '0' }, { w: '44%', t: '0' }] }] },
+        { label: 'Done, the other to-dos could not be loaded', ...later, groups: [{ items: [first] }, { mt: '4px', fail: 'Could not load the other 2 to-dos.' }] },
+        { label: 'Done, child sessions still open', ...children },
+        { label: 'Done, one child session still open', ...children, head: 'Close with a child session still open?', body: 'This session is done, but the session it started is still open. Close all also closes the sessions it started.', groups: [{ text: 'Child sessions (1)', items: [kids[0]] }] }
       ]
     };
   }

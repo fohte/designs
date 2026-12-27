@@ -18,7 +18,7 @@ body{margin:0}
 <div style="flex: none; width: 460px; border-right: 1px solid #2a2a2a"><dc-import name="InboxList" filter="none" at="{{ 2 }}" hint-size="460px,900px"></dc-import></div>
 <div style="flex: 1; min-width: 0"><dc-import name="ItemPane" kind="Review" hint-size="100%,900px"></dc-import></div>
 <div style="position: absolute; inset: 0; display: grid; place-items: center; background: rgba(0, 0, 0, 0.55)">
-<div style="width: 380px"><dc-import name="ConfirmDialog" form="modal" head="Close before reviewing?" body="It is waiting for your review of PR #2049. Closing ends the session; the PR stays open." action="Close session" keys="↵ Close · Esc Cancel" session="{{ session }}" hint-size="100%,200px"></dc-import></div>
+<div style="width: 380px"><dc-import name="ConfirmDialog" form="modal" head="Close before reviewing?" body="It is waiting for your review of PR #2049. Closing ends the session; the PR stays open." action="Close session" keys="↵ Close session · Esc Cancel" session="{{ session }}" hint-size="100%,200px"></dc-import></div>
 </div>
 </div>
 </x-dc>

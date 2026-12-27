@@ -17,7 +17,7 @@ body{margin:0}
 <div style="flex: none; width: 280px"><dc-import name="Nav" view="none" hint-size="280px,900px"></dc-import></div>
 <div style="flex: 1; min-width: 0"><dc-import name="Conversation" variant="question" menu="confirming" hint-size="100%,900px"></dc-import></div>
 <div style="position: absolute; inset: 0; display: grid; place-items: center; background: rgba(0, 0, 0, 0.55)">
-<div style="width: 380px"><dc-import name="ConfirmDialog" form="modal" head="Close without answering?" body="It is waiting for your answer to a question. Closing ends the session, and the question stays unanswered." action="Close session" session="{{ session }}" hint-size="100%,200px"></dc-import></div>
+<div style="width: 380px"><dc-import name="ConfirmDialog" form="modal" head="Close without answering?" body="It is waiting for your answer to a question. Closing ends the session, and the question stays unanswered." action="Close session" keys="↵ Close session · Esc Cancel" session="{{ session }}" hint-size="100%,200px"></dc-import></div>
 </div>
 </div>
 </x-dc>

@@ -13,21 +13,31 @@
 body{margin:0}
 </style>
 </helmet>
-<div style="position: relative; width: 1440px; height: 900px; display: flex; overflow: hidden; background: #0a0a0a; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif">
-<div style="flex: none; width: 280px"><dc-import name="Nav" view="none" inbox-count="{{ six }}" activity="{{ activity }}" hint-size="280px,900px"></dc-import></div>
-<div style="flex: 1; min-width: 0"><dc-import name="Conversation" variant="question" hint-size="100%,900px"></dc-import></div>
-<div style="position: absolute; z-index: 10; left: 16px; bottom: 16px; width: 360px"><dc-import name="ToastStack" items="{{ toasts }}" hint-size="100%,220px"></dc-import></div>
+<div style="width: 1440px; height: 1880px; display: flex; flex-direction: column; gap: 80px; background: #050505; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif">
+<sc-for list="{{scenes}}" as="s" hint-placeholder-count="2">
+<div style="position: relative; flex: none; width: 1440px; height: 900px; display: flex; overflow: hidden; background: #0a0a0a">
+<div style="flex: none; width: 280px"><dc-import name="Nav" h="900px" view="none" inbox-count="{{ six }}" activity="{{ s.activity }}" replied="{{ s.replied }}" hint-size="280px,900px"></dc-import></div>
+<div style="flex: 1; min-width: 0"><dc-import name="Conversation" h="900px" variant="question" hint-size="100%,900px"></dc-import></div>
+<div style="position: absolute; z-index: 10; left: 16px; bottom: 16px; width: 360px"><dc-import name="ToastStack" items="{{ s.toasts }}" hint-size="100%,220px"></dc-import></div>
+</div>
+</sc-for>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1880}}'>
 class Component extends DCLogic {
   renderVals() {
     return {
       six: 6,
-      activity: { count: '1', tone: 'failure' },
-      toasts: [
-        { result: 'closed', session: 'アラートの送り先を決める' },
-        { result: 'mergeFailed', pr: 2049, session: '配信チェックの PR を確認する', reason: 'Head branch was updated after you confirmed. Confirm the new head to merge.' }
+      scenes: [
+        {
+          activity: { count: '1', tone: 'failure' }, replied: 0,
+          toasts: [
+            { result: 'closed', session: 'アラートの送り先を決める' },
+            { result: 'mergeFailed', pr: 2049, session: '配信チェックの PR を確認する', reason: 'Head branch was updated after you confirmed. Confirm the new head to merge.' }
+          ]
+        },
+        // Another starred session asked for a review while this one is open.
+        { activity: { count: '', tone: 'idle' }, replied: 1, toasts: [{ result: 'replied', kind: 'Review', session: '配信チェックの PR を確認する', reason: 'PR #2049 配信前のチェックを追加する' }] }
       ]
     };
   }

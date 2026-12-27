@@ -27,7 +27,7 @@ body{margin:0}
 </sc-for>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"part":{"editor":"enum","options":["top","list"],"default":"list"},"phone":{"editor":"boolean","default":false},"view":{"editor":"enum","options":["inbox","none"],"default":"inbox"},"inboxCount":{"editor":"int","default":7},"session":{"editor":"enum","options":["","question","code","review","waiting","working","drafts","todo"],"default":"question"},"ended":{"editor":"boolean","default":false},"wait":{"editor":"boolean","default":false},"long":{"editor":"boolean","default":false},"opened":{"editor":"boolean","default":false},"folded":{"editor":"boolean","default":false},"calm":{"editor":"boolean","default":false},"merge":{"editor":"boolean","default":false},"$preview":{"width":280,"height":620}}'>
+<script type="text/x-dc" data-dc-script data-props='{"part":{"editor":"enum","options":["top","list"],"default":"list"},"phone":{"editor":"boolean","default":false},"view":{"editor":"enum","options":["inbox","none"],"default":"inbox"},"inboxCount":{"editor":"int","default":7},"session":{"editor":"enum","options":["","question","code","review","waiting","working","drafts","todo"],"default":"question"},"ended":{"editor":"boolean","default":false},"wait":{"editor":"boolean","default":false},"long":{"editor":"boolean","default":false},"opened":{"editor":"boolean","default":false},"folded":{"editor":"boolean","default":false},"calm":{"editor":"boolean","default":false},"merge":{"editor":"boolean","default":false},"replied":{"editor":"int","default":0},"$preview":{"width":280,"height":620}}'>
 class Component extends DCLogic {
   renderVals() {
     // part: top is Inbox, list is Starred and the repositories.
@@ -44,6 +44,8 @@ class Component extends DCLogic {
     const opened = this.props.opened ?? false, folded = this.props.folded ?? false;
     // calm: every item in the Inbox is answered, so the sessions that waited are running again. One that stopped without asking anything is not in the Inbox, so it stays.
     const calm = this.props.calm ?? false, needs = (st) => !['Working', 'Waiting', 'Done'].includes(st);
+    // replied: how many other starred sessions replied and are not opened yet (1 or 3). Their rows stay lit, in Starred and in the repository, until each is opened.
+    const replied = this.props.replied ?? 0, REPLIED = ['配信チェックの PR を確認する', '配信ログの保存期間を決める', '統合テストの失敗を直す'].slice(0, replied);
     const ring = (x, y, r) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`;
     const I = {
       inbox: ['M22 12h-6l-2 3h-4l-2-3H2', 'M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z'],
@@ -69,13 +71,14 @@ class Component extends DCLogic {
     const left = (lv) => (px + (lv < 0 ? 0 : 12 + lv * 14)) + 'px';
     const ses = (key, st0, name, meta, lv = 0, x = {}) => {
       const on = !!key && key === session;
-      const st = on && ended ? 'Done' : calm && needs(st0) && st0 !== 'Stopped' ? 'Working' : st0;
+      const lit = REPLIED.includes(name) && !on;
+      const st = on && ended ? 'Done' : lit && st0 === 'Working' ? 'Done' : calm && needs(st0) && st0 !== 'Stopped' ? 'Working' : st0;
       const unread = !['Working', 'Waiting', 'Done', 'Plan'].includes(st);
       return mk({
-        ic: st, name, meta, iconColor: COLOR[st] ?? '#fbbf24', fill: st === 'Working' ? 'currentColor' : 'none',
+        ic: st, name, meta: lit ? '4s' : meta, iconColor: COLOR[st] ?? '#fbbf24', fill: st === 'Working' ? 'currentColor' : 'none',
         // Starred has no ▾, so its rows keep no room for one.
         caret: x.kids ? '▾' : lv < 0 ? undefined : '', pl: left(lv),
-        ...(unread ? { color: '#fafafa', weight: 700 } : {}), ...(on ? { bg: '#262626', current: 'true' } : {})
+        ...(unread || lit ? { color: '#fafafa', weight: 700 } : {}), ...(lit ? { bg: '#3a3212' } : {}), ...(on ? { bg: '#262626', current: 'true' } : {})
       });
     };
     // The heading stays at the top while its sessions scroll under it.
@@ -96,6 +99,8 @@ class Component extends DCLogic {
       head('Starred'),
       ses('question', 'Question', '通知の再送処理を見直す', '8s', -1),
       wait ? ses('waiting', 'Waiting', '配信チェックを本番に出す', '6m', -1) : ses('', 'Working', '配信ログの保存期間を決める', '2m', -1),
+      ...(replied ? [ses('review', 'Review', '配信チェックの PR を確認する', '2m', -1)] : []),
+      ...(replied > 1 ? [ses('', 'Error', '統合テストの失敗を直す', '4m', -1)] : []),
       head('Repositories'),
       repo(long ? 'notification-delivery-and-resend-service' : 'service', 4, !folded, 1),
       ...(folded ? [...only('question', 'Question', '通知の再送処理を見直す', '8s')] : [

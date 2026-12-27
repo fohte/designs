@@ -20,6 +20,7 @@ body{margin:0}
 <span style="padding-top: 2px; color: {{ic}}">
 <sc-if value="{{spin}}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56"></path></svg></sc-if>
 <sc-if value="{{changesIcon}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"></path><path d="M7 9h10"></path><path d="M7 20h10"></path></svg></sc-if>
+<sc-if value="{{kindIcon}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><sc-for list="{{kindPaths}}" as="p" hint-placeholder-count="3"><path d="{{p.d}}"></path></sc-for></svg></sc-if>
 <sc-if value="{{ok}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></sc-if>
 <sc-if value="{{clock}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg></sc-if>
 <sc-if value="{{stopIcon}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M5.6 5.6l12.8 12.8"></path></svg></sc-if>
@@ -33,6 +34,7 @@ body{margin:0}
 </div>
 <button type="button" aria-label="Dismiss" style="width: {{closeW}}; height: {{closeH}}; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: #8b8b94"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
 <sc-if value="{{hasRows}}" hint-placeholder-val="{{ false }}"><div style="grid-column: 1 / -1; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; width: {{rowsW}}; margin-top: {{rowsMt}}; text-align: left"><sc-for list="{{rows}}" as="r" hint-placeholder-count="2"><div style="display: flex; flex-direction: column; gap: 4px"><sc-if value="{{r.hasCaption}}" hint-placeholder-val="{{ false }}"><span style="color: #a1a1aa; font-size: {{subFs}}">{{r.caption}}</span></sc-if><div role="group" aria-label="{{r.aria}}" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><sc-for list="{{r.btns}}" as="b" hint-placeholder-count="2"><button type="button" aria-label="{{b.aria}}" aria-haspopup="{{b.popup}}" style="display: flex; align-items: center; justify-content: center; gap: 6px; min-width: 0; min-height: {{btnH}}; padding: 0 10px; border: 1px solid {{b.border}}; background: {{b.bg}}; color: {{b.fg}}; font-family: inherit; font-size: {{subFs}}; font-weight: {{b.weight}}; white-space: nowrap"><sc-if value="{{b.trash}}" hint-placeholder-val="{{ false }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M3 6h18"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></sc-if><span style="overflow: hidden; text-overflow: ellipsis">{{b.label}}</span></button></sc-for></div></div></sc-for></div></sc-if>
+<sc-if value="{{hasReplies}}" hint-placeholder-val="{{ false }}"><div style="grid-column: 1 / -1; margin: 10px {{replyMr}} -12px -14px"><sc-for list="{{replies}}" as="r" hint-placeholder-count="3"><button type="button" style="width: 100%; height: {{replyH}}; display: flex; align-items: center; gap: 10px; padding: 0 14px; border: 0; border-top: 1px solid #2f2f33; background: transparent; color: #fafafa; font-family: inherit; font-size: inherit; text-align: left"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: {{r.ic}}"><sc-for list="{{r.paths}}" as="p" hint-placeholder-count="3"><path d="{{p.d}}"></path></sc-for></svg><span style="flex: none; color: {{r.fg}}; font-size: {{subFs}}; font-weight: 700">{{r.kind}}</span><span style="min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.session}}</span></button></sc-for></div></sc-if>
 <sc-if value="{{autoDismiss}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position: absolute; left: 0; bottom: 0; width: 60%; height: 2px; background: #52525b"></span></sc-if>
 </div>
 </sc-if>
@@ -84,7 +86,7 @@ body{margin:0}
 <script type="text/x-dc" data-dc-script data-props='{"a":{"editor":null},"form":{"editor":"enum","options":["toast","row","line"],"default":"toast"},"phone":{"editor":"boolean","default":false},"$preview":{"width":360,"height":110}}'>
 class Component extends DCLogic {
   renderVals() {
-    // a.result: merging | merged | alreadyMerged | queued | mergeFailed | closing | closed | closeFailed | deleting | deleted | deleteChanged | deleteBlocked | deleteFailed | running | succeeded | commandFailed | cancelling | cancelled | starting | started | startFailed | restartingAll | restartedAll.
+    // a.result: merging | merged | alreadyMerged | queued | mergeFailed | closing | closed | closeFailed | deleting | deleted | deleteChanged | deleteBlocked | deleteFailed | running | succeeded | commandFailed | cancelling | cancelled | starting | started | startFailed | restartingAll | restartedAll | replied.
     const a = this.props.a ?? { result: 'mergeFailed', pr: 2049, session: '配信チェックの PR を確認する', reason: 'Head branch was updated after you confirmed. Confirm the new head to merge.', time: '12:03' };
     const form = this.props.form ?? 'toast';
     const phone = this.props.phone ?? false;
@@ -163,17 +165,34 @@ class Component extends DCLogic {
       draftDone: { icon: 'ok', title: a.did ?? 'Created', line: a.did ?? 'Created' },
       // The editor in tmux did not answer, so nothing ran. The draft it opens has the button that discards the editor's input.
       editorStop: { icon: 'err', title: 'Did not ' + (a.did ?? 'create PR') + ' · editor is not responding', line: 'Did not ' + (a.did ?? 'create PR') + ' · editor is not responding' },
+      // A starred session replied while another conversation is open. a.kind: the Inbox kind, or Replied when it only answered. a.reason: that Inbox item's title, or the reply's first sentence.
+      // a.replies: three or more at once, newest first, in one toast; pressing a row opens that session. They leave no Activity row and no line.
+      replied: { icon: 'kind', title: a.replies ? a.replies.length + ' sessions replied' : a.kind, line: '' },
       // A draft's button (a.action: Create PR, Post comment, Update issue, Create issue, Post replies) stopped because the file changed after you approved it.
       // The approved draft's editor is closed by then, so there is nothing to compare, and Retry would stop again: no buttons. The session may have opened a new draft already, so the message fits both.
       draftChanged: { icon: 'err', title: (a.action ?? 'Create PR') + ' failed', line: (a.action ?? 'Create PR') + ' failed', msg: 'The draft changed after you approved it. Review the latest draft. If it isn’t open, ask the session to open it.' }
     }[a.result];
     const IC = { spin: '#a1a1aa', ok: '#4ade80', changes: '#f87171', done: '#a1a1aa', queue: '#60a5fa', err: '#f87171', stop: '#a1a1aa' };
+    const KIND = {
+      Question: ['M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719', 'M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3', 'M12 17h.01'],
+      Review: ['M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0', 'M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0'],
+      Approve: ['M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z', 'M9.1 9a3 3 0 0 1 5.82 1c0 2-3 3-3 3', 'M12 17h.01'],
+      Error: ['m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3', 'M12 9v4', 'M12 17h.01'],
+      Plan: ['M3 5h.01', 'M3 12h.01', 'M3 19h.01', 'M8 5h13', 'M8 12h13', 'M8 19h13'],
+      Proposal: ['M12 13v8', 'M12 3v3', 'M18 6a2 2 0 0 1 1.387.56l2.307 2.22a1 1 0 0 1 0 1.44l-2.307 2.22A2 2 0 0 1 18 13H6a2 2 0 0 1-1.387-.56l-2.306-2.22a1 1 0 0 1 0-1.44l2.306-2.22A2 2 0 0 1 6 6z'],
+      'To-do': ['M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2'],
+      Merge: ['M21 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0', 'M9 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0', 'M6 21V9a9 9 0 0 0 9 9'],
+      Replied: ['M20 6 9 17l-5-5']
+    };
+    const kindOf = (k) => ({ paths: KIND[k].map((d) => ({ d })), ic: k === 'Replied' ? '#4ade80' : k === 'Error' ? '#f87171' : '#fbbf24', fg: k === 'Replied' ? '#d4d4d8' : k === 'Error' ? '#f87171' : '#fbbf24' });
+    const isReply = a.result === 'replied';
+    const mark = isReply ? kindOf(a.replies ? 'Question' : a.kind) : { paths: [], ic: '' };
     const isCmd = ['running', 'succeeded', 'commandFailed', 'cancelling', 'cancelled'].includes(a.result);
     const failed = W.icon === 'err';
     const isLaunch = ['starting', 'started', 'startFailed'].includes(a.result);
     // A failed wait has nothing to retry: the session is back in Needs action and opens from here.
     const waitFailed = a.result === 'waitFailed';
-    const hasOpen = ['started', 'waitResumed', 'waitFailed'].includes(a.result);
+    const hasOpen = ['started', 'waitResumed', 'waitFailed'].includes(a.result) || (a.result === 'replied' && !a.replies);
     // a.checks: a close stopped by its guards, with all three results (the close API runs every guard):
     // path, files (uncommitted), branch + merged + reason, processes ('pid name'). Without it, a.reason is the API's plain message.
     const c = a.checks ?? null;
@@ -251,7 +270,7 @@ class Component extends DCLogic {
       rowActDisplay: phone && hasKeep ? 'grid' : 'flex', retrySpan: phone && hasKeep && !hasTerminal ? '1 / -1' : 'auto',
       rows, hasRows: !!c,
       rowsW: form === 'line' && !phone ? '360px' : '100%', rowsMt: form === 'toast' ? '10px' : form === 'row' ? '8px' : '4px',
-      msgWs: msgIsRepo ? "nowrap" : "normal", msgFg: msgIsRepo ? '#8b8b94' : '#d4d4d8', msgFont: msgIsRepo ? "'JetBrains Mono', monospace" : 'inherit',
+      msgWs: msgIsRepo || a.result === 'replied' ? "nowrap" : "normal", msgFg: msgIsRepo ? '#8b8b94' : a.result === 'replied' ? '#a1a1aa' : '#d4d4d8', msgFont: msgIsRepo ? "'JetBrains Mono', monospace" : 'inherit',
       detailsLabel: isCmd ? 'Show output' : 'Details',
       detailsAria: isCmd ? 'Show output in the conversation' : 'Details in Activity',
       detailsBorder: isCmd ? '#fafafa' : '#3f3f46', detailsBg: isCmd ? '#fafafa' : 'transparent', detailsFg: isCmd ? '#0a0a0a' : '#d4d4d8', detailsWeight: isCmd ? 700 : 400,
@@ -264,7 +283,9 @@ class Component extends DCLogic {
       isToast: form === 'toast', isRow: form === 'row', isLine: form === 'line',
       spin: W.icon === 'spin', ok: W.icon === 'ok' || W.icon === 'done', queue: W.icon === 'queue', err: failed,
       clock: W.icon === 'queue', stopIcon: W.icon === 'stop', errIcon: W.icon === 'err', changesIcon: W.icon === 'changes',
-      ic: IC[W.icon],
+      ic: isReply ? mark.ic : IC[W.icon],
+      kindIcon: isReply, kindPaths: mark.paths,
+      hasReplies: isReply && !!a.replies, replies: (a.replies ?? []).map((r) => ({ ...r, ...kindOf(r.kind) })), replyH: phone ? '46px' : '36px', replyMr: phone ? '0' : '-10px',
       lineColor: failed ? '#f87171' : '#a1a1aa',
       title: W.title, lineText: W.line,
       session: isCmd && form === 'toast' ? (a.cmd ?? '') : (a.session ?? ''),
@@ -272,7 +293,7 @@ class Component extends DCLogic {
       msg, hasMsg: !!msg,
       time: a.time ?? '', hasTime: !!a.time,
       // Running toasts stay until they finish, except a command's, which leaves in a few seconds; failures stay until dismissed; the rest leave on their own.
-      autoDismiss: (isCmd && !failed) || W.icon === 'ok' || W.icon === 'changes' || W.icon === 'done' || W.icon === 'queue',
+      autoDismiss: (isCmd && !failed) || W.icon === 'ok' || W.icon === 'changes' || W.icon === 'done' || W.icon === 'queue' || W.icon === 'kind',
       fs: phone ? '14px' : '13px', subFs: phone ? '13px' : '12px',
       btnH: phone ? '44px' : '26px', lineBtnH: phone ? '44px' : '24px', retryW: phone ? '88px' : '0',
       actCols: phone ? ((isCmd || hasOpen) && !waitFailed ? '1fr' : '1fr 1fr') : 'max-content max-content',

@@ -12,17 +12,27 @@
 body{margin:0}
 </style>
 </helmet>
-<div style="width: 390px; height: 844px; overflow: hidden; background: #0a0a0a">
-<dc-import name="PhoneChat" toasts="{{ toasts }}" hint-size="390px,844px"></dc-import>
+<div style="width: 390px; height: 2692px; display: flex; flex-direction: column; gap: 80px; background: #050505">
+<sc-for list="{{chats}}" as="c" hint-placeholder-count="2">
+<div style="flex: none; width: 390px; height: 844px; overflow: hidden; background: #0a0a0a"><dc-import name="PhoneChat" h="844px" toasts="{{ c.toasts }}" hint-size="390px,844px"></dc-import></div>
+</sc-for>
+<div style="flex: none; width: 390px; height: 844px; overflow: hidden; background: #0a0a0a"><dc-import name="PhoneDrawer" h="844px" replied="{{ three }}" hint-size="390px,844px"></dc-import></div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":2692}}'>
 class Component extends DCLogic {
   renderVals() {
     return {
-      toasts: [
-        { result: 'closed', session: 'アラートの送り先を決める' },
-        { result: 'mergeFailed', pr: 2049, session: '配信チェックの PR を確認する', reason: 'Head branch was updated after you confirmed. Confirm the new head to merge.' }
+      three: 3,
+      chats: [
+        {
+          toasts: [
+            { result: 'closed', session: 'アラートの送り先を決める' },
+            { result: 'mergeFailed', pr: 2049, session: '配信チェックの PR を確認する', reason: 'Head branch was updated after you confirmed. Confirm the new head to merge.' }
+          ]
+        },
+        // Three starred sessions replied within one toast's time.
+        { toasts: [{ result: 'replied', replies: [{ kind: 'Error', session: '統合テストの失敗を直す' }, { kind: 'Replied', session: '配信ログの保存期間を決める' }, { kind: 'Review', session: '配信チェックの PR を確認する' }] }] }
       ]
     };
   }

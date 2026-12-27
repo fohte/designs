@@ -13,7 +13,7 @@
 body{margin:0}
 </style>
 </helmet>
-<div style="width: 1640px; height: 1400px; box-sizing: border-box; display: grid; grid-template-columns: 140px 340px 360px 300px 300px; grid-auto-rows: min-content; align-items: start; gap: 28px 24px; padding: 40px; background: #050505; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 13px; line-height: 1.55">
+<div style="width: 1640px; height: 1600px; box-sizing: border-box; display: grid; grid-template-columns: 140px 340px 360px 300px 300px; grid-auto-rows: min-content; align-items: start; gap: 28px 24px; padding: 40px; background: #050505; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 13px; line-height: 1.55">
 <span style="font-size: 12px; color: #8b8b94">Result</span>
 <span style="font-size: 12px; color: #8b8b94">Toast</span>
 <span style="font-size: 12px; color: #8b8b94">Activity</span>
@@ -33,9 +33,15 @@ body{margin:0}
 <sc-if value="{{k.isClosed}}" hint-placeholder-val="{{ false }}"><span style="color: #8b8b94; font-size: 12px">The row leaves the Inbox.</span></sc-if>
 </div>
 </sc-for>
+<div style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 12px; margin-top: 12px; padding-top: 24px; border-top: 1px solid #2a2a2a">
+<span style="font-size: 12px; color: #8b8b94">A starred session replied while another conversation is open · toast only, no Activity row and no line in the conversation</span>
+<div style="display: grid; grid-template-columns: repeat(4, 360px); gap: 16px 24px; align-items: start">
+<sc-for list="{{replies}}" as="r" hint-placeholder-count="10"><dc-import name="ActionItem" a="{{ r }}" form="toast" hint-size="100%,120px"></dc-import></sc-for>
+</div>
+</div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1640,"height":1400}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1640,"height":1600}}'>
 class Component extends DCLogic {
   renderVals() {
     const ms = '配信チェックの PR を確認する';
@@ -53,6 +59,18 @@ class Component extends DCLogic {
       };
     };
     return {
+      replies: [
+        ['Question', '通知の再送処理を見直す', '再試行は 3 回で止めてよいですか?'],
+        ['Approve', 'ステージングの設定を書き換える', 'Bash の実行'],
+        ['Proposal', 'アラートの送り先を決める', 'アラートの送り先'],
+        ['To-do', '通知の再送処理を見直す', 'ステージングで再送を試す'],
+        ['Review', '配信チェックの PR を確認する', 'PR #2049 配信前のチェックを追加する'],
+        ['Plan', '段階的な公開を進める', '段階的な公開の計画'],
+        ['Error', '統合テストの失敗を直す', 'テストが exit code 101 で終了しました'],
+        ['Merge', '再送の記録を残す', 'PR #2057 再送の結果を送信ログに書く'],
+        ['Replied', '配信ログの保存期間を決める', 'ログの量から見ると、90 日が扱いやすそうです。']
+      ].map(([kind, session, reason]) => ({ result: 'replied', kind, session, reason }))
+        .concat({ result: 'replied', replies: [{ kind: 'Review', session: '配信チェックの PR を確認する' }, { kind: 'Replied', session: '配信ログの保存期間を決める' }, { kind: 'Question', session: '通知の再送処理を見直す' }] }),
       kinds: [
         k('Merging', { result: 'merging', pr: 2049, session: ms, time: 'now' }, merge('merging')),
         k('Merged', { result: 'merged', pr: 2049, session: ms, time: '12:03' }, merge('merged')),

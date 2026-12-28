@@ -44,7 +44,7 @@ class Component extends DCLogic {
     const opened = this.props.opened ?? false, folded = this.props.folded ?? false;
     // calm: every item in the Inbox is answered, so the sessions that waited are running again. One that stopped without asking anything is not in the Inbox, so it stays.
     const calm = this.props.calm ?? false, needs = (st) => !['Working', 'Waiting', 'Done'].includes(st);
-    // replied: how many other starred sessions replied and are not opened yet (1 or 3). Their rows stay lit, in Starred and in the repository, until each is opened.
+    // replied: how many other starred sessions replied and are not opened yet (1 or 3). Their titles stay bold, in Starred and in the repository, until each is opened.
     const replied = this.props.replied ?? 0, REPLIED = ['配信チェックの PR を確認する', '配信ログの保存期間を決める', '統合テストの失敗を直す'].slice(0, replied);
     const ring = (x, y, r) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`;
     const I = {
@@ -78,7 +78,7 @@ class Component extends DCLogic {
         ic: st, name, meta: lit ? '4s' : meta, iconColor: COLOR[st] ?? '#fbbf24', fill: st === 'Working' ? 'currentColor' : 'none',
         // Starred has no ▾, so its rows keep no room for one.
         caret: x.kids ? '▾' : lv < 0 ? undefined : '', pl: left(lv),
-        ...(unread || lit ? { color: '#fafafa', weight: 700 } : {}), ...(lit ? { bg: '#3a3212' } : {}), ...(on ? { bg: '#262626', current: 'true' } : {})
+        ...(unread || lit ? { color: '#fafafa', weight: 700 } : {}), ...(on ? { bg: '#262626', current: 'true' } : {})
       });
     };
     // The heading stays at the top while its sessions scroll under it.

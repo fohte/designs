@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<title>メモを開いたところ (iPhone)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#0a0a0a}
+a{color:#ef4444;text-decoration:none}a:hover{text-decoration:underline}
+.m{font-family:'JetBrains Mono','IBM Plex Mono',ui-monospace,monospace}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+input{font:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; overflow: hidden; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; display: flex; flex-direction: column">
+  <header style="display: flex; align-items: center; padding: 0 8px; height: 52px; border-bottom: 1px solid #2a2a2a; flex: none; font-size: 14px">
+    <a href="PhoneMemo.dc.html" style="height: 44px; padding: 0 10px; display: flex; align-items: center; color: #fafafa; font-size: 15px">‹ メモ</a>
+    <span style="flex: 1"></span>
+    <button style="height: 44px; padding: 0 12px; color: #a1a1aa">削除</button>
+    <a href="PhoneEditor.dc.html" style="height: 44px; padding: 0 12px; display: flex; align-items: center; color: #fafafa">閉じる</a>
+  </header>
+  <div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px">
+      <div role="textbox" aria-label="メモのタイトル" style="font-size: 20px; line-height: 1.5; font-weight: 700">cr-sqlite の更新手順と計測の記録</div>
+      <div role="textbox" aria-label="メモの本文" aria-multiline="true" style="display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.8">
+        <p style="margin: 0">更新すると端末側の拡張とサーバー側の拡張の両方を入れ替えることになる。片方だけ新しいと、変更の形式が合わずに合流が止まる。</p>
+        <h3 style="margin: 6px 0 0; font-size: 17px"><span class="m" style="color: #ef4444; font-weight: 400">## </span>更新の手順</h3>
+        <ol style="margin: 0; padding: 0; list-style: none">
+          <li><span class="m" style="color: #71717a">1. </span>サーバーの拡張を先に入れ替え、古い形式も読めることを確かめる</li>
+          <li><span class="m" style="color: #71717a">2. </span>端末の拡張を入れ替え、開いている記事を 1 件ずつ同期する</li>
+          <li><span class="m" style="color: #71717a">3. </span>3 日ほど置いてから、古い形式の読み取りを外す</li>
+        </ol>
+        <pre class="m" style="margin: 0; font-size: 12px; line-height: 1.8; background: #141414; padding: 8px 10px; white-space: pre-wrap"><span style="color: #71717a">```sql</span>
+SELECT crsql_as_crr('blocks');
+SELECT count(*) FROM crsql_changes;
+<span style="color: #71717a">```</span></pre>
+        <h3 style="margin: 6px 0 0; font-size: 17px"><span class="m" style="color: #ef4444; font-weight: 400">## </span>計測</h3>
+        <p style="margin: 0">行数を変えて 10 回ずつ合流させ、中央値を取った。端末は手元の iPhone と PC の 2 台。<span style="display: inline-block; width: 1px; height: 1.2em; background: #fafafa; vertical-align: text-bottom" aria-hidden="true"></span></p>
+        <ul style="margin: 0; padding: 0; list-style: none">
+          <li><span class="m" style="color: #71717a">- </span>1,000 行: iPhone 0.05 秒、PC 0.02 秒</li>
+          <li><span class="m" style="color: #71717a">- </span>1 万行: iPhone 0.4 秒、PC 0.1 秒</li>
+          <li><span class="m" style="color: #71717a">- </span>10 万行: iPhone 4.3 秒、PC 1.2 秒</li>
+        </ul>
+        <p style="margin: 0">行数にほぼ比例して延びる。ふだんの記事では 1,000 行を超えないので、体感では分からない。</p>
+        <h3 style="margin: 6px 0 0; font-size: 17px"><span class="m" style="color: #ef4444; font-weight: 400">## </span>まだ試していないこと</h3>
+        <p style="margin: 0">圏外で 1 週間ほど書きためてから戻したとき、最初の同期にどれくらいかかるか。</p>
+      </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+
+
+</body></html>

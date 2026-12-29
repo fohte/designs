@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja"><head>
 <meta charset="utf-8">
-<title>提案に気付く (iPhone)</title>
+<title>⋯ のメニュー (iPhone)</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -20,17 +20,16 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
     <a href="Articles.dc.html" aria-label="記事一覧" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #fafafa; font-size: 20px">‹</a>
     <span style="flex: 1; min-width: 0; font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">SQLite を CRDT で同期する個人用 PWA を作った</span>
     <span class="m" style="font-size: 11px; color: #a1a1aa">● 同期済み</span>
-    <button aria-label="その他 (前提の提案 2 件)" style="position: relative; width: 44px; height: 44px; font-size: 18px; color: #a1a1aa">⋯<span class="m" style="position: absolute; right: 2px; top: 4px; min-width: 16px; line-height: 16px; font-size: 11px; color: #0a0a0a; background: #4ade80; text-align: center">2</span></button>
+    <button aria-label="その他" style="width: 44px; height: 44px; font-size: 18px; color: #a1a1aa">⋯</button>
   </header>
   <div role="menu" style="position: absolute; right: 8px; top: 50px; z-index: 2; width: 180px; border: 1px solid #a1a1aa; background: #141414; padding: 4px; display: flex; flex-direction: column; font-size: 14px">
-    <a href="PhonePremise.dc.html" role="menuitem" style="height: 44px; padding: 0 12px; display: flex; align-items: center; justify-content: space-between; color: #fafafa; background: #1f1f1f">前提 <span class="m" style="font-size: 12px; color: #4ade80">提案 2</span></a>
     <button role="menuitem" style="height: 44px; padding: 0 12px; text-align: left">資料</button>
     <button role="menuitem" style="height: 44px; padding: 0 12px; text-align: left">書き出し</button>
     <button role="menuitem" style="height: 44px; padding: 0 12px; text-align: left">設定</button>
   </div>
   <div style="flex: 1; min-height: 0; overflow: hidden; padding: 12px 18px 20px; display: flex; flex-direction: column; gap: 14px; font-size: 16px; line-height: 1.9">
     <div style="display: flex; flex-direction: column; align-items: flex-start">
-      <a href="PhoneTitleProposal.dc.html" class="m" aria-label="タイトルの提案を開く" style="min-height: 44px; display: flex; align-items: center"><span style="font-size: 11px; line-height: 18px; color: #4ade80; border: 1px solid #4ade80; padding: 0 4px">提案</span></a>
+      <a href="#" class="m" aria-label="タイトルの提案を開く" style="min-height: 44px; display: flex; align-items: center"><span style="font-size: 11px; line-height: 18px; color: #4ade80; border: 1px solid #4ade80; padding: 0 4px">提案</span></a>
       <h1 style="margin: 0; font-size: 26px; line-height: 1.45; text-decoration: underline dotted #4ade80 2px; text-underline-offset: 6px">SQLite を CRDT で同期する個人用 PWA を作った</h1>
     </div>
     <h2 style="margin: 8px 0 0; font-size: 19px; line-height: 1.5"><span class="m" style="color: #ef4444; font-weight: 400">## </span>はじめに</h2>
@@ -39,10 +38,12 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
     <p style="margin: 0">個人用のツールでも、PC と iPhone の両方で書くと編集は必ず重なる。</p>
   </div>
   <div role="toolbar" aria-label="入力補助" style="flex: none; display: flex; align-items: center; height: 48px; border-top: 1px solid #2a2a2a; background: #141414; padding: 0 4px; font-size: 13px">
-    <button style="height: 44px; padding: 0 12px"><span class="m" style="color: #ef4444; font-weight: 700">&gt;</span> 依頼</button>
     <a href="PhoneMemo.dc.html" style="height: 44px; padding: 0 12px; display: flex; align-items: center; color: #fafafa">メモ</a>
     <a href="PhoneOutline.dc.html" style="height: 44px; padding: 0 12px; display: flex; align-items: center; color: #fafafa">構成</a>
     <button style="height: 44px; padding: 0 12px">移動</button>
+    <span style="flex: 1"></span>
+    <button aria-label="取り消す" style="width: 44px; height: 44px; color: #a1a1aa">↶</button>
+    <button aria-label="やり直す" style="width: 44px; height: 44px; color: #a1a1aa">↷</button>
   </div>
 </div>
 </x-dc>

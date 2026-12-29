@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<title>今の資料の列</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#0a0a0a}
+a{color:#ef4444;text-decoration:none}a:hover{text-decoration:underline}
+.m{font-family:'JetBrains Mono','IBM Plex Mono',ui-monospace,monospace}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+input{font:inherit}
+</style>
+</helmet>
+<div style="width: 500px; height: 900px; box-sizing: border-box; padding: 32px 40px; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; display: flex; flex-direction: column; gap: 10px">
+  <span class="m" style="font-size: 12px; color: #a1a1aa">今 · PC の右の列</span>
+  <div style="border: 1px solid #2a2a2a; flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column">
+    <div role="tablist" style="display: flex; border-bottom: 1px solid #2a2a2a; font-size: 13px">
+      <button role="tab" aria-selected="false" style="flex: 1; padding: 12px 0; color: #a1a1aa">メモ</button>
+      <button role="tab" aria-selected="false" style="flex: 1; padding: 12px 0; color: #a1a1aa">前提</button>
+      <button role="tab" aria-selected="true" style="flex: 1; padding: 12px 0; border-bottom: 2px solid #fafafa; font-weight: 700">資料</button>
+    </div>
+    <div style="display: flex; gap: 8px; padding: 14px 14px 10px">
+      <input aria-label="URL を追加" placeholder="URL を貼って追加" style="flex: 1; min-width: 0; background: #141414; border: 1px solid #2a2a2a; color: #fafafa; padding: 7px 10px; font-size: 13px; outline: none">
+      <button style="border: 1px solid #2a2a2a; padding: 0 10px; font-size: 12px">ファイル</button>
+    </div>
+    <ul style="list-style: none; margin: 0; padding: 0 6px; font-size: 13px; line-height: 1.6">
+      <li style="padding: 10px 8px; border-bottom: 1px solid #1f1f1f; display: flex; flex-direction: column; gap: 2px">
+        <span style="font-weight: 700; color: #a1a1aa">example.com/blog/merge-cost</span>
+        <span class="m" style="font-size: 11px; color: #a1a1aa">取り込み中 · 要点を抽出中</span>
+      </li>
+      <li style="padding: 10px 8px; border-bottom: 1px solid #1f1f1f; display: flex; flex-direction: column; gap: 2px">
+        <span style="display: flex; gap: 8px"><button aria-expanded="true" style="flex: 1; min-width: 0; text-align: left; font-weight: 700">cr-sqlite Benchmarks</button><span class="m" style="font-size: 11px; color: #a1a1aa">根拠 1 · 要確認 1</span><button aria-label="資料「cr-sqlite Benchmarks」を削除" style="width: 24px; color: #a1a1aa">×</button></span>
+        <span class="m" style="font-size: 11px; color: #a1a1aa">example.dev · 取得 2026-11-04 · 確認後に編集 1</span>
+        <div style="margin-top: 8px; padding-left: 8px; display: flex; flex-direction: column; gap: 8px">
+          <p style="margin: 0; color: #a1a1aa">cr-sqlite の合流にかかる時間を端末ごとに計測したページ。</p>
+          <button style="text-align: left; border: 1px solid #2a2a2a; padding: 8px 10px">1 万行の合流は iPhone 12 で約 0.4 秒</button>
+          <button style="text-align: left; border: 1px solid #2a2a2a; padding: 8px 10px">行数に比例して時間が延びる</button>
+        </div>
+      </li>
+      <li style="padding: 10px 8px; border-bottom: 1px solid #1f1f1f; display: flex; flex-direction: column; gap: 2px">
+        <span style="display: flex; gap: 8px"><span style="flex: 1; min-width: 0; font-weight: 700">同期の計測結果.md</span><span class="m" style="font-size: 11px">新規</span><button aria-label="資料「同期の計測結果.md」を削除" style="width: 24px; color: #a1a1aa">×</button></span>
+        <span class="m" style="font-size: 11px; color: #a1a1aa">MD · 要約失敗</span>
+        <button style="align-self: flex-start; margin-top: 4px; font-size: 12px; border: 1px solid #2a2a2a; padding: 2px 10px">要約をやり直す</button>
+      </li>
+      <li style="padding: 10px 8px; display: flex; flex-direction: column; gap: 2px">
+        <span style="display: flex; gap: 8px"><span style="flex: 1; min-width: 0; font-weight: 700">CRDT の基礎</span><button aria-label="資料「CRDT の基礎」を削除" style="width: 24px; color: #a1a1aa">×</button></span>
+        <span class="m" style="font-size: 11px; color: #a1a1aa">example.com · 取得できず (要ログイン)</span>
+        <button style="align-self: flex-start; margin-top: 4px; font-size: 12px; border: 1px solid #2a2a2a; padding: 2px 10px">本文を貼り付けて登録</button>
+      </li>
+    </ul>
+  </div>
+  <span class="m" style="font-size: 12px; color: #a1a1aa; margin-top: 12px">今 · 資料がないとき</span>
+  <p style="margin: 0; border: 1px solid #2a2a2a; padding: 14px; font-size: 13px; line-height: 1.7; color: #a1a1aa">資料はありません。URL やファイルを追加すると、要約と要点を作ります。</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":500,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body></html>

@@ -64,11 +64,11 @@ class Component extends DCLogic {
         { kind: 'To-do', title: 'ステージングで再送を試す', detail: '送信先を一時的に止めて、3 回まで送り直してから諦めることを確かめてください。' },
         { kind: 'Proposal', title: '保存期間', from: '配信ログの保存期間を決める', detail: '古いログを消すまでの日数を決めてください。', options: [{ label: '30 日', desc: '直近の調査に足りる。' }, { label: '90 日', desc: '四半期ごとの集計に使える。' }] },
         { kind: 'To-do', title: 'しきい値の変更を確認', from: '監視のしきい値を見直す', detail: '新しいしきい値で通知が多すぎないかを見てください。' },
-        { kind: 'Review', title: 'crit のレビュー', from: '再送の上限を設定に出す', detail: '4 分前から待っています。' }
+        { kind: 'Review', title: 'Review in crit', from: '再送の上限を設定に出す', detail: 'Waiting for 4m' }
       ],
       todo: [now, later],
       later: [later],
-      review: [{ kind: 'Review', title: 'crit のレビュー', from: '再送の上限を設定に出す', detail: '4 分前から待っています。' }],
+      review: [{ kind: 'Review', title: 'Review in crit', from: '再送の上限を設定に出す', detail: 'Waiting for 4m' }],
       long,
       longOne: [long[1]],
       marks,
@@ -80,8 +80,8 @@ class Component extends DCLogic {
       detailsProposal: [{ kind: 'Proposal', title: '再送の上限', place: 'proposal', options: [{ label: '3 回で止める', desc: '失敗が続くときは早めに諦める。' }, { label: '5 回まで続ける', recommended: true, desc: '応答の遅い送信先でも届く。' }] }]
     };
     // pile: 12 件溜まったとき。
-    const t = (kind, title, from) => ({ kind, title, detail: kind === 'Proposal' ? 'どうするかを決めてください。' : kind === 'Review' ? '4 分前から待っています。' : '終わったら結果を書いてください。', ...(from ? { from } : {}) });
-    sets.pile = [...sets.many.slice(0, 3), t('To-do', '通知の音を実機で確かめる'), t('Proposal', '失敗した通知の一覧をどこに出すか'), t('To-do', '配信チェックを本番で試す', '配信チェックを入れる'), t('To-do', 'しきい値の変更を確認', '監視のしきい値を見直す'), t('Proposal', '夜間の通知をまとめる時刻'), t('To-do', '古い送信先を外してよいか確かめる'), t('Review', 'crit のレビュー', '再送の上限を設定に出す'), t('Proposal', 'ダッシュボードに出す項目'), t('To-do', '集計の数字が前の月と合うか見る', '配信ログの保存期間を決める')];
+    const t = (kind, title, from) => ({ kind, title, detail: kind === 'Proposal' ? 'どうするかを決めてください。' : kind === 'Review' ? 'Waiting for 4m' : '終わったら結果を書いてください。', ...(from ? { from } : {}) });
+    sets.pile = [...sets.many.slice(0, 3), t('To-do', '通知の音を実機で確かめる'), t('Proposal', '失敗した通知の一覧をどこに出すか'), t('To-do', '配信チェックを本番で試す', '配信チェックを入れる'), t('To-do', 'しきい値の変更を確認', '監視のしきい値を見直す'), t('Proposal', '夜間の通知をまとめる時刻'), t('To-do', '古い送信先を外してよいか確かめる'), t('Review', 'Review in crit', '再送の上限を設定に出す'), t('Proposal', 'ダッシュボードに出す項目'), t('To-do', '集計の数字が前の月と合うか見る', '配信ログの保存期間を決める')];
     return sets[this.props.set ?? 'many'] ?? [];
   }
   renderVals() {

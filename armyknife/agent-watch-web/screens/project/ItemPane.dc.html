@@ -69,7 +69,7 @@ class Component extends DCLogic {
       'To-do': { n: 2, title: 'ステージングで再送を試す', session: '通知の再送処理を見直す', repo: 'service', age: '3m', reply: 'ステージングに入れました。', card: { kind, detail: '通知を 1 件送り、失敗したあとに届き直すかを確かめてください。' } },
       Review: { n: 3, title: 'PR #2049 配信前のチェックを追加する', session: '配信チェックの PR を確認する', repo: 'web-app', age: '2m', reply: '配信前のチェックを 1 か所にまとめて PR を作りました。', card: { kind } },
       Error: { n: 4, title: 'テストが exit code 101 で終了しました', session: '統合テストの失敗を直す', repo: 'service', age: '4m', reply: '送信先のモックが応答せず、テストが 2 件落ちたままです。モックを直すか、この 2 件を外すかで止まっています。どちらにしますか?' },
-      Approve: { n: 6, title: 'Bash の実行', session: 'ステージングの設定を書き換える', repo: 'service', age: '6m', reply: '設定を書き換えました。反映するために再起動します。' },
+      Approve: { n: 6, title: 'Run Bash', session: 'ステージングの設定を書き換える', repo: 'service', age: '6m', reply: '設定を書き換えました。反映するために再起動します。' },
       Merge: { n: 7, title: 'PR #2057 再送の結果を送信ログに書く', session: '再送の記録を残す', repo: 'service', age: '9m', reply: '再送した回数と結果を送信ログに書くようにしました。テストも足してあります。' },
       Question: { n: 1, title: '再試行は 3 回で止めてよいですか?', session: '通知の再送処理を見直す', repo: 'service', age: '8s', reply: '再送の処理を 1 か所にまとめました。上限の回数だけ決めてください。' }
     }[kind];

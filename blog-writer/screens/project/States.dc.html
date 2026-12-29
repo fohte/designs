@@ -36,7 +36,7 @@ kbd{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;border:1p
     <section style="border: 1px solid #2a2a2a; padding: 18px; display: flex; flex-direction: column; gap: 10px">
       <h2 class="m" style="margin: 0; font-size: 12px; color: #a1a1aa; font-weight: 400">02 ログイン切れと圏外は別のもの</h2>
       <div style="border: 1px solid #fafafa; padding: 10px 12px; font-size: 13px; line-height: 1.7; display: flex; flex-direction: column; gap: 8px">
-        <span><span class="m" style="color: #ef4444">!</span> ログインが切れました。編集は端末に保存され続けます。同期と LLM はログインすると再開します。</span>
+        <span><span class="m" style="color: #ef4444">!</span> ログインが切れました。編集は端末に保存され続けます。同期はログインすると再開します。</span>
         <button style="align-self: flex-start; background: #fafafa; color: #0a0a0a; font-weight: 700; padding: 5px 12px; font-size: 12px">ログインし直す</button>
       </div>
       <div style="border: 1px solid #2a2a2a; background: #141414; padding: 10px 12px; font-size: 13px; line-height: 1.7; color: #a1a1aa">○ オフラインです。編集は端末に保存され、つながったら同期します。</div>
@@ -44,13 +44,13 @@ kbd{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;border:1p
     </section>
 
     <section style="border: 1px solid #2a2a2a; padding: 18px; display: flex; flex-direction: column; gap: 10px">
-      <h2 class="m" style="margin: 0; font-size: 12px; color: #a1a1aa; font-weight: 400">03 LLM の経路のエラー</h2>
-      <div style="border: 1px solid #a1a1aa; background: #141414; padding: 10px 12px; font-size: 13px; line-height: 1.7; display: flex; flex-direction: column; gap: 6px">
-        <span><span class="m" style="color: #ef4444">!</span> ローカルの中継に接続できません</span>
-        <span class="m" style="font-size: 11px; color: #a1a1aa">http://127.0.0.1:XXXX · 中継が起動しているか確認してください</span>
-        <a href="#" style="font-size: 12px">設定を開く</a>
+      <h2 class="m" style="margin: 0; font-size: 12px; color: #a1a1aa; font-weight: 400">03 新しい記事 (空)</h2>
+      <div style="display: flex; flex-direction: column; gap: 10px; padding: 8px 0">
+        <span style="font-size: 24px; font-weight: 700; color: #71717a">タイトル</span>
+        <span style="font-size: 14px; line-height: 1.8; color: #a1a1aa">まずはメモに思いつくことを書き出すか、そのまま本文を書き始めます。</span>
+        <button style="align-self: flex-start; border: 1px solid #2a2a2a; padding: 4px 10px; font-size: 12px">メモを書く <kbd>⌘⇧M</kbd></button>
       </div>
-      <p style="margin: 0; font-size: 12px; line-height: 1.8; color: #a1a1aa">サーバーへ自動で切り替えない。書いている最中に経路を変える手段も出さない (設定のみ)。</p>
+      <p style="margin: 0; font-size: 12px; line-height: 1.8; color: #a1a1aa">端末の保存から読み込み中は、文字の形の灰色の帯を出し、レイアウトは動かさない。</p>
     </section>
 
     <section style="border: 1px solid #2a2a2a; padding: 18px; display: flex; flex-direction: column; gap: 10px; grid-column: span 2">
@@ -96,46 +96,13 @@ kbd{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;border:1p
     </section>
 
     <section style="border: 1px solid #2a2a2a; padding: 18px; display: flex; flex-direction: column; gap: 10px">
-      <h2 class="m" style="margin: 0; font-size: 12px; color: #a1a1aa; font-weight: 400">06 新しい記事 (空)</h2>
-      <div style="display: flex; flex-direction: column; gap: 10px; padding: 8px 0">
-        <span style="font-size: 24px; font-weight: 700; color: #71717a">タイトル</span>
-        <span style="font-size: 14px; line-height: 1.8; color: #a1a1aa">まずはメモに思いつくことを書き出すか、そのまま本文を書き始めます。</span>
-        <div style="display: flex; gap: 8px; font-size: 12px">
-          <button style="border: 1px solid #fafafa; padding: 4px 10px">メモを書く <kbd>⌘⇧M</kbd></button>
-          <button style="border: 1px solid #2a2a2a; padding: 4px 10px">前提を決める</button>
-        </div>
-      </div>
-      <p style="margin: 0; font-size: 12px; line-height: 1.8; color: #a1a1aa">端末の保存から読み込み中は、文字の形の灰色の帯を出し、レイアウトは動かさない。</p>
-    </section>
-
-    <section style="border: 1px solid #2a2a2a; padding: 18px; display: flex; flex-direction: column; gap: 10px">
-      <h2 class="m" style="margin: 0; font-size: 12px; color: #a1a1aa; font-weight: 400">07 記事一覧</h2>
+      <h2 class="m" style="margin: 0; font-size: 12px; color: #a1a1aa; font-weight: 400">06 記事一覧</h2>
       <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; line-height: 1.7">
         <span class="m" style="font-size: 12px; border: 1px solid #2a2a2a; padding: 6px 10px">◐ 全記事を同期中 12 / 40 <span style="color: #a1a1aa">· 開ける記事から使えます</span></span>
         <div style="border: 1px solid #2a2a2a; padding: 16px 12px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start">
           <span>記事はまだありません</span>
           <button style="background: #fafafa; color: #0a0a0a; font-weight: 700; padding: 4px 10px; font-size: 12px">新しい記事</button>
         </div>
-      </div>
-    </section>
-
-    <section style="border: 1px solid #2a2a2a; padding: 18px; display: flex; flex-direction: column; gap: 12px">
-      <h2 class="m" style="margin: 0; font-size: 12px; color: #a1a1aa; font-weight: 400">08 設定 (この端末だけ)</h2>
-      <fieldset style="margin: 0; border: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 13px">
-        <legend style="font-size: 12px; font-weight: 700; color: #a1a1aa; padding: 0 0 6px">LLM の経路</legend>
-        <label style="display: flex; gap: 8px; align-items: center"><input type="radio" name="route"> サーバー (既定)</label>
-        <label style="display: flex; gap: 8px; align-items: center"><input type="radio" name="route" checked=""> ローカル (この PC の中継)</label>
-        <label for="relay" style="font-size: 12px; color: #a1a1aa; margin-top: 4px">中継の URL</label>
-        <input id="relay" class="m" value="http://127.0.0.1:XXXX" style="background: #141414; border: 1px solid #a1a1aa; color: #fafafa; padding: 6px 8px; font-size: 12px; outline: none">
-        <span style="font-size: 12px; color: #a1a1aa"><span class="m" style="color: #ef4444">!</span> 接続できません</span>
-      </fieldset>
-      <div style="display: flex; flex-direction: column; gap: 4px; font-size: 13px">
-        <span style="font-size: 12px; font-weight: 700; color: #a1a1aa">本文ファイルの同期先フォルダー</span>
-        <span class="m" style="font-size: 12px">~/src/blog/content</span>
-      </div>
-      <div style="display: flex; align-items: center; gap: 10px; border-top: 1px solid #2a2a2a; padding-top: 10px; font-size: 12px">
-        <span style="color: #a1a1aa; flex: 1">未保存の変更あり</span>
-        <button style="background: #fafafa; color: #0a0a0a; font-weight: 700; padding: 4px 12px">保存</button>
       </div>
     </section>
   </div>

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja"><head>
 <meta charset="utf-8">
-<title>依頼と提案 (iPhone)</title>
+<title>本文の提案 (iPhone)</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -21,7 +21,7 @@ input{font:inherit}
     <a href="Articles.dc.html" aria-label="記事一覧" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #fafafa; font-size: 20px">‹</a>
     <span style="flex: 1; min-width: 0; font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">SQLite を CRDT で同期する…</span>
     <span class="m" style="font-size: 11px; color: #a1a1aa">● 同期済み</span>
-    <button aria-label="その他" style="width: 44px; height: 44px; font-size: 18px; color: #a1a1aa">⋯</button>
+    <button style="height: 44px; padding: 0 8px; font-size: 14px; white-space: nowrap">書き出し</button>
   </header>
 
   <div style="flex: 1; overflow: hidden; padding: 20px 18px; display: flex; flex-direction: column; gap: 14px; font-size: 16px; line-height: 1.9">
@@ -32,12 +32,13 @@ input{font:inherit}
 
   <div style="flex: none; border-top: 1px solid #a1a1aa; background: #141414; padding: 12px 14px 28px; display: flex; flex-direction: column; gap: 10px">
     <div style="display: flex; align-items: center; gap: 8px; font-size: 12px">
-      <span class="m" style="color: #a1a1aa; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis"><span style="color: #ef4444">&gt;</span> 例を 1 つ足して · 段落を置き換え</span>
+      <span class="m" style="color: #a1a1aa; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis"></span>
       <button aria-label="前の提案" style="width: 44px; height: 32px; border: 1px solid #2a2a2a">‹</button>
       <span class="m" style="color: #a1a1aa">1/2</span>
       <button aria-label="次の提案" style="width: 44px; height: 32px; border: 1px solid #2a2a2a">›</button>
     </div>
-    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+    <span style="font-size: 13px; line-height: 1.7; color: #a1a1aa">例がないと、競合の煩わしさが伝わらないため</span>
+    <div style="display: grid;grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
       <button style="height: 48px; border: 1px solid #2a2a2a; font-size: 15px">却下</button>
       <button style="height: 48px; background: #fafafa; color: #0a0a0a; font-weight: 700; font-size: 15px">採用</button>
     </div>

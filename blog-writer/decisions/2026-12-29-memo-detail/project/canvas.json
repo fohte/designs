@@ -1,0 +1,148 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-24T17:07:59Z"
+  },
+  "title": "blog-writer メモの一覧と詳細",
+  "launch": {
+    "view": "canvas",
+    "page": "options"
+  },
+  "pages": [
+    {
+      "id": "options",
+      "name": "PC の 3 案"
+    },
+    {
+      "id": "width",
+      "name": "列の幅の変え方"
+    },
+    {
+      "id": "phone",
+      "name": "iPhone"
+    },
+    {
+      "id": "states",
+      "name": "メモの状態"
+    },
+    {
+      "id": "current",
+      "name": "今の画面"
+    }
+  ],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 920,
+      "title": "列を広げて切り替える: 一覧",
+      "page": "options"
+    },
+    "switch-detail.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 920,
+      "title": "列を広げて切り替える: 詳細 (開いたときだけ広げる案も同じ)",
+      "page": "options"
+    },
+    "split.dc.html": {
+      "x": 0,
+      "y": 1040,
+      "w": 1440,
+      "h": 920,
+      "title": "一覧の下に詳細を開く",
+      "page": "options"
+    },
+    "widen-list.dc.html": {
+      "x": 0,
+      "y": 2080,
+      "w": 1440,
+      "h": 920,
+      "title": "開いたときだけ広げる: 一覧",
+      "page": "options"
+    },
+    "width-drag.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 920,
+      "title": "境界をドラッグして変える (640px へ広げている途中)",
+      "page": "width"
+    },
+    "width-steps.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 920,
+      "title": "3 段階のボタンで変える (広い)",
+      "page": "width"
+    },
+    "PhoneMemo.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone メモの一覧",
+      "page": "phone"
+    },
+    "PhoneMemoDetail.dc.html": {
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone メモを開いたところ",
+      "page": "phone"
+    },
+    "PhoneMemoReadonly.dc.html": {
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone 変換前のメモ",
+      "page": "phone"
+    },
+    "MemoStates.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1584,
+      "h": 700,
+      "title": "メモの状態",
+      "page": "states"
+    },
+    "memo-detail-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 920,
+      "title": "今の執筆画面",
+      "page": "current"
+    },
+    "memo-detail-current-phone.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "今の iPhone のメモ",
+      "page": "current"
+    }
+  },
+  "notes": {},
+  "designSystems": [],
+  "order": [
+    "Main.dc.html",
+    "switch-detail.dc.html",
+    "split.dc.html",
+    "widen-list.dc.html",
+    "width-drag.dc.html",
+    "width-steps.dc.html",
+    "PhoneMemo.dc.html",
+    "PhoneMemoDetail.dc.html",
+    "PhoneMemoReadonly.dc.html",
+    "MemoStates.dc.html",
+    "memo-detail-current.dc.html",
+    "memo-detail-current-phone.dc.html"
+  ]
+}

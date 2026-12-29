@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<title>メモの状態</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#0a0a0a}
+a{color:#ef4444;text-decoration:none}a:hover{text-decoration:underline}
+.m{font-family:'JetBrains Mono','IBM Plex Mono',ui-monospace,monospace}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+input{font:inherit}
+kbd{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;border:1px solid #2a2a2a;border-radius:2px;padding:0 4px;color:#a1a1aa;background:#141414}
+</style>
+</helmet>
+<div style="width: 1584px; height: 700px; box-sizing: border-box; padding: 32px 40px; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; display: grid; grid-template-columns: repeat(3, 480px); gap: 32px; align-items: start">
+
+  <section style="display: flex; flex-direction: column; gap: 10px">
+    <span class="m" style="font-size: 12px; color: #a1a1aa">⋯ を開いたところと、「削除したメモ」を開いたところ</span>
+    <div style="border: 1px solid #2a2a2a; padding: 6px 0 10px; display: flex; flex-direction: column; font-size: 14px; line-height: 1.6">
+      <ul style="list-style: none; margin: 0; padding: 0 6px">
+        <li style="display: flex; gap: 8px; align-items: flex-start; padding: 8px; border-bottom: 1px solid #1f1f1f"><button style="flex: 1; min-width: 0; text-align: left; display: flex; flex-direction: column"><span style="font-weight: 700">Safari でストレージが消える条件</span><span style="font-size: 12px; color: #a1a1aa; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">7 日間使わないサイトのデータは消えることがある。ホーム画面に足した PWA は対象外と書いてある</span></button><button aria-label="メモの操作" style="flex: none; width: 24px; color: #a1a1aa">⋯</button></li>
+        <li style="position: relative; display: flex; gap: 8px; align-items: flex-start; padding: 8px; border-bottom: 1px solid #1f1f1f; background: #141414"><button style="flex: 1; min-width: 0; text-align: left"><span style="font-weight: 700">LWW と比べてどこが楽だったか</span></button><button aria-label="メモの操作" aria-expanded="true" style="flex: none; width: 24px">⋯</button>
+          <div role="menu" aria-label="メモの操作" style="position: absolute; right: 8px; top: 34px; z-index: 2; width: 120px; border: 1px solid #a1a1aa; background: #141414; padding: 4px; display: flex; flex-direction: column; font-size: 13px"><button role="menuitem" style="text-align: left; padding: 6px 10px; background: #1f1f1f">上へ</button><button role="menuitem" style="text-align: left; padding: 6px 10px">下へ</button><button role="menuitem" style="text-align: left; padding: 6px 10px">削除</button></div>
+        </li>
+        <li style="display: flex; gap: 8px; align-items: flex-start; padding: 8px; border-bottom: 1px solid #1f1f1f"><button style="flex: 1; min-width: 0; text-align: left; display: flex; flex-direction: column"><span style="font-weight: 700">cr-sqlite の更新手順と計測の記録</span><span style="font-size: 12px; color: #a1a1aa; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">更新すると端末側の拡張とサーバー側の拡張の両方を入れ替えることになる。片方だけ新しいと</span></button><button aria-label="メモの操作" style="flex: none; width: 24px; color: #a1a1aa">⋯</button></li>
+        <li style="display: flex; gap: 8px; align-items: flex-start; padding: 8px; border-bottom: 1px solid #1f1f1f"><button style="flex: 1; min-width: 0; text-align: left"><span style="display: block; color: #a1a1aa; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">同期は開いている間だけ動かすことにした。iPhone ではバックグラウンドの処理がいつ止まるか分からず、</span></button><button aria-label="メモの操作" style="flex: none; width: 24px; color: #a1a1aa">⋯</button></li>
+      </ul>
+      <button aria-expanded="true" style="align-self: flex-start; padding: 10px 14px; font-size: 12px; color: #a1a1aa"><span class="m" aria-hidden="true">▾</span> 削除したメモ <span class="m" style="font-size: 11px">2</span></button>
+      <ul aria-label="削除したメモ" style="list-style: none; margin: 0; padding: 0 6px; color: #a1a1aa">
+        <li style="display: flex; gap: 8px; align-items: center; padding: 8px; border-top: 1px solid #1f1f1f"><span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-weight: 700">サーバーで合流させる案</span><span style="font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">端末は差分を送るだけにして、合流はサーバーで行う。圏外では画面が揃わない</span></span><button style="flex: none; border: 1px solid #2a2a2a; padding: 2px 10px; font-size: 12px; color: #fafafa">戻す</button></li>
+        <li style="display: flex; gap: 8px; align-items: center; padding: 8px; border-top: 1px solid #1f1f1f"><span style="flex: 1; min-width: 0; font-weight: 700">用語集を付けるか</span><button style="flex: none; border: 1px solid #2a2a2a; padding: 2px 10px; font-size: 12px; color: #fafafa">戻す</button></li>
+      </ul>
+    </div>
+    <p style="margin: 0; font-size: 12px; line-height: 1.8; color: #a1a1aa">タイトルが空のメモは、本文の始まりを灰色で出す。本文が空のメモは 1 行になる。上へ・下へを押してもメニューは開いたままで、続けて動かせる。</p>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 10px">
+    <span class="m" style="font-size: 12px; color: #a1a1aa">タイトルが空のメモを開いたところ</span>
+    <div style="border: 1px solid #2a2a2a; display: flex; flex-direction: column">
+      <div style="display: flex; align-items: center; height: 40px; padding: 0 14px; border-bottom: 1px solid #1f1f1f; font-size: 12px"><button style="height: 40px; padding-right: 12px">‹ 一覧</button><span style="flex: 1"></span><button style="height: 40px; padding-left: 12px; color: #a1a1aa">削除</button></div>
+      <div style="padding: 16px 18px 24px; display: flex; flex-direction: column; gap: 12px">
+        <span style="font-size: 18px; line-height: 1.5; font-weight: 700; color: #71717a">タイトル</span>
+        <p style="margin: 0; font-size: 14px; line-height: 1.8">同期は開いている間だけ動かすことにした。iPhone ではバックグラウンドの処理がいつ止まるか分からず、動いているつもりで止まっているほうが困る。</p>
+      </div>
+    </div>
+    <span class="m" style="font-size: 12px; color: #a1a1aa; margin-top: 14px">本文が空のメモを開いたところ</span>
+    <div style="border: 1px solid #2a2a2a; display: flex; flex-direction: column">
+      <div style="display: flex; align-items: center; height: 40px; padding: 0 14px; border-bottom: 1px solid #1f1f1f; font-size: 12px"><button style="height: 40px; padding-right: 12px">‹ 一覧</button><span style="flex: 1"></span><button style="height: 40px; padding-left: 12px; color: #a1a1aa">削除</button></div>
+      <div style="padding: 16px 18px 24px; display: flex; flex-direction: column; gap: 12px">
+        <span style="font-size: 18px; line-height: 1.5; font-weight: 700">LWW と比べてどこが楽だったか</span>
+        <p style="margin: 0; font-size: 14px; line-height: 1.8; color: #71717a"><span style="display: inline-block; width: 1px; height: 1.2em; background: #fafafa; vertical-align: text-bottom" aria-hidden="true"></span>本文 (Markdown)</p>
+      </div>
+    </div>
+    <span class="m" style="font-size: 12px; color: #a1a1aa; margin-top: 14px">メモがないとき</span>
+    <div style="border: 1px solid #2a2a2a; padding: 14px; display: flex; flex-direction: column; gap: 6px">
+      <span style="font-size: 11px; color: #a1a1aa">メモを足す <kbd>⌘⇧M</kbd></span>
+      <span style="background: #141414; border: 1px solid #2a2a2a; color: #71717a; padding: 9px 10px; font-size: 14px">思いついたことを書いて Enter</span>
+      <span style="padding: 8px 0 4px; font-size: 14px; color: #a1a1aa">メモはありません。</span>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 10px">
+    <span class="m" style="font-size: 12px; color: #a1a1aa">まだ変換されていないメモを開いたところ (読み取り専用)</span>
+    <div style="border: 1px solid #2a2a2a; display: flex; flex-direction: column">
+      <div style="display: flex; align-items: center; height: 40px; padding: 0 14px; border-bottom: 1px solid #1f1f1f; font-size: 12px"><button style="height: 40px; padding-right: 12px">‹ 一覧</button></div>
+      <div style="padding: 14px 18px 24px; display: flex; flex-direction: column; gap: 14px">
+        <div style="border: 1px solid #2a2a2a; background: #141414; padding: 10px 12px; font-size: 13px; line-height: 1.7; color: #a1a1aa">このメモはまだ編集できません。同期が終わると、編集できるようになります。</div>
+        <p style="margin: 0; font-size: 14px; line-height: 1.8; white-space: pre-wrap">記事の最後に、ほかの方式を選んだほうがよい場合も書く。
+
+複数人で同じ文を同時に書くなら、文字単位で合流させる方式のほうが向いている。今回は 1 人で複数の端末から書くだけなので、行単位で足りた。</p>
+      </div>
+    </div>
+    <p style="margin: 0; font-size: 12px; line-height: 1.8; color: #a1a1aa">全文をそのまま出し、タイトルの欄と「削除」は出さない。一覧ではタイトルが空のメモと同じ見た目にし、⋯ は出さない。</p>
+    <span class="m" style="margin-top: 14px; font-size: 12px; color: #a1a1aa">列の幅</span>
+    <p style="margin: 0; font-size: 12px; line-height: 1.8; color: #a1a1aa">最初は 480px。左の境界をドラッグして、340px から、本文に 480px 残るところまで変えられる。境界に重ねると線が白くなり、カーソルが ↔ に変わる。ダブルクリックで 480px に戻り、境界にフォーカスすると ← → でも動く。一覧、詳細、資料で同じ幅を使い、端末ごとに覚える。</p>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1584,"height":700}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body></html>

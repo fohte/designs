@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<title>メモの一覧 (iPhone)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#0a0a0a}
+a{color:#ef4444;text-decoration:none}a:hover{text-decoration:underline}
+.m{font-family:'JetBrains Mono','IBM Plex Mono',ui-monospace,monospace}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+input{font:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; overflow: hidden; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; display: flex; flex-direction: column">
+  <header style="display: flex; align-items: center; gap: 8px; padding: 0 8px 0 18px; height: 52px; border-bottom: 1px solid #2a2a2a; flex: none">
+    <span style="flex: 1; font-size: 16px; font-weight: 700">メモ</span>
+    <a href="#" style="height: 44px; padding: 0 12px; display: flex; align-items: center; color: #fafafa; font-size: 14px">閉じる</a>
+  </header>
+
+  <div style="flex: none; padding: 12px 18px">
+    <input aria-label="メモを足す" placeholder="メモを足す" style="width: 100%; height: 44px; box-sizing: border-box; background: #141414; border: 1px solid #2a2a2a; color: #fafafa; padding: 0 12px; font-size: 16px; outline: none">
+  </div>
+
+  <div style="flex: 1; min-height: 0; overflow: hidden; font-size: 15px; line-height: 1.6">
+    <ul style="list-style: none; margin: 0; padding: 0">
+      <li style="position: relative; display: flex; align-items: center; gap: 10px; min-height: 64px; padding: 0 8px 0 18px; border-bottom: 1px solid #1f1f1f"><button style="flex: 1; min-width: 0; min-height: 52px; text-align: left; display: flex; flex-direction: column; justify-content: center"><span style="align-self: stretch; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Safari でストレージが消える条件</span><span style="align-self: stretch; font-size: 13px; color: #a1a1aa; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">7 日間使わないサイトのデータは消えることがある。ホーム画面に足した</span></button><button aria-label="メモの操作" style="flex: none; width: 44px; height: 44px; color: #a1a1aa">⋯</button></li>
+      <li style="position: relative; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 8px 0 18px; border-bottom: 1px solid #1f1f1f; background: #141414"><button style="flex: 1; min-width: 0; min-height: 52px; text-align: left; display: flex; flex-direction: column; justify-content: center"><span style="align-self: stretch; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">LWW と比べてどこが楽だったか</span></button><button aria-label="メモの操作" style="flex: none; width: 44px; height: 44px; color: #a1a1aa">⋯</button><div role="menu" aria-label="メモの操作" style="position: absolute; right: 8px; top: 48px; z-index: 2; width: 160px; border: 1px solid #a1a1aa; background: #141414; padding: 4px; display: flex; flex-direction: column; font-size: 14px"><button role="menuitem" style="height: 44px; padding: 0 12px; text-align: left">上へ</button><button role="menuitem" style="height: 44px; padding: 0 12px; text-align: left">下へ</button><button role="menuitem" style="height: 44px; padding: 0 12px; text-align: left">削除</button></div></li>
+      <li style="position: relative; display: flex; align-items: center; gap: 10px; min-height: 64px; padding: 0 8px 0 18px; border-bottom: 1px solid #1f1f1f"><button style="flex: 1; min-width: 0; min-height: 52px; text-align: left; display: flex; flex-direction: column; justify-content: center"><span style="align-self: stretch; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">cr-sqlite の更新手順と計測の記録</span><span style="align-self: stretch; font-size: 13px; color: #a1a1aa; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">更新すると端末側の拡張とサーバー側の拡張の両方を入れ替えることになる</span></button><button aria-label="メモの操作" style="flex: none; width: 44px; height: 44px; color: #a1a1aa">⋯</button></li>
+      <li style="position: relative; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 8px 0 18px; border-bottom: 1px solid #1f1f1f"><button style="flex: 1; min-width: 0; min-height: 52px; text-align: left; display: flex; flex-direction: column; justify-content: center"><span style="align-self: stretch; color: #a1a1aa; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">同期は開いている間だけ動かすことにした。iPhone ではバックグラウンドの</span></button><button aria-label="メモの操作" style="flex: none; width: 44px; height: 44px; color: #a1a1aa">⋯</button></li>
+      <li style="position: relative; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 8px 0 18px; border-bottom: 1px solid #1f1f1f"><button style="flex: 1; min-width: 0; min-height: 52px; text-align: left; display: flex; flex-direction: column; justify-content: center"><span style="align-self: stretch; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">ベンチの数字は取り直す</span></button><button aria-label="メモの操作" style="flex: none; width: 44px; height: 44px; color: #a1a1aa">⋯</button></li>
+      <li style="position: relative; display: flex; align-items: center; gap: 10px; min-height: 64px; padding: 0 8px 0 18px; border-bottom: 1px solid #1f1f1f"><button style="flex: 1; min-width: 0; min-height: 52px; text-align: left; display: flex; flex-direction: column; justify-content: center"><span style="align-self: stretch; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">変更ログの流れを図にしたい</span><span style="align-self: stretch; font-size: 13px; color: #a1a1aa; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">端末 → サーバー → 端末の順に、1 件の編集がどう伝わるかを</span></button><button aria-label="メモの操作" style="flex: none; width: 44px; height: 44px; color: #a1a1aa">⋯</button></li>
+      <li style="position: relative; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 8px 0 18px; border-bottom: 1px solid #1f1f1f"><button style="flex: 1; min-width: 0; min-height: 52px; text-align: left; display: flex; flex-direction: column; justify-content: center"><span style="align-self: stretch; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">書き出しは PR にしたい</span></button><button aria-label="メモの操作" style="flex: none; width: 44px; height: 44px; color: #a1a1aa">⋯</button></li>
+      <li style="position: relative; display: flex; align-items: center; gap: 10px; min-height: 64px; padding: 0 8px 0 18px; border-bottom: 1px solid #1f1f1f"><button style="flex: 1; min-width: 0; min-height: 52px; text-align: left; display: flex; flex-direction: column; justify-content: center"><span style="align-self: stretch; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">競合ダイアログが嫌だった</span><span style="align-self: stretch; font-size: 13px; color: #a1a1aa; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">電車で足したメモと、PC で直した見出しがぶつかるたびに出ていた</span></button><button aria-label="メモの操作" style="flex: none; width: 44px; height: 44px; color: #a1a1aa">⋯</button></li>
+      <li style="position: relative; display: flex; align-items: center; gap: 10px; min-height: 64px; padding: 0 8px 0 18px; border-bottom: 1px solid #1f1f1f"><button style="flex: 1; min-width: 0; min-height: 52px; text-align: left; display: flex; flex-direction: column; justify-content: center"><span style="align-self: stretch; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">前提</span><span style="align-self: stretch; font-size: 13px; color: #a1a1aa; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">想定読者: 個人開発で同期の仕組みを作ろうとしている人</span></button><button aria-label="メモの操作" style="flex: none; width: 44px; height: 44px; color: #a1a1aa">⋯</button></li>
+      <li style="position: relative; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 8px 0 18px; border-bottom: 1px solid #1f1f1f"><button style="flex: 1; min-width: 0; min-height: 52px; text-align: left; display: flex; flex-direction: column; justify-content: center"><span style="align-self: stretch; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">LWW でも同期そのものはできる</span></button><button aria-label="メモの操作" style="flex: none; width: 44px; height: 44px; color: #a1a1aa">⋯</button></li>
+      <li style="position: relative; display: flex; align-items: center; gap: 10px; min-height: 64px; padding: 0 8px 0 18px; border-bottom: 1px solid #1f1f1f"><button style="flex: 1; min-width: 0; min-height: 52px; text-align: left; display: flex; flex-direction: column; justify-content: center"><span style="align-self: stretch; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">サーバーはテーブルの中身を見ない</span><span style="align-self: stretch; font-size: 13px; color: #a1a1aa; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">認証と保存だけを持つ</span></button><button aria-label="メモの操作" style="flex: none; width: 44px; height: 44px; color: #a1a1aa">⋯</button></li>
+    </ul>
+    <button aria-expanded="false" style="height: 48px; padding: 0 18px; font-size: 13px; color: #a1a1aa"><span class="m" aria-hidden="true">▸</span> 削除したメモ <span class="m" style="font-size: 11px">1</span></button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+
+
+</body></html>

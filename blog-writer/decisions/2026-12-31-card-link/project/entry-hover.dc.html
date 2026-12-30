@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<title>カードの右上のボタンから開く</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#0a0a0a}
+a{color:#ef4444;text-decoration:none}
+.m{font-family:'JetBrains Mono','IBM Plex Mono',ui-monospace,monospace}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+input,textarea{font:inherit}
+input::placeholder,textarea::placeholder{color:#71717a;opacity:1}
+kbd{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;border:1px solid #2a2a2a;background:#1f1f1f;color:#a1a1aa;padding:0 4px;border-radius:3px}
+p{margin:0}
+</style>
+</helmet>
+<div style="width: 1250px; height: 640px; box-sizing: border-box; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; padding: 28px 32px; display: flex; gap: 48px; align-items: flex-start; overflow: hidden">
+<section style="flex: none; width: 700px; display: flex; flex-direction: column; gap: 14px">
+<span class="m" style="font-size: 12px; color: #a1a1aa">PC · 普段 (今と同じ)</span>
+<p style="font-size: 16px; line-height: 1.95">競合しないデータ構造の考え方は、次の記事がいちばん分かりやすかった。</p>
+<div style="position: relative; display: flex; align-items: center; gap: 24px; border: 1px solid #2a2a2a; padding: 16px; line-height: 1.5; ">
+<div role="img" aria-label="カードの画像" style="flex: none; width: 200px; height: 112px; background: repeating-linear-gradient(135deg, #1f1f1f 0 10px, #2a2a2a 10px 20px)"></div>
+<div style="flex: 1; min-width: 0"><p class="m" style="font-size: 15px; font-weight: 700; overflow-wrap: anywhere">CRDT 入門 | Example Dev Blog</p><p style="font-size: 14px; color: #a1a1aa">example.dev</p>
+<p style="margin-top: 4px; font-size: 12px; color: #d4d4d8">競合を起こさずに合流できるデータ構造を、カウンターとテキストの 2 つの例で説明します。</p>
+</div></div>
+<p style="font-size: 16px; line-height: 1.95">この記事の例を、そのままブロックの並びに当てはめる。</p>
+<div style="height: 12px"></div>
+<span class="m" style="font-size: 12px; color: #a1a1aa">PC · カードにポインターを重ねたところ</span>
+<p style="font-size: 16px; line-height: 1.95">競合しないデータ構造の考え方は、次の記事がいちばん分かりやすかった。</p>
+<div style="position: relative; display: flex; align-items: center; gap: 24px; border: 1px solid #2a2a2a; padding: 16px; line-height: 1.5; border-color: #a1a1aa">
+<div role="img" aria-label="カードの画像" style="flex: none; width: 200px; height: 112px; background: repeating-linear-gradient(135deg, #1f1f1f 0 10px, #2a2a2a 10px 20px)"></div>
+<div style="flex: 1; min-width: 0"><p class="m" style="font-size: 15px; font-weight: 700; overflow-wrap: anywhere">CRDT 入門 | Example Dev Blog</p><p style="font-size: 14px; color: #a1a1aa">example.dev</p>
+<p style="margin-top: 4px; font-size: 12px; color: #d4d4d8">競合を起こさずに合流できるデータ構造を、カウンターとテキストの 2 つの例で説明します。</p>
+</div><button style="position: absolute; right: 8px; top: 8px; border: 1px solid #a1a1aa; background: #0a0a0a; padding: 2px 10px; font-size: 12px">編集</button></div>
+<p style="font-size: 16px; line-height: 1.95">この記事の例を、そのままブロックの並びに当てはめる。</p>
+</section>
+<section style="flex: none; width: 390px; display: flex; flex-direction: column; gap: 14px">
+<span class="m" style="font-size: 12px; color: #a1a1aa">iPhone · いつも右上に ⋯ を出す</span>
+<div style="border: 1px solid #2a2a2a; width: 390px; height: 480px; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column">
+<div style="padding: 20px 18px; display: flex; flex-direction: column; gap: 14px">
+<p style="font-size: 16px; line-height: 1.95">競合しないデータ構造の考え方は、次の記事がいちばん分かりやすかった。</p>
+<div style="position: relative; display: flex; align-items: center; gap: 16px; border: 1px solid #2a2a2a; padding: 16px; line-height: 1.5; padding-right: 44px">
+<div role="img" aria-label="カードの画像" style="flex: none; width: 104px; height: 72px; background: repeating-linear-gradient(135deg, #1f1f1f 0 10px, #2a2a2a 10px 20px)"></div>
+<div style="flex: 1; min-width: 0"><p class="m" style="font-size: 15px; font-weight: 700; overflow-wrap: anywhere">CRDT 入門 | Example Dev Blog</p><p style="font-size: 14px; color: #a1a1aa">example.dev</p>
+<p style="margin-top: 4px; font-size: 12px; color: #d4d4d8">競合を起こさずに合流できるデータ構造を、カウンターとテキストの 2 つの例で説明します。</p>
+</div><button aria-label="カードの内容を編集" style="position: absolute; right: 0; top: 0; width: 44px; height: 44px; font-size: 16px; color: #a1a1aa">⋯</button></div>
+<p style="font-size: 16px; line-height: 1.95">この記事の例を、そのままブロックの並びに当てはめる。</p></div></div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1250,"height":640}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body></html>

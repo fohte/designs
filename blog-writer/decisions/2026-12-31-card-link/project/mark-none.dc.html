@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<title>何も知らせない (今と同じ)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#0a0a0a}
+a{color:#ef4444;text-decoration:none}
+.m{font-family:'JetBrains Mono','IBM Plex Mono',ui-monospace,monospace}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+input,textarea{font:inherit}
+input::placeholder,textarea::placeholder{color:#71717a;opacity:1}
+kbd{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;border:1px solid #2a2a2a;background:#1f1f1f;color:#a1a1aa;padding:0 4px;border-radius:3px}
+p{margin:0}
+</style>
+</helmet>
+<div style="width: 1250px; height: 740px; box-sizing: border-box; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; padding: 28px 32px; display: flex; gap: 48px; align-items: flex-start; overflow: hidden">
+<section style="flex: none; width: 700px; display: flex; flex-direction: column; gap: 10px">
+<span class="m" style="font-size: 12px; color: #a1a1aa">自動取得の値</span>
+<div style="position: relative; display: flex; align-items: center; gap: 24px; border: 1px solid #2a2a2a; padding: 16px; line-height: 1.5; ">
+<div role="img" aria-label="カードの画像" style="flex: none; width: 200px; height: 112px; background: repeating-linear-gradient(135deg, #1f1f1f 0 10px, #2a2a2a 10px 20px)"></div>
+<div style="flex: 1; min-width: 0"><p class="m" style="font-size: 15px; font-weight: 700; overflow-wrap: anywhere">CRDT 入門 | Example Dev Blog</p><p style="font-size: 14px; color: #a1a1aa">example.dev</p>
+<p style="margin-top: 4px; font-size: 12px; color: #d4d4d8">競合を起こさずに合流できるデータ構造を、カウンターとテキストの 2 つの例で説明します。</p>
+</div></div>
+<div style="height: 8px"></div>
+<span class="m" style="font-size: 12px; color: #a1a1aa">タイトルを手動で指定</span>
+<div style="position: relative; display: flex; align-items: center; gap: 24px; border: 1px solid #2a2a2a; padding: 16px; line-height: 1.5; ">
+<div role="img" aria-label="カードの画像" style="flex: none; width: 200px; height: 112px; background: repeating-linear-gradient(135deg, #1f1f1f 0 10px, #2a2a2a 10px 20px)"></div>
+<div style="flex: 1; min-width: 0"><p class="m" style="font-size: 15px; font-weight: 700; overflow-wrap: anywhere">CRDT 入門: 競合しないデータ構造</p><p style="font-size: 14px; color: #a1a1aa">example.dev</p>
+<p style="margin-top: 4px; font-size: 12px; color: #d4d4d8">競合を起こさずに合流できるデータ構造を、カウンターとテキストの 2 つの例で説明します。</p>
+</div></div>
+<div style="height: 8px"></div>
+<span class="m" style="font-size: 12px; color: #a1a1aa">取得に失敗</span>
+<div>
+<div style="position: relative; display: flex; align-items: center; gap: 24px; border: 1px solid #2a2a2a; padding: 16px; line-height: 1.5; ">
+<div style="flex: 1; min-width: 0"><p class="m" style="font-size: 15px; font-weight: 700; overflow-wrap: anywhere">https://example.dev/blog/crdt-intro</p><p style="font-size: 14px; color: #a1a1aa">example.dev</p>
+</div></div>
+</div>
+<div style="height: 8px"></div>
+<span class="m" style="font-size: 12px; color: #a1a1aa">取得に失敗したが、手動で指定済み</span>
+<div style="position: relative; display: flex; align-items: center; gap: 24px; border: 1px solid #2a2a2a; padding: 16px; line-height: 1.5; ">
+<div style="flex: 1; min-width: 0"><p class="m" style="font-size: 15px; font-weight: 700; overflow-wrap: anywhere">CRDT 入門: 競合しないデータ構造</p><p style="font-size: 14px; color: #a1a1aa">example.dev</p>
+</div></div>
+</section>
+<section style="flex: none; width: 390px; display: flex; flex-direction: column; gap: 10px">
+<span class="m" style="font-size: 12px; color: #a1a1aa">iPhone · タイトルを手動で指定</span>
+<div style="position: relative; display: flex; align-items: center; gap: 16px; border: 1px solid #2a2a2a; padding: 16px; line-height: 1.5; ">
+<div role="img" aria-label="カードの画像" style="flex: none; width: 104px; height: 72px; background: repeating-linear-gradient(135deg, #1f1f1f 0 10px, #2a2a2a 10px 20px)"></div>
+<div style="flex: 1; min-width: 0"><p class="m" style="font-size: 15px; font-weight: 700; overflow-wrap: anywhere">CRDT 入門: 競合しないデータ構造</p><p style="font-size: 14px; color: #a1a1aa">example.dev</p>
+<p style="margin-top: 4px; font-size: 12px; color: #d4d4d8">競合を起こさずに合流できるデータ構造を、カウンターとテキストの 2 つの例で説明します。</p>
+</div></div>
+<div style="height: 8px"></div>
+<span class="m" style="font-size: 12px; color: #a1a1aa">iPhone · 取得に失敗</span>
+<div>
+<div style="position: relative; display: flex; align-items: center; gap: 16px; border: 1px solid #2a2a2a; padding: 16px; line-height: 1.5; ">
+<div style="flex: 1; min-width: 0"><p class="m" style="font-size: 15px; font-weight: 700; overflow-wrap: anywhere">https://example.dev/blog/crdt-intro</p><p style="font-size: 14px; color: #a1a1aa">example.dev</p>
+</div></div>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1250,"height":740}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body></html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<title>今と同じ入力欄に、設定済みの値を入れておく</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#0a0a0a}
+a{color:#ef4444;text-decoration:none}
+.m{font-family:'JetBrains Mono','IBM Plex Mono',ui-monospace,monospace}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+input,textarea{font:inherit}
+p{margin:0}
+kbd{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;border:1px solid #2a2a2a;border-radius:2px;padding:0 4px;color:#a1a1aa;background:#141414}
+del{color:#f87171;background:rgba(248,113,113,.12)}
+ins{color:#4ade80;text-underline-offset:5px;background:rgba(74,222,128,.12)}
+</style>
+</helmet>
+<div style="width: 1262px; height: 720px; box-sizing: border-box; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; padding: 28px 32px; display: flex; gap: 48px; align-items: flex-start; overflow: hidden">
+<section style="flex: none; width: 760px; display: flex; flex-direction: column; gap: 12px">
+<span class="m" style="font-size: 12px; color: #a1a1aa; ">PC · 設定済み</span>
+<div style="position: relative; border: 1px solid #2a2a2a; box-sizing: border-box; padding: 18px 20px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 20px; font-weight: 700">公開先へ PR</span><dl class="m" style="margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 16px; font-size: 12px; color: #a1a1aa; border: 1px solid #2a2a2a; padding: 12px 14px"><dt>リポジトリ</dt><dd style="margin: 0; color: #fafafa">example/blog</dd><dt>取り込み先</dt><dd style="margin: 0; color: #fafafa">main</dd></dl><div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 700; color: #a1a1aa">slug</span><span class="m" style="background: #141414; padding: 8px 10px; font-size: 13px; display: block; box-sizing: border-box; border: 1px solid #2a2a2a">sqlite-crdt-pwa</span></div>
+<button style="align-self: flex-end; background: #fafafa; color: #0a0a0a; font-weight: 700; font-size: 13px; padding: 9px 16px">PR を作成</button>
+</div>
+<span class="m" style="font-size: 12px; color: #a1a1aa; margin-top: 10px">PC · 未設定</span>
+<div style="position: relative; border: 1px solid #2a2a2a; box-sizing: border-box; padding: 18px 20px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 20px; font-weight: 700">公開先へ PR</span><dl class="m" style="margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 16px; font-size: 12px; color: #a1a1aa; border: 1px solid #2a2a2a; padding: 12px 14px"><dt>リポジトリ</dt><dd style="margin: 0; color: #fafafa">example/blog</dd><dt>取り込み先</dt><dd style="margin: 0; color: #fafafa">main</dd></dl><div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 700; color: #a1a1aa">slug</span><span class="m" style="background: #141414; padding: 8px 10px; font-size: 13px; display: block; box-sizing: border-box; border: 1px solid #fafafa"><span style="display: inline-block; width: 1px; height: 1.2em; background: #fafafa; vertical-align: text-bottom" aria-hidden="true"></span></span><span style="font-size: 12px"><span class="m" style="color: #ef4444">!</span> slug が未設定です。決めると PR を作れます。</span></div>
+<button disabled style="align-self: flex-end; background: #2a2a2a; color: #a1a1aa; font-weight: 700; font-size: 13px; padding: 9px 16px">PR を作成</button>
+</div>
+</section>
+<section style="flex: none; width: 390px; display: flex; flex-direction: column; gap: 12px">
+<span class="m" style="font-size: 12px; color: #a1a1aa; ">iPhone · 設定済み</span>
+<div style="position: relative; border: 1px solid #2a2a2a; box-sizing: border-box; padding: 14px 18px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 20px; font-weight: 700">公開先へ PR</span><dl class="m" style="margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 16px; font-size: 12px; color: #a1a1aa; border: 1px solid #2a2a2a; padding: 12px 14px"><dt>リポジトリ</dt><dd style="margin: 0; color: #fafafa">example/blog</dd><dt>取り込み先</dt><dd style="margin: 0; color: #fafafa">main</dd></dl><div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 700; color: #a1a1aa">slug</span><span class="m" style="background: #141414; padding: 8px 10px; font-size: 13px; display: block; box-sizing: border-box; border: 1px solid #2a2a2a">sqlite-crdt-pwa</span></div>
+<button style="align-self: flex-end; background: #fafafa; color: #0a0a0a; font-weight: 700; font-size: 13px; padding: 9px 16px">PR を作成</button>
+</div>
+<span class="m" style="font-size: 12px; color: #a1a1aa; margin-top: 10px">iPhone · 未設定</span>
+<div style="position: relative; border: 1px solid #2a2a2a; box-sizing: border-box; padding: 14px 18px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 20px; font-weight: 700">公開先へ PR</span><dl class="m" style="margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 16px; font-size: 12px; color: #a1a1aa; border: 1px solid #2a2a2a; padding: 12px 14px"><dt>リポジトリ</dt><dd style="margin: 0; color: #fafafa">example/blog</dd><dt>取り込み先</dt><dd style="margin: 0; color: #fafafa">main</dd></dl><div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 700; color: #a1a1aa">slug</span><span class="m" style="background: #141414; padding: 8px 10px; font-size: 13px; display: block; box-sizing: border-box; border: 1px solid #fafafa"><span style="display: inline-block; width: 1px; height: 1.2em; background: #fafafa; vertical-align: text-bottom" aria-hidden="true"></span></span><span style="font-size: 12px"><span class="m" style="color: #ef4444">!</span> slug が未設定です。決めると PR を作れます。</span></div>
+<button disabled style="align-self: flex-end; background: #2a2a2a; color: #a1a1aa; font-weight: 700; font-size: 13px; padding: 9px 16px">PR を作成</button>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1262,"height":720}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body></html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<title>タイトルと slug を 1 件ずつ順に出す</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#0a0a0a}
+a{color:#ef4444;text-decoration:none}
+.m{font-family:'JetBrains Mono','IBM Plex Mono',ui-monospace,monospace}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+input,textarea{font:inherit}
+p{margin:0}
+kbd{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;border:1px solid #2a2a2a;border-radius:2px;padding:0 4px;color:#a1a1aa;background:#141414}
+del{color:#f87171;background:rgba(248,113,113,.12)}
+ins{color:#4ade80;text-underline-offset:5px;background:rgba(74,222,128,.12)}
+</style>
+</helmet>
+<div style="width: 1262px; height: 680px; box-sizing: border-box; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; padding: 28px 32px; display: flex; gap: 48px; align-items: flex-start; overflow: hidden">
+<section style="flex: none; width: 760px; display: flex; flex-direction: column; gap: 12px">
+<span class="m" style="font-size: 12px; color: #a1a1aa; ">PC · 先にタイトルの提案が開く</span>
+<div style="position: relative; border: 1px solid #2a2a2a; box-sizing: border-box; padding: 20px 20px 20px 16px">
+<div style="position: relative; padding-left: 44px"><span class="m" style="position: absolute; left: 0; top: 8px; font-size: 11px; line-height: 20px; color: #0a0a0a; background: #4ade80; padding: 0 5px">提案</span><span style="font-size: 24px; line-height: 1.5; font-weight: 700; ">SQLite を CRDT で同期<del>する</del><ins>し、競合を選ばせない</ins>個人用 PWA を作った</span></div>
+<div style="height: 8px"></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; border: 1px solid #2a2a2a; background: #141414; padding: 8px 10px; font-size: 12px; color: #a1a1aa">
+<span>タイトルを置き換え · 1 / 4</span><span style="flex: 1 1 180px">記事の主張がタイトルに出ていないため</span><button style="border: 1px solid #2a2a2a; padding: 4px 10px; color: #fafafa">却下 <kbd>Esc</kbd></button>
+<button style="background: #fafafa; color: #0a0a0a; padding: 5px 12px; font-weight: 700">採用 <kbd style="background: #e5e5e5; color: #0a0a0a; border-color: #e5e5e5">Tab</kbd></button>
+</div><div style="height: 8px"></div>
+<div class="m" style="position: relative; padding-left: 44px; display: flex; align-items: center; gap: 10px; min-height: 28px; font-size: 13px; color: #a1a1aa"><button class="m" style="position: absolute; left: 0; top: 4px; font-size: 11px; line-height: 18px; color: #4ade80; border: 1px solid #4ade80; padding: 0 4px">提案</button><span>slug</span><span style="color: #fafafa; text-decoration: underline dotted #4ade80 2px; text-underline-offset: 5px">sqlite-crdt-pwa</span></div>
+</div>
+<span class="m" style="font-size: 12px; color: #a1a1aa; margin-top: 10px">タイトルを採用か却下すると、slug の提案が開く</span>
+<div style="position: relative; border: 1px solid #2a2a2a; box-sizing: border-box; padding: 20px 20px 20px 16px">
+<div style="position: relative; padding-left: 44px"><span style="font-size: 24px; line-height: 1.5; font-weight: 700; ">SQLite を CRDT で同期し、競合を選ばせない個人用 PWA を作った</span></div>
+<div class="m" style="position: relative; padding-left: 44px; display: flex; align-items: center; gap: 10px; min-height: 28px; font-size: 13px; color: #a1a1aa"><span class="m" style="position: absolute; left: 0; top: 4px; font-size: 11px; line-height: 20px; color: #0a0a0a; background: #4ade80; padding: 0 5px">提案</span><span>slug</span><span><del>sqlite-crdt-pwa</del> <ins>crdt-sync-without-conflicts</ins></span></div>
+<div style="height: 8px"></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; border: 1px solid #2a2a2a; background: #141414; padding: 8px 10px; font-size: 12px; color: #a1a1aa">
+<span>slug を置き換え · 2 / 4</span><span style="flex: 1 1 180px">新しいタイトルに合わせるため</span><button style="border: 1px solid #2a2a2a; padding: 4px 10px; color: #fafafa">却下 <kbd>Esc</kbd></button>
+<button style="background: #fafafa; color: #0a0a0a; padding: 5px 12px; font-weight: 700">採用 <kbd style="background: #e5e5e5; color: #0a0a0a; border-color: #e5e5e5">Tab</kbd></button>
+</div></div>
+</section>
+<section style="flex: none; width: 390px; display: flex; flex-direction: column; gap: 12px">
+<span class="m" style="font-size: 12px; color: #a1a1aa; ">iPhone · 先にタイトルの提案が開く</span>
+<div style="border: 1px solid #2a2a2a; width: 390px; height: 600px; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column">
+<header style="flex: none; display: flex; align-items: center; gap: 4px; padding: 0 4px; height: 52px; border-bottom: 1px solid #2a2a2a"><span style="width: 44px; text-align: center; font-size: 20px">‹</span>
+<span style="flex: 1; min-width: 0; font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">SQLite を CRDT で同期する個人用 PWA を作った</span>
+<span class="m" style="font-size: 11px; color: #a1a1aa">● 同期済み</span><span style="padding: 0 8px; font-size: 14px">書き出し</span></header>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 22px 18px 0"><h1 style="margin: 0; font-size: 24px; line-height: 1.45">SQLite を CRDT で同期<del>する</del><ins>し、競合を選ばせない</ins>個人用 PWA を作った</h1><div class="m" style="margin-top: 12px; display: flex; gap: 10px; font-size: 13px; line-height: 1.7; color: #a1a1aa"><span>slug</span><span style="min-width: 0; overflow-wrap: anywhere"><span style="color: #fafafa; text-decoration: underline dotted #4ade80 2px; text-underline-offset: 5px">sqlite-crdt-pwa</span></span></div>
+<h2 style="margin: 14px 0 0; font-size: 19px; line-height: 1.5"><span class="m" style="color: #ef4444; font-weight: 400">## </span>はじめに</h2><p style="margin-top: 10px; font-size: 16px; line-height: 1.9">PC と iPhone の両方で使うメモアプリを作った。圏外でも書けて、つながったら勝手に揃う。</p>
+</div>
+<div style="flex: none; border-top: 1px solid #a1a1aa; background: #141414; padding: 12px 14px 24px; display: flex; flex-direction: column; gap: 8px"><div style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #a1a1aa"><span class="m" style="flex: 1">タイトルを置き換え</span><button style="width: 44px; height: 32px; border: 1px solid #2a2a2a; color: #fafafa">‹</button><span class="m">1/4</span><button style="width: 44px; height: 32px; border: 1px solid #2a2a2a; color: #fafafa">›</button></div><span style="font-size: 13px; color: #a1a1aa">記事の主張がタイトルに出ていないため</span><div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px"><button style="height: 48px; border: 1px solid #2a2a2a; font-size: 15px">却下</button><button style="height: 48px; background: #fafafa; color: #0a0a0a; font-weight: 700; font-size: 15px">採用</button></div></div>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1262,"height":680}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body></html>

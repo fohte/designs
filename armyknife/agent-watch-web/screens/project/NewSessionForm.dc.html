@@ -31,7 +31,7 @@ body{margin:0}
 <div role="listbox" aria-label="Directories" style="position: absolute; z-index: 3; top: calc(100% + 6px); left: 0; right: 0; padding: 4px 0; border: 1px solid #3f3f46; background: #1c1c1f"><h2 style="{{recentStyle}}">RECENT</h2><sc-for list="{{dirs}}" as="d" hint-placeholder-count="2"><div role="option" aria-selected="{{d.on}}" style="{{d.style}}"><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap"><span style="{{d.nameStyle}}">{{d.name}}</span> <sc-if value="{{pc}}" hint-placeholder-val="{{ true }}"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8b8b94">{{d.path}}</span></sc-if></span><span style="font-size: 11.5px; color: #8b8b94">{{d.when}}</span></div></sc-for></div></sc-if>
 </div>
 
-<label style="{{wtLabel}}"><span role="checkbox" aria-checked="{{wt}}" aria-label="New worktree from main" style="{{wtBox}}"><sc-if value="{{wt}}" hint-placeholder-val="{{ true }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></sc-if></span>New worktree from main</label>
+<dc-import name="StartFrom" phone="{{phone}}" from="{{from}}" pick="{{pick}}" q="{{fq}}" locked="{{locked}}" focused="{{fromFocus}}" hint-size="100%,60px"></dc-import>
 
 <div style="display: flex; flex-direction: column; gap: 6px"><span style="{{label}}">First message</span>
 <div style="{{boxStyle}}">
@@ -56,7 +56,7 @@ body{margin:0}
 <sc-if value="{{pc}}" hint-placeholder-val="{{ true }}"><div aria-label="Keyboard shortcuts" style="flex: none; height: 36px; display: flex; align-items: center; gap: 14px; padding: 0 16px; border-top: 1px solid #2a2a2a; overflow: hidden; font-size: 11.5px; color: #8b8b94; white-space: nowrap"><sc-for list="{{keys}}" as="it" hint-placeholder-count="4"><span><kbd style="font-family: 'JetBrains Mono', monospace; color: #d4d4d8">{{it.k}}</kbd> {{it.label}}</span></sc-for></div></sc-if>
 </section>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"form":{"editor":"enum","options":["pc","phone"],"default":"pc"},"place":{"editor":"enum","options":["pane","palette"],"default":"pane"},"step":{"editor":"enum","options":["dir","change","message"],"default":"message"},"focus":{"editor":"enum","options":["message","directory","worktree","engine","model","effort","start","none"],"default":"message"},"open":{"editor":"boolean","default":false},"cursor":{"editor":"int","default":-1},"codex":{"editor":"boolean","default":false},"model":{"editor":"int","default":0},"effort":{"editor":"int","default":-1},"models":{"editor":"enum","options":["ok","loading","fail"],"default":"ok"},"worktree":{"editor":"boolean","default":true},"restored":{"editor":"boolean","default":false},"skills":{"editor":"boolean","default":false},"busy":{"editor":"enum","options":["","preparing","starting"],"default":""},"error":{"editor":"text","default":""},"query":{"editor":"text","default":""},"message":{"editor":"text","default":"通知の再送処理を見直したい。\n失敗した配信を 3 回まで再送する"},"images":{"editor":"int","default":0},"w":{"editor":null},"h":{"editor":null},"$preview":{"width":740,"height":520}}'>
+<script type="text/x-dc" data-dc-script data-props='{"form":{"editor":"enum","options":["pc","phone"],"default":"pc"},"place":{"editor":"enum","options":["pane","palette"],"default":"pane"},"step":{"editor":"enum","options":["dir","change","message"],"default":"message"},"focus":{"editor":"enum","options":["message","directory","from","engine","model","effort","start","none"],"default":"message"},"open":{"editor":"boolean","default":false},"cursor":{"editor":"int","default":-1},"codex":{"editor":"boolean","default":false},"model":{"editor":"int","default":0},"effort":{"editor":"int","default":-1},"models":{"editor":"enum","options":["ok","loading","fail"],"default":"ok"},"from":{"editor":"enum","options":["new","none","pr","used","busy","branch"],"default":"new"},"pick":{"editor":"enum","options":["","open","loading","fail","empty"],"default":""},"fq":{"editor":"text","default":""},"restored":{"editor":"boolean","default":false},"skills":{"editor":"boolean","default":false},"busy":{"editor":"enum","options":["","preparing","starting"],"default":""},"error":{"editor":"text","default":""},"query":{"editor":"text","default":""},"message":{"editor":"text","default":"通知の再送処理を見直したい。\n失敗した配信を 3 回まで再送する"},"images":{"editor":"int","default":0},"w":{"editor":null},"h":{"editor":null},"$preview":{"width":740,"height":520}}'>
 class Component extends DCLogic {
   renderVals() {
     const p = this.props;
@@ -100,12 +100,12 @@ class Component extends DCLogic {
     // The field grows with the text, wrapped lines included, and the form scrolls.
     const lines = message.split('\n').reduce((n, l) => n + Math.max(1, Math.ceil([...l].reduce((w, ch) => w + (ch < '\u0100' ? 0.55 : 1), 0) / perLine)), 0);
     const rows = Math.max(phone ? 4 : palette ? 5 : 6, lines);
-    const keys = locked ? [['Esc', 'Close']]
+    const keys = p.pick ? [['↑↓', 'Move'], ['↵', 'Choose'], ['Esc', 'Close']] : locked ? [['Esc', 'Close']]
       : step !== 'message' || p.skills || (open && loaded !== 'fail') ? [['↑↓', 'Move'], ['↵', 'Choose'], ['Esc', 'Close']]
       : open ? [['Tab', 'Retry'], ['Esc', 'Close']]
       : focus === 'message' ? [['↵', 'Start'], ['⇧↵ / ⌥↵', 'New line'], ['Tab', 'Next field'], ['Esc', 'Close']]
       : focus === 'start' ? [['↵', 'Start'], ['Esc', 'Close']]
-      : [['Space', focus === 'worktree' ? 'Toggle' : 'Open'], ['Tab', 'Next field'], ['Esc', 'Close']];
+      : [['Space', 'Open'], ['Tab', 'Next field'], ['Esc', 'Close']];
     const small = 'margin: 0; font-size: ' + (phone ? '12.5px' : '11.5px') + '; text-align: ' + (phone ? 'center' : 'right');
     return {
       phone, pc: !phone,
@@ -123,9 +123,7 @@ class Component extends DCLogic {
       formPad: phone ? '14px 16px' : palette ? '16px' : '28px 24px', gap: phone || palette ? '14px' : '18px',
       label: 'color: #a1a1aa; font-size: ' + (phone ? '13.5px' : '12.5px'),
       dirStyle: 'height: ' + (phone ? '44px' : '36px') + '; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 12px; border: 1px solid #3f3f46; background: #141414; color: #fafafa; font-family: inherit; text-align: left' + ring('directory') + dim,
-      wt: p.worktree ?? true,
-      wtLabel: 'align-self: flex-start; min-height: ' + btn + '; display: flex; align-items: center; gap: 8px; font-size: ' + (phone ? '14px' : '13px') + dim,
-      wtBox: 'flex: none; width: ' + (phone ? '20px' : '16px') + '; height: ' + (phone ? '20px' : '16px') + '; box-sizing: border-box; display: grid; place-items: center; ' + (p.worktree ?? true ? 'background: #fafafa; color: #0a0a0a' : 'border: 1px solid #71717a') + ring('worktree'),
+      from: p.from ?? 'new', pick: p.pick ?? '', fq: p.fq ?? '', fromFocus: focus === 'from',
       boxStyle: 'position: relative; box-sizing: border-box; padding: ' + (phone ? '10px 8px 8px' : '12px 10px 10px') + '; border: 1px solid #3f3f46; background: #141414' + ring('message'),
       hasImages: Number(p.images ?? 0) > 0,
       imgs: Array.from({ length: Number(p.images ?? 0) }, (_, i) => ({ name: 'screenshot-' + (i + 1) + '.png' })),

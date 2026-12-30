@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<title>今の iPhone の資料の詳細</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#0a0a0a}
+a{color:#ef4444;text-decoration:none}a:hover{text-decoration:underline}
+.m{font-family:'JetBrains Mono','IBM Plex Mono',ui-monospace,monospace}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+input{font:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; display: flex; flex-direction: column">
+      <header style="flex: none; display: flex; align-items: center; padding: 0 8px; height: 52px; border-bottom: 1px solid #2a2a2a">
+        <button style="height: 44px; padding: 0 10px; font-size: 15px">‹ 資料</button>
+        <span style="flex: 1"></span>
+        <button style="height: 44px; padding: 0 10px; font-size: 14px; color: #a1a1aa">閉じる</button>
+      </header>
+      <div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 18px; display: flex; flex-direction: column; gap: 16px; font-size: 15px; line-height: 1.8">
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <h2 style="margin: 0; font-size: 19px; line-height: 1.5">cr-sqlite Benchmarks</h2>
+          <span class="m" style="font-size: 11px; color: #a1a1aa">example.dev · 取得 2026-11-04 · 確認後に編集 1</span>
+        </div>
+        <p style="margin: 0; color: #a1a1aa">cr-sqlite の合流にかかる時間を端末ごとに計測したページ。</p>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <button style="min-height: 44px; text-align: left; border: 1px solid #2a2a2a; padding: 8px 12px">1 万行の合流は iPhone 12 で約 0.4 秒</button>
+          <button style="min-height: 44px; text-align: left; border: 1px solid #2a2a2a; padding: 8px 12px">行数に比例して時間が延びる</button>
+        </div>
+        <div style="border-top: 1px solid #2a2a2a; padding-top: 16px; display: flex; flex-direction: column; gap: 12px">
+          <span style="font-weight: 700"><span class="m" style="color: #ef4444; font-weight: 400"># </span>cr-sqlite Benchmarks</span>
+          <span>We measured how long it takes to merge change sets of different sizes on three devices.</span>
+          <span style="font-weight: 700"><span class="m" style="color: #ef4444; font-weight: 400">## </span>Setup</span>
+          <span>Each device starts from an empty database and receives the same change set over the local network. We run every case ten times and report the median.</span>
+          <span style="font-weight: 700"><span class="m" style="color: #ef4444; font-weight: 400">## </span>Results</span>
+          <span>In our setup, merging 10k changes took roughly 400ms on an iPhone 12. The time grows linearly with the number of rows.</span>
+        </div>
+      </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body></html>

@@ -1,0 +1,161 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-31T00:00:00Z"
+  },
+  "title": "blog-writer 執筆中に slug を決める",
+  "launch": {
+    "view": "canvas",
+    "page": "place"
+  },
+  "pages": [
+    {
+      "id": "place",
+      "name": "slug の場所"
+    },
+    {
+      "id": "both",
+      "name": "両方の提案"
+    },
+    {
+      "id": "single",
+      "name": "片方だけの提案"
+    },
+    {
+      "id": "export",
+      "name": "公開画面"
+    },
+    {
+      "id": "reason",
+      "name": "公開できない理由"
+    },
+    {
+      "id": "current",
+      "name": "今の画面"
+    }
+  ],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1262,
+      "h": 640,
+      "title": "タイトルのすぐ下に置く",
+      "page": "place"
+    },
+    "place-header.dc.html": {
+      "x": 0,
+      "y": 760,
+      "w": 1262,
+      "h": 680,
+      "title": "画面の一番上のヘッダーに置く",
+      "page": "place"
+    },
+    "place-outline.dc.html": {
+      "x": 0,
+      "y": 1560,
+      "w": 1262,
+      "h": 600,
+      "title": "「構成」の列に置く",
+      "page": "place"
+    },
+    "both-check.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1262,
+      "h": 680,
+      "title": "まとめて出し、片方だけも選べる",
+      "page": "both"
+    },
+    "both-split.dc.html": {
+      "x": 0,
+      "y": 800,
+      "w": 1262,
+      "h": 680,
+      "title": "タイトルと slug を 1 件ずつ順に出す",
+      "page": "both"
+    },
+    "both-whole.dc.html": {
+      "x": 0,
+      "y": 1600,
+      "w": 1262,
+      "h": 680,
+      "title": "まとめて出し、両方の採用か却下だけにする",
+      "page": "both"
+    },
+    "single.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1262,
+      "h": 740,
+      "title": "片方だけの提案 (どの案でも同じ)",
+      "page": "single"
+    },
+    "export-text.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1262,
+      "h": 720,
+      "title": "決まった値として見せ、「変更」で直す",
+      "page": "export"
+    },
+    "export-input.dc.html": {
+      "x": 0,
+      "y": 840,
+      "w": 1262,
+      "h": 720,
+      "title": "今と同じ入力欄に、設定済みの値を入れておく",
+      "page": "export"
+    },
+    "export-readonly.dc.html": {
+      "x": 0,
+      "y": 1680,
+      "w": 1262,
+      "h": 720,
+      "title": "見せるだけにし、本文の画面で決める",
+      "page": "export"
+    },
+    "reason-show.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1262,
+      "h": 740,
+      "title": "直す場所のすぐ下に理由を出す",
+      "page": "reason"
+    },
+    "reason-none.dc.html": {
+      "x": 0,
+      "y": 860,
+      "w": 1262,
+      "h": 740,
+      "title": "理由は出さず、「差分を見る」を押せなくするだけ",
+      "page": "reason"
+    },
+    "slug-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1262,
+      "h": 640,
+      "title": "今の画面",
+      "page": "current"
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "place-header.dc.html",
+    "place-outline.dc.html",
+    "both-check.dc.html",
+    "both-split.dc.html",
+    "both-whole.dc.html",
+    "single.dc.html",
+    "export-text.dc.html",
+    "export-input.dc.html",
+    "export-readonly.dc.html",
+    "reason-show.dc.html",
+    "reason-none.dc.html",
+    "slug-current.dc.html"
+  ],
+  "notes": {},
+  "designSystems": []
+}

@@ -3589,38 +3589,6 @@
       "title": "iPhone · / で Skill の候補を出した",
       "page": "inbox"
     },
-    "NewSessionModelLoading.dc.html": {
-      "x": 0,
-      "y": 31980,
-      "w": 1440,
-      "h": 900,
-      "title": "新しいセッション · Model の一覧を読み込んでいる (このまま始められる)",
-      "page": "inbox"
-    },
-    "PhoneNewSessionModelLoading.dc.html": {
-      "x": 1520,
-      "y": 31980,
-      "w": 390,
-      "h": 844,
-      "title": "iPhone · Model の一覧を読み込んでいる",
-      "page": "inbox"
-    },
-    "NewSessionModelFailed.dc.html": {
-      "x": 1990,
-      "y": 31980,
-      "w": 1440,
-      "h": 900,
-      "title": "新しいセッション · Model の一覧を取得できなかった · 開くと理由と Retry",
-      "page": "inbox"
-    },
-    "PhoneNewSessionModelFailed.dc.html": {
-      "x": 3510,
-      "y": 31980,
-      "w": 390,
-      "h": 844,
-      "title": "iPhone · Model の一覧を取得できなかった · 開くと理由と Retry",
-      "page": "inbox"
-    },
     "NewSessionLong.dc.html": {
       "x": 3980,
       "y": 31980,
@@ -4069,6 +4037,38 @@
       "h": 1190,
       "title": "⌘K · tq task を作る・つなぐ · 途中、一覧に行がないとき、失敗 (PC、iPhone、トースト)",
       "page": "palette"
+    },
+    "NewSessionModelStates.dc.html": {
+      "x": 0,
+      "y": 31980,
+      "w": 2360,
+      "h": 930,
+      "page": "inbox",
+      "title": "新しいセッション · Model の一覧の読み込みと失敗"
+    },
+    "NewSessionStartFrom.dc.html": {
+      "x": 0,
+      "y": 36004,
+      "w": 3820,
+      "h": 1440,
+      "page": "inbox",
+      "title": "新しいセッション · Start from で main、既存の PR、ブランチから選ぶ"
+    },
+    "PhoneNewSessionStartFrom.dc.html": {
+      "x": 3900,
+      "y": 36004,
+      "w": 1660,
+      "h": 1840,
+      "page": "inbox",
+      "title": "iPhone · Start from で選ぶ"
+    },
+    "StartFrom.dc.html": {
+      "x": 2252,
+      "y": 7700,
+      "w": 692,
+      "h": 420,
+      "page": "components",
+      "title": "StartFrom"
     }
   },
   "order": [
@@ -4522,10 +4522,6 @@
     "PhoneNewSessionCodex.dc.html",
     "NewSessionSkills.dc.html",
     "PhoneNewSessionSkills.dc.html",
-    "NewSessionModelLoading.dc.html",
-    "PhoneNewSessionModelLoading.dc.html",
-    "NewSessionModelFailed.dc.html",
-    "PhoneNewSessionModelFailed.dc.html",
     "NewSessionLong.dc.html",
     "PhoneNewSessionLong.dc.html",
     "NewSessionPreparing.dc.html",
@@ -4581,7 +4577,11 @@
     "TodoRecord.dc.html",
     "PaletteCommands.dc.html",
     "HeldMessages.dc.html",
-    "PaletteLinkTask.dc.html"
+    "PaletteLinkTask.dc.html",
+    "StartFrom.dc.html",
+    "NewSessionModelStates.dc.html",
+    "NewSessionStartFrom.dc.html",
+    "PhoneNewSessionStartFrom.dc.html"
   ],
   "pages": [
     {
@@ -5316,6 +5316,14 @@
       "kind": "title1",
       "maxW": 2560,
       "page": "conversation"
+    },
+    "rowNewSessionStartFrom": {
+      "x": 0,
+      "y": 35704,
+      "text": "新しいセッション · 既存の PR やブランチの続きから始める",
+      "kind": "title1",
+      "maxW": 5560,
+      "page": "inbox"
     }
   },
   "v": 3,

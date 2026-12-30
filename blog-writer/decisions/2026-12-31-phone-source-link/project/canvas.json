@@ -1,0 +1,16 @@
+{
+  "v": 3,
+  "createdOnFiles": { "v": 1, "at": "2026-12-30T00:00:00Z" },
+  "title": "blog-writer iPhone の「元のページを開く」",
+  "launch": { "view": "canvas", "page": "options" },
+  "pages": [{ "id": "options", "name": "置き場所の案" }],
+  "boards": {
+    "Main.dc.html": { "x": 0, "y": 0, "w": 390, "h": 844, "title": "ヘッダーの「閉じる」の隣に置く", "page": "options" },
+    "under-title.dc.html": { "x": 470, "y": 0, "w": 390, "h": 844, "title": "タイトルの下に置く", "page": "options" },
+    "bottom.dc.html": { "x": 940, "y": 0, "w": 390, "h": 844, "title": "画面の下に固定して置く", "page": "options" },
+    "phone-source-link-current.dc.html": { "x": 1410, "y": 0, "w": 390, "h": 844, "title": "今の画面 (リンクがない)", "page": "options" }
+  },
+  "order": ["Main.dc.html", "under-title.dc.html", "bottom.dc.html", "phone-source-link-current.dc.html"],
+  "notes": {},
+  "designSystems": []
+}

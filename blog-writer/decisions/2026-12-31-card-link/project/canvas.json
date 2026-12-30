@@ -1,0 +1,34 @@
+{
+  "v": 3,
+  "createdOnFiles": { "v": 1, "at": "2026-12-31T00:00:00Z" },
+  "title": "blog-writer リンクカードの内容の手動指定",
+  "launch": { "view": "canvas", "page": "entry" },
+  "pages": [
+    { "id": "entry", "name": "入口" },
+    { "id": "edit", "name": "入力欄" },
+    { "id": "mark", "name": "カードの表示" },
+    { "id": "current", "name": "今の画面" }
+  ],
+  "boards": {
+    "Main.dc.html": { "x": 0, "y": 0, "w": 1250, "h": 600, "title": "ソースに入ったときだけ、その下にボタンを出す", "page": "entry" },
+    "entry-hover.dc.html": { "x": 0, "y": 720, "w": 1250, "h": 640, "title": "カードの右上のボタンから開く", "page": "entry" },
+    "entry-direct.dc.html": { "x": 0, "y": 1480, "w": 1250, "h": 620, "title": "カードを押すと入力欄を開く", "page": "entry" },
+    "edit.dc.html": { "x": 0, "y": 0, "w": 1250, "h": 940, "title": "入力欄 (どの入口でも同じ)", "page": "edit" },
+    "mark-failed.dc.html": { "x": 0, "y": 0, "w": 1250, "h": 740, "title": "取得に失敗したカードだけ知らせる", "page": "mark" },
+    "mark-manual.dc.html": { "x": 0, "y": 820, "w": 1250, "h": 740, "title": "手動で指定したカードにも印を付ける", "page": "mark" },
+    "mark-none.dc.html": { "x": 0, "y": 1640, "w": 1250, "h": 740, "title": "何も知らせない (今と同じ)", "page": "mark" },
+    "card-link-current.dc.html": { "x": 0, "y": 0, "w": 1250, "h": 600, "title": "今のカード", "page": "current" }
+  },
+  "order": [
+    "Main.dc.html",
+    "entry-hover.dc.html",
+    "entry-direct.dc.html",
+    "edit.dc.html",
+    "mark-failed.dc.html",
+    "mark-manual.dc.html",
+    "mark-none.dc.html",
+    "card-link-current.dc.html"
+  ],
+  "notes": {},
+  "designSystems": []
+}

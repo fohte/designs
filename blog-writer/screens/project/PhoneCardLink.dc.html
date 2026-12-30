@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<title>iPhone リンクカード</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#0a0a0a}
+a{color:#ef4444;text-decoration:none}
+.m{font-family:'JetBrains Mono','IBM Plex Mono',ui-monospace,monospace}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+input,textarea{font:inherit}
+input::placeholder,textarea::placeholder{color:#71717a;opacity:1}
+kbd{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;border:1px solid #2a2a2a;background:#1f1f1f;color:#a1a1aa;padding:0 4px;border-radius:3px}
+p{margin:0}
+</style>
+</helmet>
+<div style="width: 1330px; height: 940px; box-sizing: border-box; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; padding: 28px 32px; display: flex; gap: 48px; align-items: flex-start; overflow: hidden">
+<section style="flex: none; width: 390px; display: flex; flex-direction: column; gap: 14px">
+<span class="m" style="font-size: 12px; color: #a1a1aa">ソースに入ったところ</span>
+<div style="border: 1px solid #2a2a2a; width: 390px; height: 480px; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column">
+<div style="padding: 20px 18px; display: flex; flex-direction: column; gap: 14px">
+<p style="font-size: 16px; line-height: 1.95">競合しないデータ構造の考え方は、次の記事がいちばん分かりやすかった。</p>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<p class="m" style="font-size: 14px; line-height: 1.8; color: #a1a1aa; overflow-wrap: anywhere">&lt;<span style="color: #fafafa">CardLink</span> href="https://example.dev/blog/crdt-intro" /&gt;<span style="display: inline-block; width: 1px; height: 1.2em; background: #fafafa; vertical-align: text-bottom" aria-hidden="true"></span></p>
+<button style="align-self: flex-start; height: 44px; font-size: 14px; border: 1px solid #2a2a2a; padding: 0 14px">タイトル・説明文・画像を指定</button></div>
+<p style="font-size: 16px; line-height: 1.95">この記事の例を、そのままブロックの並びに当てはめる。</p></div></div>
+</section>
+<section style="flex: none; width: 390px; display: flex; flex-direction: column; gap: 14px">
+<span class="m" style="font-size: 12px; color: #a1a1aa">「タイトル・説明文・画像を指定」を押したところ</span>
+<div style="border: 1px solid #2a2a2a; width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column">
+<header style="flex: none; display: flex; align-items: center; padding: 0 8px 0 18px; height: 52px; border-bottom: 1px solid #2a2a2a"><span style="flex: 1; font-size: 16px; font-weight: 700">カードの内容</span><button style="height: 44px; padding: 0 12px; font-size: 14px">閉じる</button></header>
+<div style="padding: 16px 18px; display: flex; flex-direction: column; gap: 16px; font-size: 14px; line-height: 1.6">
+<div style="position: relative; display: flex; align-items: center; gap: 16px; border: 1px solid #2a2a2a; padding: 16px; line-height: 1.5; ">
+<div role="img" aria-label="カードの画像" style="flex: none; width: 104px; height: 72px; background: repeating-linear-gradient(135deg, #1f1f1f 0 10px, #2a2a2a 10px 20px)"></div>
+<div style="flex: 1; min-width: 0"><p class="m" style="font-size: 15px; font-weight: 700; overflow-wrap: anywhere">CRDT 入門: 競合しないデータ構造</p><p style="font-size: 14px; color: #a1a1aa">example.dev</p>
+<p style="margin-top: 4px; font-size: 12px; color: #d4d4d8">競合を起こさずに合流できるデータ構造を、カウンターとテキストの 2 つの例で説明します。</p>
+</div></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label style="color: #a1a1aa">タイトル</label><input value="CRDT 入門: 競合しないデータ構造" style="height: 44px; box-sizing: border-box; background: #141414; border: 1px solid #fafafa; color: #fafafa; padding: 0 12px; font-size: 16px; outline: none"><span style="font-size: 12px; color: #a1a1aa; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">自動取得: CRDT 入門 | Example Dev Blog</span><button style="align-self: flex-start; height: 44px; border: 1px solid #2a2a2a; padding: 0 14px">自動取得に戻す</button></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label style="color: #a1a1aa">説明文</label><textarea rows="3" placeholder="競合を起こさずに合流できるデータ構造を、カウンターとテキストの 2 つの例で説明します。" style="resize: none; background: #141414; border: 1px solid #2a2a2a; color: #fafafa; padding: 10px 12px; font-size: 16px; outline: none; line-height: 1.6"></textarea></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label style="color: #a1a1aa">画像 URL</label><input placeholder="https://example.dev/images/crdt-intro.png" style="height: 44px; box-sizing: border-box; background: #141414; border: 1px solid #2a2a2a; color: #fafafa; padding: 0 12px; font-size: 16px; outline: none"></div>
+<p style="font-size: 12px; color: #a1a1aa">空欄の項目は、自動取得した内容 (灰色の文字) を使います。指定した内容は、公開すると同じ URL のほかのカードにも反映されます。</p>
+</div>
+</div>
+</section>
+<section style="flex: none; width: 390px; display: flex; flex-direction: column; gap: 14px">
+<span class="m" style="font-size: 12px; color: #a1a1aa">取得に失敗</span>
+<div style="border: 1px solid #2a2a2a; width: 390px; height: 480px; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column">
+<div style="padding: 20px 18px; display: flex; flex-direction: column; gap: 14px">
+<p style="font-size: 16px; line-height: 1.95">競合しないデータ構造の考え方は、次の記事がいちばん分かりやすかった。</p>
+<div>
+<div style="position: relative; display: flex; align-items: center; gap: 16px; border: 1px solid #2a2a2a; padding: 16px; line-height: 1.5; ">
+<div style="flex: 1; min-width: 0"><p class="m" style="font-size: 15px; font-weight: 700; overflow-wrap: anywhere">https://example.dev/blog/crdt-intro</p><p style="font-size: 14px; color: #a1a1aa">example.dev</p>
+</div></div>
+<div style="display: flex; align-items: center; gap: 12px; border: 1px solid #2a2a2a; border-top: 0; background: #141414; padding: 0 4px 0 12px; font-size: 12px; color: #a1a1aa"><span style="flex: 1"><span class="m" style="color: #ef4444">!</span> ページの情報を取得できませんでした</span><button style="height: 44px; padding: 0 8px; color: #fafafa; text-decoration: underline; text-underline-offset: 3px">内容を指定</button></div></div>
+<p style="font-size: 16px; line-height: 1.95">この記事の例を、そのままブロックの並びに当てはめる。</p></div></div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1330,"height":940}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body></html>

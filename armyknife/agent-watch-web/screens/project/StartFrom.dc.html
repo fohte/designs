@@ -29,10 +29,10 @@
 </div></sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"phone":{"editor":"boolean","default":false},"from":{"editor":"enum","options":["new","none","pr","used","busy","branch"],"default":"new"},"pick":{"editor":"enum","options":["","open","loading","fail","empty"],"default":""},"q":{"editor":"text","default":""},"locked":{"editor":"boolean","default":false},"focused":{"editor":"boolean","default":false},"$preview":{"width":692,"height":420}}'>
+<script type="text/x-dc" data-dc-script data-props='{"phone":{"editor":"boolean","default":false},"from":{"editor":"enum","options":["new","none","pr","used","busy","branch"],"default":"none"},"pick":{"editor":"enum","options":["","open","loading","fail","empty"],"default":""},"q":{"editor":"text","default":""},"locked":{"editor":"boolean","default":false},"focused":{"editor":"boolean","default":false},"$preview":{"width":692,"height":420}}'>
 class Component extends DCLogic {
   renderVals() {
-    const p = this.props, phone = p.phone ?? false, from = p.from ?? 'new', pick = p.pick ?? '', q = p.q ?? '';
+    const p = this.props, phone = p.phone ?? false, from = p.from ?? 'none', pick = p.pick ?? '', q = p.q ?? '';
     const PR = 'M9 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM21 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM13 6h3a2 2 0 0 1 2 2v7M6 9v12';
     const BR = 'M6 3v12M21 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM18 9a9 9 0 0 1-9 9';
     const PLUS = 'M5 12h14M12 5v14', DIR = 'M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z';

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>記事カード</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/fohtenet/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,700;1,400&amp;family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<a href="Article.dc.html" class="{{cls}}">
+<sc-if value="{{post.image}}" hint-placeholder-val="{{false}}"><img src="{{post.image}}" alt="" class="fn-post__image"></sc-if>
+<div class="fn-post__body">
+<time class="fn-post__date">{{post.date}}</time>
+<h2 class="fn-post__title">{{post.title}}</h2>
+<sc-if value="{{post.description}}" hint-placeholder-val="{{true}}"><p class="fn-post__description">{{post.description}}</p></sc-if>
+<sc-if value="{{hasTags}}" hint-placeholder-val="{{true}}">
+<div class="fn-tags">
+<sc-for list="{{tags}}" as="tag" hint-placeholder-count="2"><span class="{{tag.cls}}">{{tag.name}}</span></sc-for>
+</div>
+</sc-if>
+</div>
+</a>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"post":{"editor":null},"active":{"editor":null},"$preview":{"width":780,"height":151}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const post = this.props.post ?? { date: '2026-02-08', title: 'ベランダの土の乾き具合を記録する', description: '水やりの間隔を決めるために、土壌水分を 10 分ごとに記録してグラフにした。', tags: ['dev', 'diy'] };
+    const tags = (post.tags ?? []).map((name) => ({ name, cls: name === this.props.active ? 'fn-tag fn-tag--active' : 'fn-tag' }));
+    return { post, tags, cls: post.image ? 'fn-site fn-post fn-post--image' : 'fn-site fn-post', hasTags: tags.length > 0 };
+  }
+}
+</script>
+</body>
+</html>

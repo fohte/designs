@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>プライバシーポリシー</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/fohtenet/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,700;1,400&amp;family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="fn-site fn-page {{theme}}">
+<dc-import name="Header" hint-size="100%,61px"></dc-import>
+<main style="flex: 1">
+<div class="fn-main">
+<div class="fn-reading" style="gap: 32px; font-family: var(--font-mono-body); font-size: 14px; line-height: 1.625">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="fn-prompt">$ cat ~/privacy-policy.md</span>
+<h1 style="font-size: 24px; line-height: 32px; font-weight: 700">プライバシーポリシー</h1>
+</div>
+<hr>
+<section>
+<div class="fn-heading" style="margin-bottom: 16px"><span>##</span><h2>はじめに</h2></div>
+<p style="color: var(--muted-foreground-strong)">このプライバシーポリシーは、当サイト (以下「本サイト」といいます) が、利用者 (以下「ユーザー」といいます) の個人情報をどのように取り扱うかについて説明するものです。本サイトは、ユーザーのプライバシーを尊重し、適切に個人情報を保護することをお約束します。</p>
+</section>
+<section>
+<div class="fn-heading" style="margin-bottom: 16px"><span>##</span><h2>収集する情報</h2></div>
+<p style="margin-bottom: 16px; color: var(--muted-foreground-strong)">本サイトでは、以下の情報を収集することがあります。</p>
+<ol style="list-style: decimal; padding-left: 24px; display: flex; flex-direction: column; gap: 16px; color: var(--muted-foreground-strong)">
+<li><p style="font-weight: 700; color: var(--foreground)">Google Analytics</p>
+<p>本サイトでは、アクセス解析のために Google Analytics を利用しています。Google Analytics は、Cookie を使用して、ユーザーのサイト利用状況を収集・分析します。このデータは、匿名で収集されており、特定の個人を識別することはできません。Google Analytics の詳細については、<a href="https://policies.google.com/privacy" class="fn-link">Google のプライバシーポリシー</a>をご覧ください。</p></li>
+<li><p style="font-weight: 700; color: var(--foreground)">Amazon アソシエイト</p>
+<p>Amazon のアソシエイトとして、fohte.net は適格販売により収入を得ています。Amazon アソシエイトリンクを通じて購入が行われた場合、Cookie が使用され、購入履歴がトラッキングされます。Amazon のプライバシーポリシーについては、<a href="https://www.amazon.co.jp/gp/help/customer/display.html?nodeId=201909010" class="fn-link">Amazon のプライバシーポリシー</a>をご覧ください。</p></li>
+</ol>
+</section>
+<section>
+<div class="fn-heading" style="margin-bottom: 16px"><span>##</span><h2>個人情報の利用目的</h2></div>
+<p style="margin-bottom: 8px; color: var(--muted-foreground-strong)">収集した情報は、以下の目的で利用されます。</p>
+<ul style="list-style: disc; padding-left: 24px; color: var(--muted-foreground-strong)">
+<li>サイトの運営・管理のため</li>
+<li>サイトの利用状況の分析およびサービスの改善のため</li>
+<li>広告の提供およびコンテンツのパーソナライズのため</li>
+</ul>
+</section>
+<section>
+<div class="fn-heading" style="margin-bottom: 16px"><span>##</span><h2>個人情報の第三者提供</h2></div>
+<p style="color: var(--muted-foreground-strong)">本サイトは、法令に基づく場合を除き、ユーザーの個人情報を第三者に提供することはありません。</p>
+</section>
+<section>
+<div class="fn-heading" style="margin-bottom: 16px"><span>##</span><h2>Cookie の使用について</h2></div>
+<p style="color: var(--muted-foreground-strong)">本サイトでは、ユーザーの利便性向上や利用状況の分析のために Cookie を使用しています。ユーザーはブラウザの設定により、Cookie の受け入れを拒否することができますが、その場合、一部の機能が利用できなくなることがあります。</p>
+</section>
+<section>
+<div class="fn-heading" style="margin-bottom: 16px"><span>##</span><h2>プライバシーポリシーの変更</h2></div>
+<p style="color: var(--muted-foreground-strong)">本プライバシーポリシーは、必要に応じて変更されることがあります。</p>
+</section>
+</div>
+</div>
+</main>
+<dc-import name="Footer" theme="{{theme}}" hint-size="100%,61px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":1280,"height":1286}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { theme: this.props.theme ?? 'dark' };
+  }
+}
+</script>
+</body>
+</html>

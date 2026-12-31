@@ -1,0 +1,23 @@
+<!-- @dsCard group="Content" height=700 subtitle="static rendition" -->
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Prose</title>
+<style>body { margin: 0; padding: 16px; }</style>
+</head>
+<body class="fn-site">
+<div class="fn-prose">
+<h1>なぜ作ったか</h1>
+<p>設定は <code>plants.yml</code> に書きます。<a href="#">使い方</a>は <kbd>K</kbd> で開きます。</p>
+<h2 id="sensor"><span>##</span><span>センサーの値を読む</span></h2>
+<h3 id="threshold"><span>###</span><span>しきい値を決める</span></h3>
+<blockquote><p>乾いてからたっぷり。</p></blockquote>
+<div class="fn-code"><div class="fn-code__name">plants.yml</div><pre><code><span style="color: #e06c75">plants</span>:
+  - <span style="color: #e06c75">name</span>: <span style="color: #98c379">monstera</span>
+    <span style="color: #e06c75">threshold</span>: <span style="color: #d19a66">32</span> <span style="color: #7f848e; font-style: italic"># これを下回ったら水をやる</span>
+    <span style="color: #e06c75">interval</span>: <span style="color: #98c379">10m</span></code></pre></div>
+<ul><li>毎朝、土を触る</li><li>乾いていたら水をやる</li></ul>
+</div>
+</body>
+</html>

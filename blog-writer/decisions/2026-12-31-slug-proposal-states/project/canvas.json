@@ -1,0 +1,106 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-31T00:00:00Z"
+  },
+  "title": "blog-writer slug の提案の残りの状態",
+  "launch": {
+    "view": "canvas",
+    "page": "notice"
+  },
+  "pages": [
+    {
+      "id": "notice",
+      "name": "slug だけの提案の印"
+    },
+    {
+      "id": "pair",
+      "name": "両方の提案の印"
+    },
+    {
+      "id": "stale",
+      "name": "書き換えられていたとき"
+    },
+    {
+      "id": "current",
+      "name": "今の画面"
+    }
+  ],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1262,
+      "h": 520,
+      "title": "slug の行の右端に印を出す",
+      "page": "notice"
+    },
+    "notice-left.dc.html": {
+      "x": 0,
+      "y": 640,
+      "w": 1262,
+      "h": 520,
+      "title": "「slug」の左に印を出す",
+      "page": "notice"
+    },
+    "notice-above.dc.html": {
+      "x": 0,
+      "y": 1280,
+      "w": 1262,
+      "h": 520,
+      "title": "slug の行の上に印を出す",
+      "page": "notice"
+    },
+    "pair-title.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1262,
+      "h": 560,
+      "title": "印はタイトルだけに出す",
+      "page": "pair"
+    },
+    "pair-both.dc.html": {
+      "x": 0,
+      "y": 680,
+      "w": 1262,
+      "h": 560,
+      "title": "印をタイトルと slug の両方に出す",
+      "page": "pair"
+    },
+    "stale-keep.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1262,
+      "h": 930,
+      "title": "両方にチェックを入れたまま知らせる",
+      "page": "stale"
+    },
+    "stale-off.dc.html": {
+      "x": 0,
+      "y": 1000,
+      "w": 1262,
+      "h": 930,
+      "title": "書き換えられた方のチェックを外しておく",
+      "page": "stale"
+    },
+    "slug-proposal-states-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "今の画面 (iPhone)",
+      "page": "current"
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "notice-left.dc.html",
+    "notice-above.dc.html",
+    "pair-title.dc.html",
+    "pair-both.dc.html",
+    "stale-keep.dc.html",
+    "stale-off.dc.html",
+    "slug-proposal-states-current.dc.html"
+  ]
+}

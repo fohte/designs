@@ -1,0 +1,54 @@
+{
+  "v": 3,
+  "createdOnFiles": { "v": 1, "at": "2026-12-31T00:00:00Z" },
+  "title": "blog-writer 公開の画面の OG 画像",
+  "launch": { "view": "canvas", "page": "under" },
+  "pages": [
+      {
+          "id": "under",
+          "name": "preview のボタンの下"
+      },
+      {
+          "id": "small",
+          "name": "preview のボタンの横"
+      },
+      {
+          "id": "last",
+          "name": "本番公開のボタンの上"
+      },
+      {
+          "id": "states",
+          "name": "読み込めないとき"
+      },
+      {
+          "id": "current",
+          "name": "今の画面"
+      }
+  ],
+  "boards": {
+    "under.dc.html": { "x": 0, "y": 0, "w": 1100, "h": 855, "title": "PC · preview のボタンの下に大きく出す", "page": "under" },
+    "under-phone.dc.html": { "x": 1180, "y": 0, "w": 390, "h": 935, "title": "iPhone · preview のボタンの下に大きく出す", "page": "under" },
+    "under-pr.dc.html": { "x": 1650, "y": 0, "w": 1100, "h": 1065, "title": "PC · PR に入れていない変更があるとき", "page": "under" },
+    "under-pr-phone.dc.html": { "x": 2830, "y": 0, "w": 390, "h": 1275, "title": "iPhone · PR に入れていない変更があるとき", "page": "under" },
+    "small.dc.html": { "x": 0, "y": 0, "w": 1100, "h": 665, "title": "PC · preview のボタンの横に小さく出す", "page": "small" },
+    "small-phone.dc.html": { "x": 1180, "y": 0, "w": 390, "h": 745, "title": "iPhone · preview のボタンの横に小さく出す", "page": "small" },
+    "last.dc.html": { "x": 0, "y": 0, "w": 1100, "h": 855, "title": "PC · 本番公開のボタンの上に出す", "page": "last" },
+    "last-phone.dc.html": { "x": 1180, "y": 0, "w": 390, "h": 935, "title": "iPhone · 本番公開のボタンの上に出す", "page": "last" },
+    "states.dc.html": { "x": 0, "y": 0, "w": 1262, "h": 1530, "title": "OG 画像の状態 (PC / iPhone)", "page": "states" },
+    "og-image-current.dc.html": { "x": 0, "y": 0, "w": 1100, "h": 610, "title": "公開 · PR が本文と同じとき", "page": "current" },
+    "og-image-current-phone.dc.html": { "x": 1180, "y": 0, "w": 390, "h": 720, "title": "iPhone 公開 · PR が本文と同じとき", "page": "current" }
+  },
+  "order": [
+      "under.dc.html",
+      "under-phone.dc.html",
+      "under-pr.dc.html",
+      "under-pr-phone.dc.html",
+      "small.dc.html",
+      "small-phone.dc.html",
+      "last.dc.html",
+      "last-phone.dc.html",
+      "states.dc.html",
+      "og-image-current.dc.html",
+      "og-image-current-phone.dc.html"
+  ]
+}

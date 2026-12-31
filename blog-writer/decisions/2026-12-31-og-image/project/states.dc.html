@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<title>OG 画像の状態 (PC / iPhone)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#0a0a0a}
+a{color:#ef4444;text-decoration:none}a:hover{text-decoration:underline}
+.m{font-family:'JetBrains Mono','IBM Plex Mono',ui-monospace,monospace}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+p,h1,h2,h3,dl,dd,ol{margin:0}
+ol{padding:0;list-style:none}
+kbd{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;border:1px solid #2a2a2a;border-radius:2px;padding:0 4px;color:#a1a1aa;background:#141414}
+</style>
+</helmet>
+<div style="position: relative; width: 1262px; height: 1530px; box-sizing: border-box; overflow: hidden; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif"><div style="padding: 28px 32px; display: flex; gap: 48px; align-items: flex-start">
+<section style="flex: none; width: 760px; display: flex; flex-direction: column; gap: 12px">
+<span class="m" style="font-size: 12px; color: #a1a1aa">PC · preview を作成しているとき (PR を更新したあとも同じ)</span><div style="border: 1px solid #2a2a2a; padding: 16px 18px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 14px">
+<div><button disabled style="border: 1px solid #2a2a2a; color: #a1a1aa; font-size: 13px; padding: 8px 15px; white-space: nowrap">◐ preview を作成中</button></div>
+<p style="font-size: 13px; line-height: 1.8; color: #a1a1aa">1 分ほどかかります。</p>
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px"><span style="font-size: 12px; color: #a1a1aa">OG 画像</span><div style="width: 400px; aspect-ratio: 1200 / 630; box-sizing: border-box; border: 1px solid #2a2a2a; background: #141414; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 12px; text-align: center; font-size: 13px; line-height: 1.8; color: #a1a1aa">preview ができると表示します。</div></div>
+</div>
+<span class="m" style="font-size: 12px; color: #a1a1aa">PC · preview を作れなかったとき (OG 画像は出さない)</span><div style="border: 1px solid #2a2a2a; padding: 16px 18px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 14px">
+<p style="font-size: 13px; line-height: 1.8; color: #fafafa"><span class="m" style="color: #ef4444">!</span> preview を作れませんでした。</p>
+<div><button  style="border: 1px solid #a1a1aa; color: #fafafa; font-size: 13px; padding: 8px 15px; white-space: nowrap">CI のログを見る ↗</button></div>
+</div>
+<span class="m" style="font-size: 12px; color: #a1a1aa">PC · OG 画像を読み込んでいるとき</span><div style="border: 1px solid #2a2a2a; padding: 16px 18px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 14px">
+<div><button  style="border: 1px solid #a1a1aa; color: #fafafa; font-size: 13px; padding: 8px 15px; white-space: nowrap">preview を開く ↗</button></div>
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px"><span style="font-size: 12px; color: #a1a1aa">OG 画像</span><div style="width: 400px; aspect-ratio: 1200 / 630; box-sizing: border-box; border: 1px solid #2a2a2a; background: #141414; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 12px; text-align: center; font-size: 13px; line-height: 1.8; color: #a1a1aa">OG 画像を読み込んでいます…</div></div>
+</div>
+<span class="m" style="font-size: 12px; color: #a1a1aa">PC · OG 画像を読み込めなかったとき (公開はできる)</span><div style="border: 1px solid #2a2a2a; padding: 16px 18px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 14px">
+<div><button  style="border: 1px solid #a1a1aa; color: #fafafa; font-size: 13px; padding: 8px 15px; white-space: nowrap">preview を開く ↗</button></div>
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px"><span style="font-size: 12px; color: #a1a1aa">OG 画像</span><div style="width: 400px; aspect-ratio: 1200 / 630; box-sizing: border-box; border: 1px solid #2a2a2a; background: #141414; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 12px; text-align: center; font-size: 13px; line-height: 1.8; color: #a1a1aa"><span style="color: #fafafa"><span class="m" style="color: #ef4444">!</span> OG 画像を読み込めませんでした。</span><button style="border: 1px solid #a1a1aa; color: #fafafa; font-size: 13px; padding: 8px 15px; white-space: nowrap">もう一度読み込む</button></div></div>
+</div>
+<span class="m" style="font-size: 12px; color: #a1a1aa">PC · preview に OG 画像が無いとき</span><div style="border: 1px solid #2a2a2a; padding: 16px 18px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 14px">
+<div><button  style="border: 1px solid #a1a1aa; color: #fafafa; font-size: 13px; padding: 8px 15px; white-space: nowrap">preview を開く ↗</button></div>
+<p style="font-size: 13px; line-height: 1.8; color: #a1a1aa">この記事には OG 画像がありません。</p>
+</div>
+</section>
+<section style="flex: none; width: 390px; display: flex; flex-direction: column; gap: 12px">
+<span class="m" style="font-size: 12px; color: #a1a1aa">iPhone · preview を作成しているとき (PR を更新したあとも同じ)</span><div style="border: 1px solid #2a2a2a; padding: 16px 18px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 14px">
+<button disabled style="border: 1px solid #2a2a2a; color: #a1a1aa; font-size: 15px; padding: 0 16px; height: 48px; white-space: nowrap">◐ preview を作成中</button>
+<p style="font-size: 13px; line-height: 1.8; color: #a1a1aa">1 分ほどかかります。</p>
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px"><span style="font-size: 12px; color: #a1a1aa">OG 画像</span><div style="width: 100%; aspect-ratio: 1200 / 630; box-sizing: border-box; border: 1px solid #2a2a2a; background: #141414; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 12px; text-align: center; font-size: 13px; line-height: 1.8; color: #a1a1aa">preview ができると表示します。</div></div>
+</div>
+<span class="m" style="font-size: 12px; color: #a1a1aa">iPhone · preview を作れなかったとき (OG 画像は出さない)</span><div style="border: 1px solid #2a2a2a; padding: 16px 18px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 14px">
+<p style="font-size: 13px; line-height: 1.8; color: #fafafa"><span class="m" style="color: #ef4444">!</span> preview を作れませんでした。</p>
+<button  style="border: 1px solid #a1a1aa; color: #fafafa; font-size: 15px; padding: 0 16px; height: 48px; white-space: nowrap">CI のログを見る ↗</button>
+</div>
+<span class="m" style="font-size: 12px; color: #a1a1aa">iPhone · OG 画像を読み込んでいるとき</span><div style="border: 1px solid #2a2a2a; padding: 16px 18px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 14px">
+<button  style="border: 1px solid #a1a1aa; color: #fafafa; font-size: 15px; padding: 0 16px; height: 48px; white-space: nowrap">preview を開く ↗</button>
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px"><span style="font-size: 12px; color: #a1a1aa">OG 画像</span><div style="width: 100%; aspect-ratio: 1200 / 630; box-sizing: border-box; border: 1px solid #2a2a2a; background: #141414; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 12px; text-align: center; font-size: 13px; line-height: 1.8; color: #a1a1aa">OG 画像を読み込んでいます…</div></div>
+</div>
+<span class="m" style="font-size: 12px; color: #a1a1aa">iPhone · OG 画像を読み込めなかったとき (公開はできる)</span><div style="border: 1px solid #2a2a2a; padding: 16px 18px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 14px">
+<button  style="border: 1px solid #a1a1aa; color: #fafafa; font-size: 15px; padding: 0 16px; height: 48px; white-space: nowrap">preview を開く ↗</button>
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px"><span style="font-size: 12px; color: #a1a1aa">OG 画像</span><div style="width: 100%; aspect-ratio: 1200 / 630; box-sizing: border-box; border: 1px solid #2a2a2a; background: #141414; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 12px; text-align: center; font-size: 13px; line-height: 1.8; color: #a1a1aa"><span style="color: #fafafa"><span class="m" style="color: #ef4444">!</span> OG 画像を読み込めませんでした。</span><button style="border: 1px solid #a1a1aa; color: #fafafa; font-size: 15px; padding: 0 16px; height: 48px; white-space: nowrap">もう一度読み込む</button></div></div>
+</div>
+<span class="m" style="font-size: 12px; color: #a1a1aa">iPhone · preview に OG 画像が無いとき</span><div style="border: 1px solid #2a2a2a; padding: 16px 18px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 14px">
+<button  style="border: 1px solid #a1a1aa; color: #fafafa; font-size: 15px; padding: 0 16px; height: 48px; white-space: nowrap">preview を開く ↗</button>
+<p style="font-size: 13px; line-height: 1.8; color: #a1a1aa">この記事には OG 画像がありません。</p>
+</div>
+</section>
+</div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1262,"height":1530}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body></html>

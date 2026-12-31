@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<title>iPhone · 1 行に畳み、押すと開く</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#0a0a0a}
+a{color:#ef4444;text-decoration:none}a:hover{text-decoration:underline}
+.m{font-family:'JetBrains Mono','IBM Plex Mono',ui-monospace,monospace}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+p,h1,h2,h3,dl,dd,ol{margin:0}
+ol{padding:0;list-style:none}
+kbd{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;border:1px solid #2a2a2a;border-radius:2px;padding:0 4px;color:#a1a1aa;background:#141414}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif"><header style="display: flex; align-items: center; gap: 10px; height: 52px; box-sizing: border-box; padding: 0 16px; border-bottom: 1px solid #2a2a2a"><span style="width: 26px; text-align: center">‹</span><b style="flex: 1; min-width: 0; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">SQLite を CRDT で同期する個人用 PWA を作った</b><span class="m" style="font-size: 11px; color: #a1a1aa; white-space: nowrap">● 同期済み</span><b style="font-size: 14px; white-space: nowrap">公開</b><span style="padding: 0 6px">⋯</span></header><div style="padding: 20px 16px; display: flex; flex-direction: column; gap: 14px"><h1 style="font-size: 22px; line-height: 1.4">SQLite を CRDT で同期する個人用 PWA を作った</h1><div class="m" style="font-size: 13px; color: #a1a1aa">slug&nbsp; <span style="color: #fafafa">sqlite-crdt-pwa</span></div>
+<button aria-expanded="false" style="display: flex; align-items: center; gap: 12px; width: 100%; box-sizing: border-box; border: 1px solid #2a2a2a; background: #101010; padding: 0 12px 0 0; text-align: left"><svg viewBox="0 0 240 126" role="img" aria-label="選んだ画像" style="display: block; background: #141414; flex: none; width: 92px; height: 56px"><g fill="none" stroke-width="2.5"><g stroke="#fafafa"><rect x='34' y='36' width='66' height='44'/><path d='M26 88h82'/><rect x='170' y='30' width='32' height='58'/><path d='M182 81h8'/></g><g stroke="#ef4444"><path d='M112 52h44M148 45l8 7-8 7M156 70h-44M120 63l-8 7 8 7'/></g><g stroke="#52525b"><path d='M44 48h30M44 57h44M44 66h22M177 42h18M177 50h12'/></g></g></svg><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; color: #d4d4d8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">PC と iPhone で同じ記事を書くために、SQLite の変更を CRDT で同期する仕組みを作った。競合の選択を出さない設計と、つまずいた点をまとめる。</span><span class="m" style="font-size: 12px; color: #a1a1aa">sqlite · crdt · pwa</span></span><span style="color: #a1a1aa; font-size: 12px">▾</span></button>
+<h2 style="font-size: 18px; line-height: 1.45; margin-top: 6px"><span class="m" style="color: #ef4444; font-weight: 400">##</span>&nbsp; はじめに</h2><p style="font-size: 15px; line-height: 1.75">PC と iPhone の両方で書けるメモアプリを作った。圏外でも書けて、つながったら合流する。</p><p style="font-size: 15px; line-height: 1.75">作り始めたきっかけは、電車で書いたメモが家の PC に届いていなかったことだった。</p></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body></html>

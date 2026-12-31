@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>記事の上部</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/fohtenet/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,700;1,400&amp;family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap">
+<style>
+body{margin:0}
+.g-head{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.g-side{grid-template-columns:minmax(0,1fr) 104px;column-gap:16px}
+.g-side>.g-wide{grid-column:1/-1}
+.g-side>.g-art{align-self:start}
+.g-art{display:block;width:100%;height:auto}
+.g-band{display:flex;align-items:center;justify-content:center;height:220px;padding:20px;border:1px solid #2a2a2a;background:linear-gradient(135deg,#0a0a0a 0%,#1a1a1a 100%)}
+.g-band img{height:100%;width:auto}
+.g-thumb{position:absolute;top:20px;right:20px;width:72px;height:auto}
+.g-row:has(.g-thumb) .fn-post__title{min-height:49px;padding-right:88px}
+.g-row{position:relative;display:flex;gap:16px;padding:20px}
+.g-row>.fn-post__body{flex:1;min-width:0;padding:0}
+.g-bg{position:absolute;right:12px;top:-10%;height:120%;width:auto;max-width:none;opacity:.25}
+@media (min-width:768px){.g-side{grid-template-columns:minmax(0,1fr) 180px;column-gap:32px}.g-side{grid-template-rows:1fr auto auto auto 1fr}.g-side>.g-wide{grid-column:1}.g-side>.fn-prompt{grid-row:2}.g-side>div{grid-row:3}.g-side>h1{grid-row:4}.g-side>.g-art{grid-column:2;grid-row:1/6;align-self:center}.g-band{height:320px;padding:24px}.g-thumb{position:static;flex:none;width:112px;align-self:center}.g-row:has(.g-thumb) .fn-post__title{min-height:0;padding-right:0}.g-row{gap:24px}}
+@media (max-width:767px){.g-p-title{grid-template-columns:minmax(0,1fr) 64px}.g-p-title>.g-art,.g-p-title>h1{align-self:center}.g-p-column{grid-template-columns:minmax(0,1fr) 104px}.g-p-column>.g-wide,.g-p-column>h1{grid-column:1}.g-p-column>.g-art{grid-column:2;grid-row:1/4;align-self:center}.g-p-column .fn-tags{flex-wrap:wrap}.g-p-column time{flex:none}.g-p-above{grid-template-columns:minmax(0,1fr)}.g-p-above>.g-art{order:-1;width:104px;justify-self:start}}
+</style>
+</helmet>
+<div class="fn-site fn-page {{theme}}">
+<dc-import name="Header" hint-size="100%,61px"></dc-import>
+<main style="flex: 1"><div class="fn-main fn-main--sidebar">
+<article style="flex: 1; min-width: 0; max-width: 780px; display: flex; flex-direction: column; gap: 32px">
+<header class="{{head}}">
+<span class="fn-prompt g-wide" style="font-size: 13px; line-height: 1.5">$ cat ~/posts/2026-03-21-watering-notice.mdx</span>
+<div class="g-wide" style="display: flex; align-items: center; gap: 12px"><time style="font-family: var(--font-mono-ui); font-size: 12px; line-height: 16px; color: var(--muted-foreground)">2026-03-21</time><div class="fn-tags"><a href="#" class="fn-tag">dev</a><a href="#" class="fn-tag">diy</a><a href="#" class="fn-tag">announce</a></div></div>
+<h1 class="fn-article-title">自宅の鉢植えに水をやる時期を通知する</h1>
+<sc-if value="{{side}}" hint-placeholder-val="{{true}}"><img src="/_blob/25b8346e4efb55b57083c71c085e2c2b" alt="" class="g-art"></sc-if>
+</header>
+<div class="fn-narrow-only fn-toc-box"><details><summary>// table of contents</summary><nav><ul class="fn-toc"><li><a href="#why">なぜ作ったか</a></li><li style="padding-left: 12px"><a href="#before">これまでの水やり</a></li><li><a href="#how">仕組み</a></li><li><a href="#result">使ってみて</a></li></ul></nav></details></div>
+<sc-if value="{{band}}" hint-placeholder-val="{{false}}"><div class="g-band"><img src="/_blob/25b8346e4efb55b57083c71c085e2c2b" alt=""></div></sc-if>
+<hr>
+<div class="fn-prose">
+<p>鉢植えの水やりは、土の乾き具合を見て決めるのが基本です。ただ、忙しい週は確認そのものを忘れます。そこで、<strong>乾きそうな時期を先に知らせる</strong>仕組みを作りました。</p>
+<h1 id="why">なぜ作ったか</h1>
+<p>曜日を決めて水をやると、梅雨は多すぎ、夏は足りません。必要なのは予定ではなく、土の状態に合わせた合図でした。</p>
+<h2 id="before"><span>##</span><span>これまでの水やり</span></h2>
+<p>毎朝、指で土を触って確かめ、乾いていたら水をやっていました。旅行の前は多めにやります。</p>
+</div>
+</article>
+<aside class="fn-sidebar"><span class="fn-label" style="margin-bottom: 16px">// table of contents</span><nav><ul class="fn-toc"><li><a href="#why">なぜ作ったか</a></li><li style="padding-left: 12px"><a href="#before">これまでの水やり</a></li><li><a href="#how">仕組み</a></li><li><a href="#result">使ってみて</a></li></ul></nav></aside>
+</div></main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"phone":{"editor":"enum","options":["start","title","column","above"],"default":"start"},"mode":{"editor":"enum","options":["current","side","band"],"default":"side"},"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":1280,"height":760}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const mode = this.props.mode ?? 'side';
+    return { theme: this.props.theme ?? 'dark', side: mode === 'side', band: mode === 'band', head: mode === 'side' ? 'g-head g-side g-p-' + (this.props.phone ?? 'start') : 'g-head' };
+  }
+}
+</script>
+</body>
+</html>

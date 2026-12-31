@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>記事一覧の上部</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/fohtenet/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,700;1,400&amp;family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap">
+<style>
+body{margin:0}
+.g-head{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.g-side{grid-template-columns:minmax(0,1fr) 104px;column-gap:16px}
+.g-side>.g-wide{grid-column:1/-1}
+.g-side>.g-art{align-self:start}
+.g-art{display:block;width:100%;height:auto}
+.g-band{display:flex;align-items:center;justify-content:center;height:220px;padding:20px;border:1px solid #2a2a2a;background:linear-gradient(135deg,#0a0a0a 0%,#1a1a1a 100%)}
+.g-band img{height:100%;width:auto}
+.g-thumb{position:absolute;top:20px;right:20px;width:72px;height:auto}
+.g-row:has(.g-thumb) .fn-post__title{min-height:49px;padding-right:88px}
+.g-row{position:relative;display:flex;gap:16px;padding:20px}
+.g-row>.fn-post__body{flex:1;min-width:0;padding:0}
+.g-bg{position:absolute;right:12px;top:-10%;height:120%;width:auto;max-width:none;opacity:.25}
+@media (min-width:768px){.g-side{grid-template-columns:minmax(0,1fr) 180px;column-gap:32px}.g-side{grid-template-rows:1fr auto auto auto 1fr}.g-side>.g-wide{grid-column:1}.g-side>.fn-prompt{grid-row:2}.g-side>div{grid-row:3}.g-side>h1{grid-row:4}.g-side>.g-art{grid-column:2;grid-row:1/6;align-self:center}.g-band{height:320px;padding:24px}.g-thumb{position:static;flex:none;width:112px;align-self:center}.g-row:has(.g-thumb) .fn-post__title{min-height:0;padding-right:0}.g-row{gap:24px}}
+</style>
+</helmet>
+<div class="fn-site fn-page {{theme}}">
+<dc-import name="Header" hint-size="100%,61px"></dc-import>
+<main style="flex: 1"><div class="fn-main fn-main--sidebar">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 8px"><span class="fn-prompt">$ ls ~/posts</span><h1 class="fn-title">blog</h1></div>
+<hr>
+<div class="fn-posts">
+<sc-if value="{{current}}" hint-placeholder-val="{{false}}"><a href="#" class="fn-post"><div class="g-row"><div class="fn-post__body"><time class="fn-post__date">2026-03-21</time><h2 class="fn-post__title">自宅の鉢植えに水をやる時期を通知する</h2><p class="fn-post__description">土壌水分センサーの値から次の水やりを予測して、スマートフォンに通知する仕組みを作りました。センサーの選び方もまとめています。</p><div class="fn-tags"><span class="fn-tag">dev</span><span class="fn-tag">diy</span></div></div></div></a></sc-if>
+<sc-if value="{{thumb}}" hint-placeholder-val="{{true}}"><a href="#" class="fn-post"><div class="g-row"><div class="fn-post__body"><time class="fn-post__date">2026-03-21</time><h2 class="fn-post__title">自宅の鉢植えに水をやる時期を通知する</h2><p class="fn-post__description">土壌水分センサーの値から次の水やりを予測して、スマートフォンに通知する仕組みを作りました。センサーの選び方もまとめています。</p><div class="fn-tags"><span class="fn-tag">dev</span><span class="fn-tag">diy</span></div></div><img src="/_blob/25b8346e4efb55b57083c71c085e2c2b" alt="" class="g-thumb"></div></a></sc-if>
+<sc-if value="{{bg}}" hint-placeholder-val="{{false}}"><a href="#" class="fn-post"><img src="/_blob/25b8346e4efb55b57083c71c085e2c2b" alt="" class="g-bg"><div class="g-row"><div class="fn-post__body"><time class="fn-post__date">2026-03-21</time><h2 class="fn-post__title">自宅の鉢植えに水をやる時期を通知する</h2><p class="fn-post__description">土壌水分センサーの値から次の水やりを予測して、スマートフォンに通知する仕組みを作りました。センサーの選び方もまとめています。</p><div class="fn-tags"><span class="fn-tag">dev</span><span class="fn-tag">diy</span></div></div></div></a></sc-if>
+<a href="#" class="fn-post fn-post--image"><img src="/_blob/b268e33cc9b4352a280398c12b49da07" alt="" class="fn-post__image"><div class="g-row"><div class="fn-post__body"><time class="fn-post__date">2026-02-08</time><h2 class="fn-post__title">ベランダの土の乾き具合を記録する</h2><p class="fn-post__description">水やりの間隔を決めるために、土壌水分を 10 分ごとに記録してグラフにした。</p><div class="fn-tags"><span class="fn-tag">dev</span><span class="fn-tag">diy</span></div></div></div></a>
+<a href="#" class="fn-post"><div class="g-row"><div class="fn-post__body"><time class="fn-post__date">2025-08-30</time><h2 class="fn-post__title">はんだごてを買い替えた</h2><p class="fn-post__description">温度調整できるはんだごてに替えて、作業時間と失敗がどう変わったかの記録。</p><div class="fn-tags"><span class="fn-tag">dev</span><span class="fn-tag">diy</span></div></div></div></a>
+</div>
+</div>
+<aside class="fn-sidebar"><span class="fn-label" style="margin-bottom: 16px">// tags</span><div class="fn-tags"><span class="fn-tag fn-tag--active">all</span><span class="fn-tag">dev</span><span class="fn-tag">diy</span><span class="fn-tag">life</span></div></aside>
+</div></main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["current","thumb","bg"],"default":"thumb"},"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":1280,"height":760}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const mode = this.props.mode ?? 'thumb';
+    return { theme: this.props.theme ?? 'dark', current: mode === 'current', thumb: mode === 'thumb', bg: mode === 'bg' };
+  }
+}
+</script>
+</body>
+</html>

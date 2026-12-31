@@ -12,6 +12,18 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,700;1,400&amp;family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap">
 <style>
 body{margin:0}
+.article-head{display:flex;flex-direction:column;gap:12px}
+.article-head--graphic{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:12px 16px}
+.article-head--graphic>.fn-prompt,.article-head--graphic>div{grid-column:1/-1}
+.article-head--graphic>img{display:block;width:100%;height:auto}
+.article-head--graphic>img,.article-head--graphic>h1{align-self:center}
+@media (min-width:768px){
+.article-head--graphic{grid-template-columns:minmax(0,1fr) 180px;grid-template-rows:1fr auto auto auto 1fr;column-gap:32px}
+.article-head--graphic>.fn-prompt{grid-column:1;grid-row:2}
+.article-head--graphic>div{grid-column:1;grid-row:3}
+.article-head--graphic>h1{grid-row:4}
+.article-head--graphic>img{grid-column:2;grid-row:1/6;align-self:center}
+}
 </style>
 </helmet>
 <div class="fn-site fn-page {{theme}}">
@@ -19,13 +31,14 @@ body{margin:0}
 <main style="flex: 1">
 <div class="fn-main fn-main--sidebar">
 <article style="flex: 1; min-width: 0; max-width: 780px; display: flex; flex-direction: column; gap: 32px">
-<header style="display: flex; flex-direction: column; gap: 12px">
+<header class="{{head}}">
 <span class="fn-prompt" style="font-size: 13px; line-height: 1.5">$ cat ~/posts/2026-03-21-watering-notice.mdx</span>
 <div style="display: flex; align-items: center; gap: 12px">
 <time style="font-family: var(--font-mono-ui); font-size: 12px; line-height: 16px; color: var(--muted-foreground)">2026-03-21</time>
 <div class="fn-tags"><a href="BlogTag.dc.html" class="fn-tag">dev</a><a href="BlogTag.dc.html" class="fn-tag">diy</a><a href="BlogTag.dc.html" class="fn-tag">announce</a></div>
 </div>
 <h1 class="fn-article-title">自宅の鉢植えに水をやる時期を通知する</h1>
+<sc-if value="{{graphic}}" hint-placeholder-val="{{false}}"><img src="/_blob/25b8346e4efb55b57083c71c085e2c2b" alt=""></sc-if>
 </header>
 <div class="fn-narrow-only fn-toc-box"><details><summary>// table of contents</summary><nav><ul class="fn-toc">
 <li><a href="#why">なぜ作ったか</a></li>
@@ -36,7 +49,7 @@ body{margin:0}
 <li style="padding-left: 12px"><a href="#notify">通知を送る</a></li>
 <li><a href="#result">使ってみて</a></li>
 </ul></nav></details></div>
-<div class="fn-article-image"><img src="/_blob/b268e33cc9b4352a280398c12b49da07" alt=""></div>
+<sc-if value="{{image}}" hint-placeholder-val="{{true}}"><div class="fn-article-image"><img src="/_blob/b268e33cc9b4352a280398c12b49da07" alt=""></div></sc-if>
 <hr>
 <div class="fn-prose">
 <p>鉢植えの水やりは、土の乾き具合を見て決めるのが基本です。ただ、忙しい週は確認そのものを忘れます。そこで、<strong>乾きそうな時期を先に知らせる</strong>仕組みを作りました。</p>
@@ -137,10 +150,11 @@ body{margin:0}
 <dc-import name="Footer" theme="{{theme}}" hint-size="100%,61px"></dc-import>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":1280,"height":4715}}'>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"graphic":{"editor":"boolean","default":false},"image":{"editor":"boolean","default":true},"$preview":{"width":1280,"height":4715}}'>
 class Component extends DCLogic {
   renderVals() {
-    return { theme: this.props.theme ?? 'dark', related: [
+    const graphic = this.props.graphic ?? false;
+    return { theme: this.props.theme ?? 'dark', graphic, image: this.props.image ?? true, head: graphic ? 'article-head article-head--graphic' : 'article-head', related: [
       { date: '2026-02-08', title: 'ベランダの土の乾き具合を記録する', description: '水やりの間隔を決めるために、土壌水分を 10 分ごとに記録してグラフにした。', tags: ['diy'] },
       { date: '2025-08-30', title: 'はんだごてを買い替えた', description: '温度調整できるはんだごてに替えて、作業時間と失敗がどう変わったかの記録。', tags: ['diy', 'review'] },
     ] };

@@ -12,10 +12,12 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,700;1,400&amp;family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap">
 <style>
 body{margin:0}
+.post-graphic{position:absolute;right:12px;top:-10%;height:120%;width:auto;max-width:none;opacity:.25}
 </style>
 </helmet>
 <a href="Article.dc.html" class="{{cls}}">
 <sc-if value="{{post.image}}" hint-placeholder-val="{{false}}"><img src="{{post.image}}" alt="" class="fn-post__image"></sc-if>
+<sc-if value="{{graphic}}" hint-placeholder-val="{{false}}"><img src="{{graphic}}" alt="" class="post-graphic"></sc-if>
 <div class="fn-post__body">
 <time class="fn-post__date">{{post.date}}</time>
 <h2 class="fn-post__title">{{post.title}}</h2>
@@ -33,7 +35,7 @@ class Component extends DCLogic {
   renderVals() {
     const post = this.props.post ?? { date: '2026-02-08', title: 'ベランダの土の乾き具合を記録する', description: '水やりの間隔を決めるために、土壌水分を 10 分ごとに記録してグラフにした。', tags: ['dev', 'diy'] };
     const tags = (post.tags ?? []).map((name) => ({ name, cls: name === this.props.active ? 'fn-tag fn-tag--active' : 'fn-tag' }));
-    return { post, tags, cls: post.image ? 'fn-site fn-post fn-post--image' : 'fn-site fn-post', hasTags: tags.length > 0 };
+    return { post, tags, graphic: post.image ? undefined : post.graphic, cls: post.image ? 'fn-site fn-post fn-post--image' : 'fn-site fn-post', hasTags: tags.length > 0 };
   }
 }
 </script>

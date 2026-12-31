@@ -1,0 +1,102 @@
+{
+  "v": 3,
+  "createdOnFiles": { "v": 1, "at": "2026-12-31T00:00:00Z" },
+  "title": "blog-writer 本番公開",
+  "launch": { "view": "canvas", "page": "flow" },
+  "pages": [
+      {
+          "id": "flow",
+          "name": "公開だけの画面"
+      },
+      {
+          "id": "panel",
+          "name": "右の列に出す"
+      },
+      {
+          "id": "preview",
+          "name": "preview"
+      },
+      {
+          "id": "run",
+          "name": "公開中"
+      },
+      {
+          "id": "result",
+          "name": "失敗・公開後"
+      },
+      {
+          "id": "out",
+          "name": "公開の画面の外"
+      },
+      {
+          "id": "current",
+          "name": "今の画面"
+      }
+  ],
+  "boards": {
+    "flow-editor.dc.html": { "x": 0, "y": 0, "w": 1440, "h": 920, "title": "執筆画面 · 右上", "page": "flow" },
+    "Main.dc.html": { "x": 1520, "y": 0, "w": 1100, "h": 540, "title": "公開の画面 · PR が本文と同じとき", "page": "flow" },
+    "flow-pr.dc.html": { "x": 2700, "y": 0, "w": 1100, "h": 700, "title": "公開の画面 · PR に入れていない変更があるとき", "page": "flow" },
+    "flow-sync.dc.html": { "x": 3880, "y": 0, "w": 1440, "h": 920, "title": "自動同期の設定", "page": "flow" },
+    "flow-phone-menu.dc.html": { "x": 5400, "y": 0, "w": 390, "h": 844, "title": "執筆画面 · iPhone", "page": "flow" },
+    "flow-phone.dc.html": { "x": 5870, "y": 0, "w": 390, "h": 640, "title": "公開の画面 · iPhone", "page": "flow" },
+    "flow-phone-pr.dc.html": { "x": 6340, "y": 0, "w": 390, "h": 780, "title": "公開の画面 · PR に入れていない変更 · iPhone", "page": "flow" },
+    "panel-ready.dc.html": { "x": 0, "y": 0, "w": 1440, "h": 920, "title": "右の列に出す", "page": "panel" },
+    "panel-stale.dc.html": { "x": 1520, "y": 0, "w": 1440, "h": 920, "title": "右の列に出す", "page": "panel" },
+    "preview-pr.dc.html": { "x": 0, "y": 0, "w": 1100, "h": 610, "title": "preview を「1 PR」に出す", "page": "preview" },
+    "preview-pr-phone.dc.html": { "x": 1180, "y": 0, "w": 390, "h": 760, "title": "preview を「1 PR」に出す · iPhone", "page": "preview" },
+    "preview-btn.dc.html": { "x": 1650, "y": 0, "w": 1100, "h": 570, "title": "preview を「本番公開する」の隣に出す", "page": "preview" },
+    "preview-btn-phone.dc.html": { "x": 2830, "y": 0, "w": 390, "h": 750, "title": "preview を「本番公開する」の隣に出す · iPhone", "page": "preview" },
+    "run-steps.dc.html": { "x": 0, "y": 0, "w": 1100, "h": 610, "title": "公開中 · 3 つの段階を並べる", "page": "run" },
+    "run-steps-phone.dc.html": { "x": 1180, "y": 0, "w": 390, "h": 730, "title": "公開中 · 3 つの段階を並べる · iPhone", "page": "run" },
+    "run-line.dc.html": { "x": 1650, "y": 0, "w": 1100, "h": 570, "title": "公開中 · いまの段階だけ出す", "page": "run" },
+    "run-line-phone.dc.html": { "x": 2830, "y": 0, "w": 390, "h": 680, "title": "公開中 · いまの段階だけ出す · iPhone", "page": "run" },
+    "failed.dc.html": { "x": 0, "y": 0, "w": 1100, "h": 620, "title": "公開に失敗したとき", "page": "result" },
+    "failed-phone.dc.html": { "x": 1180, "y": 0, "w": 390, "h": 660, "title": "公開に失敗したとき · iPhone", "page": "result" },
+    "published.dc.html": { "x": 1650, "y": 0, "w": 1100, "h": 480, "title": "公開したあと", "page": "result" },
+    "revise.dc.html": { "x": 2830, "y": 0, "w": 1100, "h": 760, "title": "公開済みの記事を直すとき", "page": "result" },
+    "revise-phone.dc.html": { "x": 4010, "y": 0, "w": 390, "h": 880, "title": "公開済みの記事を直すとき · iPhone", "page": "result" },
+    "states.dc.html": { "x": 4480, "y": 0, "w": 1100, "h": 1070, "title": "公開の画面 · 細かい状態", "page": "result" },
+    "out-running.dc.html": { "x": 0, "y": 0, "w": 1440, "h": 920, "title": "執筆画面 · 公開中", "page": "out" },
+    "out-button.dc.html": { "x": 1520, "y": 0, "w": 1440, "h": 920, "title": "執筆画面 · 失敗をボタンに出す", "page": "out" },
+    "out-button-phone.dc.html": { "x": 3040, "y": 0, "w": 390, "h": 844, "title": "執筆画面 · iPhone", "page": "out" },
+    "out-band.dc.html": { "x": 3510, "y": 0, "w": 1440, "h": 920, "title": "執筆画面 · 失敗を本文の上にも出す", "page": "out" },
+    "out-band-phone.dc.html": { "x": 5030, "y": 0, "w": 390, "h": 844, "title": "執筆画面 · iPhone", "page": "out" },
+    "out-published.dc.html": { "x": 5500, "y": 0, "w": 1440, "h": 920, "title": "執筆画面 · 公開済みの記事", "page": "out" },
+    "list.dc.html": { "x": 7020, "y": 0, "w": 1440, "h": 860, "title": "記事一覧", "page": "out" },
+    "publish-current.dc.html": { "x": 0, "y": 0, "w": 1440, "h": 920, "title": "書き出し (PC)", "page": "current" }
+  },
+  "order": [
+      "flow-editor.dc.html",
+      "Main.dc.html",
+      "flow-pr.dc.html",
+      "flow-sync.dc.html",
+      "flow-phone-menu.dc.html",
+      "flow-phone.dc.html",
+      "flow-phone-pr.dc.html",
+      "panel-ready.dc.html",
+      "panel-stale.dc.html",
+      "preview-pr.dc.html",
+      "preview-pr-phone.dc.html",
+      "preview-btn.dc.html",
+      "preview-btn-phone.dc.html",
+      "run-steps.dc.html",
+      "run-steps-phone.dc.html",
+      "run-line.dc.html",
+      "run-line-phone.dc.html",
+      "failed.dc.html",
+      "failed-phone.dc.html",
+      "published.dc.html",
+      "revise.dc.html",
+      "revise-phone.dc.html",
+      "states.dc.html",
+      "out-running.dc.html",
+      "out-button.dc.html",
+      "out-button-phone.dc.html",
+      "out-band.dc.html",
+      "out-band-phone.dc.html",
+      "out-published.dc.html",
+      "list.dc.html",
+      "publish-current.dc.html"
+  ]
+}

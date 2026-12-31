@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>図がある記事の OG 画像</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 1200px; height: 630px; box-sizing: border-box; border: 1px solid #2a2a2a; background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%); font-family: 'IBM Plex Mono', 'Noto Sans JP', sans-serif; color: #fafafa">
+<div aria-hidden="true" style="position: absolute; top: -1px; left: -1px; width: 1200px; height: 4px; background: #dc2626"></div>
+<div style="{{textBox}}">
+<div style="display: flex; align-items: center; gap: 16px; line-height: 1.2"><span style="font-size: 36px; font-weight: 700; color: #ef4444">&gt;</span><span style="font-size: 32px; font-weight: 400">fohte.net</span></div>
+<div style="{{titleBox}}">{{title}}</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; font-size: 28px; line-height: 1.2; color: #a1a1aa">
+<sc-for list="{{tags}}" as="tag" hint-placeholder-count="3"><span style="padding: 8px 20px; border: 1px solid #2a2a2a; border-radius: 4px; background: #1f1f1f">{{tag}}</span></sc-for>
+</div>
+</div>
+<img src="/_blob/25b8346e4efb55b57083c71c085e2c2b" alt="" style="{{graphicBox}}">
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"text":{"editor":"enum","options":["520","600","660"],"default":"600"},"title":{"editor":"enum","options":["short","long"],"default":"short"},"$preview":{"width":1200,"height":630}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const text = this.props.text ?? '600';
+    const long = (this.props.title ?? 'short') === 'long';
+    // 改行と文字の大きさは、サイトの renderOgImage で文字の幅だけを変えて生成した結果
+    const short = '自宅の鉢植えに水を\nやる時期を通知する';
+    const event = '園芸の集い 17 で\n『いまからはじめる Moss\nテラリウム実践入門』を\n頒布します';
+    const layout = {
+      520: { size: 480, top: 80, short, long: '園芸の集い 17 で『いまから\nはじめる Moss\nテラリウム実践入門』を\n頒布します', longSize: 40 },
+      600: { size: 400, top: 115, short, long: event, longSize: 48 },
+      660: { size: 340, top: 145, short: '自宅の鉢植えに水をやる\n時期を通知する', long: event, longSize: 56 },
+    }[text];
+    const height = layout.size === 480 ? 470 : layout.size;
+    return {
+      title: long ? layout.long : layout.short,
+      tags: long ? ['diy', 'event'] : ['dev', 'diy', 'announce'],
+      textBox: { position: 'absolute', left: '79px', top: '79px', width: text + 'px', height: '470px', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: '24px' },
+      titleBox: { fontSize: (long ? layout.longSize : 56) + 'px', lineHeight: 1.2, fontWeight: 700, whiteSpace: 'pre', wordSpacing: '-0.373em' },
+      graphicBox: { position: 'absolute', left: 1119 - layout.size + 'px', top: layout.top - 1 + 'px', width: layout.size + 'px', height: height + 'px', objectFit: 'contain' },
+    };
+  }
+}
+</script>
+</body>
+</html>

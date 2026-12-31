@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>体重の訂正 (PC)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/fohteui/components/bundle.css">
+<link rel="stylesheet" href="ds/meshi/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<div style="min-height:100vh">
+<div id="root">
+<div class="AppShell-root">
+<nav class="Sidebar-sidebar">
+<div class="Sidebar-logo"><span class="Sidebar-logoMark">&gt;</span><span class="Sidebar-logoText">meshi</span></div>
+<div class="Sidebar-nav"><a href="#" class="Sidebar-navItem"><span class="Sidebar-navItemHash">#</span>今日</a><a href="#" aria-current="page" class="Sidebar-navItem Sidebar-navItemActive"><span class="Sidebar-navItemHash">#</span>履歴</a><a href="#" class="Sidebar-navItem"><span class="Sidebar-navItemHash">#</span>マイセット</a><a href="#" class="Sidebar-navItem"><span class="Sidebar-navItemHash">#</span>在庫</a><a href="#" class="Sidebar-navItem"><span class="Sidebar-navItemHash">#</span>食品</a><a href="#" class="Sidebar-navItem"><span class="Sidebar-navItemHash">#</span>設定</a></div>
+<button type="button" class="Sidebar-createButton">+ 記録する</button>
+<div class="Sidebar-footnote">
+<div>登録は Slack がメイン</div>
+<div>web は閲覧と振り返り</div></div></nav>
+<main class="AppShell-main">
+<div class="MobileHeader-header"><span class="MobileHeader-logoMark">&gt;</span><span class="MobileHeader-logoText">meshi</span><span class="MobileHeader-crumb">履歴</span></div>
+<div class="AppShell-content">
+<div>
+<h1 class="m-3b2j2-heading"><span class="m-3b2j2-hash">#</span> 履歴</h1>
+<div class="HistoryTabs-tabs">
+<button type="button" class="HistoryTabs-tab">カレンダー</button>
+<button type="button" class="HistoryTabs-tab">リスト</button>
+<button type="button" class="HistoryTabs-tab">レポート</button>
+<button type="button" class="HistoryTabs-tab" data-active="">体重</button></div>
+<div class="BodyWeightPanel-panel">
+<dc-import name="BodyWeightOutlookChart" hint-size="100%,460px"></dc-import>
+<div role="form" class="BodyWeightPanel-form">
+<div class="BodyWeightPanel-formHeading"><span class="BodyWeightPanel-formMark">##</span>
+<h2>記録を訂正</h2></div>
+<div class="BodyWeightPanel-fields">
+<label class="BodyWeightPanel-field"><span>日付</span>
+<input required="" type="date" value="2026-06-17"></label>
+<label class="BodyWeightPanel-field"><span>体重 (kg)</span>
+<input inputmode="decimal" step="any" required="" type="number" value="67.3"></label>
+<label class="BodyWeightPanel-field"><span>測定時刻 (任意)</span>
+<input type="time" value=""></label>
+<div class="BodyWeightPanel-formActions">
+<button type="button" class="BodyWeightPanel-primaryButton">保存する</button>
+<button type="button" class="BodyWeightPanel-secondaryButton">キャンセル</button></div></div></div>
+<div role="form" class="BodyCompositionForm-form">
+<div class="BodyCompositionForm-formHeading"><span class="BodyCompositionForm-formMark">##</span>
+<h2>体組成を記録</h2></div><p class="BodyCompositionForm-note">体組成計による推定値です。機器が違う値は比べられません。</p>
+<div class="BodyCompositionForm-fields">
+<label class="BodyCompositionForm-field"><span>日付</span>
+<input required="" type="date" value="2026-06-18"></label>
+<label class="BodyCompositionForm-field"><span>測定時刻 (任意)</span>
+<input type="time" value=""></label>
+<label class="BodyCompositionForm-field"><span>機器名</span>
+<input maxlength="100" required="" type="text" value=""></label>
+<label class="BodyCompositionForm-field"><span>体脂肪率 (%)</span>
+<input inputmode="decimal" min="1" max="75" step="0.01" type="number" value=""></label>
+<label class="BodyCompositionForm-field"><span>筋肉量 (kg)</span>
+<input inputmode="decimal" min="5" max="200" step="0.01" type="number" value=""></label>
+<label class="BodyCompositionForm-field"><span>骨格筋率 (%)</span>
+<input inputmode="decimal" min="1" max="75" step="0.01" type="number" value=""></label>
+<div class="BodyCompositionForm-actions">
+<button type="button" class="BodyCompositionForm-primaryButton" disabled="">記録する</button></div></div><p class="BodyCompositionForm-help">項目を 1 つ以上入力してください。</p></div>
+<section class="BodyWeightPanel-history" aria-labelledby="body-weight-history-title">
+<div class="BodyWeightPanel-historyHeading">
+<div class="BodyWeightPanel-formHeading"><span class="BodyWeightPanel-formMark">##</span>
+<h2 id="body-weight-history-title">記録一覧</h2></div>
+<div class="BodyWeightPanel-periodTabs" aria-label="表示期間">
+<button type="button" data-active="">7 日</button>
+<button type="button">30 日</button></div></div>
+<div class="BodyWeightPanel-rangeNav">
+<button type="button" aria-label="前の期間" class="BodyWeightPanel-navButton">←</button><span>2026-06-12 – 2026-06-18</span>
+<button type="button" aria-label="次の期間" class="BodyWeightPanel-navButton" disabled="">→</button></div>
+<div class="BodyWeightPanel-records">
+<section class="BodyWeightPanel-dayGroup" data-day="2026-06-17">
+<h3>2026年6月17日</h3>
+<article class="BodyWeightPanel-record" data-record-id="w16">
+<div class="BodyWeightPanel-recordText">
+<h4>体重</h4></div><strong>67.3 kg</strong>
+<div class="BodyWeightPanel-recordActions">
+<button type="button" aria-label="訂正 2026年6月17日">訂正</button>
+<button type="button" aria-label="削除 2026年6月17日">削除</button></div></article></section>
+<section class="BodyWeightPanel-dayGroup" data-day="2026-06-16">
+<h3>2026年6月16日</h3>
+<article class="BodyWeightPanel-record" data-record-id="w15">
+<div class="BodyWeightPanel-recordText">
+<h4>体重</h4></div><strong>67 kg</strong>
+<div class="BodyWeightPanel-recordActions">
+<button type="button" aria-label="訂正 2026年6月16日">訂正</button>
+<button type="button" aria-label="削除 2026年6月16日">削除</button></div></article></section>
+<section class="BodyWeightPanel-dayGroup" data-day="2026-06-15">
+<h3>2026年6月15日</h3>
+<article class="BodyWeightPanel-record" data-record-id="w14">
+<div class="BodyWeightPanel-recordText">
+<h4>体重</h4></div><strong>67.4 kg</strong>
+<div class="BodyWeightPanel-recordActions">
+<button type="button" aria-label="訂正 2026年6月15日">訂正</button>
+<button type="button" aria-label="削除 2026年6月15日">削除</button></div></article></section>
+<section class="BodyWeightPanel-dayGroup" data-day="2026-06-14">
+<h3>2026年6月14日</h3>
+<article class="BodyWeightPanel-record" data-record-id="w13">
+<div class="BodyWeightPanel-recordText">
+<h4>体重</h4></div><strong>67.6 kg</strong>
+<div class="BodyWeightPanel-recordActions">
+<button type="button" aria-label="訂正 2026年6月14日">訂正</button>
+<button type="button" aria-label="削除 2026年6月14日">削除</button></div></article></section>
+<section class="BodyWeightPanel-dayGroup" data-day="2026-06-13">
+<h3>2026年6月13日</h3>
+<article class="BodyWeightPanel-record" data-record-id="w12">
+<div class="BodyWeightPanel-recordText">
+<h4>体重</h4></div><strong>67.2 kg</strong>
+<div class="BodyWeightPanel-recordActions">
+<button type="button" aria-label="訂正 2026年6月13日">訂正</button>
+<button type="button" aria-label="削除 2026年6月13日">削除</button></div></article></section>
+<section class="BodyWeightPanel-dayGroup" data-day="2026-06-12">
+<h3>2026年6月12日</h3>
+<article class="BodyWeightPanel-record" data-record-id="w11">
+<div class="BodyWeightPanel-recordText">
+<h4>体重</h4></div><strong>67.5 kg</strong>
+<div class="BodyWeightPanel-recordActions">
+<button type="button" aria-label="訂正 2026年6月12日">訂正</button>
+<button type="button" aria-label="削除 2026年6月12日">削除</button></div></article></section></div></section></div></div></div></main>
+<button type="button" class="TabBar-fab" aria-label="食事を記録">+</button>
+<div class="TabBar-tabBar">
+<nav aria-label="メインナビゲーション" data-slot="bottom-navigation" class="w-full min-w-0 overflow-x-auto overscroll-x-contain BottomNavigationView-navigation">
+<ul data-slot="bottom-navigation-list" class="m-0 flex w-max min-w-full list-none items-stretch p-0 pe-1">
+<li class="flex min-w-[52px] flex-[1_0_max-content]"><a href="#" data-slot="bottom-navigation-item" class="relative box-border flex min-h-[52px] min-w-[52px] flex-col items-center justify-center gap-1 whitespace-nowrap px-2 text-[11px] leading-none no-underline outline-none transition-colors focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset text-muted-foreground hover:text-foreground"><span aria-hidden="true" data-slot="bottom-navigation-icon" class="flex size-4 items-center justify-center">#</span><span data-slot="bottom-navigation-label">今日</span></a></li>
+<li class="flex min-w-[52px] flex-[1_0_max-content]"><a href="#" data-slot="bottom-navigation-item" aria-current="page" class="relative box-border flex min-h-[52px] min-w-[52px] flex-col items-center justify-center gap-1 whitespace-nowrap px-2 text-[11px] leading-none no-underline outline-none transition-colors focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset bg-accent text-accent-foreground active"><span aria-hidden="true" data-slot="bottom-navigation-icon" class="flex size-4 items-center justify-center">#</span><span data-slot="bottom-navigation-label">履歴</span></a></li>
+<li class="flex min-w-[52px] flex-[1_0_max-content]"><a href="#" data-slot="bottom-navigation-item" class="relative box-border flex min-h-[52px] min-w-[52px] flex-col items-center justify-center gap-1 whitespace-nowrap px-2 text-[11px] leading-none no-underline outline-none transition-colors focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset text-muted-foreground hover:text-foreground"><span aria-hidden="true" data-slot="bottom-navigation-icon" class="flex size-4 items-center justify-center">#</span><span data-slot="bottom-navigation-label">マイセット</span></a></li>
+<li class="flex min-w-[52px] flex-[1_0_max-content]"><a href="#" data-slot="bottom-navigation-item" class="relative box-border flex min-h-[52px] min-w-[52px] flex-col items-center justify-center gap-1 whitespace-nowrap px-2 text-[11px] leading-none no-underline outline-none transition-colors focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset text-muted-foreground hover:text-foreground"><span aria-hidden="true" data-slot="bottom-navigation-icon" class="flex size-4 items-center justify-center">#</span><span data-slot="bottom-navigation-label">在庫</span></a></li>
+<li class="flex min-w-[52px] flex-[1_0_max-content]"><a href="#" data-slot="bottom-navigation-item" class="relative box-border flex min-h-[52px] min-w-[52px] flex-col items-center justify-center gap-1 whitespace-nowrap px-2 text-[11px] leading-none no-underline outline-none transition-colors focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset text-muted-foreground hover:text-foreground"><span aria-hidden="true" data-slot="bottom-navigation-icon" class="flex size-4 items-center justify-center">#</span><span data-slot="bottom-navigation-label">食品</span></a></li>
+<li class="flex min-w-[52px] flex-[1_0_max-content]"><a href="#" data-slot="bottom-navigation-item" class="relative box-border flex min-h-[52px] min-w-[52px] flex-col items-center justify-center gap-1 whitespace-nowrap px-2 text-[11px] leading-none no-underline outline-none transition-colors focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset text-muted-foreground hover:text-foreground"><span aria-hidden="true" data-slot="bottom-navigation-icon" class="flex size-4 items-center justify-center">#</span><span data-slot="bottom-navigation-label">設定</span></a></li></ul></nav></div></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

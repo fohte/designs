@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>予定の変更 (PC)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/fohteui/components/bundle.css">
+<link rel="stylesheet" href="ds/meshi/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<div style="min-height:100vh">
+<dc-import name="Main" hint-size="100%,960px"></dc-import>
+<div class="MealPlanSheet-overlay">
+<section class="MealPlanSheet-sheet" role="dialog" aria-modal="true" aria-label="予定を変更">
+<header class="MealPlanSheet-header"><span class="MealPlanSheet-mark">&gt;</span>
+<h2>予定を変更</h2>
+<button type="button" class="MealPlanSheet-close" aria-label="閉じる">×</button></header>
+<div class="MealPlanSheet-body">
+<div class="MealPlanSheet-slot">2026-06-18 · 夕食</div>
+<div class="MealPlanItems-field">
+<div class="MealPlanItems-itemsHeader">
+<div class="MealPlanItems-label">品目と量</div><span class="MealPlanItems-hint">量は食品 1 つ分への倍率です</span></div>
+<ul class="MealPlanItems-items">
+<li class="MealPlanItems-item"><span class="MealPlanItems-foodName">夏野菜のグリル</span>
+<div class="MealPlanItems-itemActions">
+<input min="0" step="any" aria-label="夏野菜のグリル の量" class="MealPlanItems-quantityInput" type="number" value="1"><span class="MealPlanItems-multiplier" aria-hidden="true">×</span><span class="MealPlanItems-kcal">154 kcal</span>
+<button type="button" class="MealPlanItems-actionButton" aria-label="夏野菜のグリル を差し替え">変更</button>
+<button type="button" class="MealPlanItems-actionButton" aria-label="夏野菜のグリル を削除">削除</button></div></li>
+<li class="MealPlanItems-item"><span class="MealPlanItems-foodName">白身魚の香草焼き</span>
+<div class="MealPlanItems-itemActions">
+<input min="0" step="any" aria-label="白身魚の香草焼き の量" class="MealPlanItems-quantityInput" type="number" value="1"><span class="MealPlanItems-multiplier" aria-hidden="true">×</span><span class="MealPlanItems-kcal">263 kcal</span>
+<button type="button" class="MealPlanItems-actionButton" aria-label="白身魚の香草焼き を差し替え">変更</button>
+<button type="button" class="MealPlanItems-actionButton" aria-label="白身魚の香草焼き を削除">削除</button></div></li>
+<li class="MealPlanItems-item"><span class="MealPlanItems-foodName">もち麦ごはん</span>
+<div class="MealPlanItems-itemActions">
+<input min="0" step="any" aria-label="もち麦ごはん の量" class="MealPlanItems-quantityInput" type="number" value="1"><span class="MealPlanItems-multiplier" aria-hidden="true">×</span><span class="MealPlanItems-kcal">229 kcal</span>
+<button type="button" class="MealPlanItems-actionButton" aria-label="もち麦ごはん を差し替え">変更</button>
+<button type="button" class="MealPlanItems-actionButton" aria-label="もち麦ごはん を削除">削除</button></div></li></ul>
+<button type="button" class="MealPlanItems-addButton">+ 食品を追加</button></div>
+<label class="MealPlanSheet-reasonField"><span>予定の理由</span>
+<textarea rows="2">作り置きを使う</textarea></label></div>
+<footer class="MealPlanSheet-footer">
+<button type="button" class="MealPlanSheet-cancel">キャンセル</button>
+<button type="button" class="MealPlanSheet-save">保存</button></footer></section></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

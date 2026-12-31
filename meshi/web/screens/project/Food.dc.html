@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>食品詳細 (PC)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/fohteui/components/bundle.css">
+<link rel="stylesheet" href="ds/meshi/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<div style="min-height:100vh">
+<div id="root">
+<div class="AppShell-root">
+<nav class="Sidebar-sidebar">
+<div class="Sidebar-logo"><span class="Sidebar-logoMark">&gt;</span><span class="Sidebar-logoText">meshi</span></div>
+<div class="Sidebar-nav"><a href="#" class="Sidebar-navItem"><span class="Sidebar-navItemHash">#</span>今日</a><a href="#" class="Sidebar-navItem"><span class="Sidebar-navItemHash">#</span>履歴</a><a href="#" class="Sidebar-navItem"><span class="Sidebar-navItemHash">#</span>マイセット</a><a href="#" class="Sidebar-navItem"><span class="Sidebar-navItemHash">#</span>在庫</a><a href="#" aria-current="page" class="Sidebar-navItem Sidebar-navItemActive"><span class="Sidebar-navItemHash">#</span>食品</a><a href="#" class="Sidebar-navItem"><span class="Sidebar-navItemHash">#</span>設定</a></div>
+<button type="button" class="Sidebar-createButton">+ 記録する</button>
+<div class="Sidebar-footnote">
+<div>登録は Slack がメイン</div>
+<div>web は閲覧と振り返り</div></div></nav>
+<main class="AppShell-main">
+<div class="MobileHeader-header"><span class="MobileHeader-logoMark">&gt;</span><span class="MobileHeader-logoText">meshi</span><span class="MobileHeader-crumb">食品</span></div>
+<div class="AppShell-content">
+<div><a href="#" class="FoodDetailPage-back">← 食品一覧</a>
+<div>
+<h1 class="FoodDetailPage-heading">くるみブレッド</h1>
+<div class="FoodDetailPage-meta"><span class="FoodDetailPage-sourceBadge">手入力</span></div>
+<section class="FoodDetailPage-section">
+<div class="FoodDetailPage-sectionHeader"><span class="FoodDetailPage-sectionMarker">##</span><span class="FoodDetailPage-sectionTitle">栄養成分</span></div>
+<table class="FoodDetailPage-nutrientTable"><tbody>
+<tr><td class="FoodDetailPage-nutrientLabel">エネルギー</td><td class="FoodDetailPage-nutrientValue">294 kcal</td></tr>
+<tr><td class="FoodDetailPage-nutrientLabel">たんぱく質</td><td class="FoodDetailPage-nutrientValue">9 g</td></tr>
+<tr><td class="FoodDetailPage-nutrientLabel">脂質</td><td class="FoodDetailPage-nutrientValue">10 g</td></tr>
+<tr><td class="FoodDetailPage-nutrientLabel">炭水化物</td><td class="FoodDetailPage-nutrientValue">42 g</td></tr>
+<tr><td class="FoodDetailPage-nutrientLabel">食物繊維</td><td class="FoodDetailPage-nutrientValue">3.4 g</td></tr>
+<tr><td class="FoodDetailPage-nutrientLabel">食塩相当量</td><td class="FoodDetailPage-nutrientValue">0.9 g</td></tr></tbody></table>
+<button type="button" class="FoodDetailPage-toggleButton">全栄養素を表示</button></section>
+<section class="FoodDetailPage-section">
+<div class="FoodDetailPage-sectionHeader"><span class="FoodDetailPage-sectionMarker">##</span><span class="FoodDetailPage-sectionTitle">別名</span></div>
+<div class="FoodDetailPage-aliasList"><span class="FoodDetailPage-aliasChip">くるみ入りパン</span></div></section>
+<section>
+<div class="FoodDetailPage-sectionHeader"><span class="FoodDetailPage-sectionMarker">##</span><span class="FoodDetailPage-sectionTitle">喫食履歴</span><span class="FoodDetailPage-historyCount">累計 4 回</span></div>
+<div class="FoodDetailPage-historyList">
+<div class="FoodDetailPage-historyRow"><span class="FoodDetailPage-historyDate">06/18</span><span class="FoodDetailPage-historyMeal">朝食</span><span class="FoodDetailPage-historyQty">×1</span><span class="FoodDetailPage-historyKcal">294 kcal</span></div>
+<div class="FoodDetailPage-historyRow"><span class="FoodDetailPage-historyDate">06/17</span><span class="FoodDetailPage-historyMeal">朝食</span><span class="FoodDetailPage-historyQty">×1</span><span class="FoodDetailPage-historyKcal">294 kcal</span></div>
+<div class="FoodDetailPage-historyRow"><span class="FoodDetailPage-historyDate">06/16</span><span class="FoodDetailPage-historyMeal">朝食</span><span class="FoodDetailPage-historyQty">×1</span><span class="FoodDetailPage-historyKcal">294 kcal</span></div>
+<div class="FoodDetailPage-historyRow"><span class="FoodDetailPage-historyDate">06/15</span><span class="FoodDetailPage-historyMeal">朝食</span><span class="FoodDetailPage-historyQty">×1</span><span class="FoodDetailPage-historyKcal">294 kcal</span></div></div></section></div></div></div></main>
+<button type="button" class="TabBar-fab" aria-label="食事を記録">+</button>
+<div class="TabBar-tabBar">
+<nav aria-label="メインナビゲーション" data-slot="bottom-navigation" class="w-full min-w-0 overflow-x-auto overscroll-x-contain BottomNavigationView-navigation">
+<ul data-slot="bottom-navigation-list" class="m-0 flex w-max min-w-full list-none items-stretch p-0 pe-1">
+<li class="flex min-w-[52px] flex-[1_0_max-content]"><a href="#" data-slot="bottom-navigation-item" class="relative box-border flex min-h-[52px] min-w-[52px] flex-col items-center justify-center gap-1 whitespace-nowrap px-2 text-[11px] leading-none no-underline outline-none transition-colors focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset text-muted-foreground hover:text-foreground"><span aria-hidden="true" data-slot="bottom-navigation-icon" class="flex size-4 items-center justify-center">#</span><span data-slot="bottom-navigation-label">今日</span></a></li>
+<li class="flex min-w-[52px] flex-[1_0_max-content]"><a href="#" data-slot="bottom-navigation-item" class="relative box-border flex min-h-[52px] min-w-[52px] flex-col items-center justify-center gap-1 whitespace-nowrap px-2 text-[11px] leading-none no-underline outline-none transition-colors focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset text-muted-foreground hover:text-foreground"><span aria-hidden="true" data-slot="bottom-navigation-icon" class="flex size-4 items-center justify-center">#</span><span data-slot="bottom-navigation-label">履歴</span></a></li>
+<li class="flex min-w-[52px] flex-[1_0_max-content]"><a href="#" data-slot="bottom-navigation-item" class="relative box-border flex min-h-[52px] min-w-[52px] flex-col items-center justify-center gap-1 whitespace-nowrap px-2 text-[11px] leading-none no-underline outline-none transition-colors focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset text-muted-foreground hover:text-foreground"><span aria-hidden="true" data-slot="bottom-navigation-icon" class="flex size-4 items-center justify-center">#</span><span data-slot="bottom-navigation-label">マイセット</span></a></li>
+<li class="flex min-w-[52px] flex-[1_0_max-content]"><a href="#" data-slot="bottom-navigation-item" class="relative box-border flex min-h-[52px] min-w-[52px] flex-col items-center justify-center gap-1 whitespace-nowrap px-2 text-[11px] leading-none no-underline outline-none transition-colors focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset text-muted-foreground hover:text-foreground"><span aria-hidden="true" data-slot="bottom-navigation-icon" class="flex size-4 items-center justify-center">#</span><span data-slot="bottom-navigation-label">在庫</span></a></li>
+<li class="flex min-w-[52px] flex-[1_0_max-content]"><a href="#" data-slot="bottom-navigation-item" aria-current="page" class="relative box-border flex min-h-[52px] min-w-[52px] flex-col items-center justify-center gap-1 whitespace-nowrap px-2 text-[11px] leading-none no-underline outline-none transition-colors focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset bg-accent text-accent-foreground active"><span aria-hidden="true" data-slot="bottom-navigation-icon" class="flex size-4 items-center justify-center">#</span><span data-slot="bottom-navigation-label">食品</span></a></li>
+<li class="flex min-w-[52px] flex-[1_0_max-content]"><a href="#" data-slot="bottom-navigation-item" class="relative box-border flex min-h-[52px] min-w-[52px] flex-col items-center justify-center gap-1 whitespace-nowrap px-2 text-[11px] leading-none no-underline outline-none transition-colors focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset text-muted-foreground hover:text-foreground"><span aria-hidden="true" data-slot="bottom-navigation-icon" class="flex size-4 items-center justify-center">#</span><span data-slot="bottom-navigation-label">設定</span></a></li></ul></nav></div></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>栄養の集計</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/fohteui/components/bundle.css">
+<link rel="stylesheet" href="ds/meshi/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<section class="NutritionSummary-card">
+<div class="NutritionSummary-header"><span class="NutritionSummary-eyebrow">NUTRITION</span></div>
+<div class="NutritionSummary-energyRow"><span class="NutritionSummary-energyValue">1135</span><span class="NutritionSummary-energyTarget">/ 1970 kcal</span><span class="NutritionSummary-energyPct">58%</span></div>
+<div class="NutritionSummary-track">
+<div class="NutritionSummary-bar" style="width: 57.6142%;"></div></div>
+<div class="NutritionSummary-pfcLabel">PFC BALANCE</div>
+<div class="NutritionSummary-pfcBar">
+<div class="NutritionSummary-pfcSegment" style="width: 18.6784%; background: var(--color-text);"></div>
+<div class="NutritionSummary-pfcSegment" style="width: 27.7533%; background: var(--color-muted);"></div>
+<div class="NutritionSummary-pfcSegment" style="width: 53.5683%; background: rgb(63, 63, 70);"></div>
+<div class="NutritionSummary-pfcMark" style="left: 17.2589%;"></div>
+<div class="NutritionSummary-pfcMark" style="left: 43.7563%;"></div></div>
+<div class="NutritionSummary-pfcLegend">
+<div class="NutritionSummary-pfcLegendItem"><span class="NutritionSummary-pfcSwatch" style="background: var(--color-text);"></span>たんぱく質<span class="NutritionSummary-pfcLegendValue">19%</span><span class="NutritionSummary-pfcLegendTarget">(17%)</span></div>
+<div class="NutritionSummary-pfcLegendItem"><span class="NutritionSummary-pfcSwatch" style="background: var(--color-muted);"></span>脂質<span class="NutritionSummary-pfcLegendValue">28%</span><span class="NutritionSummary-pfcLegendTarget">(26%)</span></div>
+<div class="NutritionSummary-pfcLegendItem"><span class="NutritionSummary-pfcSwatch" style="background: rgb(63, 63, 70);"></span>炭水化物<span class="NutritionSummary-pfcLegendValue">54%</span><span class="NutritionSummary-pfcLegendTarget">(54%)</span></div>
+<div class="NutritionSummary-pfcHint">赤線 = 目標比率</div></div>
+<div class="NutritionSummary-majorRows">
+<div>
+<div class="NutritionSummary-majorRowHead"><span class="NutritionSummary-majorRowLabel">たんぱく質</span><span class="NutritionSummary-majorRowValue">53.0 g</span><span class="NutritionSummary-majorRowTarget">/ 85.0 g</span></div>
+<div class="NutritionSummary-track">
+<div class="NutritionSummary-bar" style="width: 62.3529%;"></div></div></div>
+<div>
+<div class="NutritionSummary-majorRowHead"><span class="NutritionSummary-majorRowLabel">脂質</span><span class="NutritionSummary-majorRowValue">35.0 g</span><span class="NutritionSummary-majorRowTarget">/ 58.0 g</span></div>
+<div class="NutritionSummary-track">
+<div class="NutritionSummary-bar" style="width: 60.3448%;"></div></div></div>
+<div>
+<div class="NutritionSummary-majorRowHead"><span class="NutritionSummary-majorRowLabel">炭水化物</span><span class="NutritionSummary-majorRowValue">152.0 g</span><span class="NutritionSummary-majorRowTarget">/ 265.0 g</span></div>
+<div class="NutritionSummary-track">
+<div class="NutritionSummary-bar" style="width: 57.3585%;"></div></div></div>
+<div>
+<div class="NutritionSummary-majorRowHead"><span class="NutritionSummary-majorRowLabel">食物繊維</span><span class="NutritionSummary-majorRowValue">12.0 g</span><span class="NutritionSummary-majorRowTarget">/ 21.0 g</span></div>
+<div class="NutritionSummary-track">
+<div class="NutritionSummary-bar" style="width: 57.1429%;"></div></div></div>
+<div>
+<div class="NutritionSummary-majorRowHead"><span class="NutritionSummary-majorRowLabel">食塩相当量</span><span class="NutritionSummary-majorRowValue">3.5 g</span><span class="NutritionSummary-majorRowTarget">/ 6.2 g</span></div>
+<div class="NutritionSummary-track">
+<div class="NutritionSummary-bar" style="width: 56.4516%;"></div></div></div></div>
+<button type="button" class="NutritionSummary-toggle">+ 全栄養素を開く</button></section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":672,"height":370}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

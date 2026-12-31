@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>セット作成 (PC)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/fohteui/components/bundle.css">
+<link rel="stylesheet" href="ds/meshi/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<div style="min-height:100vh">
+<div id="root">
+<div class="AppShell-root">
+<nav class="Sidebar-sidebar">
+<div class="Sidebar-logo"><span class="Sidebar-logoMark">&gt;</span><span class="Sidebar-logoText">meshi</span></div>
+<div class="Sidebar-nav"><a href="#" class="Sidebar-navItem"><span class="Sidebar-navItemHash">#</span>今日</a><a href="#" class="Sidebar-navItem"><span class="Sidebar-navItemHash">#</span>履歴</a><a href="#" aria-current="page" class="Sidebar-navItem Sidebar-navItemActive"><span class="Sidebar-navItemHash">#</span>マイセット</a><a href="#" class="Sidebar-navItem"><span class="Sidebar-navItemHash">#</span>在庫</a><a href="#" class="Sidebar-navItem"><span class="Sidebar-navItemHash">#</span>食品</a><a href="#" class="Sidebar-navItem"><span class="Sidebar-navItemHash">#</span>設定</a></div>
+<button type="button" class="Sidebar-createButton">+ 記録する</button>
+<div class="Sidebar-footnote">
+<div>登録は Slack がメイン</div>
+<div>web は閲覧と振り返り</div></div></nav>
+<main class="AppShell-main">
+<div class="MobileHeader-header"><span class="MobileHeader-logoMark">&gt;</span><span class="MobileHeader-logoText">meshi</span><span class="MobileHeader-crumb">マイセット</span></div>
+<div class="AppShell-content">
+<div>
+<header class="MealSetsPage-pageHeader">
+<div>
+<h1 class="MealSetsPage-heading"><span class="MealSetsPage-hash">#</span> マイセット</h1><p class="MealSetsPage-description">よく食べる食品の組み合わせと量を登録できます。</p></div>
+<button type="button" class="MealSetsPage-primaryButton" aria-label="新しいマイセットを作成" disabled="">+ 新しいマイセット</button></header>
+<div class="MealSetsPage-list">
+<article class="MealSetsPage-card">
+<div class="MealSetsPage-cardHeader">
+<h2 class="MealSetsPage-cardTitle">パンとスープ</h2><p class="MealSetsPage-energy">約 470 kcal</p></div>
+<ul class="MealSetsPage-itemList">
+<li class="MealSetsPage-cardItem"><span>くるみブレッド</span><span class="MealSetsPage-quantity">1 ×</span></li>
+<li class="MealSetsPage-cardItem"><span>枝豆のポタージュ</span><span class="MealSetsPage-quantity">1 ×</span></li></ul>
+<div class="MealSetsPage-cardActions">
+<button type="button" class="MealSetsPage-secondaryButton" aria-label="編集 パンとスープ" disabled="">編集</button>
+<button type="button" class="MealSetsPage-deleteButton" aria-label="削除 パンとスープ" disabled="">削除</button></div></article>
+<article class="MealSetsPage-card">
+<div class="MealSetsPage-cardHeader">
+<h2 class="MealSetsPage-cardTitle">魚のプレート</h2><p class="MealSetsPage-energy">約 646 kcal</p></div>
+<ul class="MealSetsPage-itemList">
+<li class="MealSetsPage-cardItem"><span>夏野菜のグリル</span><span class="MealSetsPage-quantity">1 ×</span></li>
+<li class="MealSetsPage-cardItem"><span>白身魚の香草焼き</span><span class="MealSetsPage-quantity">1 ×</span></li>
+<li class="MealSetsPage-cardItem"><span>もち麦ごはん</span><span class="MealSetsPage-quantity">1 ×</span></li></ul>
+<div class="MealSetsPage-cardActions">
+<button type="button" class="MealSetsPage-secondaryButton" aria-label="編集 魚のプレート" disabled="">編集</button>
+<button type="button" class="MealSetsPage-deleteButton" aria-label="削除 魚のプレート" disabled="">削除</button></div></article>
+<article class="MealSetsPage-card">
+<div class="MealSetsPage-cardHeader">
+<h2 class="MealSetsPage-cardTitle">お昼のセット</h2><p class="MealSetsPage-energy">約 665 kcal</p></div>
+<ul class="MealSetsPage-itemList">
+<li class="MealSetsPage-cardItem"><span>蒸し鶏と雑穀のボウル</span><span class="MealSetsPage-quantity">1 ×</span></li>
+<li class="MealSetsPage-cardItem"><span>キウイヨーグルト</span><span class="MealSetsPage-quantity">1 ×</span></li></ul>
+<div class="MealSetsPage-cardActions">
+<button type="button" class="MealSetsPage-secondaryButton" aria-label="編集 お昼のセット" disabled="">編集</button>
+<button type="button" class="MealSetsPage-deleteButton" aria-label="削除 お昼のセット" disabled="">削除</button></div></article></div>
+<div class="MealSetsPage-editorPanel">
+<section class="MealSetEditor-editor" aria-labelledby="meal-set-editor-title">
+<div class="MealSetEditor-header">
+<h2 id="meal-set-editor-title" class="MealSetEditor-title"><span class="MealSetEditor-sectionMarker">##</span>新しいマイセット</h2>
+<button type="button" class="MealSetEditor-closeButton" aria-label="編集をキャンセル">×</button></div>
+<div role="form">
+<label class="MealSetEditor-fieldLabel" for="meal-set-name">セット名</label>
+<input id="meal-set-name" class="MealSetEditor-textInput" required="" placeholder="セット名を入力" value="">
+<div class="MealSetEditor-itemsHeader">
+<h3 class="MealSetEditor-fieldLabel">食品と量</h3><span class="MealSetEditor-hint">量は食品 1 つ分に対する倍率です</span></div>
+<div class="MealSetEditor-emptyItems">食品を検索して追加してください</div>
+<label class="MealSetEditor-fieldLabel" for="meal-set-food-search">食品を追加</label>
+<div class="MealSetEditor-searchBox"><span class="MealSetEditor-searchPrompt" aria-hidden="true">&gt;</span>
+<input id="meal-set-food-search" class="MealSetEditor-searchInput" placeholder="食品名で検索" value=""></div>
+<section class="MealSetEditor-foodSection">
+<h3 class="MealSetEditor-foodSectionTitle">最近食べた</h3>
+<ul class="MealSetEditor-foodList">
+<li>
+<button type="button" class="MealSetEditor-foodOption" aria-label="食品を追加 くるみブレッド"><span class="MealSetEditor-foodName">くるみブレッド</span><span class="MealSetEditor-foodKcal">約 294 kcal<span class="MealSetEditor-addMark" aria-hidden="true">+</span></span></button></li>
+<li>
+<button type="button" class="MealSetEditor-foodOption" aria-label="食品を追加 枝豆のポタージュ"><span class="MealSetEditor-foodName">枝豆のポタージュ</span><span class="MealSetEditor-foodKcal">約 176 kcal<span class="MealSetEditor-addMark" aria-hidden="true">+</span></span></button></li>
+<li>
+<button type="button" class="MealSetEditor-foodOption" aria-label="食品を追加 蒸し鶏と雑穀のボウル"><span class="MealSetEditor-foodName">蒸し鶏と雑穀のボウル</span><span class="MealSetEditor-foodKcal">約 546 kcal<span class="MealSetEditor-addMark" aria-hidden="true">+</span></span></button></li>
+<li>
+<button type="button" class="MealSetEditor-foodOption" aria-label="食品を追加 キウイヨーグルト"><span class="MealSetEditor-foodName">キウイヨーグルト</span><span class="MealSetEditor-foodKcal">約 119 kcal<span class="MealSetEditor-addMark" aria-hidden="true">+</span></span></button></li>
+<li>
+<button type="button" class="MealSetEditor-foodOption" aria-label="食品を追加 夏野菜のグリル"><span class="MealSetEditor-foodName">夏野菜のグリル</span><span class="MealSetEditor-foodKcal">約 154 kcal<span class="MealSetEditor-addMark" aria-hidden="true">+</span></span></button></li></ul></section>
+<section class="MealSetEditor-foodSection">
+<h3 class="MealSetEditor-foodSectionTitle">よく食べる</h3>
+<ul class="MealSetEditor-foodList">
+<li>
+<button type="button" class="MealSetEditor-foodOption" aria-label="食品を追加 白身魚の香草焼き"><span class="MealSetEditor-foodName">白身魚の香草焼き</span><span class="MealSetEditor-foodKcal">約 263 kcal<span class="MealSetEditor-addMark" aria-hidden="true">+</span></span></button></li>
+<li>
+<button type="button" class="MealSetEditor-foodOption" aria-label="食品を追加 もち麦ごはん"><span class="MealSetEditor-foodName">もち麦ごはん</span><span class="MealSetEditor-foodKcal">約 229 kcal<span class="MealSetEditor-addMark" aria-hidden="true">+</span></span></button></li>
+<li>
+<button type="button" class="MealSetEditor-foodOption" aria-label="食品を追加 ほうじ茶プリン"><span class="MealSetEditor-foodName">ほうじ茶プリン</span><span class="MealSetEditor-foodKcal">約 138 kcal<span class="MealSetEditor-addMark" aria-hidden="true">+</span></span></button></li></ul></section><p class="MealSetEditor-validationHint">食品を 1 件以上追加してください</p>
+<div class="MealSetEditor-actions">
+<button type="button" class="MealSetEditor-secondaryButton">キャンセル</button>
+<button type="button" class="MealSetEditor-primaryButton" disabled="">作成する</button></div></div></section></div></div></div></main>
+<button type="button" class="TabBar-fab" aria-label="食事を記録">+</button>
+<div class="TabBar-tabBar">
+<nav aria-label="メインナビゲーション" data-slot="bottom-navigation" class="w-full min-w-0 overflow-x-auto overscroll-x-contain BottomNavigationView-navigation">
+<ul data-slot="bottom-navigation-list" class="m-0 flex w-max min-w-full list-none items-stretch p-0 pe-1">
+<li class="flex min-w-[52px] flex-[1_0_max-content]"><a href="#" data-slot="bottom-navigation-item" class="relative box-border flex min-h-[52px] min-w-[52px] flex-col items-center justify-center gap-1 whitespace-nowrap px-2 text-[11px] leading-none no-underline outline-none transition-colors focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset text-muted-foreground hover:text-foreground"><span aria-hidden="true" data-slot="bottom-navigation-icon" class="flex size-4 items-center justify-center">#</span><span data-slot="bottom-navigation-label">今日</span></a></li>
+<li class="flex min-w-[52px] flex-[1_0_max-content]"><a href="#" data-slot="bottom-navigation-item" class="relative box-border flex min-h-[52px] min-w-[52px] flex-col items-center justify-center gap-1 whitespace-nowrap px-2 text-[11px] leading-none no-underline outline-none transition-colors focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset text-muted-foreground hover:text-foreground"><span aria-hidden="true" data-slot="bottom-navigation-icon" class="flex size-4 items-center justify-center">#</span><span data-slot="bottom-navigation-label">履歴</span></a></li>
+<li class="flex min-w-[52px] flex-[1_0_max-content]"><a href="#" data-slot="bottom-navigation-item" aria-current="page" class="relative box-border flex min-h-[52px] min-w-[52px] flex-col items-center justify-center gap-1 whitespace-nowrap px-2 text-[11px] leading-none no-underline outline-none transition-colors focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset bg-accent text-accent-foreground active"><span aria-hidden="true" data-slot="bottom-navigation-icon" class="flex size-4 items-center justify-center">#</span><span data-slot="bottom-navigation-label">マイセット</span></a></li>
+<li class="flex min-w-[52px] flex-[1_0_max-content]"><a href="#" data-slot="bottom-navigation-item" class="relative box-border flex min-h-[52px] min-w-[52px] flex-col items-center justify-center gap-1 whitespace-nowrap px-2 text-[11px] leading-none no-underline outline-none transition-colors focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset text-muted-foreground hover:text-foreground"><span aria-hidden="true" data-slot="bottom-navigation-icon" class="flex size-4 items-center justify-center">#</span><span data-slot="bottom-navigation-label">在庫</span></a></li>
+<li class="flex min-w-[52px] flex-[1_0_max-content]"><a href="#" data-slot="bottom-navigation-item" class="relative box-border flex min-h-[52px] min-w-[52px] flex-col items-center justify-center gap-1 whitespace-nowrap px-2 text-[11px] leading-none no-underline outline-none transition-colors focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset text-muted-foreground hover:text-foreground"><span aria-hidden="true" data-slot="bottom-navigation-icon" class="flex size-4 items-center justify-center">#</span><span data-slot="bottom-navigation-label">食品</span></a></li>
+<li class="flex min-w-[52px] flex-[1_0_max-content]"><a href="#" data-slot="bottom-navigation-item" class="relative box-border flex min-h-[52px] min-w-[52px] flex-col items-center justify-center gap-1 whitespace-nowrap px-2 text-[11px] leading-none no-underline outline-none transition-colors focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset text-muted-foreground hover:text-foreground"><span aria-hidden="true" data-slot="bottom-navigation-icon" class="flex size-4 items-center justify-center">#</span><span data-slot="bottom-navigation-label">設定</span></a></li></ul></nav></div></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

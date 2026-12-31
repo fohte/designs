@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>受領 (PC)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/fohteui/components/bundle.css">
+<link rel="stylesheet" href="ds/meshi/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<div style="min-height:100vh">
+<div id="root">
+<div class="AppShell-root">
+<nav class="Sidebar-sidebar">
+<div class="Sidebar-logo"><span class="Sidebar-logoMark">&gt;</span><span class="Sidebar-logoText">meshi</span></div>
+<div class="Sidebar-nav"><a href="#" class="Sidebar-navItem"><span class="Sidebar-navItemHash">#</span>今日</a><a href="#" class="Sidebar-navItem"><span class="Sidebar-navItemHash">#</span>履歴</a><a href="#" class="Sidebar-navItem"><span class="Sidebar-navItemHash">#</span>マイセット</a><a href="#" aria-current="page" class="Sidebar-navItem Sidebar-navItemActive"><span class="Sidebar-navItemHash">#</span>在庫</a><a href="#" class="Sidebar-navItem"><span class="Sidebar-navItemHash">#</span>食品</a><a href="#" class="Sidebar-navItem"><span class="Sidebar-navItemHash">#</span>設定</a></div>
+<button type="button" class="Sidebar-createButton">+ 記録する</button>
+<div class="Sidebar-footnote">
+<div>登録は Slack がメイン</div>
+<div>web は閲覧と振り返り</div></div></nav>
+<main class="AppShell-main">
+<div class="MobileHeader-header"><span class="MobileHeader-logoMark">&gt;</span><span class="MobileHeader-logoText">meshi</span><span class="MobileHeader-crumb">在庫</span></div>
+<div class="AppShell-content">
+<div class="StockView-page">
+<header class="StockView-pageHeader">
+<div>
+<h1 class="StockView-heading"><span class="StockView-hash">#</span> 在庫</h1><p class="StockView-description">数量は食品登録時の単位で表示しています。</p></div>
+<div class="StockView-headerActions">
+<button type="button" aria-label="在庫を更新" class="StockView-refreshButton">更新</button></div></header>
+<div class="StockView-content">
+<section class="StockDeliveryEditor-editor" aria-labelledby="stock-delivery-editor-title">
+<header class="StockDeliveryEditor-header">
+<h2 id="stock-delivery-editor-title" class="StockDeliveryEditor-title"><span class="StockDeliveryEditor-marker">##</span>入荷を受領する</h2>
+<button type="button" class="StockDeliveryEditor-closeButton" aria-label="配送の編集を閉じる">×</button></header>
+<div role="form" class="StockDeliveryEditor-form">
+<label class="StockDeliveryEditor-label" for="stock-delivery-received-date">受領日</label>
+<input id="stock-delivery-received-date" class="StockDeliveryEditor-input" required="" type="date" value="2026-06-18">
+<h3 class="StockDeliveryEditor-itemsTitle">受領した数量</h3>
+<ul class="StockDeliveryEditor-receiptItems">
+<li><span>枝豆のポタージュ</span>
+<label class="StockDeliveryEditor-quantityLabel">数量<input class="StockDeliveryEditor-quantityInput" min="0" step="any" required="" aria-label="枝豆のポタージュ の受領数量" type="number" value="1"></label></li>
+<li><span>蒸し鶏と雑穀のボウル</span>
+<label class="StockDeliveryEditor-quantityLabel">数量<input class="StockDeliveryEditor-quantityInput" min="0" step="any" required="" aria-label="蒸し鶏と雑穀のボウル の受領数量" type="number" value="1"></label></li></ul><p class="StockDeliveryEditor-hint">数量に 0 を入力すると、現在庫には加算せず配送を確定します。</p>
+<div class="StockDeliveryEditor-actions">
+<button type="button" class="StockDeliveryEditor-secondaryButton">閉じる</button>
+<button type="button" class="StockDeliveryEditor-primaryButton">受領内容を確認</button></div></div></section>
+<dc-import name="StockCountForm" hint-size="100%,430px"></dc-import>
+<section class="StockView-section" aria-labelledby="stock-items-title">
+<h2 class="StockView-sectionTitle" id="stock-items-title">在庫</h2>
+<div class="StockView-cardList">
+<article class="StockView-card">
+<header class="StockView-cardHeader">
+<h3 class="StockView-cardTitle">枝豆のポタージュ</h3><p class="StockView-totalQuantity">残数 1</p></header><dl class="StockView-summary">
+<div><dt>保存場所</dt><dd>冷蔵室</dd></div>
+<div><dt>容量</dt><dd>24</dd></div>
+<div><dt>食べ切り目安</dt><dd>未設定</dd></div></dl>
+<details class="StockView-lots"><summary>入荷分 1 件</summary>
+<ul class="StockView-lotList">
+<li class="StockView-lot"><p class="StockView-lotQuantity">残数 1</p><dl class="StockView-summary">
+<div><dt>受領日</dt><dd>2026-06-17</dd></div>
+<div><dt>賞味期限</dt><dd>2026-06-19</dd></div>
+<div><dt>食べ切り目標日</dt><dd>不明</dd></div></dl></li></ul></details></article>
+<article class="StockView-card">
+<header class="StockView-cardHeader">
+<h3 class="StockView-cardTitle">蒸し鶏と雑穀のボウル</h3><p class="StockView-totalQuantity">残数 2</p></header><dl class="StockView-summary">
+<div><dt>保存場所</dt><dd>冷蔵室</dd></div>
+<div><dt>容量</dt><dd>24</dd></div>
+<div><dt>食べ切り目安</dt><dd>未設定</dd></div></dl>
+<details class="StockView-lots"><summary>入荷分 1 件</summary>
+<ul class="StockView-lotList">
+<li class="StockView-lot"><p class="StockView-lotQuantity">残数 2</p><dl class="StockView-summary">
+<div><dt>受領日</dt><dd>2026-06-17</dd></div>
+<div><dt>賞味期限</dt><dd>2026-06-20</dd></div>
+<div><dt>食べ切り目標日</dt><dd>不明</dd></div></dl></li></ul></details></article>
+<article class="StockView-card">
+<header class="StockView-cardHeader">
+<h3 class="StockView-cardTitle">キウイヨーグルト</h3><p class="StockView-totalQuantity">残数 3</p></header><dl class="StockView-summary">
+<div><dt>保存場所</dt><dd>冷蔵室</dd></div>
+<div><dt>容量</dt><dd>24</dd></div>
+<div><dt>食べ切り目安</dt><dd>未設定</dd></div></dl>
+<details class="StockView-lots"><summary>入荷分 1 件</summary>
+<ul class="StockView-lotList">
+<li class="StockView-lot"><p class="StockView-lotQuantity">残数 3</p><dl class="StockView-summary">
+<div><dt>受領日</dt><dd>2026-06-17</dd></div>
+<div><dt>賞味期限</dt><dd>2026-06-21</dd></div>
+<div><dt>食べ切り目標日</dt><dd>不明</dd></div></dl></li></ul></details></article>
+<article class="StockView-card">
+<header class="StockView-cardHeader">
+<h3 class="StockView-cardTitle">夏野菜のグリル</h3><p class="StockView-totalQuantity">残数 4</p></header><dl class="StockView-summary">
+<div><dt>保存場所</dt><dd>冷蔵室</dd></div>
+<div><dt>容量</dt><dd>24</dd></div>
+<div><dt>食べ切り目安</dt><dd>未設定</dd></div></dl>
+<details class="StockView-lots"><summary>入荷分 1 件</summary>
+<ul class="StockView-lotList">
+<li class="StockView-lot"><p class="StockView-lotQuantity">残数 4</p><dl class="StockView-summary">
+<div><dt>受領日</dt><dd>2026-06-17</dd></div>
+<div><dt>賞味期限</dt><dd>2026-06-22</dd></div>
+<div><dt>食べ切り目標日</dt><dd>不明</dd></div></dl></li></ul></details></article>
+<article class="StockView-card">
+<header class="StockView-cardHeader">
+<h3 class="StockView-cardTitle">白身魚の香草焼き</h3><p class="StockView-totalQuantity">残数 5</p></header><dl class="StockView-summary">
+<div><dt>保存場所</dt><dd>冷蔵室</dd></div>
+<div><dt>容量</dt><dd>24</dd></div>
+<div><dt>食べ切り目安</dt><dd>未設定</dd></div></dl>
+<details class="StockView-lots"><summary>入荷分 1 件</summary>
+<ul class="StockView-lotList">
+<li class="StockView-lot"><p class="StockView-lotQuantity">残数 5</p><dl class="StockView-summary">
+<div><dt>受領日</dt><dd>2026-06-17</dd></div>
+<div><dt>賞味期限</dt><dd>2026-06-23</dd></div>
+<div><dt>食べ切り目標日</dt><dd>不明</dd></div></dl></li></ul></details></article></div></section>
+<section class="StockView-section" aria-labelledby="planned-deliveries-title">
+<div class="StockView-sectionHeading">
+<h2 class="StockView-sectionTitle" id="planned-deliveries-title">入荷予定</h2>
+<button type="button" class="StockView-deliveryAction">予定を登録</button></div>
+<div class="StockView-cardList">
+<article class="StockView-card">
+<div>
+<h3 class="StockView-cardTitle">注文番号 不明</h3><dl class="StockView-summary">
+<div><dt>入荷予定日</dt><dd>2026-06-22</dd></div>
+<div><dt>変更締切</dt><dd>2026-06-20</dd></div></dl></div>
+<ul class="StockView-deliveryItems">
+<li><span>枝豆のポタージュ</span><span>数量 1</span></li>
+<li><span>蒸し鶏と雑穀のボウル</span><span>数量 1</span></li></ul>
+<div class="StockView-deliveryActions">
+<button type="button" class="StockView-deliveryAction">受領</button></div></article></div></section>
+<section class="StockView-section" aria-labelledby="capacity-warnings-title">
+<h2 class="StockView-sectionTitle" id="capacity-warnings-title">容量超過</h2><p class="StockView-emptyState">容量超過の警告はありません。</p></section>
+<section class="StockView-section" aria-labelledby="eat-by-warnings-title">
+<h2 class="StockView-sectionTitle" id="eat-by-warnings-title">食べ切り警告</h2><p class="StockView-emptyState">食べ切りの警告はありません。</p></section>
+<section class="StockView-section" aria-labelledby="priority-lots-title">
+<h2 class="StockView-sectionTitle" id="priority-lots-title">先に食べたい入荷分</h2>
+<div class="StockView-cardList">
+<article class="StockView-card">
+<header class="StockView-cardHeader">
+<h3 class="StockView-cardTitle">枝豆のポタージュ</h3><p class="StockView-totalQuantity">残数 1</p></header><p class="StockView-warningSummary">対象日 2026-06-19</p>
+<ul class="StockView-reasonList">
+<li>賞味期限が近い</li></ul></article></div></section></div></div></div></main>
+<button type="button" class="TabBar-fab" aria-label="食事を記録">+</button>
+<div class="TabBar-tabBar">
+<nav aria-label="メインナビゲーション" data-slot="bottom-navigation" class="w-full min-w-0 overflow-x-auto overscroll-x-contain BottomNavigationView-navigation">
+<ul data-slot="bottom-navigation-list" class="m-0 flex w-max min-w-full list-none items-stretch p-0 pe-1">
+<li class="flex min-w-[52px] flex-[1_0_max-content]"><a href="#" data-slot="bottom-navigation-item" class="relative box-border flex min-h-[52px] min-w-[52px] flex-col items-center justify-center gap-1 whitespace-nowrap px-2 text-[11px] leading-none no-underline outline-none transition-colors focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset text-muted-foreground hover:text-foreground"><span aria-hidden="true" data-slot="bottom-navigation-icon" class="flex size-4 items-center justify-center">#</span><span data-slot="bottom-navigation-label">今日</span></a></li>
+<li class="flex min-w-[52px] flex-[1_0_max-content]"><a href="#" data-slot="bottom-navigation-item" class="relative box-border flex min-h-[52px] min-w-[52px] flex-col items-center justify-center gap-1 whitespace-nowrap px-2 text-[11px] leading-none no-underline outline-none transition-colors focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset text-muted-foreground hover:text-foreground"><span aria-hidden="true" data-slot="bottom-navigation-icon" class="flex size-4 items-center justify-center">#</span><span data-slot="bottom-navigation-label">履歴</span></a></li>
+<li class="flex min-w-[52px] flex-[1_0_max-content]"><a href="#" data-slot="bottom-navigation-item" class="relative box-border flex min-h-[52px] min-w-[52px] flex-col items-center justify-center gap-1 whitespace-nowrap px-2 text-[11px] leading-none no-underline outline-none transition-colors focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset text-muted-foreground hover:text-foreground"><span aria-hidden="true" data-slot="bottom-navigation-icon" class="flex size-4 items-center justify-center">#</span><span data-slot="bottom-navigation-label">マイセット</span></a></li>
+<li class="flex min-w-[52px] flex-[1_0_max-content]"><a href="#" data-slot="bottom-navigation-item" aria-current="page" class="relative box-border flex min-h-[52px] min-w-[52px] flex-col items-center justify-center gap-1 whitespace-nowrap px-2 text-[11px] leading-none no-underline outline-none transition-colors focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset bg-accent text-accent-foreground active"><span aria-hidden="true" data-slot="bottom-navigation-icon" class="flex size-4 items-center justify-center">#</span><span data-slot="bottom-navigation-label">在庫</span></a></li>
+<li class="flex min-w-[52px] flex-[1_0_max-content]"><a href="#" data-slot="bottom-navigation-item" class="relative box-border flex min-h-[52px] min-w-[52px] flex-col items-center justify-center gap-1 whitespace-nowrap px-2 text-[11px] leading-none no-underline outline-none transition-colors focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset text-muted-foreground hover:text-foreground"><span aria-hidden="true" data-slot="bottom-navigation-icon" class="flex size-4 items-center justify-center">#</span><span data-slot="bottom-navigation-label">食品</span></a></li>
+<li class="flex min-w-[52px] flex-[1_0_max-content]"><a href="#" data-slot="bottom-navigation-item" class="relative box-border flex min-h-[52px] min-w-[52px] flex-col items-center justify-center gap-1 whitespace-nowrap px-2 text-[11px] leading-none no-underline outline-none transition-colors focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset text-muted-foreground hover:text-foreground"><span aria-hidden="true" data-slot="bottom-navigation-icon" class="flex size-4 items-center justify-center">#</span><span data-slot="bottom-navigation-label">設定</span></a></li></ul></nav></div></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

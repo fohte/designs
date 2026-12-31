@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>食事の編集 (PC)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/fohteui/components/bundle.css">
+<link rel="stylesheet" href="ds/meshi/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<div style="min-height:100vh">
+<dc-import name="Main" hint-size="100%,960px"></dc-import>
+<div class="MealLogSheet-overlay">
+<div class="MealLogSheet-sheet">
+<div class="MealLogSheet-header"><span class="MealLogSheet-headerMark">&gt;</span><span class="MealLogSheet-headerTitle">記録を編集</span>
+<button type="button" class="MealLogSheet-closeButton">×</button></div>
+<div class="MealLogSheet-body">
+<div class="MealLogDetailForm-form">
+<div class="MealLogDetailForm-selectedFood"><span class="MealLogDetailForm-selectedFoodName">くるみブレッド</span></div>
+<div class="MealLogDetailForm-field">
+<div class="MealLogDetailForm-label">量</div>
+<div class="MealLogDetailForm-quantityRow">
+<input inputmode="decimal" class="MealLogDetailForm-quantityInput" value="1"></div>
+<div class="MealLogDetailForm-calcText">—</div></div>
+<div class="MealLogDetailForm-field">
+<div class="MealLogDetailForm-label">食事区分</div>
+<div class="MealTypeSelector-options" role="group" aria-label="食事区分">
+<button type="button" aria-pressed="true" class="MealTypeSelector-optionActive">朝食</button>
+<button type="button" aria-pressed="false" class="MealTypeSelector-option">昼食</button>
+<button type="button" aria-pressed="false" class="MealTypeSelector-option">夕食</button>
+<button type="button" aria-pressed="false" class="MealTypeSelector-option">間食</button></div></div>
+<div class="MealLogDetailForm-field">
+<div class="MealLogDetailForm-label">日付</div>
+<input class="MealLogDetailForm-dateInput" type="date" value="2026-06-18"></div>
+<section class="NutritionBasis-basis" aria-labelledby="nutrition-basis-title">
+<h3 id="nutrition-basis-title" class="NutritionBasis-title">栄養の根拠</h3><dl class="NutritionBasis-details">
+<div class="NutritionBasis-row"><dt>バージョン</dt><dd>v1 · 初回登録</dd></div>
+<div class="NutritionBasis-row"><dt>値の出所</dt><dd>手入力 (推定値ではない)</dd></div>
+<div class="NutritionBasis-row"><dt>確認日</dt><dd class="NutritionBasis-unknownValue">不明</dd></div>
+<div class="NutritionBasis-row"><dt>適用開始日</dt><dd class="NutritionBasis-unknownValue">不明</dd></div>
+<div class="NutritionBasis-row"><dt>採用の経緯</dt><dd>記録した時点の現行バージョン</dd></div></dl></section></div></div>
+<div class="MealLogSheet-footer">
+<button type="button" class="MealLogSheet-deleteButton">削除</button>
+<button type="button" class="MealLogSheet-cancelButton">キャンセル</button>
+<button type="button" class="MealLogSheet-saveButton">更新</button></div></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

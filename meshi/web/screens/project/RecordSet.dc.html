@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>まとめて記録 (PC)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/fohteui/components/bundle.css">
+<link rel="stylesheet" href="ds/meshi/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<div style="min-height:100vh">
+<dc-import name="Main" hint-size="100%,960px"></dc-import>
+<div class="MealLogSheet-overlay">
+<div class="MealLogSheet-sheet">
+<div class="MealLogSheet-header"><span class="MealLogSheet-headerMark">&gt;</span><span class="MealLogSheet-headerTitle">マイセットを記録</span><span class="MealLogSheet-headerStep">品目を確認</span>
+<button type="button" class="MealLogSheet-closeButton">×</button></div>
+<div class="MealLogSheet-body">
+<div class="MealSetRecordForm-form">
+<div class="MealSetRecordForm-setName">パンとスープ</div>
+<div class="MealPlanItems-field">
+<div class="MealPlanItems-itemsHeader">
+<div class="MealPlanItems-label">品目と量</div><span class="MealPlanItems-hint">量は食品 1 つ分への倍率です</span></div>
+<ul class="MealPlanItems-items">
+<li class="MealPlanItems-item"><span class="MealPlanItems-foodName">くるみブレッド</span>
+<div class="MealPlanItems-itemActions">
+<input min="0" step="any" aria-label="くるみブレッド の量" class="MealPlanItems-quantityInput" type="number" value="1"><span class="MealPlanItems-multiplier" aria-hidden="true">×</span><span class="MealPlanItems-kcal">294 kcal</span>
+<button type="button" class="MealPlanItems-actionButton" aria-label="くるみブレッド を差し替え">変更</button>
+<button type="button" class="MealPlanItems-actionButton" aria-label="くるみブレッド を削除">削除</button></div></li>
+<li class="MealPlanItems-item"><span class="MealPlanItems-foodName">枝豆のポタージュ</span>
+<div class="MealPlanItems-itemActions">
+<input min="0" step="any" aria-label="枝豆のポタージュ の量" class="MealPlanItems-quantityInput" type="number" value="1"><span class="MealPlanItems-multiplier" aria-hidden="true">×</span><span class="MealPlanItems-kcal">176 kcal</span>
+<button type="button" class="MealPlanItems-actionButton" aria-label="枝豆のポタージュ を差し替え">変更</button>
+<button type="button" class="MealPlanItems-actionButton" aria-label="枝豆のポタージュ を削除">削除</button></div></li></ul>
+<button type="button" class="MealPlanItems-addButton">+ 食品を追加</button></div>
+<div class="MealSetRecordForm-field">
+<div class="MealSetRecordForm-label">食事区分</div>
+<div class="MealTypeSelector-options" role="group" aria-label="食事区分">
+<button type="button" aria-pressed="false" class="MealTypeSelector-option">朝食</button>
+<button type="button" aria-pressed="false" class="MealTypeSelector-option">昼食</button>
+<button type="button" aria-pressed="false" class="MealTypeSelector-option">夕食</button>
+<button type="button" aria-pressed="false" class="MealTypeSelector-option">間食</button></div></div>
+<label class="MealSetRecordForm-field"><span class="MealSetRecordForm-label">日付</span>
+<input class="MealSetRecordForm-dateInput" type="date" value="2026-06-18"></label></div></div>
+<div class="MealLogSheet-footer">
+<button type="button" class="MealLogSheet-cancelButton">キャンセル</button>
+<button type="button" class="MealLogSheet-saveButton" disabled="">まとめて記録</button></div></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

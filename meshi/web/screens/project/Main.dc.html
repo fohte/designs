@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>今日 (PC)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/fohteui/components/bundle.css">
+<link rel="stylesheet" href="ds/meshi/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<div style="min-height:100vh">
+<div id="root">
+<div class="AppShell-root">
+<nav class="Sidebar-sidebar">
+<div class="Sidebar-logo"><span class="Sidebar-logoMark">&gt;</span><span class="Sidebar-logoText">meshi</span></div>
+<div class="Sidebar-nav"><a href="#" aria-current="page" class="Sidebar-navItem Sidebar-navItemActive"><span class="Sidebar-navItemHash">#</span>今日</a><a href="#" class="Sidebar-navItem"><span class="Sidebar-navItemHash">#</span>履歴</a><a href="#" class="Sidebar-navItem"><span class="Sidebar-navItemHash">#</span>マイセット</a><a href="#" class="Sidebar-navItem"><span class="Sidebar-navItemHash">#</span>在庫</a><a href="#" class="Sidebar-navItem"><span class="Sidebar-navItemHash">#</span>食品</a><a href="#" class="Sidebar-navItem"><span class="Sidebar-navItemHash">#</span>設定</a></div>
+<button type="button" class="Sidebar-createButton">+ 記録する</button>
+<div class="Sidebar-footnote">
+<div>登録は Slack がメイン</div>
+<div>web は閲覧と振り返り</div></div></nav>
+<main class="AppShell-main">
+<div class="MobileHeader-header"><span class="MobileHeader-logoMark">&gt;</span><span class="MobileHeader-logoText">meshi</span><span class="MobileHeader-crumb">今日</span></div>
+<div class="AppShell-content">
+<dc-import name="WeightOutlookCard" hint-size="100%,255px"></dc-import>
+<div>
+<header class="DayDetailHeader-header">
+<div>
+<div class="DayDetailHeader-crumb">木曜日</div>
+<h1 class="DayDetailHeader-title"><span class="DayDetailHeader-titleMark">#</span> 2026-06-18</h1>
+<div class="DayDetailHeader-subtitle">6月18日の記録 · 4 品</div></div>
+<nav class="DayDetailHeader-nav"><a href="#" class="DayDetailHeader-navButton">← 前日</a><a href="#" class="DayDetailHeader-navButton">翌日 →</a><a href="#" class="DayDetailHeader-navButton">カレンダー</a></nav></header>
+<div class="DayDetailView-content">
+<dc-import name="NutritionSummary" hint-size="100%,370px"></dc-import>
+<div class="MealTimeline-timeline">
+<section>
+<div class="MealTimeline-groupHead"><span class="MealTimeline-groupMark">##</span><span class="MealTimeline-groupLabel">朝食</span>
+<div class="MealTimeline-groupActions"><span class="MealTimeline-groupKcal">470 kcal</span>
+<button type="button" class="MealTimeline-groupSaveAction" aria-label="朝食をマイセットとして保存" aria-expanded="false">マイセットとして保存</button></div></div>
+<div class="MealPhotoGallery-gallery">
+<button type="button" class="MealPhotoGallery-addButton"><span class="MealPhotoGallery-addMark" aria-hidden="true">+</span>追加</button>
+<input accept="image/jpeg,image/png,image/webp" aria-label="朝食に追加する写真を選択" class="MealPhotoGallery-fileInput" tabindex="-1" type="file" value=""></div>
+<div class="MealTimeline-items">
+<button type="button" class="MealTimeline-item">
+<div class="MealTimeline-itemMain">
+<div class="MealTimeline-itemNameLine"><span>くるみブレッド</span></div>
+<div class="MealTimeline-itemMeta">×1</div></div><span class="MealTimeline-itemKcal">294 kcal</span></button>
+<button type="button" class="MealTimeline-item">
+<div class="MealTimeline-itemMain">
+<div class="MealTimeline-itemNameLine"><span>枝豆のポタージュ</span></div>
+<div class="MealTimeline-itemMeta">×1</div></div><span class="MealTimeline-itemKcal">176 kcal</span></button></div></section>
+<section>
+<div class="MealTimeline-groupHead"><span class="MealTimeline-groupMark">##</span><span class="MealTimeline-groupLabel">昼食</span>
+<div class="MealTimeline-groupActions"><span class="MealTimeline-groupKcal">546 kcal</span>
+<button type="button" class="MealTimeline-groupSaveAction" aria-label="昼食をマイセットとして保存" aria-expanded="false">マイセットとして保存</button></div></div>
+<div class="MealPhotoGallery-gallery">
+<button type="button" class="MealPhotoGallery-addButton"><span class="MealPhotoGallery-addMark" aria-hidden="true">+</span>追加</button>
+<input accept="image/jpeg,image/png,image/webp" aria-label="昼食に追加する写真を選択" class="MealPhotoGallery-fileInput" tabindex="-1" type="file" value=""></div>
+<div class="MealTimeline-items">
+<button type="button" class="MealTimeline-item">
+<div class="MealTimeline-itemMain">
+<div class="MealTimeline-itemNameLine"><span>蒸し鶏と雑穀のボウル</span></div>
+<div class="MealTimeline-itemMeta">×1</div></div><span class="MealTimeline-itemKcal">546 kcal</span></button></div></section>
+<section>
+<div class="MealTimeline-groupHead"><span class="MealTimeline-groupMark">##</span><span class="MealTimeline-groupLabel">夕食</span>
+<div class="MealTimeline-groupStatus"><span class="MealTimeline-groupStatusText">予定</span>
+<button type="button" class="MealTimeline-groupStatusAction">食べた</button>
+<button type="button" class="MealTimeline-groupStatusAction">予定を変更</button>
+<button type="button" class="MealTimeline-groupStatusAction">取り消す</button></div></div>
+<div class="MealTimeline-items">
+<div class="MealTimeline-planItem">
+<div class="MealTimeline-itemMain">
+<div class="MealTimeline-itemNameLine">夏野菜のグリル</div>
+<div class="MealTimeline-itemMeta">×1</div></div><span class="MealTimeline-itemKcal">154 kcal</span></div>
+<div class="MealTimeline-planItem">
+<div class="MealTimeline-itemMain">
+<div class="MealTimeline-itemNameLine">白身魚の香草焼き</div>
+<div class="MealTimeline-itemMeta">×1</div></div><span class="MealTimeline-itemKcal">263 kcal</span></div>
+<div class="MealTimeline-planItem">
+<div class="MealTimeline-itemMain">
+<div class="MealTimeline-itemNameLine">もち麦ごはん</div>
+<div class="MealTimeline-itemMeta">×1</div></div><span class="MealTimeline-itemKcal">229 kcal</span></div></div><p class="MealTimeline-planReason" role="note">メモ: 作り置きを使う</p></section>
+<section>
+<div class="MealTimeline-groupHead"><span class="MealTimeline-groupMark">##</span><span class="MealTimeline-groupLabel">間食</span>
+<div class="MealTimeline-groupActions"><span class="MealTimeline-groupKcal">119 kcal</span>
+<button type="button" class="MealTimeline-groupSaveAction" aria-label="間食をマイセットとして保存" aria-expanded="false">マイセットとして保存</button></div></div>
+<div class="MealPhotoGallery-gallery">
+<button type="button" class="MealPhotoGallery-addButton"><span class="MealPhotoGallery-addMark" aria-hidden="true">+</span>追加</button>
+<input accept="image/jpeg,image/png,image/webp" aria-label="間食に追加する写真を選択" class="MealPhotoGallery-fileInput" tabindex="-1" type="file" value=""></div>
+<div class="MealTimeline-items">
+<button type="button" class="MealTimeline-item">
+<div class="MealTimeline-itemMain">
+<div class="MealTimeline-itemNameLine"><span>キウイヨーグルト</span></div>
+<div class="MealTimeline-itemMeta">×1</div></div><span class="MealTimeline-itemKcal">119 kcal</span></button></div></section></div></div></div></div></main>
+<button type="button" class="TabBar-fab" aria-label="食事を記録">+</button>
+<div class="TabBar-tabBar">
+<nav aria-label="メインナビゲーション" data-slot="bottom-navigation" class="w-full min-w-0 overflow-x-auto overscroll-x-contain BottomNavigationView-navigation">
+<ul data-slot="bottom-navigation-list" class="m-0 flex w-max min-w-full list-none items-stretch p-0 pe-1">
+<li class="flex min-w-[52px] flex-[1_0_max-content]"><a href="#" data-slot="bottom-navigation-item" aria-current="page" class="relative box-border flex min-h-[52px] min-w-[52px] flex-col items-center justify-center gap-1 whitespace-nowrap px-2 text-[11px] leading-none no-underline outline-none transition-colors focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset bg-accent text-accent-foreground active"><span aria-hidden="true" data-slot="bottom-navigation-icon" class="flex size-4 items-center justify-center">#</span><span data-slot="bottom-navigation-label">今日</span></a></li>
+<li class="flex min-w-[52px] flex-[1_0_max-content]"><a href="#" data-slot="bottom-navigation-item" class="relative box-border flex min-h-[52px] min-w-[52px] flex-col items-center justify-center gap-1 whitespace-nowrap px-2 text-[11px] leading-none no-underline outline-none transition-colors focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset text-muted-foreground hover:text-foreground"><span aria-hidden="true" data-slot="bottom-navigation-icon" class="flex size-4 items-center justify-center">#</span><span data-slot="bottom-navigation-label">履歴</span></a></li>
+<li class="flex min-w-[52px] flex-[1_0_max-content]"><a href="#" data-slot="bottom-navigation-item" class="relative box-border flex min-h-[52px] min-w-[52px] flex-col items-center justify-center gap-1 whitespace-nowrap px-2 text-[11px] leading-none no-underline outline-none transition-colors focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset text-muted-foreground hover:text-foreground"><span aria-hidden="true" data-slot="bottom-navigation-icon" class="flex size-4 items-center justify-center">#</span><span data-slot="bottom-navigation-label">マイセット</span></a></li>
+<li class="flex min-w-[52px] flex-[1_0_max-content]"><a href="#" data-slot="bottom-navigation-item" class="relative box-border flex min-h-[52px] min-w-[52px] flex-col items-center justify-center gap-1 whitespace-nowrap px-2 text-[11px] leading-none no-underline outline-none transition-colors focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset text-muted-foreground hover:text-foreground"><span aria-hidden="true" data-slot="bottom-navigation-icon" class="flex size-4 items-center justify-center">#</span><span data-slot="bottom-navigation-label">在庫</span></a></li>
+<li class="flex min-w-[52px] flex-[1_0_max-content]"><a href="#" data-slot="bottom-navigation-item" class="relative box-border flex min-h-[52px] min-w-[52px] flex-col items-center justify-center gap-1 whitespace-nowrap px-2 text-[11px] leading-none no-underline outline-none transition-colors focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset text-muted-foreground hover:text-foreground"><span aria-hidden="true" data-slot="bottom-navigation-icon" class="flex size-4 items-center justify-center">#</span><span data-slot="bottom-navigation-label">食品</span></a></li>
+<li class="flex min-w-[52px] flex-[1_0_max-content]"><a href="#" data-slot="bottom-navigation-item" class="relative box-border flex min-h-[52px] min-w-[52px] flex-col items-center justify-center gap-1 whitespace-nowrap px-2 text-[11px] leading-none no-underline outline-none transition-colors focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset text-muted-foreground hover:text-foreground"><span aria-hidden="true" data-slot="bottom-navigation-icon" class="flex size-4 items-center justify-center">#</span><span data-slot="bottom-navigation-label">設定</span></a></li></ul></nav></div></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

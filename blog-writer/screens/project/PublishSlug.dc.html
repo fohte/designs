@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<title>公開 · slug と日付の状態 (PC / iPhone)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#0a0a0a}
+a{color:#ef4444;text-decoration:none}a:hover{text-decoration:underline}
+.m{font-family:'JetBrains Mono','IBM Plex Mono',ui-monospace,monospace}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+p,h1,h2,h3,dl,dd,ol{margin:0}
+ol{padding:0;list-style:none}
+kbd{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;border:1px solid #2a2a2a;border-radius:2px;padding:0 4px;color:#a1a1aa;background:#141414}
+</style>
+</helmet>
+<div style="position: relative; width: 1262px; height: 1120px; box-sizing: border-box; overflow: hidden; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; display: flex; flex-direction: column">
+<div style="padding: 28px 32px; display: flex; gap: 48px; align-items: flex-start">
+<section style="flex: none; width: 760px; display: flex; flex-direction: column; gap: 12px">
+<span class="m" style="font-size: 12px; color: #a1a1aa">PC · slug の「変更」を押したところ</span><div style="border: 1px solid #2a2a2a; padding: 16px 18px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 14px">
+<dl style="display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 18px; font-size: 12px; line-height: 1.7; color: #a1a1aa">
+<dt>公開先</dt><dd class="m" style="color: #fafafa; overflow-wrap: anywhere">example/blog · main<span style="color: #a1a1aa; text-decoration: underline; text-underline-offset: 3px; margin-left: 12px">変更</span></dd>
+<dt>slug</dt><dd class="m" style="color: #fafafa; overflow-wrap: anywhere"><span style="display: block; box-sizing: border-box; border: 1px solid #fafafa; background: #141414; padding: 6px 10px; font-size: 13px">sqlite-crdt-pwa<span style="display: inline-block; width: 1px; height: 1.2em; background: #fafafa; vertical-align: text-bottom" aria-hidden="true"></span></span><span style="display: block; margin-top: 4px; font-size: 11px; color: #a1a1aa"><kbd>⏎</kbd> 決定 <kbd>Esc</kbd> 取り消し</span></dd>
+</dl>
+<div><button disabled style="background: #2a2a2a; color: #a1a1aa; font-weight: 700; white-space: nowrap; font-size: 13px; padding: 9px 16px">PR を作成</button></div>
+</div>
+<span class="m" style="font-size: 12px; color: #a1a1aa">PC · slug が未設定のとき</span><div style="border: 1px solid #2a2a2a; padding: 16px 18px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 14px">
+<dl style="display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 18px; font-size: 12px; line-height: 1.7; color: #a1a1aa">
+<dt>公開先</dt><dd class="m" style="color: #fafafa; overflow-wrap: anywhere">example/blog · main<span style="color: #a1a1aa; text-decoration: underline; text-underline-offset: 3px; margin-left: 12px">変更</span></dd>
+<dt>slug</dt><dd class="m" style="color: #fafafa; overflow-wrap: anywhere"><span style="display: block; box-sizing: border-box; border: 1px solid #fafafa; background: #141414; padding: 6px 10px; font-size: 13px"><span style="display: inline-block; width: 1px; height: 1.2em; background: #fafafa; vertical-align: text-bottom" aria-hidden="true"></span></span><span style="display: block; margin-top: 4px; font-family: 'Helvetica Neue', 'Hiragino Sans', sans-serif"><span class="m" style="color: #ef4444">!</span> slug が未設定です。決めると PR を作れます。</span></dd>
+</dl>
+<div><button disabled style="background: #2a2a2a; color: #a1a1aa; font-weight: 700; white-space: nowrap; font-size: 13px; padding: 9px 16px">PR を作成</button></div>
+</div>
+<span class="m" style="font-size: 12px; color: #a1a1aa">PC · 保存済みの slug に使えない文字があるとき</span><div style="border: 1px solid #2a2a2a; padding: 16px 18px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 14px">
+<dl style="display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 18px; font-size: 12px; line-height: 1.7; color: #a1a1aa">
+<dt>公開先</dt><dd class="m" style="color: #fafafa; overflow-wrap: anywhere">example/blog · main<span style="color: #a1a1aa; text-decoration: underline; text-underline-offset: 3px; margin-left: 12px">変更</span></dd>
+<dt>slug</dt><dd class="m" style="color: #fafafa; overflow-wrap: anywhere">sqlite crdt<span style="color: #a1a1aa; text-decoration: underline; text-underline-offset: 3px; margin-left: 12px">変更</span><span style="display: block; margin-top: 4px; font-family: 'Helvetica Neue', 'Hiragino Sans', sans-serif"><span class="m" style="color: #ef4444">!</span> 英数字と . _ - だけを使えます。先頭は英数字にしてください。</span></dd>
+</dl>
+<div><button disabled style="background: #2a2a2a; color: #a1a1aa; font-weight: 700; white-space: nowrap; font-size: 13px; padding: 9px 16px">PR を作成</button></div>
+</div>
+<span class="m" style="font-size: 12px; color: #a1a1aa">PC · frontmatter の date を読めないとき</span><div style="border: 1px solid #2a2a2a; padding: 16px 18px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 14px">
+<dl style="display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 18px; font-size: 12px; line-height: 1.7; color: #a1a1aa">
+<dt>公開先</dt><dd class="m" style="color: #fafafa; overflow-wrap: anywhere">example/blog · main<span style="color: #a1a1aa; text-decoration: underline; text-underline-offset: 3px; margin-left: 12px">変更</span></dd>
+<dt>slug</dt><dd class="m" style="color: #fafafa; overflow-wrap: anywhere">sqlite-crdt-pwa<span style="color: #a1a1aa; text-decoration: underline; text-underline-offset: 3px; margin-left: 12px">変更</span></dd>
+<dt>frontmatter</dt><dd class="m" style="color: #fafafa; overflow-wrap: anywhere"><span style="display: block; border: 1px solid #ef4444; background: #141414; padding: 6px 10px">title: SQLite を CRDT で同期する個人用 PWA を作った<br>date: 来週</span><span style="display: block; margin-top: 4px; font-family: 'Helvetica Neue', 'Hiragino Sans', sans-serif"><span class="m" style="color: #ef4444">!</span> date を 2026-11-06 の形にしてください。ファイル名の日付に使います。</span></dd>
+</dl>
+<div><button disabled style="background: #2a2a2a; color: #a1a1aa; font-weight: 700; white-space: nowrap; font-size: 13px; padding: 9px 16px">PR を作成</button></div>
+</div>
+</section>
+<section style="flex: none; width: 390px; display: flex; flex-direction: column; gap: 12px">
+<span class="m" style="font-size: 12px; color: #a1a1aa">iPhone · slug の「変更」を押したところ</span><div style="border: 1px solid #2a2a2a; padding: 16px 18px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 14px">
+<dl style="display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 18px; font-size: 12px; line-height: 1.7; color: #a1a1aa">
+<dt>公開先</dt><dd class="m" style="color: #fafafa; overflow-wrap: anywhere">example/blog · main<span style="color: #a1a1aa; text-decoration: underline; text-underline-offset: 3px; margin-left: 12px">変更</span></dd>
+<dt>slug</dt><dd class="m" style="color: #fafafa; overflow-wrap: anywhere"><span style="display: block; box-sizing: border-box; border: 1px solid #fafafa; background: #141414; padding: 6px 10px; font-size: 16px">sqlite-crdt-pwa<span style="display: inline-block; width: 1px; height: 1.2em; background: #fafafa; vertical-align: text-bottom" aria-hidden="true"></span></span></dd>
+</dl>
+<button disabled style="background: #2a2a2a; color: #a1a1aa; font-weight: 700; white-space: nowrap; font-size: 15px; padding: 0 16px; height: 48px">PR を作成</button>
+</div>
+<span class="m" style="font-size: 12px; color: #a1a1aa">iPhone · slug が未設定のとき</span><div style="border: 1px solid #2a2a2a; padding: 16px 18px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 14px">
+<dl style="display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 18px; font-size: 12px; line-height: 1.7; color: #a1a1aa">
+<dt>公開先</dt><dd class="m" style="color: #fafafa; overflow-wrap: anywhere">example/blog · main<span style="color: #a1a1aa; text-decoration: underline; text-underline-offset: 3px; margin-left: 12px">変更</span></dd>
+<dt>slug</dt><dd class="m" style="color: #fafafa; overflow-wrap: anywhere"><span style="display: block; box-sizing: border-box; border: 1px solid #fafafa; background: #141414; padding: 6px 10px; font-size: 16px"><span style="display: inline-block; width: 1px; height: 1.2em; background: #fafafa; vertical-align: text-bottom" aria-hidden="true"></span></span><span style="display: block; margin-top: 4px; font-family: 'Helvetica Neue', 'Hiragino Sans', sans-serif"><span class="m" style="color: #ef4444">!</span> slug が未設定です。決めると PR を作れます。</span></dd>
+</dl>
+<button disabled style="background: #2a2a2a; color: #a1a1aa; font-weight: 700; white-space: nowrap; font-size: 15px; padding: 0 16px; height: 48px">PR を作成</button>
+</div>
+<span class="m" style="font-size: 12px; color: #a1a1aa">iPhone · 保存済みの slug に使えない文字があるとき</span><div style="border: 1px solid #2a2a2a; padding: 16px 18px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 14px">
+<dl style="display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 18px; font-size: 12px; line-height: 1.7; color: #a1a1aa">
+<dt>公開先</dt><dd class="m" style="color: #fafafa; overflow-wrap: anywhere">example/blog · main<span style="color: #a1a1aa; text-decoration: underline; text-underline-offset: 3px; margin-left: 12px">変更</span></dd>
+<dt>slug</dt><dd class="m" style="color: #fafafa; overflow-wrap: anywhere">sqlite crdt<span style="color: #a1a1aa; text-decoration: underline; text-underline-offset: 3px; margin-left: 12px">変更</span><span style="display: block; margin-top: 4px; font-family: 'Helvetica Neue', 'Hiragino Sans', sans-serif"><span class="m" style="color: #ef4444">!</span> 英数字と . _ - だけを使えます。先頭は英数字にしてください。</span></dd>
+</dl>
+<button disabled style="background: #2a2a2a; color: #a1a1aa; font-weight: 700; white-space: nowrap; font-size: 15px; padding: 0 16px; height: 48px">PR を作成</button>
+</div>
+<span class="m" style="font-size: 12px; color: #a1a1aa">iPhone · frontmatter の date を読めないとき</span><div style="border: 1px solid #2a2a2a; padding: 16px 18px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 14px">
+<dl style="display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 18px; font-size: 12px; line-height: 1.7; color: #a1a1aa">
+<dt>公開先</dt><dd class="m" style="color: #fafafa; overflow-wrap: anywhere">example/blog · main<span style="color: #a1a1aa; text-decoration: underline; text-underline-offset: 3px; margin-left: 12px">変更</span></dd>
+<dt>slug</dt><dd class="m" style="color: #fafafa; overflow-wrap: anywhere">sqlite-crdt-pwa<span style="color: #a1a1aa; text-decoration: underline; text-underline-offset: 3px; margin-left: 12px">変更</span></dd>
+<dt>frontmatter</dt><dd class="m" style="color: #fafafa; overflow-wrap: anywhere"><span style="display: block; border: 1px solid #ef4444; background: #141414; padding: 6px 10px">title: SQLite を CRDT で同期する個人用 PWA を作った<br>date: 来週</span><span style="display: block; margin-top: 4px; font-family: 'Helvetica Neue', 'Hiragino Sans', sans-serif"><span class="m" style="color: #ef4444">!</span> date を 2026-11-06 の形にしてください。ファイル名の日付に使います。</span></dd>
+</dl>
+<button disabled style="background: #2a2a2a; color: #a1a1aa; font-weight: 700; white-space: nowrap; font-size: 15px; padding: 0 16px; height: 48px">PR を作成</button>
+</div>
+</section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1262,"height":1120}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body></html>

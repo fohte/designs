@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ホーム</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/fohtenet/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,700;1,400&amp;family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="fn-site fn-page {{theme}}">
+<dc-import name="Header" hint-size="100%,61px"></dc-import>
+<main style="flex: 1">
+<div class="fn-main">
+<div class="fn-reading" style="gap: 40px">
+<section class="fn-hero">
+<span class="fn-prompt">$ whoami</span>
+<h1 class="fn-title">Fohte (Hayato Kawai)</h1>
+<p class="fn-prompt">software engineer // infrastructure &amp; backend</p>
+</section>
+<hr>
+<section style="display: flex; flex-direction: column; gap: 16px">
+<span class="fn-label fn-label--home">// links</span>
+<ul class="fn-social">
+<li><a href="https://github.com/fohte" class="fn-arrow-link"><span>&gt;</span><span>github.com/fohte</span></a></li>
+<li><a href="https://x.com/fohte" class="fn-arrow-link"><span>&gt;</span><span>x.com/fohte</span></a></li>
+<li><a href="https://social.fohte.net/@fohte" class="fn-arrow-link"><span>&gt;</span><span>social.fohte.net/@fohte</span></a></li>
+</ul>
+</section>
+<hr>
+<section style="display: flex; flex-direction: column; gap: 16px">
+<span class="fn-label fn-label--home">// career</span>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: baseline; gap: 16px"><span class="fn-label fn-label--home" style="flex: none">2023.03 - present</span><span style="font-family: var(--font-mono-ui); font-size: 14px; line-height: 20px">Wantedly, Inc. / Infra Squad</span></div>
+<div style="display: flex; align-items: baseline; gap: 16px"><span class="fn-label fn-label--home" style="flex: none">2017.04 - 2023.03</span><span style="font-family: var(--font-mono-ui); font-size: 14px; line-height: 20px">Synchro Food Co., Ltd. / SRE Team</span></div>
+</div>
+</section>
+<hr>
+<section style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<span class="fn-label fn-label--home">// recent posts</span>
+<a href="Blog.dc.html" class="fn-link" style="display: flex; align-items: center; gap: 6px; font-family: var(--font-mono-ui); font-size: 12px; line-height: 16px">all posts<span>→</span></a>
+</div>
+<div class="fn-posts">
+<sc-for list="{{posts}}" as="post" hint-placeholder-count="3"><dc-import name="PostCard" post="{{post}}" hint-size="100%,171px"></dc-import></sc-for>
+</div>
+</section>
+</div>
+</div>
+</main>
+<dc-import name="Footer" theme="{{theme}}" hint-size="100%,61px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":1280,"height":1370}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { theme: this.props.theme ?? 'dark', posts: [
+      { date: '2026-03-21', title: '自宅の鉢植えに水をやる時期を通知する', description: '土壌水分センサーの値から次の水やりを予測して、スマートフォンに通知する仕組みを作りました。センサーの選び方、しきい値の決め方、運用して分かったことをまとめています。', tags: ['dev', 'diy', 'announce'] },
+      { date: '2026-02-08', title: 'ベランダの土の乾き具合を記録する', description: '水やりの間隔を決めるために、土壌水分を 10 分ごとに記録してグラフにした。', tags: ['diy'] },
+      { date: '2025-12-30', title: '2025 年の振り返り', description: '2025 年を振り返る。園芸を始め、自作の道具が増え、週末の過ごし方が変わった一年だった。平日の夜に手を動かす時間も増えた。', tags: ['life'] },
+    ] };
+  }
+}
+</script>
+</body>
+</html>

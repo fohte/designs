@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>記事一覧</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/fohtenet/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,700;1,400&amp;family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="fn-site fn-page {{theme}}">
+<dc-import name="Header" hint-size="100%,61px"></dc-import>
+<main style="flex: 1">
+<div class="fn-main fn-main--sidebar">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="fn-prompt">$ ls ~/posts</span>
+<h1 class="fn-title">blog</h1>
+</div>
+<hr>
+<div class="fn-posts">
+<sc-for list="{{posts}}" as="post" hint-placeholder-count="3"><dc-import name="PostCard" post="{{post}}" active="all" hint-size="100%,151px"></dc-import></sc-for>
+</div>
+<nav style="display: flex; align-items: center; justify-content: center; gap: 16px; font-family: var(--font-mono-ui); font-size: 14px; line-height: 20px">
+<span style="color: var(--muted-foreground)">&lt; prev</span>
+<span style="color: var(--muted-foreground-strong)">1 / 4</span>
+<a href="Blog.dc.html" class="fn-link">next &gt;</a>
+</nav>
+<div class="fn-narrow-only" style="border-top: 1px solid var(--border); padding-top: 24px">
+<span class="fn-label" style="margin-bottom: 16px">// tags</span>
+<div class="fn-tags">
+<a href="Blog.dc.html" class="fn-tag fn-tag--active">all</a>
+<a href="BlogTag.dc.html" class="fn-tag">announce</a>
+<a href="BlogTag.dc.html" class="fn-tag">blog</a>
+<a href="BlogTag.dc.html" class="fn-tag">dev</a>
+<a href="BlogTag.dc.html" class="fn-tag">diy</a>
+<a href="BlogTag.dc.html" class="fn-tag">event</a>
+<a href="BlogTag.dc.html" class="fn-tag">game</a>
+<a href="BlogTag.dc.html" class="fn-tag">keyboard</a>
+<a href="BlogTag.dc.html" class="fn-tag">life</a>
+<a href="BlogTag.dc.html" class="fn-tag">music</a>
+<a href="BlogTag.dc.html" class="fn-tag">review</a>
+<a href="BlogTag.dc.html" class="fn-tag">vim</a>
+</div>
+</div>
+</div>
+<aside class="fn-sidebar">
+<span class="fn-label" style="margin-bottom: 16px">// tags</span>
+<div class="fn-tags">
+<a href="Blog.dc.html" class="fn-tag fn-tag--active">all</a>
+<a href="BlogTag.dc.html" class="fn-tag">announce</a>
+<a href="BlogTag.dc.html" class="fn-tag">blog</a>
+<a href="BlogTag.dc.html" class="fn-tag">dev</a>
+<a href="BlogTag.dc.html" class="fn-tag">diy</a>
+<a href="BlogTag.dc.html" class="fn-tag">event</a>
+<a href="BlogTag.dc.html" class="fn-tag">game</a>
+<a href="BlogTag.dc.html" class="fn-tag">keyboard</a>
+<a href="BlogTag.dc.html" class="fn-tag">life</a>
+<a href="BlogTag.dc.html" class="fn-tag">music</a>
+<a href="BlogTag.dc.html" class="fn-tag">review</a>
+<a href="BlogTag.dc.html" class="fn-tag">vim</a>
+</div>
+</aside>
+</div>
+</main>
+<dc-import name="Footer" theme="{{theme}}" hint-size="100%,61px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":1280,"height":1955}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { theme: this.props.theme ?? 'dark', posts: [
+      { date: '2026-03-21', title: '自宅の鉢植えに水をやる時期を通知する', description: '土壌水分センサーの値から次の水やりを予測して、スマートフォンに通知する仕組みを作りました。センサーの選び方、しきい値の決め方、運用して分かったことをまとめています。', tags: ['dev', 'diy', 'announce'], image: '/_blob/b268e33cc9b4352a280398c12b49da07' },
+      { date: '2026-02-08', title: 'ベランダの土の乾き具合を記録する', description: '水やりの間隔を決めるために、土壌水分を 10 分ごとに記録してグラフにした。', tags: ['diy'] },
+      { date: '2025-12-30', title: '2025 年の振り返り', description: '2025 年を振り返る。園芸を始め、自作の道具が増え、週末の過ごし方が変わった一年だった。', tags: ['life'] },
+      { date: '2025-11-03', title: '自作キーボードのキー配置を見直した', description: '親指キーの役割を入れ替えて 1 か月使った感想。', tags: ['keyboard'] },
+      { date: '2025-09-20', title: '小さな勉強会を開いた', description: '会場探しから当日の進行まで、10 人規模の勉強会を開いた記録。準備にかかった時間と、次に開くときに変えたいことも書いた。', tags: ['dev', 'event'] },
+      { date: '2025-08-30', title: 'はんだごてを買い替えた', description: '温度調整できるはんだごてに替えて、作業時間と失敗がどう変わったかの記録。', tags: ['diy', 'review'] },
+      { date: '2025-06-14', title: 'Vim のマクロで議事録を整形する', description: 'よく使う整形を 1 つのマクロにまとめた。', tags: ['vim'] },
+      { date: '2025-04-27', title: '連休に遊んだパズルゲーム 3 本', description: '短い時間で区切れるパズルゲームを 3 本紹介。', tags: ['game', 'review'] },
+      { date: '2025-02-11', title: 'ブログの見出しにリンクを付けた', description: '見出しから直接リンクできるようにした。', tags: ['blog', 'dev'] },
+      { date: '2025-01-05', title: '作業用の曲を整理した' },
+    ] };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,262 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-31T07:45:00Z"
+  },
+  "title": "fohte.net",
+  "launch": {
+    "view": "canvas",
+    "page": "home"
+  },
+  "pages": [
+    {
+      "id": "home",
+      "name": "ホーム"
+    },
+    {
+      "id": "blog",
+      "name": "記事一覧"
+    },
+    {
+      "id": "article",
+      "name": "記事"
+    },
+    {
+      "id": "projects",
+      "name": "projects"
+    },
+    {
+      "id": "privacy",
+      "name": "プライバシーポリシー"
+    },
+    {
+      "id": "og",
+      "name": "OG 画像"
+    },
+    {
+      "id": "parts",
+      "name": "部品"
+    }
+  ],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 1370,
+      "title": "PC ホーム",
+      "page": "home",
+      "expand": "fill"
+    },
+    "HomePhone.dc.html": {
+      "x": 1360,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone ホーム",
+      "page": "home"
+    },
+    "HomeLight.dc.html": {
+      "x": 1830,
+      "y": 0,
+      "w": 1280,
+      "h": 1370,
+      "title": "PC ホーム (light)",
+      "page": "home",
+      "expand": "fill"
+    },
+    "Blog.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 1955,
+      "title": "PC 記事一覧",
+      "page": "blog",
+      "expand": "fill"
+    },
+    "BlogPhone.dc.html": {
+      "x": 1360,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone 記事一覧",
+      "page": "blog"
+    },
+    "BlogLight.dc.html": {
+      "x": 1830,
+      "y": 0,
+      "w": 1280,
+      "h": 1955,
+      "title": "PC 記事一覧 (light)",
+      "page": "blog",
+      "expand": "fill"
+    },
+    "BlogTag.dc.html": {
+      "x": 0,
+      "y": 2075,
+      "w": 1280,
+      "h": 900,
+      "title": "PC タグで絞り込んだ記事一覧",
+      "page": "blog",
+      "expand": "fill"
+    },
+    "BlogTagPhone.dc.html": {
+      "x": 1360,
+      "y": 2075,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone タグで絞り込んだ記事一覧",
+      "page": "blog"
+    },
+    "Article.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 4715,
+      "title": "PC 記事",
+      "page": "article",
+      "expand": "fill"
+    },
+    "ArticlePhone.dc.html": {
+      "x": 1360,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone 記事",
+      "page": "article"
+    },
+    "ArticleLight.dc.html": {
+      "x": 1830,
+      "y": 0,
+      "w": 1280,
+      "h": 4715,
+      "title": "PC 記事 (light)",
+      "page": "article",
+      "expand": "fill"
+    },
+    "Projects.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 900,
+      "title": "PC projects",
+      "page": "projects",
+      "expand": "fill"
+    },
+    "ProjectsPhone.dc.html": {
+      "x": 1360,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone projects",
+      "page": "projects"
+    },
+    "Bms.dc.html": {
+      "x": 0,
+      "y": 1020,
+      "w": 1280,
+      "h": 1121,
+      "title": "PC projects/bms",
+      "page": "projects",
+      "expand": "fill"
+    },
+    "BmsPhone.dc.html": {
+      "x": 1360,
+      "y": 1020,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone projects/bms",
+      "page": "projects"
+    },
+    "Privacy.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 1286,
+      "title": "PC プライバシーポリシー",
+      "page": "privacy",
+      "expand": "fill"
+    },
+    "PrivacyPhone.dc.html": {
+      "x": 1360,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "iPhone プライバシーポリシー",
+      "page": "privacy"
+    },
+    "OgImage.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1200,
+      "h": 630,
+      "title": "記事の OG 画像",
+      "page": "og"
+    },
+    "Header.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 61,
+      "title": "ヘッダー",
+      "page": "parts"
+    },
+    "Footer.dc.html": {
+      "x": 0,
+      "y": 180,
+      "w": 1280,
+      "h": 61,
+      "title": "フッター",
+      "page": "parts"
+    },
+    "PostCard.dc.html": {
+      "x": 0,
+      "y": 360,
+      "w": 780,
+      "h": 151,
+      "title": "記事カード",
+      "page": "parts"
+    }
+  },
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "fohte.net",
+      "namespace": "fohtenet",
+      "artifact": "fohte.net/design-system",
+      "version": null,
+      "copiedAt": "2026-12-31T07:36:38Z"
+    },
+    {
+      "title": "@fohte/ui",
+      "namespace": "fohteui",
+      "artifact": "ui/design-system",
+      "version": null,
+      "copiedAt": "2026-12-31T07:36:38Z"
+    }
+  ],
+  "order": [
+    "Main.dc.html",
+    "HomePhone.dc.html",
+    "HomeLight.dc.html",
+    "Blog.dc.html",
+    "BlogPhone.dc.html",
+    "BlogLight.dc.html",
+    "BlogTag.dc.html",
+    "BlogTagPhone.dc.html",
+    "Article.dc.html",
+    "ArticlePhone.dc.html",
+    "ArticleLight.dc.html",
+    "Projects.dc.html",
+    "ProjectsPhone.dc.html",
+    "Bms.dc.html",
+    "BmsPhone.dc.html",
+    "Privacy.dc.html",
+    "PrivacyPhone.dc.html",
+    "OgImage.dc.html",
+    "Header.dc.html",
+    "Footer.dc.html",
+    "PostCard.dc.html"
+  ]
+}

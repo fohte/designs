@@ -1,0 +1,42 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>fohte.net</title>
+<style>
+  body { margin: 0; background: var(--background); color: var(--foreground); overflow: hidden; }
+  .cover { position: relative; width: 960px; height: 288px; overflow: hidden; }
+  .cover svg { position: absolute; top: 0; left: 480px; max-width: none; }
+  .mark { fill: none; stroke: var(--background); stroke-width: 40; }
+  .red { fill: var(--primary); }
+  .ink { fill: var(--foreground); }
+  .code { fill: var(--color-code-bg); }
+  .gray { fill: var(--muted-foreground); }
+  .words { position: absolute; left: 24px; bottom: 24px; max-width: 440px; }
+  .words h1 { margin: 0; font-family: var(--font-mono-ui); font-size: 72px; line-height: 0.95; font-weight: 700; letter-spacing: -0.02em; }
+  .words p { margin: 12px 0 0; font-size: 14px; line-height: 20px; color: var(--muted-foreground-strong); }
+</style>
+</head>
+<body class="fn-site">
+<div class="cover">
+<svg viewBox="0 0 480 288" width="480" height="288" aria-hidden="true">
+<!--
+  blocks       primary 240 x 288; color-code-bg 240 x 192; foreground 160 x 96; muted-foreground 80 x 96
+  arrangement  one tall slab with satellites, bleeding off the top and right edges
+  pattern      the prompt mark ">", the site's own logo glyph, cut out of the red slab
+  scales       every side a multiple of 16px, square corners (@fohte/ui radius 0)
+-->
+<rect class="red" width="240" height="288"/>
+<path class="mark" d="M72 72l96 72-96 72"/>
+<rect class="code" x="240" width="240" height="192"/>
+<rect class="ink" x="240" y="192" width="160" height="96"/>
+<rect class="gray" x="400" y="192" width="80" height="96"/>
+</svg>
+<div class="words">
+<h1>fohte.net</h1>
+<p>A personal site and blog, drawn as a terminal.</p>
+</div>
+</div>
+</body>
+</html>

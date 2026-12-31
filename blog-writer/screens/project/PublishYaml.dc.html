@@ -18,7 +18,7 @@ ol{padding:0;list-style:none}
 kbd{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;border:1px solid #2a2a2a;border-radius:2px;padding:0 4px;color:#a1a1aa;background:#141414}
 </style>
 </helmet>
-<div style="position: relative; width: 1262px; height: 3840px; box-sizing: border-box; overflow: hidden; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif"><div style="padding: 28px 32px; display: flex; gap: 48px; align-items: flex-start">
+<div style="position: relative; width: 1262px; height: 4940px; box-sizing: border-box; overflow: hidden; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif"><div style="padding: 28px 32px; display: flex; gap: 48px; align-items: flex-start">
 <section style="flex: none; width: 760px; display: flex; flex-direction: column; gap: 12px">
 <span class="m" style="font-size: 12px; color: #a1a1aa">PC · YAML を開いたところ (まだ PR が無い記事)</span><div style="border: 1px solid #2a2a2a; padding: 16px 18px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 14px">
 <section aria-label="記事の情報" style="display: flex; border: 1px solid #2a2a2a; background: #101010"><svg viewBox="0 0 240 126" role="img" aria-label="選んだ画像" style="display: block; background: #141414; flex: none; width: 226px; height: auto"><g fill="none" stroke-width="2.5"><g stroke="#fafafa"><rect x='34' y='36' width='66' height='44'/><path d='M26 88h82'/><rect x='170' y='30' width='32' height='58'/><path d='M182 81h8'/></g><g stroke="#ef4444"><path d='M112 52h44M148 45l8 7-8 7M156 70h-44M120 63l-8 7 8 7'/></g><g stroke="#52525b"><path d='M44 48h30M44 57h44M44 66h22M177 42h18M177 50h12'/></g></g></svg><div style="flex: 1; min-width: 0; padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px"><p style="font-size: 13px; line-height: 1.75; color: #d4d4d8">PC と iPhone で同じ記事を書くために、SQLite の変更を CRDT で同期する仕組みを作った。競合の選択を出さない設計と、つまずいた点をまとめる。 </p><span style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center"><span class="m" style="display: inline-flex; align-items: center; gap: 7px; background: #262626; color: #fafafa; font-size: 12px; line-height: 1; padding: 6px 9px; white-space: nowrap">sqlite</span><span class="m" style="display: inline-flex; align-items: center; gap: 7px; background: #262626; color: #fafafa; font-size: 12px; line-height: 1; padding: 6px 9px; white-space: nowrap">crdt</span><span class="m" style="display: inline-flex; align-items: center; gap: 7px; background: #262626; color: #fafafa; font-size: 12px; line-height: 1; padding: 6px 9px; white-space: nowrap">pwa</span></span></div></section>
@@ -32,16 +32,28 @@ series: local-first</div>
 <p style="font-size: 12px; line-height: 1.7; color: #a1a1aa"><span class="m">{<span>{ title }</span>}</span> と <span class="m">{<span>{ date }</span>}</span> は、書き出すときに記事のタイトルと日付に変わります。</p>
 <div><button style="background: #fafafa; color: #0a0a0a; font-weight: 700; white-space: nowrap; height: 38px; padding: 0 16px; font-size: 13px">PR を作成</button></div>
 </div>
+<span class="m" style="font-size: 12px; color: #a1a1aa">PC · YAML を開いたところ (PR を作ったあと)</span><div style="border: 1px solid #2a2a2a; padding: 16px 18px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 14px">
+<section aria-label="記事の情報" style="display: flex; border: 1px solid #2a2a2a; background: #101010"><svg viewBox="0 0 240 126" role="img" aria-label="選んだ画像" style="display: block; background: #141414; flex: none; width: 226px; height: auto"><g fill="none" stroke-width="2.5"><g stroke="#fafafa"><rect x='34' y='36' width='66' height='44'/><path d='M26 88h82'/><rect x='170' y='30' width='32' height='58'/><path d='M182 81h8'/></g><g stroke="#ef4444"><path d='M112 52h44M148 45l8 7-8 7M156 70h-44M120 63l-8 7 8 7'/></g><g stroke="#52525b"><path d='M44 48h30M44 57h44M44 66h22M177 42h18M177 50h12'/></g></g></svg><div style="flex: 1; min-width: 0; padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px"><p style="font-size: 13px; line-height: 1.75; color: #d4d4d8">PC と iPhone で同じ記事を書くために、SQLite の変更を CRDT で同期する仕組みを作った。競合の選択を出さない設計と、つまずいた点をまとめる。 </p><span style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center"><span class="m" style="display: inline-flex; align-items: center; gap: 7px; background: #262626; color: #fafafa; font-size: 12px; line-height: 1; padding: 6px 9px; white-space: nowrap">sqlite</span><span class="m" style="display: inline-flex; align-items: center; gap: 7px; background: #262626; color: #fafafa; font-size: 12px; line-height: 1; padding: 6px 9px; white-space: nowrap">crdt</span><span class="m" style="display: inline-flex; align-items: center; gap: 7px; background: #262626; color: #fafafa; font-size: 12px; line-height: 1; padding: 6px 9px; white-space: nowrap">pwa</span></span></div></section>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12px; color: #a1a1aa"><span style="color: #a1a1aa; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap">本文の画面で直す</span><span style="color: #a1a1aa; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap">YAML を閉じる</span></div>
+<div class="m" style="box-sizing: border-box; border: 1px solid #2a2a2a; background: #141414; padding: 9px 11px; font-size: 12px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere">title: {<span>{ title }</span>}
+date: 2026-11-06
+description: 'PC と iPhone で同じ記事を書くために、SQLite の変更を CRDT で同期する仕組みを作った。競合の選択を出さない設計と、つまずいた点をまとめる。'
+tags: [sqlite, crdt, pwa]
+ogImageGraphic: sync-flow.svg
+series: local-first</div>
+<p style="font-size: 12px; line-height: 1.7; color: #a1a1aa"><span class="m">{<span>{ title }</span>}</span> は、書き出すときに記事のタイトルに変わります。</p>
+<div><button style="background: #fafafa; color: #0a0a0a; font-weight: 700; white-space: nowrap; height: 38px; padding: 0 16px; font-size: 13px">PR #14 を更新</button></div>
+</div>
 <span class="m" style="font-size: 12px; color: #a1a1aa">PC · YAML を開いたところ (公開済みの記事)</span><div style="border: 1px solid #2a2a2a; padding: 16px 18px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 14px">
 <section aria-label="記事の情報" style="display: flex; border: 1px solid #2a2a2a; background: #101010"><svg viewBox="0 0 240 126" role="img" aria-label="選んだ画像" style="display: block; background: #141414; flex: none; width: 226px; height: auto"><g fill="none" stroke-width="2.5"><g stroke="#fafafa"><rect x='34' y='36' width='66' height='44'/><path d='M26 88h82'/><rect x='170' y='30' width='32' height='58'/><path d='M182 81h8'/></g><g stroke="#ef4444"><path d='M112 52h44M148 45l8 7-8 7M156 70h-44M120 63l-8 7 8 7'/></g><g stroke="#52525b"><path d='M44 48h30M44 57h44M44 66h22M177 42h18M177 50h12'/></g></g></svg><div style="flex: 1; min-width: 0; padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px"><p style="font-size: 13px; line-height: 1.75; color: #d4d4d8">PC と iPhone で同じ記事を書くために、SQLite の変更を CRDT で同期する仕組みを作った。競合の選択を出さない設計と、つまずいた点をまとめる。 </p><span style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center"><span class="m" style="display: inline-flex; align-items: center; gap: 7px; background: #262626; color: #fafafa; font-size: 12px; line-height: 1; padding: 6px 9px; white-space: nowrap">sqlite</span><span class="m" style="display: inline-flex; align-items: center; gap: 7px; background: #262626; color: #fafafa; font-size: 12px; line-height: 1; padding: 6px 9px; white-space: nowrap">crdt</span><span class="m" style="display: inline-flex; align-items: center; gap: 7px; background: #262626; color: #fafafa; font-size: 12px; line-height: 1; padding: 6px 9px; white-space: nowrap">pwa</span></span></div></section>
 <div style="display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12px; color: #a1a1aa"><span style="color: #a1a1aa; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap">本文の画面で直す</span><span style="color: #a1a1aa; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap">YAML を閉じる</span></div>
-<div class="m" style="box-sizing: border-box; border: 1px solid #2a2a2a; background: #141414; padding: 9px 11px; font-size: 12px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere">title: 'SQLite を CRDT で同期する個人用 PWA を作った'
+<div class="m" style="box-sizing: border-box; border: 1px solid #2a2a2a; background: #141414; padding: 9px 11px; font-size: 12px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere">title: {<span>{ title }</span>}
 date: 2026-12-31T14:05:00+09:00
 description: 'PC と iPhone で同じ記事を書くために、SQLite の変更を CRDT で同期する仕組みを作った。競合の選択を出さない設計と、つまずいた点をまとめる。'
 tags: [sqlite, crdt, pwa]
 ogImageGraphic: sync-flow.svg
 series: local-first</div>
-<p style="font-size: 12px; line-height: 1.7; color: #a1a1aa">date は初回の公開日時のまま変えられません。</p>
+<p style="font-size: 12px; line-height: 1.7; color: #a1a1aa"><span class="m">{<span>{ title }</span>}</span> は、書き出すときに記事のタイトルに変わります。<br>date は初回の公開日時のまま変えられません。</p>
 <div><button style="background: #fafafa; color: #0a0a0a; font-weight: 700; white-space: nowrap; height: 38px; padding: 0 16px; font-size: 13px">PR #21 を更新</button></div>
 </div>
 <span class="m" style="font-size: 12px; color: #a1a1aa">PC · YAML の書き方が正しくないとき</span><div style="border: 1px solid #2a2a2a; padding: 16px 18px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 14px">
@@ -52,12 +64,19 @@ tags: [sqlite, crdt, pwa]</div>
 <p style="font-size: 12px; line-height: 1.7"><span class="m" style="color: #ef4444">!</span> YAML の 3 行目を読めません。直すと、カードの表示に戻ります。</p>
 <div><button style="background: #2a2a2a; color: #a1a1aa; font-weight: 700; white-space: nowrap; height: 38px; padding: 0 16px; font-size: 13px">PR を作成</button></div>
 </div>
-<span class="m" style="font-size: 12px; color: #a1a1aa">PC · 項目に合わない値が入っているとき</span><div style="border: 1px solid #2a2a2a; padding: 16px 18px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 14px">
+<span class="m" style="font-size: 12px; color: #a1a1aa">PC · 項目に合わない値が入っているとき (文字・画像の項目)</span><div style="border: 1px solid #2a2a2a; padding: 16px 18px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 14px">
 <div class="m" style="box-sizing: border-box; border: 1px solid #ef4444; background: #141414; padding: 9px 11px; font-size: 12px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere">title: 'SQLite を CRDT で同期する個人用 PWA を作った'
 date: 2026-11-06
 description:
   ja: 同期の仕組み</div>
 <p style="font-size: 12px; line-height: 1.7"><span class="m" style="color: #ef4444">!</span> 「説明」に文字以外の値が入っています。直すと、カードの表示に戻ります。</p>
+<div><button style="background: #2a2a2a; color: #a1a1aa; font-weight: 700; white-space: nowrap; height: 38px; padding: 0 16px; font-size: 13px">PR を作成</button></div>
+</div>
+<span class="m" style="font-size: 12px; color: #a1a1aa">PC · 項目に合わない値が入っているとき (複数の値の項目)</span><div style="border: 1px solid #2a2a2a; padding: 16px 18px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 14px">
+<div class="m" style="box-sizing: border-box; border: 1px solid #ef4444; background: #141414; padding: 9px 11px; font-size: 12px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere">title: 'SQLite を CRDT で同期する個人用 PWA を作った'
+date: 2026-11-06
+tags: sqlite</div>
+<p style="font-size: 12px; line-height: 1.7"><span class="m" style="color: #ef4444">!</span> 「タグ」を [sqlite, crdt] の形にしてください。直すと、カードの表示に戻ります。</p>
 <div><button style="background: #2a2a2a; color: #a1a1aa; font-weight: 700; white-space: nowrap; height: 38px; padding: 0 16px; font-size: 13px">PR を作成</button></div>
 </div>
 <span class="m" style="font-size: 12px; color: #a1a1aa">PC · date を読めないとき</span><div style="border: 1px solid #2a2a2a; padding: 16px 18px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 14px">
@@ -97,16 +116,28 @@ series: local-first</div>
 <p style="font-size: 12px; line-height: 1.7; color: #a1a1aa"><span class="m">{<span>{ title }</span>}</span> と <span class="m">{<span>{ date }</span>}</span> は、書き出すときに記事のタイトルと日付に変わります。</p>
 <div><button style="background: #fafafa; color: #0a0a0a; font-weight: 700; white-space: nowrap; width: 100%; height: 48px; font-size: 15px">PR を作成</button></div>
 </div>
+<span class="m" style="font-size: 12px; color: #a1a1aa">iPhone · YAML を開いたところ (PR を作ったあと)</span><div style="border: 1px solid #2a2a2a; padding: 16px 18px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 14px">
+<section aria-label="記事の情報" style="border: 1px solid #2a2a2a; background: #101010"><svg viewBox="0 0 240 126" role="img" aria-label="選んだ画像" style="display: block; background: #141414; width: 100%; height: 130px"><g fill="none" stroke-width="2.5"><g stroke="#fafafa"><rect x='34' y='36' width='66' height='44'/><path d='M26 88h82'/><rect x='170' y='30' width='32' height='58'/><path d='M182 81h8'/></g><g stroke="#ef4444"><path d='M112 52h44M148 45l8 7-8 7M156 70h-44M120 63l-8 7 8 7'/></g><g stroke="#52525b"><path d='M44 48h30M44 57h44M44 66h22M177 42h18M177 50h12'/></g></g></svg><div style="padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 12px"><p style="font-size: 13px; line-height: 1.75; color: #d4d4d8">PC と iPhone で同じ記事を書くために、SQLite の変更を CRDT で同期する仕組みを作った。競合の選択を出さない設計と、つまずいた点をまとめる。 </p><span style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center"><span class="m" style="display: inline-flex; align-items: center; gap: 7px; background: #262626; color: #fafafa; font-size: 12px; line-height: 1; padding: 6px 9px; white-space: nowrap">sqlite</span><span class="m" style="display: inline-flex; align-items: center; gap: 7px; background: #262626; color: #fafafa; font-size: 12px; line-height: 1; padding: 6px 9px; white-space: nowrap">crdt</span><span class="m" style="display: inline-flex; align-items: center; gap: 7px; background: #262626; color: #fafafa; font-size: 12px; line-height: 1; padding: 6px 9px; white-space: nowrap">pwa</span></span></div></section>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12px; color: #a1a1aa"><span style="color: #a1a1aa; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap">本文の画面で直す</span><span style="color: #a1a1aa; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap">YAML を閉じる</span></div>
+<div class="m" style="box-sizing: border-box; border: 1px solid #2a2a2a; background: #141414; padding: 9px 11px; font-size: 16px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere">title: {<span>{ title }</span>}
+date: 2026-11-06
+description: 'PC と iPhone で同じ記事を書くために、SQLite の変更を CRDT で同期する仕組みを作った。競合の選択を出さない設計と、つまずいた点をまとめる。'
+tags: [sqlite, crdt, pwa]
+ogImageGraphic: sync-flow.svg
+series: local-first</div>
+<p style="font-size: 12px; line-height: 1.7; color: #a1a1aa"><span class="m">{<span>{ title }</span>}</span> は、書き出すときに記事のタイトルに変わります。</p>
+<div><button style="background: #fafafa; color: #0a0a0a; font-weight: 700; white-space: nowrap; width: 100%; height: 48px; font-size: 15px">PR #14 を更新</button></div>
+</div>
 <span class="m" style="font-size: 12px; color: #a1a1aa">iPhone · YAML を開いたところ (公開済みの記事)</span><div style="border: 1px solid #2a2a2a; padding: 16px 18px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 14px">
 <section aria-label="記事の情報" style="border: 1px solid #2a2a2a; background: #101010"><svg viewBox="0 0 240 126" role="img" aria-label="選んだ画像" style="display: block; background: #141414; width: 100%; height: 130px"><g fill="none" stroke-width="2.5"><g stroke="#fafafa"><rect x='34' y='36' width='66' height='44'/><path d='M26 88h82'/><rect x='170' y='30' width='32' height='58'/><path d='M182 81h8'/></g><g stroke="#ef4444"><path d='M112 52h44M148 45l8 7-8 7M156 70h-44M120 63l-8 7 8 7'/></g><g stroke="#52525b"><path d='M44 48h30M44 57h44M44 66h22M177 42h18M177 50h12'/></g></g></svg><div style="padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 12px"><p style="font-size: 13px; line-height: 1.75; color: #d4d4d8">PC と iPhone で同じ記事を書くために、SQLite の変更を CRDT で同期する仕組みを作った。競合の選択を出さない設計と、つまずいた点をまとめる。 </p><span style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center"><span class="m" style="display: inline-flex; align-items: center; gap: 7px; background: #262626; color: #fafafa; font-size: 12px; line-height: 1; padding: 6px 9px; white-space: nowrap">sqlite</span><span class="m" style="display: inline-flex; align-items: center; gap: 7px; background: #262626; color: #fafafa; font-size: 12px; line-height: 1; padding: 6px 9px; white-space: nowrap">crdt</span><span class="m" style="display: inline-flex; align-items: center; gap: 7px; background: #262626; color: #fafafa; font-size: 12px; line-height: 1; padding: 6px 9px; white-space: nowrap">pwa</span></span></div></section>
 <div style="display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12px; color: #a1a1aa"><span style="color: #a1a1aa; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap">本文の画面で直す</span><span style="color: #a1a1aa; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap">YAML を閉じる</span></div>
-<div class="m" style="box-sizing: border-box; border: 1px solid #2a2a2a; background: #141414; padding: 9px 11px; font-size: 16px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere">title: 'SQLite を CRDT で同期する個人用 PWA を作った'
+<div class="m" style="box-sizing: border-box; border: 1px solid #2a2a2a; background: #141414; padding: 9px 11px; font-size: 16px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere">title: {<span>{ title }</span>}
 date: 2026-12-31T14:05:00+09:00
 description: 'PC と iPhone で同じ記事を書くために、SQLite の変更を CRDT で同期する仕組みを作った。競合の選択を出さない設計と、つまずいた点をまとめる。'
 tags: [sqlite, crdt, pwa]
 ogImageGraphic: sync-flow.svg
 series: local-first</div>
-<p style="font-size: 12px; line-height: 1.7; color: #a1a1aa">date は初回の公開日時のまま変えられません。</p>
+<p style="font-size: 12px; line-height: 1.7; color: #a1a1aa"><span class="m">{<span>{ title }</span>}</span> は、書き出すときに記事のタイトルに変わります。<br>date は初回の公開日時のまま変えられません。</p>
 <div><button style="background: #fafafa; color: #0a0a0a; font-weight: 700; white-space: nowrap; width: 100%; height: 48px; font-size: 15px">PR #21 を更新</button></div>
 </div>
 <span class="m" style="font-size: 12px; color: #a1a1aa">iPhone · YAML の書き方が正しくないとき</span><div style="border: 1px solid #2a2a2a; padding: 16px 18px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 14px">
@@ -117,12 +148,19 @@ tags: [sqlite, crdt, pwa]</div>
 <p style="font-size: 12px; line-height: 1.7"><span class="m" style="color: #ef4444">!</span> YAML の 3 行目を読めません。直すと、カードの表示に戻ります。</p>
 <div><button style="background: #2a2a2a; color: #a1a1aa; font-weight: 700; white-space: nowrap; width: 100%; height: 48px; font-size: 15px">PR を作成</button></div>
 </div>
-<span class="m" style="font-size: 12px; color: #a1a1aa">iPhone · 項目に合わない値が入っているとき</span><div style="border: 1px solid #2a2a2a; padding: 16px 18px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 14px">
+<span class="m" style="font-size: 12px; color: #a1a1aa">iPhone · 項目に合わない値が入っているとき (文字・画像の項目)</span><div style="border: 1px solid #2a2a2a; padding: 16px 18px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 14px">
 <div class="m" style="box-sizing: border-box; border: 1px solid #ef4444; background: #141414; padding: 9px 11px; font-size: 16px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere">title: 'SQLite を CRDT で同期する個人用 PWA を作った'
 date: 2026-11-06
 description:
   ja: 同期の仕組み</div>
 <p style="font-size: 12px; line-height: 1.7"><span class="m" style="color: #ef4444">!</span> 「説明」に文字以外の値が入っています。直すと、カードの表示に戻ります。</p>
+<div><button style="background: #2a2a2a; color: #a1a1aa; font-weight: 700; white-space: nowrap; width: 100%; height: 48px; font-size: 15px">PR を作成</button></div>
+</div>
+<span class="m" style="font-size: 12px; color: #a1a1aa">iPhone · 項目に合わない値が入っているとき (複数の値の項目)</span><div style="border: 1px solid #2a2a2a; padding: 16px 18px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 14px">
+<div class="m" style="box-sizing: border-box; border: 1px solid #ef4444; background: #141414; padding: 9px 11px; font-size: 16px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere">title: 'SQLite を CRDT で同期する個人用 PWA を作った'
+date: 2026-11-06
+tags: sqlite</div>
+<p style="font-size: 12px; line-height: 1.7"><span class="m" style="color: #ef4444">!</span> 「タグ」を [sqlite, crdt] の形にしてください。直すと、カードの表示に戻ります。</p>
 <div><button style="background: #2a2a2a; color: #a1a1aa; font-weight: 700; white-space: nowrap; width: 100%; height: 48px; font-size: 15px">PR を作成</button></div>
 </div>
 <span class="m" style="font-size: 12px; color: #a1a1aa">iPhone · date を読めないとき</span><div style="border: 1px solid #2a2a2a; padding: 16px 18px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 14px">
@@ -151,7 +189,7 @@ date: {<span>{ date }</span>}</div>
 </section>
 </div></div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1262,"height":3840}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1262,"height":4940}}'>
 class Component extends DCLogic {
   renderVals() { return {}; }
 }

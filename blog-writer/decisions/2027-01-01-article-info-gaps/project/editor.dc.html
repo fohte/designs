@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<title>執筆画面 · 記事の説明・タグ・画像の足りない状態 (PC / iPhone)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#0a0a0a}
+a{color:#ef4444;text-decoration:none}a:hover{text-decoration:underline}
+.m{font-family:'JetBrains Mono','IBM Plex Mono',ui-monospace,monospace}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+p,h1,h2,h3,dl,dd,ol{margin:0}
+ol{padding:0;list-style:none}
+kbd{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;border:1px solid #2a2a2a;border-radius:2px;padding:0 4px;color:#a1a1aa;background:#141414}
+</style>
+</helmet>
+<div style="position: relative; width: 1078px; height: 1860px; box-sizing: border-box; overflow: hidden; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif"><div style="padding: 28px 32px; display: flex; gap: 48px; align-items: flex-start">
+<section style="flex: none; width: 608px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px"><span class="m" style="font-size: 12px; color: #a1a1aa">PC · 公開先を読み込んでいるとき</span>
+<div role="status" aria-label="記事の情報を読み込んでいます" style="display: flex; flex-direction: column; gap: 14px">
+<span style="box-sizing: border-box; height: 58px; display: flex; flex-direction: column; justify-content: space-around">
+<span style="display: block; background: #1f1f1f; width: 100%; height: 12px"></span>
+<span style="display: block; background: #1f1f1f; width: 62%; height: 12px"></span>
+</span>
+<span style="display: flex; gap: 6px">
+<span style="display: block; background: #1f1f1f; width: 65px; height: 25px"></span>
+<span style="display: block; background: #1f1f1f; width: 53px; height: 25px"></span>
+<span style="display: block; background: #1f1f1f; width: 43px; height: 25px"></span>
+</span>
+<span style="display: block; background: #1f1f1f; width: 100%; height: 230px"></span>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px"><span class="m" style="font-size: 12px; color: #a1a1aa">PC · 公開先を読み込んでいるとき (まだ何も入れていない記事)</span>
+<div role="status" aria-label="記事の情報を読み込んでいます" style="display: flex; flex-direction: column; gap: 14px">
+<span style="display: block; background: #1f1f1f; width: 86px; height: 18px"></span>
+<span style="display: flex; gap: 6px">
+<span style="display: block; background: #1f1f1f; width: 58px; height: 25px"></span>
+</span>
+<span style="display: block; background: #1f1f1f; width: 100%; height: 96px"></span>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px"><span class="m" style="font-size: 12px; color: #a1a1aa">PC · 画像を読み込んでいるとき</span>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<p style="font-size: 16px; line-height: 1.8; color: #a1a1aa">PC と iPhone で同じ記事を書くために、SQLite の変更を CRDT で同期する仕組みを作った。競合の選択を出さない設計と、つまずいた点をまとめる。 <span style="color: #71717a; margin-left: 2px"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" style="flex: none; vertical-align: -2px"><path d="M10.5 2.5l3 3L5 14H2v-3z"/></svg></span></p>
+<span style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center"><span class="m" style="display: inline-flex; align-items: center; gap: 7px; background: #262626; color: #fafafa; font-size: 13px; line-height: 1; padding: 6px 9px; white-space: nowrap">sqlite</span><span class="m" style="display: inline-flex; align-items: center; gap: 7px; background: #262626; color: #fafafa; font-size: 13px; line-height: 1; padding: 6px 9px; white-space: nowrap">crdt</span><span class="m" style="display: inline-flex; align-items: center; gap: 7px; background: #262626; color: #fafafa; font-size: 13px; line-height: 1; padding: 6px 9px; white-space: nowrap">pwa</span><span style="display: inline-flex; align-items: center; border: 1px dashed #52525b; color: #a1a1aa; font-size: 13px; line-height: 1; padding: 5px 9px; white-space: nowrap">+ タグ</span></span>
+<button aria-label="画像を読み込んでいます" style="display: block; width: 100%; height: 230px; background: #1f1f1f"></button>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px"><span class="m" style="font-size: 12px; color: #a1a1aa">PC · フォルダーに画像が無いとき</span>
+<div role="dialog" style="border: 1px solid #a1a1aa; background: #141414; padding: 20px; display: flex; flex-direction: column; gap: 14px"><div style="display: flex; align-items: baseline; gap: 12px"><h2 style="font-size: 16px; flex: 1">画像を選ぶ</h2><button style="font-size: 13px; color: #a1a1aa">閉じる</button></div>
+<p style="font-size: 13px; line-height: 1.75">画像がまだありません。</p>
+<p style="font-size: 12px; line-height: 1.7; color: #a1a1aa"><span class="m" style="color: #fafafa">example/blog</span> の <span class="m" style="color: #fafafa">public/images</span> に足すと、ここに出ます。</p>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px"><span class="m" style="font-size: 12px; color: #a1a1aa">PC · まだ選んでいないとき (「画像を使わない」は出さない)</span>
+<div role="dialog" style="border: 1px solid #a1a1aa; background: #141414; padding: 20px; display: flex; flex-direction: column; gap: 14px"><div style="display: flex; align-items: baseline; gap: 12px"><h2 style="font-size: 16px; flex: 1">画像を選ぶ</h2><button style="font-size: 13px; color: #a1a1aa">閉じる</button></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+<button style="display: flex; flex-direction: column; gap: 6px; text-align: left; font-size: 11px; color: #a1a1aa"><svg viewBox="0 0 240 126" role="img" aria-label="sync-flow" style="display: block; background: #141414; width: 100%; height: auto; box-sizing: border-box; border: 1px solid #2a2a2a"><g fill="none" stroke-width="2.5"><g stroke="#fafafa"><rect x='34' y='36' width='66' height='44'/><path d='M26 88h82'/><rect x='170' y='30' width='32' height='58'/><path d='M182 81h8'/></g><g stroke="#ef4444"><path d='M112 52h44M148 45l8 7-8 7M156 70h-44M120 63l-8 7 8 7'/></g><g stroke="#52525b"><path d='M44 48h30M44 57h44M44 66h22M177 42h18M177 50h12'/></g></g></svg><span>sync-flow</span></button>
+<button style="display: flex; flex-direction: column; gap: 6px; text-align: left; font-size: 11px; color: #a1a1aa"><svg viewBox="0 0 240 126" role="img" aria-label="terminal" style="display: block; background: #141414; width: 100%; height: auto; box-sizing: border-box; border: 1px solid #2a2a2a"><g fill="none" stroke-width="2.5"><g stroke="#52525b"><rect x='50' y='26' width='140' height='76'/><path d='M50 42h140'/></g><g stroke="#ef4444"><path d='M64 56l10 8-10 8'/></g><g stroke="#fafafa"><path d='M82 74h34M64 88h70'/></g></g></svg><span>terminal</span></button>
+<button style="display: flex; flex-direction: column; gap: 6px; text-align: left; font-size: 11px; color: #a1a1aa"><svg viewBox="0 0 240 126" role="img" aria-label="benchmark" style="display: block; background: #141414; width: 100%; height: auto; box-sizing: border-box; border: 1px solid #2a2a2a"><g fill="none" stroke-width="2.5"><g stroke="#52525b"><path d='M54 26v74h134'/></g><g stroke="#fafafa"><path d='M72 100V74M96 100V60M120 100V68M168 100V34'/></g><g stroke="#ef4444"><path d='M144 100V46'/></g></g></svg><span>benchmark</span></button>
+<button style="display: flex; flex-direction: column; gap: 6px; text-align: left; font-size: 11px; color: #a1a1aa"><svg viewBox="0 0 240 126" role="img" aria-label="layers" style="display: block; background: #141414; width: 100%; height: auto; box-sizing: border-box; border: 1px solid #2a2a2a"><g fill="none" stroke-width="2.5"><g stroke="#fafafa"><path d='M120 26l54 20-54 20-54-20z'/></g><g stroke="#ef4444"><path d='M66 62l54 20 54-20'/></g><g stroke="#52525b"><path d='M66 78l54 20 54-20'/></g></g></svg><span>layers</span></button>
+<button style="display: flex; flex-direction: column; gap: 6px; text-align: left; font-size: 11px; color: #a1a1aa"><svg viewBox="0 0 240 126" role="img" aria-label="branches" style="display: block; background: #141414; width: 100%; height: auto; box-sizing: border-box; border: 1px solid #2a2a2a"><g fill="none" stroke-width="2.5"><g stroke="#fafafa"><path d='M50 78h140'/><circle cx='70' cy='78' r='6'/><circle cx='174' cy='78' r='6'/></g><g stroke="#ef4444"><path d='M82 78c16 0 14-34 32-34h14c18 0 16 34 32 34'/><circle cx='121' cy='44' r='6'/></g></g></svg><span>branches</span></button>
+<button style="display: flex; flex-direction: column; gap: 6px; text-align: left; font-size: 11px; color: #a1a1aa"><svg viewBox="0 0 240 126" role="img" aria-label="keyboard" style="display: block; background: #141414; width: 100%; height: auto; box-sizing: border-box; border: 1px solid #2a2a2a"><g fill="none" stroke-width="2.5"><g stroke="#fafafa"><rect x='52' y='36' width='24' height='24'/><rect x='84' y='36' width='24' height='24'/><rect x='148' y='36' width='24' height='24'/><rect x='84' y='68' width='56' height='24'/><rect x='148' y='68' width='24' height='24'/></g><g stroke="#ef4444"><rect x='116' y='36' width='24' height='24'/></g><g stroke="#52525b"><rect x='52' y='68' width='24' height='24'/></g></g></svg><span>keyboard</span></button>
+</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px"><span class="m" style="font-size: 12px; color: #a1a1aa">PC · 公開先が設定から消えているとき</span>
+<section style="border: 1px solid #2a2a2a; background: #101010; padding: 14px 16px; font-size: 13px; line-height: 1.75"><p><span class="m" style="color: #ef4444">!</span> この記事の公開先が設定にないので、記事の情報を出せません。</p><p style="color: #a1a1aa; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; white-space: normal">公開の画面で公開先を選び直す</p></section>
+</div>
+</section>
+<section style="flex: none; width: 358px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px"><span class="m" style="font-size: 12px; color: #a1a1aa">iPhone · 公開先を読み込んでいるとき</span>
+<div role="status" aria-label="記事の情報を読み込んでいます" style="display: flex; flex-direction: column; gap: 14px">
+<span style="box-sizing: border-box; height: 81px; display: flex; flex-direction: column; justify-content: space-around">
+<span style="display: block; background: #1f1f1f; width: 100%; height: 12px"></span>
+<span style="display: block; background: #1f1f1f; width: 100%; height: 12px"></span>
+<span style="display: block; background: #1f1f1f; width: 62%; height: 12px"></span>
+</span>
+<span style="display: flex; gap: 6px">
+<span style="display: block; background: #1f1f1f; width: 65px; height: 29px"></span>
+<span style="display: block; background: #1f1f1f; width: 53px; height: 29px"></span>
+<span style="display: block; background: #1f1f1f; width: 43px; height: 29px"></span>
+</span>
+<span style="display: block; background: #1f1f1f; width: 100%; height: 188px"></span>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px"><span class="m" style="font-size: 12px; color: #a1a1aa">iPhone · 公開先を読み込んでいるとき (まだ何も入れていない記事)</span>
+<div role="status" aria-label="記事の情報を読み込んでいます" style="display: flex; flex-direction: column; gap: 14px">
+<span style="display: block; background: #1f1f1f; width: 86px; height: 18px"></span>
+<span style="display: flex; gap: 6px">
+<span style="display: block; background: #1f1f1f; width: 58px; height: 29px"></span>
+</span>
+<span style="display: block; background: #1f1f1f; width: 100%; height: 96px"></span>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px"><span class="m" style="font-size: 12px; color: #a1a1aa">iPhone · 画像を読み込んでいるとき</span>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<p style="font-size: 15px; line-height: 1.8; color: #a1a1aa">PC と iPhone で同じ記事を書くために、SQLite の変更を CRDT で同期する仕組みを作った。競合の選択を出さない設計と、つまずいた点をまとめる。 <span style="color: #71717a; margin-left: 2px"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" style="flex: none; vertical-align: -2px"><path d="M10.5 2.5l3 3L5 14H2v-3z"/></svg></span></p>
+<span style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center"><span class="m" style="display: inline-flex; align-items: center; gap: 7px; background: #262626; color: #fafafa; font-size: 13px; line-height: 1; padding: 8px 10px; white-space: nowrap">sqlite</span><span class="m" style="display: inline-flex; align-items: center; gap: 7px; background: #262626; color: #fafafa; font-size: 13px; line-height: 1; padding: 8px 10px; white-space: nowrap">crdt</span><span class="m" style="display: inline-flex; align-items: center; gap: 7px; background: #262626; color: #fafafa; font-size: 13px; line-height: 1; padding: 8px 10px; white-space: nowrap">pwa</span><span style="display: inline-flex; align-items: center; border: 1px dashed #52525b; color: #a1a1aa; font-size: 13px; line-height: 1; padding: 5px 9px; white-space: nowrap">+ タグ</span></span>
+<button aria-label="画像を読み込んでいます" style="display: block; width: 100%; height: 188px; background: #1f1f1f"></button>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px"><span class="m" style="font-size: 12px; color: #a1a1aa">iPhone · フォルダーに画像が無いとき</span>
+<div role="dialog" style="border: 1px solid #a1a1aa; background: #141414; padding: 20px; display: flex; flex-direction: column; gap: 14px; border-width: 1px 0 0"><div style="display: flex; align-items: baseline; gap: 12px"><h2 style="font-size: 16px; flex: 1">画像を選ぶ</h2><button style="font-size: 13px; color: #a1a1aa">閉じる</button></div>
+<p style="font-size: 13px; line-height: 1.75">画像がまだありません。</p>
+<p style="font-size: 12px; line-height: 1.7; color: #a1a1aa"><span class="m" style="color: #fafafa">example/blog</span> の <span class="m" style="color: #fafafa">public/images</span> に足すと、ここに出ます。</p>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px"><span class="m" style="font-size: 12px; color: #a1a1aa">iPhone · まだ選んでいないとき (「画像を使わない」は出さない)</span>
+<div role="dialog" style="border: 1px solid #a1a1aa; background: #141414; padding: 20px; display: flex; flex-direction: column; gap: 14px; border-width: 1px 0 0"><div style="display: flex; align-items: baseline; gap: 12px"><h2 style="font-size: 16px; flex: 1">画像を選ぶ</h2><button style="font-size: 13px; color: #a1a1aa">閉じる</button></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<button style="display: flex; flex-direction: column; gap: 6px; text-align: left; font-size: 11px; color: #a1a1aa"><svg viewBox="0 0 240 126" role="img" aria-label="sync-flow" style="display: block; background: #141414; width: 100%; height: auto; box-sizing: border-box; border: 1px solid #2a2a2a"><g fill="none" stroke-width="2.5"><g stroke="#fafafa"><rect x='34' y='36' width='66' height='44'/><path d='M26 88h82'/><rect x='170' y='30' width='32' height='58'/><path d='M182 81h8'/></g><g stroke="#ef4444"><path d='M112 52h44M148 45l8 7-8 7M156 70h-44M120 63l-8 7 8 7'/></g><g stroke="#52525b"><path d='M44 48h30M44 57h44M44 66h22M177 42h18M177 50h12'/></g></g></svg><span>sync-flow</span></button>
+<button style="display: flex; flex-direction: column; gap: 6px; text-align: left; font-size: 11px; color: #a1a1aa"><svg viewBox="0 0 240 126" role="img" aria-label="terminal" style="display: block; background: #141414; width: 100%; height: auto; box-sizing: border-box; border: 1px solid #2a2a2a"><g fill="none" stroke-width="2.5"><g stroke="#52525b"><rect x='50' y='26' width='140' height='76'/><path d='M50 42h140'/></g><g stroke="#ef4444"><path d='M64 56l10 8-10 8'/></g><g stroke="#fafafa"><path d='M82 74h34M64 88h70'/></g></g></svg><span>terminal</span></button>
+<button style="display: flex; flex-direction: column; gap: 6px; text-align: left; font-size: 11px; color: #a1a1aa"><svg viewBox="0 0 240 126" role="img" aria-label="benchmark" style="display: block; background: #141414; width: 100%; height: auto; box-sizing: border-box; border: 1px solid #2a2a2a"><g fill="none" stroke-width="2.5"><g stroke="#52525b"><path d='M54 26v74h134'/></g><g stroke="#fafafa"><path d='M72 100V74M96 100V60M120 100V68M168 100V34'/></g><g stroke="#ef4444"><path d='M144 100V46'/></g></g></svg><span>benchmark</span></button>
+<button style="display: flex; flex-direction: column; gap: 6px; text-align: left; font-size: 11px; color: #a1a1aa"><svg viewBox="0 0 240 126" role="img" aria-label="layers" style="display: block; background: #141414; width: 100%; height: auto; box-sizing: border-box; border: 1px solid #2a2a2a"><g fill="none" stroke-width="2.5"><g stroke="#fafafa"><path d='M120 26l54 20-54 20-54-20z'/></g><g stroke="#ef4444"><path d='M66 62l54 20 54-20'/></g><g stroke="#52525b"><path d='M66 78l54 20 54-20'/></g></g></svg><span>layers</span></button>
+<button style="display: flex; flex-direction: column; gap: 6px; text-align: left; font-size: 11px; color: #a1a1aa"><svg viewBox="0 0 240 126" role="img" aria-label="branches" style="display: block; background: #141414; width: 100%; height: auto; box-sizing: border-box; border: 1px solid #2a2a2a"><g fill="none" stroke-width="2.5"><g stroke="#fafafa"><path d='M50 78h140'/><circle cx='70' cy='78' r='6'/><circle cx='174' cy='78' r='6'/></g><g stroke="#ef4444"><path d='M82 78c16 0 14-34 32-34h14c18 0 16 34 32 34'/><circle cx='121' cy='44' r='6'/></g></g></svg><span>branches</span></button>
+<button style="display: flex; flex-direction: column; gap: 6px; text-align: left; font-size: 11px; color: #a1a1aa"><svg viewBox="0 0 240 126" role="img" aria-label="keyboard" style="display: block; background: #141414; width: 100%; height: auto; box-sizing: border-box; border: 1px solid #2a2a2a"><g fill="none" stroke-width="2.5"><g stroke="#fafafa"><rect x='52' y='36' width='24' height='24'/><rect x='84' y='36' width='24' height='24'/><rect x='148' y='36' width='24' height='24'/><rect x='84' y='68' width='56' height='24'/><rect x='148' y='68' width='24' height='24'/></g><g stroke="#ef4444"><rect x='116' y='36' width='24' height='24'/></g><g stroke="#52525b"><rect x='52' y='68' width='24' height='24'/></g></g></svg><span>keyboard</span></button>
+</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px"><span class="m" style="font-size: 12px; color: #a1a1aa">iPhone · 公開先が設定から消えているとき</span>
+<section style="border: 1px solid #2a2a2a; background: #101010; padding: 14px 16px; font-size: 13px; line-height: 1.75"><p><span class="m" style="color: #ef4444">!</span> この記事の公開先が設定にないので、記事の情報を出せません。</p><p style="color: #a1a1aa; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; white-space: normal">公開の画面で公開先を選び直す</p></section>
+</div>
+</section>
+</div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1078,"height":1860}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body></html>

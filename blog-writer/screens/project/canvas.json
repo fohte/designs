@@ -26,6 +26,7 @@
     "SlugStates.dc.html": { "x": 0, "y": 1040, "w": 1262, "h": 870, "title": "執筆画面の slug の状態 (PC / iPhone)", "page": "editor" },
     "ArticleInfoEdit.dc.html": { "x": 1502, "y": 1040, "w": 1078, "h": 1820, "title": "記事の説明・タグ・画像を直すところ (PC / iPhone)", "page": "editor" },
     "ArticleInfoStates.dc.html": { "x": 2660, "y": 1040, "w": 1078, "h": 1980, "title": "記事の説明・タグ・画像 · 読み込めないときと項目の違い (PC / iPhone)", "page": "editor" },
+    "ArticleInfoGaps.dc.html": { "x": 1502, "y": 2980, "w": 1078, "h": 1860, "title": "記事の説明・タグ・画像 · 読み込み中と、画像や公開先が無いとき (PC / iPhone)", "page": "editor" },
     "EditorHeader.dc.html": { "x": 0, "y": 2030, "w": 1382, "h": 640, "title": "執筆画面の右上 (PC / iPhone)", "page": "editor" },
     "EditorFile.dc.html": { "x": 0, "y": 2790, "w": 1382, "h": 1370, "title": "執筆画面の右上 · 保存と自動同期の状態 (PC / iPhone)", "page": "editor" },
     "BodyProposals.dc.html": { "x": 0, "y": 0, "w": 1280, "h": 440, "title": "本文の提案の状態", "page": "proposals" },
@@ -84,6 +85,8 @@
     "PublishReviseGithub.dc.html": { "x": 2992, "y": 9190, "w": 1100, "h": 640, "title": "PC 公開 · 公開済みの記事に、本文にない変更があるとき", "page": "publish" },
     "PhonePublishReviseGithub.dc.html": { "x": 4172, "y": 9190, "w": 390, "h": 730, "title": "iPhone 公開 · 公開済みの記事に、本文にない変更があるとき", "page": "publish" },
     "PublishYaml.dc.html": { "x": 1650, "y": 7450, "w": 1262, "h": 4940, "title": "公開 · YAML を開いたところ (PC / iPhone)", "page": "publish" },
+    "PublishInfoEmpty.dc.html": { "x": 4642, "y": 7450, "w": 1262, "h": 930, "title": "公開の画面のカード · 入れていない項目があるとき (PC / iPhone)", "page": "publish" },
+    "PublishInfoImage.dc.html": { "x": 4642, "y": 8500, "w": 1262, "h": 1185, "title": "公開の画面のカード · 画像の状態 (PC / iPhone)", "page": "publish" },
     "PublishOgImage.dc.html": { "x": 2992, "y": 7450, "w": 1262, "h": 1620, "title": "公開 · preview と OG 画像の状態 (PC / iPhone)", "page": "publish" },
     "States.dc.html": { "x": 0, "y": 0, "w": 1440, "h": 1040, "title": "状態と例外の一覧", "page": "states" }
   },
@@ -99,6 +102,7 @@
     "SlugStates.dc.html",
     "ArticleInfoEdit.dc.html",
     "ArticleInfoStates.dc.html",
+    "ArticleInfoGaps.dc.html",
     "EditorHeader.dc.html",
     "EditorFile.dc.html",
     "BodyProposals.dc.html",
@@ -157,6 +161,8 @@
     "PublishReviseGithub.dc.html",
     "PhonePublishReviseGithub.dc.html",
     "PublishYaml.dc.html",
+    "PublishInfoEmpty.dc.html",
+    "PublishInfoImage.dc.html",
     "PublishOgImage.dc.html",
     "States.dc.html"
   ],

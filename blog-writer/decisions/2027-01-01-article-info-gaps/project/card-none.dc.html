@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<title>公開の画面のカード · 入れていない項目を「なし」と出す (PC / iPhone)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#0a0a0a}
+a{color:#ef4444;text-decoration:none}a:hover{text-decoration:underline}
+.m{font-family:'JetBrains Mono','IBM Plex Mono',ui-monospace,monospace}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+p,h1,h2,h3,dl,dd,ol{margin:0}
+ol{padding:0;list-style:none}
+kbd{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;border:1px solid #2a2a2a;border-radius:2px;padding:0 4px;color:#a1a1aa;background:#141414}
+</style>
+</helmet>
+<div style="position: relative; width: 1262px; height: 930px; box-sizing: border-box; overflow: hidden; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif"><div style="padding: 28px 32px; display: flex; gap: 48px; align-items: flex-start">
+<section style="flex: none; width: 760px; display: flex; flex-direction: column; gap: 12px">
+<span class="m" style="font-size: 12px; color: #a1a1aa">PC · 何も入れていない記事</span><div style="border: 1px solid #2a2a2a; padding: 16px 18px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 14px">
+<section aria-label="記事の情報" style="display: flex; border: 1px solid #2a2a2a; background: #101010"><div style="box-sizing: border-box; flex: none; width: 226px; min-height: 119px; border-right: 1px solid #2a2a2a; display: flex; align-items: center; justify-content: center"><span style="font-size: 12px; line-height: 1.7; color: #a1a1aa">画像なし</span></div><div style="flex: 1; min-width: 0; padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px"><span style="font-size: 12px; line-height: 1.7; color: #a1a1aa">説明なし</span><span style="font-size: 12px; line-height: 1.7; color: #a1a1aa">タグなし</span></div></section>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12px; color: #a1a1aa"><span style="color: #a1a1aa; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap">本文の画面で直す</span><span style="color: #a1a1aa; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap">YAML を開く</span></div>
+</div>
+<span class="m" style="font-size: 12px; color: #a1a1aa">PC · 説明だけ入れた記事</span><div style="border: 1px solid #2a2a2a; padding: 16px 18px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 14px">
+<section aria-label="記事の情報" style="display: flex; border: 1px solid #2a2a2a; background: #101010"><div style="box-sizing: border-box; flex: none; width: 226px; min-height: 119px; border-right: 1px solid #2a2a2a; display: flex; align-items: center; justify-content: center"><span style="font-size: 12px; line-height: 1.7; color: #a1a1aa">画像なし</span></div><div style="flex: 1; min-width: 0; padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px"><p style="font-size: 13px; line-height: 1.75; color: #d4d4d8">PC と iPhone で同じ記事を書くために、SQLite の変更を CRDT で同期する仕組みを作った。競合の選択を出さない設計と、つまずいた点をまとめる。</p><span style="font-size: 12px; line-height: 1.7; color: #a1a1aa">タグなし</span></div></section>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12px; color: #a1a1aa"><span style="color: #a1a1aa; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap">本文の画面で直す</span><span style="color: #a1a1aa; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap">YAML を開く</span></div>
+</div>
+<span class="m" style="font-size: 12px; color: #a1a1aa">PC · 画像だけ選んだ記事</span><div style="border: 1px solid #2a2a2a; padding: 16px 18px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 14px">
+<section aria-label="記事の情報" style="display: flex; border: 1px solid #2a2a2a; background: #101010"><svg viewBox="0 0 240 126" role="img" aria-label="選んだ画像" style="display: block; background: #141414; flex: none; width: 226px; height: auto"><g fill="none" stroke-width="2.5"><g stroke="#fafafa"><rect x='34' y='36' width='66' height='44'/><path d='M26 88h82'/><rect x='170' y='30' width='32' height='58'/><path d='M182 81h8'/></g><g stroke="#ef4444"><path d='M112 52h44M148 45l8 7-8 7M156 70h-44M120 63l-8 7 8 7'/></g><g stroke="#52525b"><path d='M44 48h30M44 57h44M44 66h22M177 42h18M177 50h12'/></g></g></svg><div style="flex: 1; min-width: 0; padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px"><span style="font-size: 12px; line-height: 1.7; color: #a1a1aa">説明なし</span><span style="font-size: 12px; line-height: 1.7; color: #a1a1aa">タグなし</span></div></section>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12px; color: #a1a1aa"><span style="color: #a1a1aa; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap">本文の画面で直す</span><span style="color: #a1a1aa; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap">YAML を開く</span></div>
+</div>
+</section>
+<section style="flex: none; width: 390px; display: flex; flex-direction: column; gap: 12px">
+<span class="m" style="font-size: 12px; color: #a1a1aa">iPhone · 何も入れていない記事</span><div style="border: 1px solid #2a2a2a; padding: 16px 18px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 14px">
+<section aria-label="記事の情報" style="border: 1px solid #2a2a2a; background: #101010"><div style="box-sizing: border-box; width: 100%; height: 56px; border-bottom: 1px solid #2a2a2a; display: flex; align-items: center; justify-content: center"><span style="font-size: 12px; line-height: 1.7; color: #a1a1aa">画像なし</span></div><div style="padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 12px"><span style="font-size: 12px; line-height: 1.7; color: #a1a1aa">説明なし</span><span style="font-size: 12px; line-height: 1.7; color: #a1a1aa">タグなし</span></div></section>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12px; color: #a1a1aa"><span style="color: #a1a1aa; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap">本文の画面で直す</span><span style="color: #a1a1aa; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap">YAML を開く</span></div>
+</div>
+<span class="m" style="font-size: 12px; color: #a1a1aa">iPhone · 説明だけ入れた記事</span><div style="border: 1px solid #2a2a2a; padding: 16px 18px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 14px">
+<section aria-label="記事の情報" style="border: 1px solid #2a2a2a; background: #101010"><div style="box-sizing: border-box; width: 100%; height: 56px; border-bottom: 1px solid #2a2a2a; display: flex; align-items: center; justify-content: center"><span style="font-size: 12px; line-height: 1.7; color: #a1a1aa">画像なし</span></div><div style="padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 12px"><p style="font-size: 13px; line-height: 1.75; color: #d4d4d8">PC と iPhone で同じ記事を書くために、SQLite の変更を CRDT で同期する仕組みを作った。競合の選択を出さない設計と、つまずいた点をまとめる。</p><span style="font-size: 12px; line-height: 1.7; color: #a1a1aa">タグなし</span></div></section>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12px; color: #a1a1aa"><span style="color: #a1a1aa; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap">本文の画面で直す</span><span style="color: #a1a1aa; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap">YAML を開く</span></div>
+</div>
+<span class="m" style="font-size: 12px; color: #a1a1aa">iPhone · 画像だけ選んだ記事</span><div style="border: 1px solid #2a2a2a; padding: 16px 18px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 14px">
+<section aria-label="記事の情報" style="border: 1px solid #2a2a2a; background: #101010"><svg viewBox="0 0 240 126" role="img" aria-label="選んだ画像" style="display: block; background: #141414; width: 100%; height: 130px"><g fill="none" stroke-width="2.5"><g stroke="#fafafa"><rect x='34' y='36' width='66' height='44'/><path d='M26 88h82'/><rect x='170' y='30' width='32' height='58'/><path d='M182 81h8'/></g><g stroke="#ef4444"><path d='M112 52h44M148 45l8 7-8 7M156 70h-44M120 63l-8 7 8 7'/></g><g stroke="#52525b"><path d='M44 48h30M44 57h44M44 66h22M177 42h18M177 50h12'/></g></g></svg><div style="padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 12px"><span style="font-size: 12px; line-height: 1.7; color: #a1a1aa">説明なし</span><span style="font-size: 12px; line-height: 1.7; color: #a1a1aa">タグなし</span></div></section>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12px; color: #a1a1aa"><span style="color: #a1a1aa; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap">本文の画面で直す</span><span style="color: #a1a1aa; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap">YAML を開く</span></div>
+</div>
+</section>
+</div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1262,"height":930}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body></html>

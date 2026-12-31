@@ -1,0 +1,18 @@
+{
+  "v": 3,
+  "createdOnFiles": { "v": 1, "at": "2026-12-31T00:00:00Z" },
+  "title": "blog-writer 記事の情報の足りない状態",
+  "launch": { "view": "canvas", "page": "gaps" },
+  "pages": [
+    { "id": "gaps", "name": "足りない状態" },
+    { "id": "current", "name": "今の画面" }
+  ],
+  "boards": {
+    "editor.dc.html": { "x": 0, "y": 0, "w": 1078, "h": 1860, "title": "執筆画面 · 足りない状態 (PC / iPhone)", "page": "gaps" },
+    "card-none.dc.html": { "x": 1158, "y": 0, "w": 1262, "h": 930, "title": "公開の画面のカード · 入れていない項目を「なし」と出す", "page": "gaps" },
+    "card-only.dc.html": { "x": 2500, "y": 0, "w": 1262, "h": 680, "title": "公開の画面のカード · 入れた項目だけを出す", "page": "gaps" },
+    "card-image.dc.html": { "x": 3842, "y": 0, "w": 1262, "h": 1185, "title": "公開の画面のカード · 画像の状態", "page": "gaps" },
+    "article-info-gaps-current.dc.html": { "x": 0, "y": 0, "w": 1078, "h": 1980, "title": "執筆画面 · 今ある状態", "page": "current" }
+  },
+  "order": ["editor.dc.html", "card-none.dc.html", "card-only.dc.html", "card-image.dc.html", "article-info-gaps-current.dc.html"]
+}

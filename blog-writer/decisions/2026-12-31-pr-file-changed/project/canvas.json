@@ -1,0 +1,19 @@
+{
+  "v": 3,
+  "createdOnFiles": { "v": 1, "at": "2026-12-31T00:00:00Z" },
+  "title": "blog-writer PR の記事が GitHub で書き換えられたとき",
+  "launch": { "view": "canvas", "page": "auto" },
+  "pages": [
+    { "id": "auto", "name": "違いを自動で出す" },
+    { "id": "button", "name": "ボタンを押すと違いを出す" },
+    { "id": "current", "name": "今の画面" }
+  ],
+  "boards": {
+    "auto.dc.html": { "x": 0, "y": 0, "w": 1100, "h": 840, "title": "PC · 違いを自動で出す", "page": "auto" },
+    "auto-phone.dc.html": { "x": 1180, "y": 0, "w": 390, "h": 960, "title": "iPhone · 違いを自動で出す", "page": "auto" },
+    "button.dc.html": { "x": 0, "y": 0, "w": 1100, "h": 620, "title": "PC · 押す前", "page": "button" },
+    "button-phone.dc.html": { "x": 1180, "y": 0, "w": 390, "h": 660, "title": "iPhone · 押す前", "page": "button" },
+    "pr-file-changed-current.dc.html": { "x": 0, "y": 0, "w": 1100, "h": 1240, "title": "公開 · 細かい状態", "page": "current" }
+  },
+  "order": ["auto.dc.html", "auto-phone.dc.html", "button.dc.html", "button-phone.dc.html", "pr-file-changed-current.dc.html"]
+}

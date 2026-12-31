@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<title>公開 · 細かい状態</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#0a0a0a}
+a{color:#ef4444;text-decoration:none}a:hover{text-decoration:underline}
+.m{font-family:'JetBrains Mono','IBM Plex Mono',ui-monospace,monospace}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+p,h1,h2,h3,dl,dd,ol{margin:0}
+ol{padding:0;list-style:none}
+kbd{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;border:1px solid #2a2a2a;border-radius:2px;padding:0 4px;color:#a1a1aa;background:#141414}
+</style>
+</helmet>
+<div style="position: relative; width: 1100px; height: 1240px; box-sizing: border-box; overflow: hidden; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; display: flex; flex-direction: column">
+<div style="padding: 32px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start">
+<section style="border: 1px solid #2a2a2a; padding: 16px; display: flex; flex-direction: column; gap: 12px"><h2 class="m" style="font-size: 11px; font-weight: 400; color: #a1a1aa">公開の画面 · 公開先を読み込めなかったとき (1 と 2 は出さない)</h2>
+<div style="border: 1px solid #fafafa; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; line-height: 1.8"><p><span class="m" style="color: #ef4444">!</span> 公開先を読み込めませんでした。</p></div>
+<div><button style="border: 1px solid #a1a1aa; font-size: 13px; padding: 8px 15px; white-space: nowrap">もう一度読み込む</button></div>
+</section>
+<div></div>
+<section style="border: 1px solid #2a2a2a; padding: 16px; display: flex; flex-direction: column; gap: 12px"><h2 class="m" style="font-size: 11px; font-weight: 400; color: #a1a1aa">1 PR · 確認中</h2>
+<p style="font-size: 13px; line-height: 1.8; color: #a1a1aa">公開先と本文を比べています…</p>
+</section>
+<section style="border: 1px solid #2a2a2a; padding: 16px; display: flex; flex-direction: column; gap: 12px"><h2 class="m" style="font-size: 11px; font-weight: 400; color: #a1a1aa">1 PR · 確認できなかったとき (本番公開も押せない)</h2>
+<div style="border: 1px solid #fafafa; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; line-height: 1.8"><p><span class="m" style="color: #ef4444">!</span> 公開先を確認できませんでした。GitHub に接続できません。</p></div>
+<button style="align-self: flex-start; border: 1px solid #a1a1aa; font-size: 13px; padding: 8px 15px; white-space: nowrap">もう一度確認する</button>
+</section>
+<section style="border: 1px solid #2a2a2a; padding: 16px; display: flex; flex-direction: column; gap: 12px"><h2 class="m" style="font-size: 11px; font-weight: 400; color: #a1a1aa">1 PR · preview の状態</h2>
+<div><button disabled style="color: #a1a1aa; border: 1px solid #2a2a2a; font-size: 13px; padding: 8px 15px; white-space: nowrap">◐ preview を作成中</button></div>
+<p style="font-size: 13px; line-height: 1.8; color: #a1a1aa">1 分ほどかかります。</p>
+<div><button style="border: 1px solid #a1a1aa; font-size: 13px; padding: 8px 15px; white-space: nowrap">preview を開く ↗</button></div>
+<p style="font-size: 13px; line-height: 1.8"><span class="m" style="color: #ef4444">!</span> preview を作れませんでした。</p>
+<div><button style="border: 1px solid #a1a1aa; font-size: 13px; padding: 8px 15px; white-space: nowrap">CI のログを見る ↗</button></div>
+<p style="font-size: 13px; line-height: 1.8; color: #a1a1aa">preview を作らない公開先では、何も出さない。</p>
+</section>
+<section style="border: 1px solid #2a2a2a; padding: 16px; display: flex; flex-direction: column; gap: 12px"><h2 class="m" style="font-size: 11px; font-weight: 400; color: #a1a1aa">2 本番公開 · CI の件数が途中で戻ったとき</h2>
+<ol style="display: flex; flex-direction: column; gap: 4px">
+<li style="display: flex; gap: 10px; font-size: 13px; line-height: 1.8; color: #fafafa"><span class="m" style="flex: none; width: 14px">✓</span><span style="flex: 1; min-width: 0">公開日時とファイル名を PR に反映</span></li>
+<li style="display: flex; gap: 10px; font-size: 13px; line-height: 1.8; color: #fafafa"><span class="m" style="flex: none; width: 14px">◐</span><span style="flex: 1; min-width: 0">CI がコミットを足したので、待ち直しています<span class="m" style="color: #a1a1aa; font-size: 12px; margin-left: 10px">1 / 5 件</span></span></li>
+<li style="display: flex; gap: 10px; font-size: 13px; line-height: 1.8; color: #a1a1aa"><span class="m" style="flex: none; width: 14px">○</span><span style="flex: 1; min-width: 0">マージ</span></li>
+</ol>
+</section>
+<section style="border: 1px solid #2a2a2a; padding: 16px; display: flex; flex-direction: column; gap: 12px"><h2 class="m" style="font-size: 11px; font-weight: 400; color: #a1a1aa">2 本番公開 · 先に直すものがある失敗</h2>
+<div style="border: 1px solid #fafafa; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; line-height: 1.8"><p><span class="m" style="color: #ef4444">!</span> PR に、この記事以外の変更が入っています。</p><p>公開は止まり、PR は残っています。次のファイルを PR から取り除いてください。</p><p class="m" style="font-size: 12px">src/site.config.ts</p></div>
+<div style="border: 1px solid #fafafa; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; line-height: 1.8"><p><span class="m" style="color: #ef4444">!</span> PR が公開先の変更とぶつかっています。</p><p>公開は止まり、PR は残っています。GitHub でコンフリクトを解消してください。</p></div>
+<div style="border: 1px solid #fafafa; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; line-height: 1.8"><p><span class="m" style="color: #ef4444">!</span> PR が閉じられています。</p><p>公開は止まりました。PR を作り直してください。</p></div>
+<div style="border: 1px solid #fafafa; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; line-height: 1.8"><p><span class="m" style="color: #ef4444">!</span> GitHub がマージを受け付けませんでした。</p><p>公開は止まり、PR は残っています。</p><p class="m" style="font-size: 12px">At least 1 approving review is required.</p></div>
+</section>
+<section style="border: 1px solid #2a2a2a; padding: 16px; display: flex; flex-direction: column; gap: 12px"><h2 class="m" style="font-size: 11px; font-weight: 400; color: #a1a1aa">2 本番公開 · そのままやり直せる失敗</h2>
+<div style="border: 1px solid #fafafa; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; line-height: 1.8"><p><span class="m" style="color: #ef4444">!</span> CI が 60 分以内に終わりませんでした。</p><p>公開は止まり、PR は残っています。そのままもう一度公開できます。</p></div>
+<div style="border: 1px solid #fafafa; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; line-height: 1.8"><p><span class="m" style="color: #ef4444">!</span> GitHub に接続できませんでした。</p><p>公開は止まり、PR は残っています。そのままもう一度公開できます。</p></div>
+</section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1100,"height":1240}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body></html>

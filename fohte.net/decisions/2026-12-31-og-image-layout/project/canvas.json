@@ -1,0 +1,81 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-31T10:21:39Z"
+  },
+  "title": "fohte.net 図がある OG 画像の配置",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "og-image-layout-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1200,
+      "h": 630,
+      "title": "今のまま (文字 520px、図 480px)"
+    },
+    "current-long.dc.html": {
+      "x": 0,
+      "y": 750,
+      "w": 1200,
+      "h": 630,
+      "title": "今のまま、長いタイトル"
+    },
+    "text-600-long.dc.html": {
+      "x": 1280,
+      "y": 750,
+      "w": 1200,
+      "h": 630,
+      "title": "文字 600px、長いタイトル"
+    },
+    "Main.dc.html": {
+      "x": 1280,
+      "y": 0,
+      "w": 1200,
+      "h": 630,
+      "title": "文字 600px、図 400px"
+    },
+    "text-660-long.dc.html": {
+      "x": 2560,
+      "y": 750,
+      "w": 1200,
+      "h": 630,
+      "title": "文字 660px、長いタイトル"
+    },
+    "text-660.dc.html": {
+      "x": 2560,
+      "y": 0,
+      "w": 1200,
+      "h": 630,
+      "title": "文字 660px、図 340px"
+    }
+  },
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "fohte.net",
+      "namespace": "fohtenet",
+      "artifact": "fohte.net/design-system",
+      "version": null,
+      "copiedAt": "2026-12-31T07:36:38Z"
+    },
+    {
+      "title": "@fohte/ui",
+      "namespace": "fohteui",
+      "artifact": "ui/design-system",
+      "version": null,
+      "copiedAt": "2026-12-31T07:36:38Z"
+    }
+  ],
+  "order": [
+    "og-image-layout-current.dc.html",
+    "current-long.dc.html",
+    "text-600-long.dc.html",
+    "Main.dc.html",
+    "text-660-long.dc.html",
+    "text-660.dc.html"
+  ]
+}

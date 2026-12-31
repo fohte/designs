@@ -1,0 +1,17 @@
+{
+  "v": 3,
+  "createdOnFiles": { "v": 1, "at": "2026-12-31T00:00:00Z" },
+  "title": "blog-writer 画像のキャプション",
+  "launch": { "view": "canvas", "page": "caption" },
+  "pages": [
+    { "id": "caption", "name": "キャプション" },
+    { "id": "current", "name": "今の画面" }
+  ],
+  "boards": {
+    "always.dc.html": { "x": 0, "y": 0, "w": 1078, "h": 930, "title": "空のときも「キャプションを書く」を出す (PC / iPhone)", "page": "caption" },
+    "touch.dc.html": { "x": 1158, "y": 0, "w": 1078, "h": 850, "title": "空のときは画像に触れたときだけ出す (PC / iPhone)", "page": "caption" },
+    "common.dc.html": { "x": 2316, "y": 0, "w": 1078, "h": 3340, "title": "どちらの案でも同じ状態 (PC / iPhone)", "page": "caption" },
+    "image-caption-current.dc.html": { "x": 0, "y": 0, "w": 1078, "h": 960, "title": "今の表示 (PC / iPhone)", "page": "current" }
+  },
+  "order": ["always.dc.html", "touch.dc.html", "common.dc.html", "image-caption-current.dc.html"]
+}

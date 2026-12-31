@@ -1,0 +1,62 @@
+{
+  "v": 3,
+  "createdOnFiles": { "v": 1, "at": "2026-12-31T00:00:00Z" },
+  "title": "blog-writer 公開の細かい状態",
+  "launch": { "view": "canvas", "page": "view" },
+  "pages": [
+      {
+          "id": "view",
+          "name": "「内容を見る」"
+      },
+      {
+          "id": "revise",
+          "name": "公開済みの記事"
+      },
+      {
+          "id": "mdx",
+          "name": "MDX の失敗"
+      },
+      {
+          "id": "sync",
+          "name": "ファイルと公開先の状態"
+      },
+      {
+          "id": "current",
+          "name": "今の画面"
+      }
+  ],
+  "boards": {
+    "view-open.dc.html": { "x": 0, "y": 0, "w": 1100, "h": 780, "title": "「内容を見る」で開く", "page": "view" },
+    "view-open-phone.dc.html": { "x": 1180, "y": 0, "w": 390, "h": 890, "title": "「内容を見る」で開く · iPhone", "page": "view" },
+    "view-always.dc.html": { "x": 1650, "y": 0, "w": 1100, "h": 780, "title": "内容をいつも出す", "page": "view" },
+    "view-always-phone.dc.html": { "x": 2830, "y": 0, "w": 390, "h": 870, "title": "内容をいつも出す · iPhone", "page": "view" },
+    "revise-ready.dc.html": { "x": 0, "y": 0, "w": 1100, "h": 610, "title": "公開済みの記事 · PR が本文と同じとき", "page": "revise" },
+    "revise-ready-phone.dc.html": { "x": 1180, "y": 0, "w": 390, "h": 720, "title": "公開済みの記事 · PR が本文と同じとき · iPhone", "page": "revise" },
+    "revise-running.dc.html": { "x": 1650, "y": 0, "w": 1100, "h": 590, "title": "公開済みの記事 · 本番公開しているとき", "page": "revise" },
+    "revise-failed.dc.html": { "x": 2830, "y": 0, "w": 1100, "h": 620, "title": "公開済みの記事 · 失敗したとき", "page": "revise" },
+    "mdx-menu.dc.html": { "x": 0, "y": 0, "w": 1382, "h": 370, "title": "MDX の失敗をメニューの中に出す", "page": "mdx" },
+    "mdx-band.dc.html": { "x": 1462, "y": 0, "w": 1382, "h": 370, "title": "MDX の失敗を本文の上に出す", "page": "mdx" },
+    "sync-diff.dc.html": { "x": 0, "y": 0, "w": 1030, "h": 710, "title": "自動同期 · 外部で変更されたとき", "page": "sync" },
+    "sync-missing.dc.html": { "x": 1110, "y": 0, "w": 1030, "h": 510, "title": "自動同期 · ファイルが無いとき", "page": "sync" },
+    "header-states.dc.html": { "x": 2220, "y": 0, "w": 1382, "h": 1080, "title": "執筆画面の右上 · ファイルの状態", "page": "sync" },
+    "dest-error.dc.html": { "x": 3682, "y": 0, "w": 1100, "h": 330, "title": "公開先を読み込めないとき", "page": "sync" },
+    "details-current.dc.html": { "x": 0, "y": 0, "w": 1100, "h": 610, "title": "公開 · PR が本文と同じとき", "page": "current" }
+  },
+  "order": [
+      "view-open.dc.html",
+      "view-open-phone.dc.html",
+      "view-always.dc.html",
+      "view-always-phone.dc.html",
+      "revise-ready.dc.html",
+      "revise-ready-phone.dc.html",
+      "revise-running.dc.html",
+      "revise-failed.dc.html",
+      "mdx-menu.dc.html",
+      "mdx-band.dc.html",
+      "sync-diff.dc.html",
+      "sync-missing.dc.html",
+      "header-states.dc.html",
+      "dest-error.dc.html",
+      "details-current.dc.html"
+  ]
+}

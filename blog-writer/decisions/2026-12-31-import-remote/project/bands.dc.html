@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<title>執筆画面の帯 (PC / iPhone)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#0a0a0a}
+a{color:#ef4444;text-decoration:none}a:hover{text-decoration:underline}
+.m{font-family:'JetBrains Mono','IBM Plex Mono',ui-monospace,monospace}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+p,h1,h2,h3,dl,dd,ol{margin:0}
+ol{padding:0;list-style:none}
+kbd{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;border:1px solid #2a2a2a;border-radius:2px;padding:0 4px;color:#a1a1aa;background:#141414}
+</style>
+</helmet>
+<div style="position: relative; width: 1262px; height: 430px; box-sizing: border-box; overflow: hidden; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif"><div style="padding: 28px 32px; display: flex; gap: 48px; align-items: flex-start">
+<section style="flex: none; width: 760px; display: flex; flex-direction: column; gap: 12px">
+<span class="m" style="font-size: 12px; color: #a1a1aa">PC · 取り込んだあと</span><div style="border: 1px solid #2a2a2a; padding: 16px 18px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 14px">
+<div style="border: 1px solid #fafafa; padding: 10px 14px; display: flex; align-items: center; gap: 10px; font-size: 13px; line-height: 1.7"><p style="flex: 1; margin: 0">GitHub での変更を本文に取り込みました。</p><button style="border: 1px solid #a1a1aa; font-size: 13px; padding: 8px 15px; white-space: nowrap">元に戻す</button></div>
+</div>
+<span class="m" style="font-size: 12px; color: #a1a1aa">PC · 両方に変更があるとき</span><div style="border: 1px solid #2a2a2a; padding: 16px 18px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 14px">
+<div style="border: 1px solid #fafafa; padding: 10px 14px; display: flex; align-items: center; gap: 10px; font-size: 13px; line-height: 1.7"><p style="flex: 1; margin: 0"><span class="m" style="color: #ef4444">!</span> GitHub と本文の両方に変更があります。</p><button style="border: 1px solid #a1a1aa; font-size: 13px; padding: 8px 15px; white-space: nowrap">差分を見る</button></div>
+</div>
+</section>
+<section style="flex: none; width: 390px; display: flex; flex-direction: column; gap: 12px">
+<span class="m" style="font-size: 12px; color: #a1a1aa">iPhone · 取り込んだあと</span><div style="border: 1px solid #2a2a2a; padding: 16px 18px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 14px">
+<div style="flex: none; border-bottom: 1px solid #fafafa; padding: 10px 16px; display: flex; flex-direction: column; gap: 10px; font-size: 13px; line-height: 1.7"><span>GitHub での変更を本文に取り込みました。</span><div style="display: flex; gap: 8px"><button style="border: 1px solid #a1a1aa; height: 44px; padding: 0 14px; font-size: 14px; white-space: nowrap">元に戻す</button></div></div>
+</div>
+<span class="m" style="font-size: 12px; color: #a1a1aa">iPhone · 両方に変更があるとき</span><div style="border: 1px solid #2a2a2a; padding: 16px 18px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 14px">
+<div style="flex: none; border-bottom: 1px solid #fafafa; padding: 10px 16px; display: flex; flex-direction: column; gap: 10px; font-size: 13px; line-height: 1.7"><span><span class="m" style="color: #ef4444">!</span> GitHub と本文の両方に変更があります。</span><div style="display: flex; gap: 8px"><button style="border: 1px solid #a1a1aa; height: 44px; padding: 0 14px; font-size: 14px; white-space: nowrap">差分を見る</button></div></div>
+</div>
+</section>
+</div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1262,"height":430}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body></html>

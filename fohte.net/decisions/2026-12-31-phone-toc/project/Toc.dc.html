@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>スマホの目次</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/fohtenet/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,700;1,400&amp;family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap">
+<style>
+body{margin:0}
+.toc-frame .fn-bar{padding:0 20px}
+.toc-frame .fn-main{padding:40px 20px}
+.toc-frame .fn-article-title{font-size:24px}
+.toc-frame .fn-article-image{height:300px}
+.toc-frame .fn-prose{font-size:14px}
+.toc-row{display:flex;align-items:stretch;width:100%;min-height:28px;text-align:left;font-family:var(--font-mono-ui);font-size:13px;line-height:20px;color:var(--muted-foreground-strong)}
+.toc-row>span:last-child{padding:4px 0;min-width:0}
+.toc-lines{flex:none;white-space:pre;color:var(--muted-foreground)}
+.toc-tree .toc-lines{line-height:28px}
+.toc-tree .toc-row>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+</style>
+</helmet>
+<div class="fn-site {{theme}}" style="height: 100vh; display: flex; justify-content: center; overflow: hidden">
+<div ref="{{frame}}" class="toc-frame" style="position: relative; width: 100%; max-width: 430px; height: 100%; display: flex; flex-direction: column; overflow: hidden">
+<sc-if value="{{mock}}" hint-placeholder-val="{{false}}">
+<div role="group" aria-label="記事の先頭の目次" style="flex: none; padding: 6px 8px 0; background: #ffffff; color: #0a0a0a; font-size: 12px; line-height: 16px"><span>記事の先頭の目次</span>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr))"><sc-for list="{{lists}}" as="m" hint-placeholder-count="4"><button type="button" aria-pressed="{{m.on}}" onClick="{{m.pick}}" style="min-height: 44px; padding: 4px; font-size: 12px; line-height: 16px; font-weight: 700; color: {{m.fg}}; background: {{m.bg}}">{{m.label}}</button></sc-for></div>
+</div>
+<div role="group" aria-label="読んでいる途中の目次" style="flex: none; padding: 6px 8px; background: #ffffff; color: #0a0a0a; font-size: 12px; line-height: 16px; border-bottom: 1px solid #a3a3a3"><span>読んでいる途中の目次</span>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr))"><sc-for list="{{readings}}" as="m" hint-placeholder-count="3"><button type="button" aria-pressed="{{m.on}}" onClick="{{m.pick}}" style="min-height: 44px; padding: 4px; font-size: 12px; line-height: 16px; font-weight: 700; color: {{m.fg}}; background: {{m.bg}}">{{m.label}}</button></sc-for></div>
+</div>
+</sc-if>
+<div ref="{{scroller}}" onScroll="{{onScroll}}" style="flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden">
+<dc-import name="Header" hint-size="100%,61px"></dc-import>
+<main class="fn-main">
+<article style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 32px">
+<header style="display: flex; flex-direction: column; gap: 12px">
+<span class="fn-prompt" style="font-size: 13px; line-height: 1.5">$ cat ~/posts/2026-03-21-watering-notice.mdx</span>
+<div style="display: flex; align-items: center; gap: 12px">
+<time style="font-family: var(--font-mono-ui); font-size: 12px; line-height: 16px; color: var(--muted-foreground)">2026-03-21</time>
+<div class="fn-tags"><a href="#" class="fn-tag">dev</a><a href="#" class="fn-tag">diy</a><a href="#" class="fn-tag">announce</a></div>
+</div>
+<h1 class="fn-article-title">自宅の鉢植えに水をやる時期を通知する</h1>
+</header>
+<sc-if value="{{isCurrent}}" hint-placeholder-val="{{false}}">
+<div class="fn-toc-box"><details><summary>// table of contents</summary><nav><ul class="fn-toc">
+<sc-for list="{{all}}" as="h" hint-placeholder-count="10"><li style="{{h.indent}}"><a href="#{{h.id}}" onClick="{{h.go}}">{{h.text}}</a></li></sc-for>
+</ul></nav></details></div>
+</sc-if>
+<sc-if value="{{hasList}}" hint-placeholder-val="{{true}}">
+<nav aria-label="目次" class="{{look}}" style="{{listBox}}">
+<sc-if value="{{plain}}" hint-placeholder-val="{{true}}"><div style="padding: 6px 0"><span class="fn-label">// table of contents</span></div></sc-if>
+<sc-if value="{{isFold}}" hint-placeholder-val="{{false}}"><button type="button" aria-expanded="{{unfolded}}" onClick="{{toggleFold}}" style="display: flex; align-items: center; justify-content: space-between; width: calc(100% + 32px); min-height: 44px; margin: 0 -16px; padding: 0 16px"><span class="fn-label">// table of contents</span><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" style="flex: none; color: var(--primary); transform: {{foldChevron}}"><path d="M3 5.5 8 10.5l5-5"></path></svg></button></sc-if>
+<ul>
+<sc-for list="{{top}}" as="h" hint-placeholder-count="4"><li><button type="button" class="toc-row" onClick="{{h.go}}" style="color: {{h.topColor}}; {{h.guide}}"><span class="toc-lines" aria-hidden="true">{{h.lines}}</span><span>{{h.text}}</span></button></li></sc-for>
+</ul>
+<sc-if value="{{hasMore}}" hint-placeholder-val="{{false}}"><button type="button" aria-expanded="{{expanded}}" onClick="{{toggleAll}}" style="display: flex; align-items: center; justify-content: center; gap: 8px; width: calc(100% + 32px); min-height: 44px; margin: 8px -16px -12px; border-top: 1px solid var(--border); font-size: 13px; color: var(--foreground)">{{moreLabel}}<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" style="flex: none; color: var(--primary); transform: {{moreChevron}}"><path d="M3 5.5 8 10.5l5-5"></path></svg></button></sc-if>
+</nav>
+</sc-if>
+<sc-if value="{{hasBar}}" hint-placeholder-val="{{true}}">
+<div ref="{{bar}}" style="{{barBox}}">
+<sc-if value="{{showBar}}" hint-placeholder-val="{{true}}">
+<div style="{{barMove}}">
+<button type="button" aria-expanded="{{open}}" aria-label="{{barLabel}}" onClick="{{toggle}}" style="position: relative; z-index: 1; display: flex; align-items: center; gap: 12px; width: 100%; height: 40px; padding: 0 20px; box-sizing: border-box; text-align: left; font-family: var(--font-mono-ui); font-size: 13px; line-height: 20px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--card)">
+<span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--foreground)"><sc-if value="{{barMark}}" hint-placeholder-val="{{true}}"><span aria-hidden="true" style="margin-right: 8px; font-size: 12px; font-weight: 700; color: var(--primary)">{{barMark}}</span></sc-if>{{barText}}</span>
+<span style="flex: none; font-size: 12px; color: var(--muted-foreground-strong)">{{count}}</span>
+<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" style="flex: none; color: var(--primary); transform: {{chevron}}"><path d="M3 5.5 8 10.5l5-5"></path></svg>
+</button>
+<sc-if value="{{open}}" hint-placeholder-val="{{false}}">
+<button type="button" aria-label="目次を閉じる" onClick="{{toggle}}" style="position: absolute; top: 40px; left: 0; width: 100%; height: 100vh; background: rgb(0 0 0 / 60%)"></button>
+<nav ref="{{sheet}}" class="{{look}}" aria-label="目次" style="{{panel}}">
+<ul>
+<sc-for list="{{all}}" as="h" hint-placeholder-count="10"><li><button type="button" class="toc-row" aria-current="{{h.current}}" onClick="{{h.go}}" style="color: {{h.color}}; {{h.guide}}"><span class="toc-lines" aria-hidden="true">{{h.lines}}</span><span>{{h.text}}</span></button></li></sc-for>
+</ul>
+</nav>
+</sc-if>
+</div>
+</sc-if>
+</div>
+</sc-if>
+<div class="fn-article-image"><img src="/_blob/b268e33cc9b4352a280398c12b49da07" alt=""></div>
+<hr>
+<div class="fn-prose">
+<p>鉢植えの水やりは、土の乾き具合を見て決めるのが基本です。ただ、忙しい週は確認そのものを忘れます。そこで、<strong>乾きそうな時期を先に知らせる</strong>仕組みを作りました。</p>
+<h1 id="why">なぜ作ったか</h1>
+<p>曜日を決めて水をやると、梅雨は多すぎ、夏は足りません。必要なのは予定ではなく、<em>土の状態</em>に合わせた合図でした。考え方は<a href="https://example.com/soil" target="_blank" rel="noopener noreferrer">土壌水分の解説</a>を参考にしています<sup><a href="#fn-1">[1]</a></sup>。</p>
+<h2 id="before"><span>##</span><span>これまでの水やり</span></h2>
+<ul>
+<li>毎朝、指で土を触って確かめる</li>
+<li>乾いていたら水をやる
+<ul>
+<li>旅行の前は多めにやる</li>
+</ul>
+</li>
+</ul>
+<blockquote><p>乾いてからたっぷり。少しずつ毎日は、いちばん根を弱らせます。</p></blockquote>
+<h1 id="how">仕組み</h1>
+<ol>
+<li>センサーの値を 10 分ごとに記録する</li>
+<li>下がり方から、しきい値を切る時刻を予測する</li>
+<li>半日前に通知する</li>
+</ol>
+<h2 id="sensor"><span>##</span><span>センサーの値を読む</span></h2>
+<p>設定は <code>plants.yml</code> に書きます。鉢ごとに <code>threshold</code> を変えられます。</p>
+<div class="fn-code"><div class="fn-code__name">plants.yml</div><pre><code><span style="color: #e06c75">plants</span>:
+  - <span style="color: #e06c75">name</span>: <span style="color: #98c379">monstera</span>
+    <span style="color: #e06c75">threshold</span>: <span style="color: #d19a66">32</span> <span style="color: #7f848e; font-style: italic"># これを下回ったら水をやる</span>
+    <span style="color: #e06c75">interval</span>: <span style="color: #98c379">10m</span></code></pre></div>
+<div class="fn-code"><pre><code><span style="color: #61afef">watering</span> <span style="color: #98c379">forecast</span> <span style="color: #d19a66">--plant</span> <span style="color: #98c379">monstera</span></code></pre></div>
+<h3 id="threshold"><span>###</span><span>しきい値を決める</span></h3>
+<figure><img src="/_blob/5bd278f4ab19388b7f8ea45fa41b1352" alt="1 週間の土壌水分としきい値"><figcaption>1 週間の土壌水分としきい値</figcaption></figure>
+<div style="overflow-x: auto"><table>
+<thead><tr><th>鉢</th><th>しきい値</th><th>間隔</th></tr></thead>
+<tbody><tr><td>モンステラ</td><td>32%</td><td>6 日</td></tr><tr><td>バジル</td><td>45%</td><td>2 日</td></tr></tbody>
+</table></div>
+<h4 id="parts"><span>####</span><span>使った部品</span></h4>
+<div class="fn-image-grid">
+<figure><img src="/_blob/bed8080777b43a3384aee1672b12c23a" alt="センサー"><figcaption>センサー</figcaption></figure>
+<figure><img src="/_blob/f48076676b4e567b27b4d47a1c4d6ce5" alt="基板"><figcaption>基板</figcaption></figure>
+</div>
+<a href="https://example.com/sensor" class="fn-card-link">
+<div class="fn-card-link__image"><img src="/_blob/bed8080777b43a3384aee1672b12c23a" alt=""></div>
+<div><p class="fn-card-link__title">土壌水分センサー</p><p class="fn-card-link__domain">example.com</p><p class="fn-card-link__description">静電容量式の土壌水分センサー。端子がさびにくく、鉢に差したまま使える。</p></div>
+</a>
+<a href="https://example.com/watering" class="fn-card-link">
+<div><p class="fn-card-link__title">watering</p><p class="fn-card-link__domain">example.com</p><p class="fn-card-link__description">土の乾き具合から水やりの時期を予測するコマンドラインツール。</p></div>
+</a>
+<h2 id="notify"><span>##</span><span>通知を送る</span></h2>
+<p>通知の画面では <kbd>Ctrl</kbd> + <kbd>K</kbd> で鉢を切り替えられます。</p>
+<hr>
+<h1 id="result">使ってみて</h1>
+<p>勉強会で話したときの資料です。</p>
+<div class="fn-deck" style="font-size: 14px; color: var(--muted-foreground-strong)">Speaker Deck の埋め込み (16:9)</div>
+<p>水やりを忘れることはなくなりました。次は日照も見るつもりです。</p>
+<h1 id="next">次にやること</h1>
+<h2 id="light"><span>##</span><span>日照も記録する</span></h2>
+<p>水の減り方は、日当たりでも変わります。窓際の明るさを一緒に記録して、予測に使うつもりです。</p>
+<h2 id="share"><span>##</span><span>家族にも知らせる</span></h2>
+<p>留守番をする人にも同じ通知が届くようにします。鉢ごとに、だれが水をやるかを決められると便利そうです。</p>
+<section class="fn-footnotes"><ol><li id="fn-1">センサーの値は土の種類で変わるため、鉢ごとに測り直しています。 <a href="#why" aria-label="本文に戻る">↩</a></li></ol></section>
+</div>
+<hr>
+<a href="#" class="fn-arrow-link"><span>&lt;</span><span>back to blog</span></a>
+</article>
+</main>
+<dc-import name="Footer" theme="{{theme}}" hint-size="100%,61px"></dc-import>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"list":{"editor":"enum","options":["current","all","fold","big","more"],"default":"all"},"reading":{"editor":"enum","options":["none","bar","back"],"default":"bar"},"expanded":{"editor":"boolean","default":false},"folded":{"editor":"boolean","default":false},"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"look":{"editor":"enum","options":["lines","tree"],"default":"lines"},"from":{"editor":null},"y":{"editor":null},"sheet":{"editor":null},"scene":{"editor":"enum","options":["top","reading","open"],"default":"top"},"mock":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { list: null, reading: null, at: -1, open: false, expanded: null, folded: null, up: false };
+    this.bar = { current: null };
+    this.last = 0;
+    this.frame = { current: null };
+    this.scroller = { current: null };
+    this.sheet = { current: null };
+    this.headings = [
+      ['why', 1, 'なぜ作ったか'], ['before', 2, 'これまでの水やり'],
+      ['how', 1, '仕組み'], ['sensor', 2, 'センサーの値を読む'], ['threshold', 3, 'しきい値を決める'], ['notify', 2, '通知を送る'],
+      ['result', 1, '使ってみて'],
+      ['next', 1, '次にやること'], ['light', 2, '日照も記録する'], ['share', 2, '家族にも知らせる'],
+    ];
+  }
+  componentDidMount() {
+    if (this.props.y != null) {
+      this.timer = setTimeout(() => {
+        this.scroller.current.scrollTop = this.props.from ?? 0;
+        this.timer = setTimeout(() => { this.scroller.current.scrollTop = this.props.y; if (this.props.sheet) this.setState({ open: true }); }, 400);
+      }, 800);
+      return;
+    }
+    const scene = this.props.scene ?? 'top';
+    if (scene === 'top') return;
+    this.timer = setTimeout(() => {
+      this.jump('sensor', 'auto');
+      if (scene === 'open') this.setState({ open: true });
+    }, 600);
+  }
+  componentWillUnmount() { clearTimeout(this.timer); }
+  el(id) { return this.scroller.current?.querySelector('#' + id); }
+  offset(el) { return el.getBoundingClientRect().top - this.scroller.current.getBoundingClientRect().top; }
+  jump(id, behavior) {
+    const el = this.el(id);
+    if (el) this.scroller.current.scrollBy({ top: this.offset(el) - 56, behavior });
+  }
+  spy() {
+    let at = -1;
+    this.headings.forEach(([id], i) => { const el = this.el(id); if (el && this.offset(el) <= 120) at = i; });
+    const y = this.scroller.current.scrollTop;
+    const up = Math.abs(y - this.last) < 4 ? this.state.up : y < this.last;
+    if (Math.abs(y - this.last) >= 4) this.last = y;
+    if (at !== this.state.at || up !== this.state.up) this.setState({ at, up });
+  }
+  pick(patch) {
+    const anchor = this.el('why');
+    const before = this.offset(anchor);
+    const reading = before < this.scroller.current.clientHeight / 2;
+    this.setState({ ...patch, open: false, expanded: false, folded: false }, () => {
+      if (reading) this.scroller.current.scrollTop += this.offset(anchor) - before;
+    });
+  }
+  renderVals() {
+    const { at, open } = this.state;
+    const list = this.state.list ?? this.props.list ?? 'all';
+    const reading = this.state.reading ?? this.props.reading ?? 'bar';
+    const expanded = this.state.expanded ?? this.props.expanded ?? false;
+    const reduce = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const look = this.props.look ?? 'lines';
+    const tabs = (names, now, key) => Object.entries(names).map(([id, label]) => ({ label, on: id === now, fg: id === now ? '#ffffff' : '#0a0a0a', bg: id === now ? '#dc2626' : '#e5e5e5', pick: () => this.pick({ [key]: id }) }));
+    const branch = (list) => list.map((h, i) => {
+      const last = (d) => { const next = list.slice(i + 1).find((n) => n.depth <= d); return !next || next.depth < d; };
+      if (look === 'tree') {
+        let lines = '';
+        for (let d = 1; d < h.depth; d++) lines += last(d) ? '   ' : '│  ';
+        return { ...h, guide: '', lines: lines + (last(h.depth) ? '└─ ' : '├─ ') };
+      }
+      const n = h.depth - 1;
+      return { ...h, lines: '', guide: n ? 'padding-left: ' + n * 16 + 'px; background: ' + Array.from({ length: n }, (_, k) => 'linear-gradient(var(--muted-foreground), var(--muted-foreground)) ' + (k * 16 + 3) + 'px 0 / 1px 100% no-repeat').join(', ') : '' };
+    });
+    const all = this.headings.map(([id, depth, text], i) => ({
+      id, depth, text, current: i === at ? 'true' : undefined,
+      color: i === at ? 'var(--primary)' : depth === 1 ? 'var(--foreground)' : 'var(--muted-foreground-strong)',
+      topColor: depth === 1 ? 'var(--foreground)' : 'var(--muted-foreground-strong)',
+      indent: { paddingLeft: (depth - 1) * 12 + 'px' },
+      go: (e) => { e.preventDefault(); this.setState({ open: false }); this.jump(id, reduce ? 'auto' : 'smooth'); },
+    }));
+    const big = Math.min(...all.map((h) => h.depth));
+    const small = all.filter((h) => h.depth > big).length;
+    const hasBar = reading !== 'none';
+    const showBar = hasBar && at >= 0;
+    const hidden = reading === 'back' && !this.state.up && !open;
+    const room = this.scroller.current && this.bar.current ? this.scroller.current.clientHeight - Math.max(0, this.offset(this.bar.current)) - 40 : 560;
+    const isFold = list === 'fold';
+    const folded = isFold && (this.state.folded ?? this.props.folded ?? false);
+    const barText = at >= 0 ? this.headings[at][2] : '// table of contents';
+    return {
+      theme: this.props.theme ?? 'dark', mock: this.props.mock ?? false,
+      frame: this.frame, scroller: this.scroller, sheet: this.sheet, bar: this.bar, hasBar,
+      barBox: { position: 'sticky', top: 0, zIndex: 2, height: '0', margin: '-32px -20px 0' },
+      barMove: { position: 'relative', transform: hidden ? 'translateY(-100%)' : 'none', transition: reduce ? 'none' : 'transform 150ms ease-out' },
+      panel: { position: 'absolute', top: '40px', left: 0, right: 0, maxHeight: Math.min(560, room - 40) + 'px', overflowY: 'auto', padding: '4px 20px 12px', boxSizing: 'border-box', borderBottom: '1px solid var(--border)', background: 'var(--card)' },
+      onScroll: () => this.spy(),
+      lists: tabs({ current: '今のまま', all: '全部並べる', fold: '全部並べて、たためる', big: '大見出しだけ' }, list, 'list'),
+      readings: tabs({ none: '何も出さない (今のまま)', bar: 'いつも上に 1 行出す', back: '上に戻したときだけ 1 行出す' }, reading, 'reading'),
+      isCurrent: list === 'current', hasList: list !== 'current',
+      all: branch(all), top: branch(folded ? [] : list === 'all' || isFold || (list === 'more' && expanded) ? all : all.filter((h) => h.depth === big)), look: 'toc-' + look,
+      plain: !isFold, isFold, unfolded: !folded, foldChevron: folded ? 'none' : 'rotate(180deg)', toggleFold: () => this.setState({ folded: !folded }),
+      listBox: { padding: folded ? '0 16px' : isFold ? '0 16px 12px' : '8px 16px 12px', border: '1px solid var(--border)', background: 'var(--card)' },
+      // 本文の見出しと同じ印。いちばん上の段の見出しには本文でも付かない
+      barMark: at >= 0 && this.headings[at][1] > 1 ? '#'.repeat(this.headings[at][1]) : '',
+      hasMore: list === 'more' && small > 0, expanded, moreLabel: expanded ? '小見出しを隠す' : '小見出しも見る (あと ' + small + ' 個)', moreChevron: expanded ? 'rotate(180deg)' : 'none', toggleAll: () => this.setState({ expanded: !expanded }),
+      showBar, open: showBar && open, toggle: () => this.setState({ open: !open }), chevron: open ? 'rotate(180deg)' : 'none',
+      barText, count: at >= 0 ? (at + 1) + '/' + all.length : String(all.length), barLabel: '目次: ' + barText,
+    };
+  }
+}
+</script>
+</body>
+</html>

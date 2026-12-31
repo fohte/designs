@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>記事の先頭: 大見出しだけを並べる</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/fohtenet/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,700;1,400&amp;family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap">
+<style>
+body{margin:0}
+.toc-frame .fn-bar{padding:0 20px}
+.toc-frame .fn-main{padding:40px 20px}
+.toc-frame .fn-article-title{font-size:24px}
+.toc-frame .fn-article-image{height:300px}
+.toc-frame .fn-prose{font-size:14px}
+.toc-row{display:flex;align-items:stretch;width:100%;min-height:28px;text-align:left;font-family:var(--font-mono-ui);font-size:13px;line-height:20px;color:var(--muted-foreground-strong)}
+.toc-row>span:last-child{padding:4px 0;min-width:0}
+.toc-lines{flex:none;white-space:pre;color:var(--muted-foreground)}
+.toc-tree .toc-lines{line-height:28px}
+.toc-tree .toc-row>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+</style>
+</helmet>
+<div style="width: 100%">
+<dc-import name="Toc" list="big" hint-size="100%,844px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { yes: true, down: 1320, back: 1240, big: 1000 };
+  }
+}
+</script>
+</body>
+</html>

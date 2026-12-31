@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja" class="dark">
+<head>
+<meta charset="utf-8">
+<title>取引詳細 (PC)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/fohteui/components/bundle.css">
+<link rel="stylesheet" href="ds/trader/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<div class="dark" style="min-height:100vh">
+<div id="root">
+<div class="flex min-h-screen flex-col bg-background text-foreground">
+<header class="sticky top-0 z-20 border-b border-border bg-background">
+<div class="flex items-center gap-2 px-3 py-2 md:gap-4 md:px-5 md:py-3"><a href="#" title="ホームへ" aria-label="ホームへ" class="inline-flex flex-shrink-0 items-baseline gap-2 font-mono"><span class="text-xl font-bold text-foreground">&gt;</span><span class="hidden text-lg font-medium tracking-tight text-foreground md:inline">t-rader</span></a>
+<nav aria-label="メインナビゲーション" class="flex flex-shrink-0 items-center gap-2"><a href="#" aria-current="page" class="flex flex-shrink-0 items-center gap-1.5 whitespace-nowrap border px-2.5 py-1 font-mono text-xs border-muted-foreground bg-surface-strong text-foreground">資産</a><a href="#" class="flex flex-shrink-0 items-center gap-1.5 whitespace-nowrap border px-2.5 py-1 font-mono text-xs border-border text-muted-foreground-strong hover:border-muted-foreground hover:text-foreground">ノート</a></nav>
+<div class="ml-auto flex flex-shrink-0 items-center gap-2">
+<button type="button" tabindex="0" data-slot="button" aria-label="探す" aria-haspopup="dialog" aria-expanded="false" title="探す ⌘K" class="group/button inline-flex shrink-0 items-center justify-center outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:ring-3 aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 border bg-clip-padding font-mono font-medium whitespace-nowrap transition-all focus-visible:border-ring active:translate-y-px aria-invalid:border-destructive/50 border-border bg-transparent text-muted-foreground-strong hover:border-border-strong hover:text-foreground aria-expanded:border-border-strong aria-expanded:text-foreground h-7 gap-1 rounded-(--btn-radius-sm) px-2.5 text-xs in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&amp;_svg:not([class*='size-'])]:size-3.5">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search size-3.5" aria-hidden="true">
+<path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg><span class="hidden md:inline">探す</span><kbd class="hidden border border-border bg-surface-strong px-1 text-2xs text-muted-foreground md:inline">⌘K</kbd></button>
+<button type="button" tabindex="0" data-slot="popover-trigger" aria-label="メニュー" title="メニュー" data-base-ui-click-trigger="" id="base-ui-_r_1_" aria-haspopup="dialog" aria-expanded="false" class="group/button inline-flex shrink-0 items-center justify-center outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:ring-3 aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 border bg-clip-padding font-mono font-medium whitespace-nowrap transition-all focus-visible:border-ring active:translate-y-px aria-invalid:border-destructive/50 border-border bg-transparent text-muted-foreground-strong hover:border-border-strong hover:text-foreground aria-expanded:border-border-strong aria-expanded:text-foreground h-7 gap-1 rounded-(--btn-radius-sm) px-2.5 text-xs in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&amp;_svg:not([class*='size-'])]:size-3.5">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu size-3.5" aria-hidden="true">
+<path d="M4 5h16"></path>
+<path d="M4 12h16"></path>
+<path d="M4 19h16"></path></svg><span class="hidden md:inline">メニュー</span></button></div></div></header>
+<main class="flex-1">
+<div class="mx-auto w-full max-w-7xl px-3 pb-20 pt-5 md:px-5 md:pt-6">
+<div class="space-y-5 font-sans text-foreground"><a href="#" class="inline-flex items-center text-sm text-muted-foreground-strong hover:text-foreground hover:underline active" data-status="active" aria-current="page">← 資産 (取引)</a>
+<header class="space-y-1">
+<h1 class="flex flex-wrap items-baseline gap-x-2 text-2xl font-bold leading-tight tracking-tight"><a href="#" class="text-foreground hover:underline">風見精機</a><span class="ml-2 text-muted-foreground">D001</span><span>の買い</span></h1><p class="text-sm text-muted-foreground-strong">2026-06-17 · 小型株の定点観測</p></header>
+<section aria-labelledby="trade-detail-facts-title" class="space-y-3">
+<h2 id="trade-detail-facts-title" class="font-mono text-2xs uppercase tracking-wider text-muted-foreground"><span class="mr-2 text-primary">&gt;</span>取引の事実</h2>
+<div class="grid grid-cols-2 gap-px border border-border bg-border sm:grid-cols-4">
+<div class="flex min-h-18 flex-col justify-center gap-1 bg-card px-3.5 py-3"><span class="font-mono text-2xs uppercase tracking-wider text-muted-foreground">売買</span><span class="font-mono text-base font-bold tabular-nums data-[tone=positive]:text-up data-[tone=negative]:text-down data-[tone=muted]:text-muted-foreground-strong">買い</span></div>
+<div class="flex min-h-18 flex-col justify-center gap-1 bg-card px-3.5 py-3"><span class="font-mono text-2xs uppercase tracking-wider text-muted-foreground">数量</span><span class="font-mono text-base font-bold tabular-nums data-[tone=positive]:text-up data-[tone=negative]:text-down data-[tone=muted]:text-muted-foreground-strong">100 株</span></div>
+<div class="flex min-h-18 flex-col justify-center gap-1 bg-card px-3.5 py-3"><span class="font-mono text-2xs uppercase tracking-wider text-muted-foreground">単価</span><span class="font-mono text-base font-bold tabular-nums data-[tone=positive]:text-up data-[tone=negative]:text-down data-[tone=muted]:text-muted-foreground-strong">¥1,530</span></div>
+<div class="flex min-h-18 flex-col justify-center gap-1 bg-card px-3.5 py-3"><span class="font-mono text-2xs uppercase tracking-wider text-muted-foreground">残り株数</span><span class="font-mono text-base font-bold tabular-nums data-[tone=positive]:text-up data-[tone=negative]:text-down data-[tone=muted]:text-muted-foreground-strong">100 株</span></div></div></section>
+<section aria-labelledby="trade-detail-chart-title" class="min-w-0 space-y-2">
+<div class="flex flex-wrap items-baseline justify-between gap-2">
+<h2 id="trade-detail-chart-title" class="font-mono text-2xs uppercase tracking-wider text-muted-foreground"><span class="mr-2 text-primary">&gt;</span>取引日のチャート</h2><p class="font-mono text-2xs text-muted-foreground-strong">対象取引: 2026-06-17 買い 100 株</p></div>
+<div class="relative h-60 w-full min-w-0 border border-border bg-card">
+<div class="absolute inset-0">
+<div class="tv-lightweight-charts" style="overflow: hidden; direction: ltr; width: 1238px; height: 238px; user-select: none; -webkit-tap-highlight-color: transparent;"><img alt="チャート" src="/_blob/36a76301c998b00c6c52b3be2395f2b9" style="width: 100%; height: 100%; object-fit: contain; display: block;"></div></div></div><p aria-label="取引マーカーの凡例" class="flex gap-3 font-mono text-2xs" role="group"><span class="text-(--trade-marker-color)" style="--trade-marker-color: #26a69a;">▲買</span> <span class="text-(--trade-marker-color)" style="--trade-marker-color: #ef5350;">▼売</span></p></section>
+<section aria-labelledby="trade-detail-notes-title" class="space-y-3">
+<div class="flex flex-wrap items-baseline justify-between gap-3">
+<h2 id="trade-detail-notes-title" class="font-mono text-2xs uppercase tracking-wider text-muted-foreground"><span class="mr-2 text-primary">&gt;</span>この取引のノート</h2>
+<button type="button" tabindex="0" data-slot="button" class="group/button inline-flex shrink-0 items-center justify-center outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:ring-3 aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 border bg-clip-padding font-mono font-medium whitespace-nowrap transition-all focus-visible:border-ring active:translate-y-px aria-invalid:border-destructive/50 border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground h-7 gap-1 rounded-(--btn-radius-sm) px-2.5 text-xs in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&amp;_svg:not([class*='size-'])]:size-3.5">既存のノートを紐付ける</button></div>
+<div class="divide-y divide-border border border-border bg-card"><p class="px-3 py-4 text-sm text-muted-foreground">この取引に紐付いたノートはありません。</p></div>
+<button type="button" tabindex="0" data-slot="button" class="group/button inline-flex shrink-0 items-center justify-center outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:ring-3 aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*='size-'])]:size-4 rounded-lg border bg-clip-padding text-sm font-mono font-medium whitespace-nowrap transition-all focus-visible:border-ring active:translate-y-px aria-invalid:border-destructive/50 border-border-strong bg-surface-strong text-foreground hover:border-foreground h-8 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2">振り返りを書く</button>
+<button type="button" tabindex="0" data-slot="button" class="group/button inline-flex shrink-0 items-center justify-center outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:ring-3 aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*='size-'])]:size-4 rounded-lg border bg-clip-padding text-sm font-mono font-medium whitespace-nowrap transition-all focus-visible:border-ring active:translate-y-px aria-invalid:border-destructive/50 border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground h-8 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2">エージェントに振り返りを頼む</button></section>
+<section aria-labelledby="trade-requested-analyses-heading" aria-busy="false" class="space-y-3">
+<h2 id="trade-requested-analyses-heading" class="font-mono text-2xs uppercase tracking-wider text-muted-foreground"><span aria-hidden="true" class="mr-2 text-primary">&gt;</span>この取引について頼んだ分析</h2>
+<ul class="divide-y divide-border border border-border bg-card">
+<li class="flex flex-col gap-2 px-3 py-3 sm:flex-row sm:items-center sm:justify-between">
+<div class="min-w-0 space-y-1"><p class="truncate text-sm text-foreground">日次の受注動向を集計</p>
+<div class="flex flex-wrap items-center gap-x-3 font-mono text-2xs text-muted-foreground"><span data-phase="completed" class="data-[phase=failed]:text-primary data-[phase=running]:text-status-task-running data-[phase=pending]:text-status-task-running">COMPLETED</span><time datetime="2026-06-10T06:10:00Z">2026-06-10</time></div></div>
+<div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs"><a href="#" class="text-foreground underline decoration-border underline-offset-2 hover:text-primary">設備更新と受注の見通し</a><a href="#" class="shrink-0 text-primary hover:underline">実行詳細 →</a></div></li>
+<li class="flex flex-col gap-2 px-3 py-3 sm:flex-row sm:items-center sm:justify-between">
+<div class="min-w-0 space-y-1"><p class="truncate text-sm text-foreground">日次の受注動向を集計</p>
+<div class="flex flex-wrap items-center gap-x-3 font-mono text-2xs text-muted-foreground"><span data-phase="completed" class="data-[phase=failed]:text-primary data-[phase=running]:text-status-task-running data-[phase=pending]:text-status-task-running">COMPLETED</span><time datetime="2026-06-10T06:10:00Z">2026-06-10</time></div></div>
+<div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs"><a href="#" class="text-foreground underline decoration-border underline-offset-2 hover:text-primary">設備更新と受注の見通し</a><a href="#" class="shrink-0 text-primary hover:underline">実行詳細 →</a></div></li></ul></section></div></div></main>
+<dc-import name="Footer" hint-size="100%,90px"></dc-import>
+<dc-import name="ChatButton" hint-size="100%,110px"></dc-import></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

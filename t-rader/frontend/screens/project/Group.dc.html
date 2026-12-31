@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja" class="dark">
+<head>
+<meta charset="utf-8">
+<title>グループ (PC)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/fohteui/components/bundle.css">
+<link rel="stylesheet" href="ds/trader/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<div class="dark" style="min-height:100vh">
+<div id="root">
+<div class="flex min-h-screen flex-col bg-background text-foreground">
+<header class="sticky top-0 z-20 border-b border-border bg-background">
+<div class="flex items-center gap-2 px-3 py-2 md:gap-4 md:px-5 md:py-3"><a href="#" title="ホームへ" aria-label="ホームへ" class="inline-flex flex-shrink-0 items-baseline gap-2 font-mono"><span class="text-xl font-bold text-foreground">&gt;</span><span class="hidden text-lg font-medium tracking-tight text-foreground md:inline">t-rader</span></a>
+<nav aria-label="メインナビゲーション" class="flex flex-shrink-0 items-center gap-2"><a href="#" class="flex flex-shrink-0 items-center gap-1.5 whitespace-nowrap border px-2.5 py-1 font-mono text-xs border-border text-muted-foreground-strong hover:border-muted-foreground hover:text-foreground">資産</a><a href="#" class="flex flex-shrink-0 items-center gap-1.5 whitespace-nowrap border px-2.5 py-1 font-mono text-xs border-border text-muted-foreground-strong hover:border-muted-foreground hover:text-foreground">ノート</a></nav>
+<div class="ml-auto flex flex-shrink-0 items-center gap-2">
+<button type="button" tabindex="0" data-slot="button" aria-label="探す" aria-haspopup="dialog" aria-expanded="false" title="探す ⌘K" class="group/button inline-flex shrink-0 items-center justify-center outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:ring-3 aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 border bg-clip-padding font-mono font-medium whitespace-nowrap transition-all focus-visible:border-ring active:translate-y-px aria-invalid:border-destructive/50 border-border bg-transparent text-muted-foreground-strong hover:border-border-strong hover:text-foreground aria-expanded:border-border-strong aria-expanded:text-foreground h-7 gap-1 rounded-(--btn-radius-sm) px-2.5 text-xs in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&amp;_svg:not([class*='size-'])]:size-3.5">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search size-3.5" aria-hidden="true">
+<path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg><span class="hidden md:inline">探す</span><kbd class="hidden border border-border bg-surface-strong px-1 text-2xs text-muted-foreground md:inline">⌘K</kbd></button>
+<button type="button" tabindex="0" data-slot="popover-trigger" aria-label="メニュー" title="メニュー" data-base-ui-click-trigger="" id="base-ui-_r_1_" aria-haspopup="dialog" aria-expanded="false" class="group/button inline-flex shrink-0 items-center justify-center outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:ring-3 aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 border bg-clip-padding font-mono font-medium whitespace-nowrap transition-all focus-visible:border-ring active:translate-y-px aria-invalid:border-destructive/50 border-border bg-transparent text-muted-foreground-strong hover:border-border-strong hover:text-foreground aria-expanded:border-border-strong aria-expanded:text-foreground h-7 gap-1 rounded-(--btn-radius-sm) px-2.5 text-xs in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&amp;_svg:not([class*='size-'])]:size-3.5">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu size-3.5" aria-hidden="true">
+<path d="M4 5h16"></path>
+<path d="M4 12h16"></path>
+<path d="M4 19h16"></path></svg><span class="hidden md:inline">メニュー</span></button></div></div></header>
+<main class="flex-1">
+<div class="mx-auto w-full max-w-7xl px-3 pb-20 pt-5 md:px-5 md:pt-6">
+<main class="space-y-5 font-sans text-foreground">
+<header class="space-y-2">
+<div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+<h1 class="text-2xl font-bold leading-tight tracking-tight">産業機器</h1><span class="font-mono text-xs text-muted-foreground">事業領域 / domain/machinery</span></div><p class="max-w-180 text-sm leading-relaxed text-muted-foreground-strong">生産ライン向け機器</p></header>
+<div class="grid grid-cols-1 items-start gap-5 lg:grid-cols-(--grid-cols-portfolio-layout)">
+<section class="space-y-2" aria-labelledby="group-stocks-title">
+<div class="flex items-baseline justify-between gap-3">
+<h2 id="group-stocks-title" class="font-mono text-2xs uppercase tracking-wider text-muted-foreground"><span class="mr-2 text-muted-foreground">&gt;</span>銘柄</h2><span class="shrink-0 font-mono text-2xs text-muted-foreground">3 件</span></div>
+<div class="overflow-x-auto border border-border bg-card">
+<table class="w-full font-mono text-xs"><thead>
+<tr class="border-b border-border text-2xs uppercase tracking-wider text-muted-foreground"><th class="px-3 py-2 text-left font-normal">銘柄</th></tr></thead><tbody>
+<tr class="border-b border-border last:border-b-0 hover:bg-surface-strong"><td class="px-3 py-2">
+<div class="flex flex-wrap items-center gap-x-2 gap-y-1"><a href="#" class="text-foreground hover:underline">風見精機</a><span class="ml-2 text-muted-foreground">D001</span><span data-slot="chip" class="inline-flex items-center gap-1 border font-mono text-2xs px-1.5 py-0.5 border-border-strong text-foreground">保有</span></div></td></tr>
+<tr class="border-b border-border last:border-b-0 hover:bg-surface-strong"><td class="px-3 py-2">
+<div class="flex flex-wrap items-center gap-x-2 gap-y-1"><a href="#" class="text-foreground hover:underline">港坂商会</a><span class="ml-2 text-muted-foreground">D002</span><span data-slot="chip" class="inline-flex items-center gap-1 border font-mono text-2xs px-1.5 py-0.5 border-border-strong text-foreground">保有</span></div></td></tr>
+<tr class="border-b border-border last:border-b-0 hover:bg-surface-strong"><td class="px-3 py-2">
+<div class="flex flex-wrap items-center gap-x-2 gap-y-1"><a href="#" class="text-foreground hover:underline">白藍システム</a><span class="ml-2 text-muted-foreground">D003</span><span data-slot="chip" class="inline-flex items-center gap-1 border font-mono text-2xs px-1.5 py-0.5 border-border-strong text-foreground">保有</span></div></td></tr></tbody></table></div></section>
+<section class="space-y-2" aria-labelledby="related-notes-title">
+<div class="flex items-baseline justify-between gap-3">
+<h2 id="related-notes-title" class="font-mono text-2xs uppercase tracking-wider text-muted-foreground"><span class="mr-2 text-muted-foreground">&gt;</span>関連ノート</h2><span class="shrink-0 font-mono text-2xs text-muted-foreground">2 件</span></div>
+<div class="divide-y divide-border border border-border bg-card"><a href="#" class="flex min-w-0 flex-col gap-1 px-3.5 py-2.5 hover:bg-surface-strong"><span class="truncate text-sm text-foreground">設備更新と受注の見通し</span><span class="font-mono text-2xs text-muted-foreground">エージェント · 1 時間前</span><span class="flex flex-wrap items-center gap-2 font-mono text-2xs"><span class="inline-flex items-center gap-1.5 border border-border px-1.5 py-px font-mono text-2xs text-muted-foreground-strong"><span class="inline-block size-1.5 rounded-full bg-(--status-dot-color)" style="--status-dot-color: var(--color-status-approved);"></span>承認済み</span></span></a><a href="#" class="flex min-w-0 flex-col gap-1 px-3.5 py-2.5 hover:bg-surface-strong"><span class="truncate text-sm text-foreground">港湾の取扱量と出荷動向</span><span class="font-mono text-2xs text-muted-foreground">エージェント · 1 時間前</span><span class="flex flex-wrap items-center gap-2 font-mono text-2xs"><span class="inline-flex items-center gap-1.5 border border-border px-1.5 py-px font-mono text-2xs text-muted-foreground-strong"><span class="inline-block size-1.5 rounded-full bg-(--status-dot-color)" style="--status-dot-color: var(--color-status-unread);"></span>未レビュー</span><span data-slot="chip" class="inline-flex items-center gap-1 border font-mono text-2xs px-1 border-border text-muted-foreground">現行なし</span><span data-slot="chip" class="inline-flex items-center gap-1 border font-mono text-2xs px-1 border-border text-muted-foreground">未読 1 バージョン</span></span></a></div></section></div></main></div></main>
+<dc-import name="Footer" hint-size="100%,90px"></dc-import>
+<dc-import name="ChatButton" hint-size="100%,110px"></dc-import></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

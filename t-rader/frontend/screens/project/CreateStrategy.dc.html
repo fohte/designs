@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ja" class="dark">
+<head>
+<meta charset="utf-8">
+<title>戦略を作る (PC)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/fohteui/components/bundle.css">
+<link rel="stylesheet" href="ds/trader/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<div class="dark" style="min-height:100vh">
+<div id="root" aria-hidden="true">
+<div class="flex min-h-screen flex-col bg-background text-foreground">
+<header class="sticky top-0 z-20 border-b border-border bg-background">
+<div class="flex items-center gap-2 px-3 py-2 md:gap-4 md:px-5 md:py-3"><a href="#" title="ホームへ" aria-label="ホームへ" class="inline-flex flex-shrink-0 items-baseline gap-2 font-mono"><span class="text-xl font-bold text-foreground">&gt;</span><span class="hidden text-lg font-medium tracking-tight text-foreground md:inline">t-rader</span></a>
+<nav aria-label="メインナビゲーション" class="flex flex-shrink-0 items-center gap-2"><a href="#" class="flex flex-shrink-0 items-center gap-1.5 whitespace-nowrap border px-2.5 py-1 font-mono text-xs border-border text-muted-foreground-strong hover:border-muted-foreground hover:text-foreground">資産</a><a href="#" class="flex flex-shrink-0 items-center gap-1.5 whitespace-nowrap border px-2.5 py-1 font-mono text-xs border-border text-muted-foreground-strong hover:border-muted-foreground hover:text-foreground">ノート</a></nav>
+<div class="ml-auto flex flex-shrink-0 items-center gap-2">
+<button type="button" tabindex="0" data-slot="button" aria-label="探す" aria-haspopup="dialog" aria-expanded="false" title="探す ⌘K" class="group/button inline-flex shrink-0 items-center justify-center outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:ring-3 aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 border bg-clip-padding font-mono font-medium whitespace-nowrap transition-all focus-visible:border-ring active:translate-y-px aria-invalid:border-destructive/50 border-border bg-transparent text-muted-foreground-strong hover:border-border-strong hover:text-foreground aria-expanded:border-border-strong aria-expanded:text-foreground h-7 gap-1 rounded-(--btn-radius-sm) px-2.5 text-xs in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&amp;_svg:not([class*='size-'])]:size-3.5">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search size-3.5" aria-hidden="true">
+<path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg><span class="hidden md:inline">探す</span><kbd class="hidden border border-border bg-surface-strong px-1 text-2xs text-muted-foreground md:inline">⌘K</kbd></button>
+<button type="button" tabindex="0" data-slot="popover-trigger" aria-label="メニュー" title="メニュー" aria-current="page" data-base-ui-click-trigger="" id="base-ui-_r_1_" aria-haspopup="dialog" aria-expanded="false" class="group/button inline-flex shrink-0 items-center justify-center outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:ring-3 aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 border bg-clip-padding font-mono font-medium whitespace-nowrap transition-all focus-visible:border-ring active:translate-y-px aria-invalid:border-destructive/50 border-border-strong bg-surface-strong text-foreground hover:border-foreground h-7 gap-1 rounded-(--btn-radius-sm) px-2.5 text-xs in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&amp;_svg:not([class*='size-'])]:size-3.5">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu size-3.5" aria-hidden="true">
+<path d="M4 5h16"></path>
+<path d="M4 12h16"></path>
+<path d="M4 19h16"></path></svg><span class="hidden md:inline">メニュー</span></button></div></div></header>
+<main class="flex-1">
+<div class="mx-auto w-full max-w-7xl px-3 pb-20 pt-5 md:px-5 md:pt-6">
+<div class="font-sans text-foreground">
+<div data-orientation="horizontal" data-activation-direction="none" data-slot="tabs">
+<div class="mb-6 space-y-2">
+<div class="flex items-baseline gap-2 font-mono text-2xs uppercase tracking-wider text-muted-foreground"><span class="text-muted-foreground-strong">&gt;</span><span>strategy</span></div>
+<div data-orientation="horizontal" data-activation-direction="none" role="tablist" data-slot="tabs-list" aria-label="戦略一覧のタブ" class="flex items-center gap-1 border-b border-border">
+<button type="button" data-active="" data-orientation="horizontal" data-activation-direction="none" aria-disabled="false" tabindex="0" role="tab" aria-selected="true" id="base-ui-_r_2_" data-composite-item-active="" data-slot="tabs-tab" class="border-b-2 border-transparent px-3 py-1.5 font-mono text-xs uppercase tracking-wider text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 data-active:border-foreground data-active:text-foreground" aria-controls="base-ui-_r_4_">一覧</button>
+<button type="button" data-orientation="horizontal" data-activation-direction="none" aria-disabled="false" tabindex="-1" role="tab" aria-selected="false" id="base-ui-_r_3_" data-slot="tabs-tab" class="border-b-2 border-transparent px-3 py-1.5 font-mono text-xs uppercase tracking-wider text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 data-active:border-foreground data-active:text-foreground">実行履歴</button></div></div>
+<div data-orientation="horizontal" data-activation-direction="none" id="base-ui-_r_4_" role="tabpanel" tabindex="0" data-index="0" data-slot="tabs-panel" aria-labelledby="base-ui-_r_2_">
+<div class="font-sans text-foreground">
+<div class="mb-8 max-w-180">
+<h1 class="mb-3 text-2xl font-bold tracking-tight"><span class="font-mono font-bold text-muted-foreground-strong">&gt;</span> 戦略を選ぶ</h1><p class="text-sm leading-relaxed text-muted-foreground-strong">各戦略は取引と投資可能額の区分であり、トリガーと実行の単位です。分析は口座全体を対象に行います。</p></div>
+<div class="mb-2.5 flex items-baseline gap-2 font-mono text-2xs uppercase tracking-wider text-muted-foreground"><span class="text-muted-foreground-strong">&gt;</span><span>strategies</span><span class="text-muted-foreground-strong">2 件</span></div>
+<div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3"><a href="#" class="flex min-h-47 cursor-pointer flex-col gap-3.5 border border-border bg-card p-4 transition-colors hover:border-muted-foreground">
+<div class="flex items-start justify-between gap-2.5">
+<div class="min-w-0">
+<div class="truncate font-mono text-base font-bold leading-tight">小型株の定点観測</div></div></div><p class="line-clamp-3 text-sm leading-relaxed text-muted-foreground-strong">売上と利益率の推移を比較する</p>
+<div class="mt-auto flex items-center justify-between border-t border-border pt-3 font-mono text-2xs"><span class="text-muted-foreground">更新 1 時間前</span><span class="text-muted-foreground-strong">詳細を見る →</span></div></a><a href="#" class="flex min-h-47 cursor-pointer flex-col gap-3.5 border border-border bg-card p-4 transition-colors hover:border-muted-foreground">
+<div class="flex items-start justify-between gap-2.5">
+<div class="min-w-0">
+<div class="truncate font-mono text-base font-bold leading-tight">季節変動の観察</div></div></div><p class="line-clamp-3 text-sm leading-relaxed text-muted-foreground-strong">四半期ごとの需要を記録する</p>
+<div class="mt-auto flex items-center justify-between border-t border-border pt-3 font-mono text-2xs"><span class="text-muted-foreground">更新 1 時間前</span><span class="text-muted-foreground-strong">詳細を見る →</span></div></a>
+<button type="button" tabindex="0" data-slot="button" class="group/button inline-flex shrink-0 items-center justify-center outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:ring-3 aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*='size-'])]:size-4 rounded-lg border bg-clip-padding text-sm font-mono font-medium whitespace-nowrap transition-all focus-visible:border-ring active:translate-y-px aria-invalid:border-destructive/50 border-border-strong bg-surface-strong text-foreground hover:border-foreground gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-3 has-data-[icon=inline-start]:pl-3 h-auto min-h-47 w-full flex-col">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus size-6" aria-hidden="true">
+<path d="M5 12h14"></path>
+<path d="M12 5v14"></path></svg><span>新しい戦略を作る</span></button></div></div></div></div></div></div></main>
+<dc-import name="Footer" hint-size="100%,90px"></dc-import>
+<dc-import name="ChatButton" hint-size="100%,110px"></dc-import></div></div>
+
+
+<div id="_r_7_" data-base-ui-portal="" data-slot="dialog-portal">
+<div role="presentation" aria-hidden="true" style="position: fixed; inset: 0px; user-select: none;"></div>
+<div data-open="" role="presentation" data-slot="dialog-overlay" class="fixed inset-0 isolate z-50 bg-black/40 duration-100 supports-backdrop-filter:backdrop-blur-xs data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0" aria-hidden="true" style="user-select: none;"></div>
+<div data-open="" id="_r_5_" role="dialog" tabindex="-1" data-base-ui-focusable="" data-slot="dialog-content" class="fixed top-1/2 left-1/2 z-50 grid w-full max-w-(--dialog-inset) -translate-x-1/2 -translate-y-1/2 gap-4 rounded-xl bg-background p-4 text-sm ring-1 ring-foreground/10 duration-100 outline-none sm:max-w-sm data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95" aria-labelledby="base-ui-_r_8_" aria-describedby="base-ui-_r_9_" style="--nested-dialogs: 0;">
+<div role="form" class="space-y-4">
+<div data-slot="dialog-header" class="flex flex-col gap-2">
+<h2 id="base-ui-_r_8_" data-slot="dialog-title" class="text-base leading-none font-medium">新しい戦略を作る</h2><p id="base-ui-_r_9_" data-slot="dialog-description" class="text-sm text-muted-foreground *:[a]:underline *:[a]:underline-offset-3 *:[a]:hover:text-foreground">名前と説明を入れて作成します。</p></div>
+<div class="space-y-2">
+<label for="strategy-name" class="block font-mono text-2xs uppercase tracking-wide text-muted-foreground">戦略名 *</label>
+<input id="strategy-name" data-slot="input" required="" placeholder="名前を入力してください" class="h-8 w-full min-w-0 text-base transition-colors outline-none file:inline-flex file:h-6 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm rounded-none border border-input bg-transparent px-2.5 py-1 focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring/50 disabled:bg-input/50 aria-invalid:border-destructive aria-invalid:ring-1 aria-invalid:ring-destructive/20 dark:bg-input/30 dark:disabled:bg-input/80 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40" value=""></div>
+<div class="space-y-2">
+<label for="strategy-description" class="block font-mono text-2xs uppercase tracking-wide text-muted-foreground">説明</label>
+<textarea data-slot="textarea" class="min-h-16 w-full min-w-0 resize-y rounded-none border border-input bg-transparent px-2.5 py-1 text-base transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 disabled:bg-input/50 aria-invalid:border-destructive aria-invalid:ring-1 aria-invalid:ring-destructive/20 dark:bg-input/30 dark:disabled:bg-input/80 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 md:text-sm" id="strategy-description" rows="3" placeholder="この戦略の狙い、対象、期間など"></textarea></div>
+<div data-slot="dialog-footer" class="-mx-4 -mb-4 flex flex-col-reverse gap-2 rounded-b-xl border-t bg-muted/50 p-4 sm:flex-row sm:justify-end">
+<button type="button" tabindex="0" data-slot="button" class="group/button inline-flex shrink-0 items-center justify-center outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:ring-3 aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*='size-'])]:size-4 rounded-lg border bg-clip-padding text-sm font-mono font-medium whitespace-nowrap transition-all focus-visible:border-ring active:translate-y-px aria-invalid:border-destructive/50 border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground h-8 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2">キャンセル</button>
+<button type="button" data-disabled="" tabindex="0" disabled="" data-slot="button" class="group/button inline-flex shrink-0 items-center justify-center outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:ring-3 aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*='size-'])]:size-4 rounded-lg border bg-clip-padding text-sm font-mono font-medium whitespace-nowrap transition-all focus-visible:border-ring active:translate-y-px aria-invalid:border-destructive/50 border-border-strong bg-surface-strong text-foreground hover:border-foreground h-8 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2">作成</button></div></div>
+<button type="button" tabindex="0" data-slot="dialog-close" class="group/button inline-flex shrink-0 items-center justify-center outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:ring-3 aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*='size-'])]:size-4 border border-transparent bg-clip-padding text-sm font-mono font-medium whitespace-nowrap transition-all focus-visible:border-ring active:translate-y-px aria-invalid:border-destructive/50 hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground size-7 rounded-(--btn-radius-sm) in-data-[slot=button-group]:rounded-lg absolute top-2 right-2">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true">
+<path d="M18 6 6 18"></path>
+<path d="m6 6 12 12"></path></svg><span class="sr-only">Close</span></button></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ja" class="dark">
+<head>
+<meta charset="utf-8">
+<title>ポートフォリオ (iPhone)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/fohteui/components/bundle.css">
+<link rel="stylesheet" href="ds/trader/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<div class="dark" style="min-height:100vh">
+<div id="root">
+<div class="flex min-h-screen flex-col bg-background text-foreground">
+<header class="sticky top-0 z-20 border-b border-border bg-background">
+<div class="flex items-center gap-2 px-3 py-2 md:gap-4 md:px-5 md:py-3"><a href="#" title="ホームへ" aria-label="ホームへ" class="inline-flex flex-shrink-0 items-baseline gap-2 font-mono"><span class="text-xl font-bold text-foreground">&gt;</span><span class="hidden text-lg font-medium tracking-tight text-foreground md:inline">t-rader</span></a>
+<nav aria-label="メインナビゲーション" class="flex flex-shrink-0 items-center gap-2"><a href="#" aria-current="page" class="flex flex-shrink-0 items-center gap-1.5 whitespace-nowrap border px-2.5 py-1 font-mono text-xs border-muted-foreground bg-surface-strong text-foreground active" data-status="active">資産</a><a href="#" class="flex flex-shrink-0 items-center gap-1.5 whitespace-nowrap border px-2.5 py-1 font-mono text-xs border-border text-muted-foreground-strong hover:border-muted-foreground hover:text-foreground">ノート</a></nav>
+<div class="ml-auto flex flex-shrink-0 items-center gap-2">
+<button type="button" tabindex="0" data-slot="button" aria-label="探す" aria-haspopup="dialog" aria-expanded="false" title="探す ⌘K" class="group/button inline-flex shrink-0 items-center justify-center outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:ring-3 aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 border bg-clip-padding font-mono font-medium whitespace-nowrap transition-all focus-visible:border-ring active:translate-y-px aria-invalid:border-destructive/50 border-border bg-transparent text-muted-foreground-strong hover:border-border-strong hover:text-foreground aria-expanded:border-border-strong aria-expanded:text-foreground h-7 gap-1 rounded-(--btn-radius-sm) px-2.5 text-xs in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&amp;_svg:not([class*='size-'])]:size-3.5">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search size-3.5" aria-hidden="true">
+<path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg><span class="hidden md:inline">探す</span><kbd class="hidden border border-border bg-surface-strong px-1 text-2xs text-muted-foreground md:inline">⌘K</kbd></button>
+<button type="button" tabindex="0" data-slot="popover-trigger" aria-label="メニュー" title="メニュー" data-base-ui-click-trigger="" id="base-ui-_r_1_" aria-haspopup="dialog" aria-expanded="false" class="group/button inline-flex shrink-0 items-center justify-center outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:ring-3 aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 border bg-clip-padding font-mono font-medium whitespace-nowrap transition-all focus-visible:border-ring active:translate-y-px aria-invalid:border-destructive/50 border-border bg-transparent text-muted-foreground-strong hover:border-border-strong hover:text-foreground aria-expanded:border-border-strong aria-expanded:text-foreground h-7 gap-1 rounded-(--btn-radius-sm) px-2.5 text-xs in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&amp;_svg:not([class*='size-'])]:size-3.5">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu size-3.5" aria-hidden="true">
+<path d="M4 5h16"></path>
+<path d="M4 12h16"></path>
+<path d="M4 19h16"></path></svg><span class="hidden md:inline">メニュー</span></button></div></div></header>
+<main class="flex-1">
+<div class="mx-auto w-full max-w-7xl px-3 pb-20 pt-5 md:px-5 md:pt-6">
+<main class="space-y-5 font-sans text-foreground">
+<nav aria-label="資産の表示切替" class="flex flex-wrap items-center gap-2"><a href="#" aria-current="page" class="flex flex-shrink-0 items-center gap-1.5 whitespace-nowrap border px-2.5 py-1 font-mono text-xs border-muted-foreground bg-surface-strong text-foreground active" data-status="active">保有</a><a href="#" class="flex flex-shrink-0 items-center gap-1.5 whitespace-nowrap border px-2.5 py-1 font-mono text-xs border-border text-muted-foreground-strong hover:border-muted-foreground hover:text-foreground">取引</a></nav>
+<header>
+<h1 class="mb-1.5 text-2xl font-bold leading-tight tracking-tight">保有</h1><p class="max-w-180 text-sm leading-relaxed text-muted-foreground-strong">戦略横断の全体ビュー。現金比率・全保有・全体損益を把握します。LLM もこのコンテキストを参照します。</p></header>
+<div class="grid grid-cols-2 gap-px overflow-hidden border border-border bg-border sm:grid-cols-3 lg:grid-cols-5">
+<div class="flex flex-col gap-1 bg-card px-3.5 py-2.5"><span class="font-mono text-2xs uppercase tracking-wider text-muted-foreground">総資産 (時価)</span><span class="font-mono text-lg font-bold tabular-nums text-foreground">¥2,002,700</span></div>
+<div class="flex flex-col gap-1 bg-card px-3.5 py-2.5"><span class="font-mono text-2xs uppercase tracking-wider text-muted-foreground">評価額 (株式・時価)</span><span class="font-mono text-lg font-bold tabular-nums text-foreground">¥494,700</span><span class="font-mono text-2xs tabular-nums text-muted-foreground">簿価 ¥492,000</span></div>
+<div class="flex flex-col gap-1 bg-card px-3.5 py-2.5"><span class="font-mono text-2xs uppercase tracking-wider text-muted-foreground">含み損益</span><span class="font-mono text-lg font-bold tabular-nums text-up">+¥2,700</span><span class="font-mono text-2xs tabular-nums text-muted-foreground">+0.5%</span></div>
+<div class="flex flex-col gap-1 bg-card px-3.5 py-2.5"><span class="font-mono text-2xs uppercase tracking-wider text-muted-foreground">現金</span><span class="font-mono text-lg font-bold tabular-nums text-foreground">¥1,508,000</span><span class="font-mono text-2xs tabular-nums text-muted-foreground">75.3% 比率</span></div>
+<div class="flex flex-col gap-1 bg-card px-3.5 py-2.5"><span class="font-mono text-2xs uppercase tracking-wider text-muted-foreground">実現損益 (累計)</span><span class="font-mono text-lg font-bold tabular-nums text-muted-foreground-strong">¥0</span></div></div>
+<section class="border border-border bg-card">
+<header class="flex flex-wrap items-center justify-between gap-2 border-b border-border px-3.5 py-2">
+<h2 class="font-mono text-xs font-bold uppercase tracking-wider text-foreground"><span class="mr-2 text-muted-foreground">&gt;</span>資産推移</h2>
+<div aria-label="表示単位" data-slot="segmented-control" role="group" class="inline-flex items-center border border-border bg-secondary p-0.5">
+<button data-slot="segmented-control-item" type="button" aria-pressed="false" class="rounded-none px-2.5 py-1 text-xs font-medium transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 text-muted-foreground hover:text-foreground">日</button>
+<button data-slot="segmented-control-item" type="button" aria-pressed="false" class="rounded-none px-2.5 py-1 text-xs font-medium transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 text-muted-foreground hover:text-foreground">週</button>
+<button data-slot="segmented-control-item" type="button" aria-pressed="true" class="rounded-none px-2.5 py-1 text-xs font-medium transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 bg-background text-foreground">月</button>
+<button data-slot="segmented-control-item" type="button" aria-pressed="false" class="rounded-none px-2.5 py-1 text-xs font-medium transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 text-muted-foreground hover:text-foreground">年</button></div></header>
+<div class="px-3.5 py-3">
+<div class="relative">
+<div class="h-64 w-full">
+<div class="tv-lightweight-charts" style="overflow: hidden; direction: ltr; width: 336px; height: 256px; user-select: none; -webkit-tap-highlight-color: transparent;"><img alt="チャート" src="/_blob/a2127bce8ea7b644324622d8ad044bd0" style="width: 100%; height: 100%; object-fit: contain; display: block;"></div></div></div>
+<div aria-label="凡例" class="mt-2 flex flex-wrap gap-x-4 gap-y-2"><span class="inline-flex items-center gap-1.5 font-mono text-2xs text-muted-foreground-strong"><span aria-hidden="true" class="w-3 border-t-2 border-(--legend-color)" style="--legend-color: var(--foreground);"></span>総資産</span><span class="inline-flex items-center gap-1.5 font-mono text-2xs text-muted-foreground-strong"><span class="size-2.5 bg-(--legend-color)" style="--legend-color: var(--chart-1);"></span>株式 (時価)</span><span class="inline-flex items-center gap-1.5 font-mono text-2xs text-muted-foreground-strong"><span class="size-2.5 bg-(--legend-color)" style="--legend-color: var(--chart-2);"></span>現金</span><span class="inline-flex items-center gap-1.5 font-mono text-2xs text-muted-foreground-strong"><span aria-hidden="true" class="w-3 border-t border-dashed border-(--legend-color)" style="--legend-color: var(--chart-3);"></span>元手</span></div><p class="mt-1.5 font-mono text-2xs text-muted-foreground">資産推移の最終日: 2026-06-18</p></div></section>
+<div class="grid grid-cols-1 gap-5 lg:grid-cols-(--grid-cols-portfolio-layout)">
+<section class="space-y-2">
+<div class="flex items-baseline justify-between">
+<h2 class="font-mono text-2xs uppercase tracking-wider text-muted-foreground"><span class="mr-2 text-muted-foreground">&gt;</span>保有銘柄</h2><span class="font-mono text-2xs text-muted-foreground">3 銘柄</span></div>
+<div class="overflow-x-auto border border-border bg-card">
+<table class="w-full min-w-160 font-mono text-xs"><thead>
+<tr class="border-b border-border text-2xs uppercase tracking-wider text-muted-foreground"><th class="px-3 py-2 text-left font-normal">銘柄</th><th class="px-3 py-2 text-right font-normal">評価額</th><th class="px-3 py-2 text-right font-normal">含み損益</th><th class="px-3 py-2 text-right font-normal">現在値</th><th class="px-3 py-2 text-right font-normal">数量</th><th class="px-3 py-2 text-right font-normal">平均取得</th><th class="px-3 py-2 text-right font-normal">取得簿価</th><th class="px-3 py-2 text-right font-normal">実現損益</th></tr></thead><tbody>
+<tr class="border-b border-border last:border-b-0 hover:bg-surface-strong"><td class="px-3 py-2">
+<div class="flex items-baseline gap-2"><a href="#" class="text-foreground hover:underline">白藍システム</a><span class="ml-2 text-muted-foreground">D003</span></div></td><td class="px-3 py-2 text-right tabular-nums">¥173,000</td><td class="px-3 py-2 text-right tabular-nums text-down"><span>−¥2,000</span> <span class="block text-2xs">−1.1%</span></td><td class="px-3 py-2 text-right tabular-nums">¥1,730</td><td class="px-3 py-2 text-right tabular-nums">100</td><td class="px-3 py-2 text-right tabular-nums">¥1,750</td><td class="px-3 py-2 text-right tabular-nums">¥175,000</td><td class="px-3 py-2 text-right tabular-nums text-muted-foreground-strong">¥0</td></tr>
+<tr class="border-b border-border last:border-b-0 hover:bg-surface-strong"><td class="px-3 py-2">
+<div class="flex items-baseline gap-2"><a href="#" class="text-foreground hover:underline">港坂商会</a><span class="ml-2 text-muted-foreground">D002</span></div></td><td class="px-3 py-2 text-right tabular-nums">¥164,900</td><td class="px-3 py-2 text-right tabular-nums text-up"><span>+¥900</span> <span class="block text-2xs">+0.5%</span></td><td class="px-3 py-2 text-right tabular-nums">¥1,649</td><td class="px-3 py-2 text-right tabular-nums">100</td><td class="px-3 py-2 text-right tabular-nums">¥1,640</td><td class="px-3 py-2 text-right tabular-nums">¥164,000</td><td class="px-3 py-2 text-right tabular-nums text-muted-foreground-strong">¥0</td></tr>
+<tr class="border-b border-border last:border-b-0 hover:bg-surface-strong"><td class="px-3 py-2">
+<div class="flex items-baseline gap-2"><a href="#" class="text-foreground hover:underline">風見精機</a><span class="ml-2 text-muted-foreground">D001</span></div></td><td class="px-3 py-2 text-right tabular-nums">¥156,800</td><td class="px-3 py-2 text-right tabular-nums text-up"><span>+¥3,800</span> <span class="block text-2xs">+2.5%</span></td><td class="px-3 py-2 text-right tabular-nums">¥1,568</td><td class="px-3 py-2 text-right tabular-nums">100</td><td class="px-3 py-2 text-right tabular-nums">¥1,530</td><td class="px-3 py-2 text-right tabular-nums">¥153,000</td><td class="px-3 py-2 text-right tabular-nums text-muted-foreground-strong">¥0</td></tr></tbody></table></div></section>
+<section class="space-y-2">
+<div class="flex items-baseline justify-between">
+<h2 class="font-mono text-2xs uppercase tracking-wider text-muted-foreground"><span class="mr-2 text-muted-foreground">&gt;</span>アロケーション</h2><span class="font-mono text-2xs text-muted-foreground">現金 75.3% / 投資 24.7%</span></div>
+<div class="border border-border bg-card p-4">
+<div class="space-y-3">
+<div class="flex h-3 w-full overflow-hidden border border-border">
+<div class="h-full flex-(--allocation-weight) bg-(--allocation-color)" title="白藍システム ¥173,000" style="--allocation-weight: 173000; --allocation-color: var(--chart-1);"></div>
+<div class="h-full flex-(--allocation-weight) bg-(--allocation-color)" title="港坂商会 ¥164,900" style="--allocation-weight: 164900; --allocation-color: var(--chart-2);"></div>
+<div class="h-full flex-(--allocation-weight) bg-(--allocation-color)" title="風見精機 ¥156,800" style="--allocation-weight: 156800; --allocation-color: var(--chart-3);"></div>
+<div class="h-full flex-(--allocation-weight) bg-(--allocation-color)" title="現金 ¥1,508,000" style="--allocation-weight: 1508000; --allocation-color: var(--color-muted-foreground);"></div></div>
+<ul class="space-y-1 font-mono text-xs">
+<li class="flex items-center gap-2 text-muted-foreground-strong"><span class="inline-block h-2.5 w-2.5 border border-border bg-(--allocation-color)" style="--allocation-color: var(--chart-1);"></span><span class="min-w-0 flex-1 truncate text-foreground">白藍システム</span><span class="tabular-nums text-muted-foreground-strong">¥173,000</span><span class="w-13 text-right tabular-nums text-muted-foreground">8.6%</span></li>
+<li class="flex items-center gap-2 text-muted-foreground-strong"><span class="inline-block h-2.5 w-2.5 border border-border bg-(--allocation-color)" style="--allocation-color: var(--chart-2);"></span><span class="min-w-0 flex-1 truncate text-foreground">港坂商会</span><span class="tabular-nums text-muted-foreground-strong">¥164,900</span><span class="w-13 text-right tabular-nums text-muted-foreground">8.2%</span></li>
+<li class="flex items-center gap-2 text-muted-foreground-strong"><span class="inline-block h-2.5 w-2.5 border border-border bg-(--allocation-color)" style="--allocation-color: var(--chart-3);"></span><span class="min-w-0 flex-1 truncate text-foreground">風見精機</span><span class="tabular-nums text-muted-foreground-strong">¥156,800</span><span class="w-13 text-right tabular-nums text-muted-foreground">7.8%</span></li>
+<li class="flex items-center gap-2 text-muted-foreground-strong"><span class="inline-block h-2.5 w-2.5 border border-border bg-(--allocation-color)" style="--allocation-color: var(--color-muted-foreground);"></span><span class="min-w-0 flex-1 truncate text-foreground">現金</span><span class="tabular-nums text-muted-foreground-strong">¥1,508,000</span><span class="w-13 text-right tabular-nums text-muted-foreground">75.3%</span></li></ul><p class="font-mono text-2xs text-muted-foreground">価格観測日: 2026-06-18</p></div></div></section></div></main></div></main>
+<dc-import name="Footer" hint-size="100%,90px"></dc-import>
+<dc-import name="ChatButton" hint-size="100%,110px"></dc-import></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

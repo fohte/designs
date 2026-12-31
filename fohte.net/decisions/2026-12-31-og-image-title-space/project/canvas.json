@@ -1,0 +1,65 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-31T10:29:24Z"
+  },
+  "title": "fohte.net OG 画像のタイトルの半角スペース",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "og-image-title-space-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1200,
+      "h": 630,
+      "title": "今のまま (0.6em)"
+    },
+    "Main.dc.html": {
+      "x": 1280,
+      "y": 0,
+      "w": 1200,
+      "h": 630,
+      "title": "どのスペースも同じように狭くする (0.227em)"
+    },
+    "next-to-japanese.dc.html": {
+      "x": 2560,
+      "y": 0,
+      "w": 1200,
+      "h": 630,
+      "title": "日本語の隣だけ狭くする (0.227em)"
+    },
+    "tighter.dc.html": {
+      "x": 3840,
+      "y": 0,
+      "w": 1200,
+      "h": 630,
+      "title": "どのスペースもさらに狭くする (0.12em)"
+    }
+  },
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "fohte.net",
+      "namespace": "fohtenet",
+      "artifact": "fohte.net/design-system",
+      "version": null,
+      "copiedAt": "2026-12-31T07:36:38Z"
+    },
+    {
+      "title": "@fohte/ui",
+      "namespace": "fohteui",
+      "artifact": "ui/design-system",
+      "version": null,
+      "copiedAt": "2026-12-31T07:36:38Z"
+    }
+  ],
+  "order": [
+    "og-image-title-space-current.dc.html",
+    "Main.dc.html",
+    "next-to-japanese.dc.html",
+    "tighter.dc.html"
+  ]
+}

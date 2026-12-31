@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<title>開始 (PC)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/fohteui/components/bundle.css">
+<link rel="stylesheet" href="ds/bookmarker/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<div class="dark" style="min-height:100vh">
+<div id="root">
+<main data-compose-screen="true" class="flex h-dvh min-h-0 w-full flex-col overflow-hidden">
+<h1 class="sr-only">Article composer</h1>
+<header class="shrink-0 border-b border-border">
+<div class="mx-auto flex h-13 max-w-270 items-center justify-between gap-4 pr-2 pl-3 md:h-14 md:px-6">
+<button aria-label="Switch draft, 0 drafts" class="flex min-h-11 items-center gap-2 px-1 font-mono text-sm font-bold md:px-0" type="button"><span class="text-primary">&gt;</span><span>drafts</span><span class="font-normal text-muted-foreground-strong">0</span>
+<svg aria-hidden="true" class="size-3.5 stroke-muted-foreground-strong" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24">
+<path d="m6 9 6 6 6-6"></path></svg></button></div></header>
+<div data-compose-content="true" class="min-h-0 flex-1 overflow-y-auto">
+<div class="mx-auto flex min-h-full max-w-120 flex-col">
+<div role="form" class="flex shrink-0 flex-col gap-3 px-4 pt-30">
+<label class="text-2xl leading-snug font-bold" for="start-url">Bookmark an article</label>
+<input autocomplete="url" class="h-13 border border-border bg-muted px-3.5 font-mono text-base outline-none placeholder:text-muted-foreground-strong focus-visible:border-border-strong" id="start-url" placeholder="https://" type="url" value="">
+<button class="h-13 bg-foreground text-base font-bold text-background disabled:opacity-50" disabled="" type="button">Start</button><p class="mt-1 text-sm leading-relaxed text-muted-foreground-strong">Or share from Safari with the shortcut. <a href="#" class="text-foreground underline underline-offset-4" rel="noreferrer">Set it up</a></p></div></div></div></main></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

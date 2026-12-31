@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<title>投稿バー</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/fohteui/components/bundle.css">
+<link rel="stylesheet" href="ds/bookmarker/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<footer class="shrink-0 border-t border-border">
+<div class="mx-auto flex max-w-270 flex-col gap-2 px-4 pt-2 pb-7 md:flex-row md:items-center md:gap-4 md:px-6 md:py-4">
+<div class="min-w-0 md:flex-1"></div><span aria-hidden="true" class="hidden shrink-0 gap-1 text-xs text-muted-foreground-strong md:flex"><kbd class="rounded-xs border border-border-strong px-1.5 font-mono">⌘</kbd><kbd class="rounded-xs border border-border-strong px-1.5 font-mono">Enter</kbd></span>
+<button aria-keyshortcuts="Meta+Enter" class="flex h-13 w-full shrink-0 items-center justify-center bg-foreground px-6 text-base font-bold text-background disabled:opacity-50 md:h-11 md:w-auto md:text-sm" data-compose-publish="true" type="button">Check and post to 2</button></div></footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1080,"height":96}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

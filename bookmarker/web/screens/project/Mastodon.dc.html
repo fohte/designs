@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<title>Mastodon (PC)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/fohteui/components/bundle.css">
+<link rel="stylesheet" href="ds/bookmarker/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<div class="dark" style="min-height:100vh">
+<div id="root">
+<main data-compose-screen="true" class="flex h-dvh min-h-0 w-full flex-col overflow-hidden">
+<h1 class="sr-only">Article composer</h1>
+<dc-import name="ComposeHeader" hint-size="100%,65px"></dc-import>
+<div data-compose-content="true" class="min-h-0 flex-1 overflow-y-auto">
+<div class="mx-auto flex max-w-270 flex-col md:flex-row md:flex-wrap md:items-start md:gap-14 md:px-6 md:py-12">
+<section aria-label="Article" class="flex flex-col gap-1.5 border-b border-border p-4 md:min-w-0 md:grow md:basis-80 md:gap-3 md:border-b-0 md:p-0"><p class="truncate font-mono text-xs text-muted-foreground-strong">folio.example.org/field/printing</p>
+<h2 class="text-lg leading-snug font-bold break-words md:text-2xl">
+<button aria-label="Edit article title and text" class="text-left md:hidden" type="button">紙の手触りを残す活版印刷の工夫</button><span class="hidden md:inline">紙の手触りを残す活版印刷の工夫</span></h2>
+<div class="flex flex-wrap items-center gap-x-3 text-sm">
+<button class="min-h-7 text-primary disabled:opacity-50" type="button">Summarize</button></div>
+<div class="hidden gap-5 pt-1 text-sm md:flex">
+<button class="min-h-8 text-primary" type="button">Edit title and text</button><a href="#" class="flex min-h-8 items-center text-primary" rel="noreferrer">Open article</a></div></section>
+<section aria-label="Compose" class="flex min-w-0 flex-col md:grow-999 md:basis-120 md:border md:border-border">
+<div class="flex flex-col px-4 pt-3.5 pb-2.5 md:px-5 md:pt-5 md:pb-3">
+<label class="font-mono text-xs text-muted-foreground-strong" for="main-comment">comment</label>
+<textarea class="mt-2 h-26 resize-none bg-transparent text-lg leading-relaxed outline-none placeholder:text-muted-foreground-strong disabled:cursor-not-allowed disabled:opacity-50 md:mt-2.5 md:h-30" id="main-comment" placeholder="What is worth remembering?"></textarea></div>
+<section aria-labelledby="post-to" class="border-t border-border">
+<h2 class="px-4 pt-3 pb-0.5 font-mono text-xs font-normal text-muted-foreground-strong md:px-5" id="post-to">post to</h2>
+<ul>
+<li class="border-b border-border ">
+<div class="flex min-h-12 items-center gap-2 pr-2 pl-1.5">
+<button aria-checked="false" aria-label="Post to Hatena" class="flex size-11 shrink-0 items-center justify-center disabled:opacity-50" role="checkbox" type="button"><span aria-hidden="true" class="size-4.5 border border-border-strong"></span></button><span class="text-sm font-bold text-muted-foreground-strong" id="hatena-destination-name">Hatena</span><span class="ml-auto pr-3 text-xs text-muted-foreground-strong">off</span></div></li>
+<li class="border-b border-border bg-muted">
+<div class="flex min-h-12 items-center gap-2 pr-2 pl-1.5">
+<button aria-checked="true" aria-label="Post to Mastodon" class="flex size-11 shrink-0 items-center justify-center disabled:opacity-50" role="checkbox" type="button"><span aria-hidden="true" class="flex size-4.5 items-center justify-center bg-foreground text-background">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check size-3.5" aria-hidden="true">
+<path d="M20 6 9 17l-5-5"></path></svg></span></button><span class="text-sm font-bold " id="mastodon-destination-name">Mastodon</span><span class="ml-auto text-xs text-muted-foreground-strong">23 / 500</span>
+<button aria-expanded="true" aria-label="Edit Mastodon post and settings" class="flex h-11 w-10 shrink-0 items-center justify-center" type="button">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down size-4 text-muted-foreground-strong rotate-180" aria-hidden="true">
+<path d="m6 9 6 6 6-6"></path></svg></button></div>
+<div class="flex flex-col gap-3.5 px-4 pb-1.5 md:px-5">
+<div class="flex flex-col gap-1 border border-border-strong bg-background px-3 py-2.5">
+<textarea aria-labelledby="mastodon-destination-name" class="h-20 resize-none bg-transparent text-base leading-relaxed outline-none disabled:cursor-not-allowed disabled:opacity-50 text-muted-foreground-strong" id="mastodon-comment"></textarea><span class="text-xs text-primary">folio.example.org/field/printing</span></div><p class="-mt-1.5 text-xs text-muted-foreground-strong">Same as main. Typing here makes it Mastodon-only.</p>
+<div class="flex flex-col gap-3.5">
+<div class="flex flex-col gap-1.5">
+<label class="font-mono text-xs text-muted-foreground-strong" for="mastodon-visibility">visibility</label>
+<button type="button" tabindex="0" id="mastodon-visibility" role="combobox" aria-expanded="false" aria-haspopup="listbox" data-slot="select-trigger" data-size="default" aria-label="Mastodon visibility" class="flex items-center justify-between gap-1.5 whitespace-nowrap transition-colors outline-none select-none disabled:cursor-not-allowed disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*='size-'])]:size-4 text-sm data-placeholder:text-muted-foreground data-[size=default]:h-8 data-[size=sm]:h-7 data-[size=sm]:rounded-none *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 rounded-none border border-input bg-transparent py-2 pr-2 pl-2.5 focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-1 aria-invalid:ring-destructive/20 dark:bg-input/30 dark:hover:bg-input/50 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 h-11 w-full"><span data-slot="select-value" class="flex flex-1 text-left">Public</span><span aria-hidden="true" class="flex shrink-0">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down pointer-events-none size-4 text-muted-foreground" aria-hidden="true">
+<path d="m6 9 6 6 6-6"></path></svg></span></button>
+<input id="base-ui-_r_6_-hidden-input" tabindex="-1" aria-hidden="true" value="public" style="clip-path: inset(50%); overflow: hidden; white-space: nowrap; border: 0px; padding: 0px; width: 1px; height: 1px; margin: -1px; position: fixed; top: 0px; left: 0px;"></div>
+<div class="flex flex-col gap-1.5">
+<label class="font-mono text-xs text-muted-foreground-strong" for="mastodon-cw">content warning</label>
+<input class="h-11 border border-border bg-background px-3 text-sm outline-none placeholder:text-muted-foreground-strong disabled:cursor-not-allowed disabled:opacity-50" id="mastodon-cw" placeholder="None" value=""></div>
+<div class="flex items-center justify-between gap-4"><span class="text-sm" id="_r_9_">Mark as sensitive</span>
+<button aria-checked="false" aria-labelledby="_r_9_" class="flex h-7 w-12 shrink-0 border p-0.75 disabled:opacity-50 justify-start border-border-strong bg-background" role="switch" type="button"><span aria-hidden="true" class="size-5 bg-muted-foreground-strong"></span></button></div></div>
+<div class="flex justify-between"><span></span>
+<button class="min-h-10 text-sm font-medium" type="button">Done</button></div></div></li>
+<li class="border-b border-border ">
+<div class="flex min-h-12 items-center gap-2 pr-2 pl-1.5">
+<button aria-checked="false" aria-label="Post to Raindrop" class="flex size-11 shrink-0 items-center justify-center disabled:opacity-50" role="checkbox" type="button"><span aria-hidden="true" class="size-4.5 border border-border-strong"></span></button><span class="text-sm font-bold text-muted-foreground-strong" id="raindrop-destination-name">Raindrop</span><span class="ml-auto pr-3 text-xs text-muted-foreground-strong">off</span></div></li>
+<li class="border-b border-border ">
+<div class="flex min-h-12 items-center gap-2 pr-2 pl-1.5">
+<button aria-checked="false" aria-label="Post to X" class="flex size-11 shrink-0 items-center justify-center disabled:opacity-50" role="checkbox" type="button"><span aria-hidden="true" class="size-4.5 border border-border-strong"></span></button><span class="text-sm font-bold text-muted-foreground-strong" id="x-destination-name">X</span><span class="ml-auto pr-3 text-xs text-muted-foreground-strong">off</span></div></li></ul></section></section></div></div>
+<footer class="shrink-0 border-t border-border">
+<div class="mx-auto flex max-w-270 flex-col gap-2 px-4 pt-2 pb-7 md:flex-row md:items-center md:gap-4 md:px-6 md:py-4">
+<div class="min-w-0 md:flex-1"></div><span aria-hidden="true" class="hidden shrink-0 gap-1 text-xs text-muted-foreground-strong md:flex"><kbd class="rounded-xs border border-border-strong px-1.5 font-mono">⌘</kbd><kbd class="rounded-xs border border-border-strong px-1.5 font-mono">Enter</kbd></span>
+<button aria-keyshortcuts="Meta+Enter" class="flex h-13 w-full shrink-0 items-center justify-center bg-foreground px-6 text-base font-bold text-background disabled:opacity-50 md:h-11 md:w-auto md:text-sm" data-compose-publish="true" type="button">Check and post to 1</button></div></footer></main></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

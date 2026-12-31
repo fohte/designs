@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<title>投稿前の確認 (PC)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/fohteui/components/bundle.css">
+<link rel="stylesheet" href="ds/bookmarker/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<div class="dark" style="min-height:100vh">
+<div id="root" aria-hidden="true">
+<main data-compose-screen="true" class="flex h-dvh min-h-0 w-full flex-col overflow-hidden">
+<h1 class="sr-only">Article composer</h1>
+<dc-import name="ComposeHeader" hint-size="100%,65px"></dc-import>
+<div data-compose-content="true" class="min-h-0 flex-1 overflow-y-auto">
+<div class="mx-auto flex max-w-270 flex-col md:flex-row md:flex-wrap md:items-start md:gap-14 md:px-6 md:py-12">
+<section aria-label="Article" class="flex flex-col gap-1.5 border-b border-border p-4 md:min-w-0 md:grow md:basis-80 md:gap-3 md:border-b-0 md:p-0"><p class="truncate font-mono text-xs text-muted-foreground-strong">folio.example.org/field/printing</p>
+<h2 class="text-lg leading-snug font-bold break-words md:text-2xl">
+<button aria-label="Edit article title and text" class="text-left md:hidden" type="button">紙の手触りを残す活版印刷の工夫</button><span class="hidden md:inline">紙の手触りを残す活版印刷の工夫</span></h2>
+<div class="flex flex-wrap items-center gap-x-3 text-sm">
+<button class="min-h-7 text-primary disabled:opacity-50" type="button" disabled="">Summarize</button></div>
+<div class="hidden gap-5 pt-1 text-sm md:flex">
+<button class="min-h-8 text-primary" type="button">Edit title and text</button><a href="#" class="flex min-h-8 items-center text-primary" rel="noreferrer">Open article</a></div></section>
+<section aria-label="Compose" class="flex min-w-0 flex-col md:grow-999 md:basis-120 md:border md:border-border">
+<div class="flex flex-col px-4 pt-3.5 pb-2.5 md:px-5 md:pt-5 md:pb-3">
+<label class="font-mono text-xs text-muted-foreground-strong" for="main-comment">comment</label>
+<textarea class="mt-2 h-26 resize-none bg-transparent text-lg leading-relaxed outline-none placeholder:text-muted-foreground-strong disabled:cursor-not-allowed disabled:opacity-50 md:mt-2.5 md:h-30" id="main-comment" placeholder="What is worth remembering?" disabled="">手漉きの紙と活字の相性が面白い。印圧を変えた見本を見比べたい。</textarea></div>
+<section aria-labelledby="post-to" class="border-t border-border">
+<h2 class="px-4 pt-3 pb-0.5 font-mono text-xs font-normal text-muted-foreground-strong md:px-5" id="post-to">post to</h2>
+<ul>
+<li class="border-b border-border ">
+<div class="flex min-h-12 items-center gap-2 pr-2 pl-1.5">
+<button aria-checked="true" aria-label="Post to Hatena" class="flex size-11 shrink-0 items-center justify-center disabled:opacity-50" role="checkbox" type="button" disabled=""><span aria-hidden="true" class="flex size-4.5 items-center justify-center bg-foreground text-background">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check size-3.5" aria-hidden="true">
+<path d="M20 6 9 17l-5-5"></path></svg></span></button><span class="text-sm font-bold " id="hatena-destination-name">Hatena</span><span class="ml-auto text-xs text-muted-foreground-strong">31 / 100</span>
+<button aria-expanded="false" aria-label="Edit Hatena post and settings" class="flex h-11 w-10 shrink-0 items-center justify-center" type="button">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down size-4 text-muted-foreground-strong" aria-hidden="true">
+<path d="m6 9 6 6 6-6"></path></svg></button></div>
+<button aria-label="Edit Hatena post and settings" class="-mt-1 flex w-full flex-col gap-1.5 pr-4 pb-3 pl-12.5 text-left" type="button"><span class="text-sm leading-relaxed break-words text-muted-foreground-strong"><span class="whitespace-pre-wrap">手漉きの紙と活字の相性が面白い。印圧を変えた見本を見比べたい。</span></span></button></li>
+<li class="border-b border-border ">
+<div class="flex min-h-12 items-center gap-2 pr-2 pl-1.5">
+<button aria-checked="true" aria-label="Post to Mastodon" class="flex size-11 shrink-0 items-center justify-center disabled:opacity-50" role="checkbox" type="button" disabled=""><span aria-hidden="true" class="flex size-4.5 items-center justify-center bg-foreground text-background">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check size-3.5" aria-hidden="true">
+<path d="M20 6 9 17l-5-5"></path></svg></span></button><span class="text-sm font-bold " id="mastodon-destination-name">Mastodon</span><span class="ml-auto text-xs text-muted-foreground-strong">55 / 500</span>
+<button aria-expanded="false" aria-label="Edit Mastodon post and settings" class="flex h-11 w-10 shrink-0 items-center justify-center" type="button">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down size-4 text-muted-foreground-strong" aria-hidden="true">
+<path d="m6 9 6 6 6-6"></path></svg></button></div>
+<button aria-label="Edit Mastodon post and settings" class="-mt-1 flex w-full flex-col gap-1.5 pr-4 pb-3 pl-12.5 text-left" type="button"><span class="text-sm leading-relaxed break-words text-muted-foreground-strong"><span class="whitespace-pre-wrap">手漉きの紙と活字の相性が面白い。印圧を変えた見本を見比べたい。</span><span class="block text-xs text-primary">folio.example.org/field/printing</span></span><span class="text-xs text-muted-foreground-strong">Public</span></button></li>
+<li class="border-b border-border ">
+<div class="flex min-h-12 items-center gap-2 pr-2 pl-1.5">
+<button aria-checked="false" aria-label="Post to Raindrop" class="flex size-11 shrink-0 items-center justify-center disabled:opacity-50" role="checkbox" type="button" disabled=""><span aria-hidden="true" class="size-4.5 border border-border-strong"></span></button><span class="text-sm font-bold text-muted-foreground-strong" id="raindrop-destination-name">Raindrop</span><span class="ml-auto pr-3 text-xs text-muted-foreground-strong">off</span></div></li>
+<li class="border-b border-border ">
+<div class="flex min-h-12 items-center gap-2 pr-2 pl-1.5">
+<button aria-checked="false" aria-label="Post to X" class="flex size-11 shrink-0 items-center justify-center disabled:opacity-50" role="checkbox" type="button" disabled=""><span aria-hidden="true" class="size-4.5 border border-border-strong"></span></button><span class="text-sm font-bold text-muted-foreground-strong" id="x-destination-name">X</span><span class="ml-auto pr-3 text-xs text-muted-foreground-strong">off</span></div></li></ul></section></section></div></div>
+<footer class="shrink-0 border-t border-border">
+<div class="mx-auto flex max-w-270 flex-col gap-2 px-4 pt-2 pb-7 md:flex-row md:items-center md:gap-4 md:px-6 md:py-4">
+<div class="min-w-0 md:flex-1"></div><span aria-hidden="true" class="hidden shrink-0 gap-1 text-xs text-muted-foreground-strong md:flex"><kbd class="rounded-xs border border-border-strong px-1.5 font-mono">⌘</kbd><kbd class="rounded-xs border border-border-strong px-1.5 font-mono">Enter</kbd></span>
+<button aria-keyshortcuts="Meta+Enter" class="flex h-13 w-full shrink-0 items-center justify-center bg-foreground px-6 text-base font-bold text-background disabled:opacity-50 md:h-11 md:w-auto md:text-sm" data-compose-publish="true" type="button" disabled="">Check and post to 2</button></div></footer></main></div>
+
+
+<div id="_r_8_" data-base-ui-portal="" data-slot="dialog-portal">
+<div role="presentation" aria-hidden="true" style="position: fixed; inset: 0px; user-select: none;"></div>
+<div data-open="" role="presentation" data-slot="dialog-overlay" class="fixed inset-0 isolate z-50 bg-black/40 duration-100 supports-backdrop-filter:backdrop-blur-xs data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0" aria-hidden="true" style="user-select: none;"></div>
+<div data-open="" tabindex="-1" data-base-ui-focusable="" id="_r_6_" role="dialog" data-slot="dialog-content" data-compose-check="true" class="fixed z-50 w-full text-sm ring-foreground/10 duration-100 outline-none data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 top-auto bottom-0 left-0 flex max-h-160 max-w-none translate-x-0 translate-y-0 flex-col gap-0 rounded-none border-t border-border bg-muted p-0 ring-0 sm:max-w-none md:top-1/2 md:bottom-auto md:left-1/2 md:max-w-lg md:-translate-x-1/2 md:-translate-y-1/2 md:border" aria-labelledby="base-ui-_r_9_" aria-describedby="base-ui-_r_a_" style="--nested-dialogs: 0;">
+<div class="border-b border-border px-4 pt-4 pb-3">
+<h2 id="base-ui-_r_9_" data-slot="dialog-title" class="font-mono text-sm font-bold"><span aria-hidden="true" class="text-primary">#</span> check</h2><p id="base-ui-_r_a_" data-slot="dialog-description" role="status" class="*:[a]:underline *:[a]:underline-offset-3 *:[a]:hover:text-foreground mt-1.5 text-sm text-muted-foreground-strong">Checked 1 comment against the article. 1 point to review.</p></div>
+<ul class="min-h-0 overflow-y-auto">
+<li class="flex flex-col gap-2.5 border-b border-border px-4 py-3.5" data-prepublish-destinations="hatena,mastodon" data-prepublish-status="success">
+<div class="flex items-center gap-3">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-alert size-4 shrink-0 text-primary" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></svg><p class="flex-1 text-sm">Hatena, Mastodon <span class="text-xs text-muted-foreground-strong">1 point</span></p></div>
+<div class="ml-7 flex flex-col gap-2.5 empty:hidden"><p class="text-base leading-relaxed break-words whitespace-pre-wrap" data-prepublish-comment="true"><mark class="bg-transparent text-inherit underline decoration-primary decoration-wavy underline-offset-5">手漉きの紙</mark>と活字の相性が面白い。印圧を変えた見本を見比べたい。</p>
+<div class="border border-border bg-background p-3 text-sm" data-prepublish-issue="true"><p class="font-bold">Not clear from the article</p><p class="mt-1.5 leading-relaxed text-muted-foreground-strong">紙の製法は記載されていません。</p></div>
+<div class="flex gap-5">
+<button class="min-h-10 text-sm" type="button">Edit main comment</button></div></div></li></ul>
+<footer class="flex shrink-0 flex-col gap-1 px-4 pt-3 pb-7">
+<button class="flex h-13 w-full items-center justify-center bg-foreground text-base font-bold text-background" type="button">Back to edit</button>
+<button class="flex h-11 w-full items-center justify-center text-sm text-muted-foreground-strong" type="button">Post anyway</button></footer></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

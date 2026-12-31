@@ -1,0 +1,56 @@
+{
+  "v": 3,
+  "createdOnFiles": { "v": 1, "at": "2026-12-31T00:00:00Z" },
+  "title": "blog-writer 記事の説明・タグ・画像",
+  "launch": { "view": "canvas", "page": "card" },
+  "pages": [
+      {
+          "id": "card",
+          "name": "カード"
+      },
+      {
+          "id": "lead",
+          "name": "記事の書き出し"
+      },
+      {
+          "id": "fold",
+          "name": "1 行に畳む"
+      },
+      {
+          "id": "states",
+          "name": "直すときと公開の画面"
+      },
+      {
+          "id": "current",
+          "name": "今の画面"
+      }
+  ],
+  "boards": {
+    "card.dc.html": { "x": 0, "y": 0, "w": 1440, "h": 920, "title": "PC · 画像を左に置いたカード", "page": "card" },
+    "card-phone.dc.html": { "x": 1520, "y": 0, "w": 390, "h": 844, "title": "iPhone · 画像を上に置いたカード", "page": "card" },
+    "lead.dc.html": { "x": 0, "y": 0, "w": 1440, "h": 920, "title": "PC · 記事の書き出しのように見せる", "page": "lead" },
+    "lead-phone.dc.html": { "x": 1520, "y": 0, "w": 390, "h": 844, "title": "iPhone · 記事の書き出しのように見せる", "page": "lead" },
+    "fold.dc.html": { "x": 0, "y": 0, "w": 1440, "h": 920, "title": "PC · 1 行に畳み、押すと開く", "page": "fold" },
+    "fold-phone.dc.html": { "x": 1520, "y": 0, "w": 390, "h": 844, "title": "iPhone · 1 行に畳み、押すと開く", "page": "fold" },
+    "edit.dc.html": { "x": 0, "y": 0, "w": 1078, "h": 1840, "title": "押して直すところと、空のとき", "page": "states" },
+    "more.dc.html": { "x": 1158, "y": 0, "w": 1078, "h": 2010, "title": "画像と公開先を読めないとき", "page": "states" },
+    "publish.dc.html": { "x": 2316, "y": 0, "w": 1100, "h": 830, "title": "PC 公開 · カードを見せる", "page": "states" },
+    "publish-phone.dc.html": { "x": 3496, "y": 0, "w": 390, "h": 1060, "title": "iPhone 公開 · カードを見せる", "page": "states" },
+    "yaml.dc.html": { "x": 3966, "y": 0, "w": 1262, "h": 3800, "title": "公開の画面の YAML", "page": "states" },
+    "frontmatter-current.dc.html": { "x": 0, "y": 0, "w": 1440, "h": 920, "title": "執筆画面 (PC)", "page": "current" }
+  },
+  "order": [
+      "card.dc.html",
+      "card-phone.dc.html",
+      "lead.dc.html",
+      "lead-phone.dc.html",
+      "fold.dc.html",
+      "fold-phone.dc.html",
+      "edit.dc.html",
+      "more.dc.html",
+      "publish.dc.html",
+      "publish-phone.dc.html",
+      "yaml.dc.html",
+      "frontmatter-current.dc.html"
+  ]
+}

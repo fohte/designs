@@ -1,0 +1,76 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-31T00:00:00Z"
+  },
+  "title": "blog-writer iPhone の文字サイズと余白",
+  "launch": {
+    "view": "canvas",
+    "page": "type"
+  },
+  "pages": [
+    {
+      "id": "type",
+      "name": "文字サイズと余白"
+    }
+  ],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "本文 15px · つまみを出さない",
+      "page": "type"
+    },
+    "size-14.dc.html": {
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "本文 14px",
+      "page": "type"
+    },
+    "size-16.dc.html": {
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "本文 16px のまま",
+      "page": "type"
+    },
+    "handle-left.dc.html": {
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "つまみを左に残す",
+      "page": "type"
+    },
+    "handle-right.dc.html": {
+      "x": 1880,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "つまみを右に移す",
+      "page": "type"
+    },
+    "phone-type-current.dc.html": {
+      "x": 2350,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "今の画面",
+      "page": "type"
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "size-14.dc.html",
+    "size-16.dc.html",
+    "handle-left.dc.html",
+    "handle-right.dc.html",
+    "phone-type-current.dc.html"
+  ]
+}

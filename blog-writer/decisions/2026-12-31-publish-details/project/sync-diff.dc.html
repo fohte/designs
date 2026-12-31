@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<title>自動同期 · 外部で変更されたとき</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#0a0a0a}
+a{color:#ef4444;text-decoration:none}a:hover{text-decoration:underline}
+.m{font-family:'JetBrains Mono','IBM Plex Mono',ui-monospace,monospace}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+p,h1,h2,h3,dl,dd,ol{margin:0}
+ol{padding:0;list-style:none}
+kbd{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;border:1px solid #2a2a2a;border-radius:2px;padding:0 4px;color:#a1a1aa;background:#141414}
+</style>
+</helmet>
+<div style="position: relative; width: 1030px; height: 710px; box-sizing: border-box; overflow: hidden; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; display: flex; flex-direction: column">
+<div style="padding: 32px; display: flex; gap: 48px; align-items: flex-start">
+<div role="dialog" style="flex: none; width: 560px; box-sizing: border-box; border: 1px solid #a1a1aa; background: #141414; padding: 20px; display: flex; flex-direction: column; gap: 16px"><div style="display: flex; align-items: center"><h2 style="flex: 1; font-size: 17px">本文ファイルへの自動同期</h2></div><p style="font-size: 13px; line-height: 1.8; color: #a1a1aa">本文を編集すると、このファイルに自動で書き込みます。ファイル側の変更は自動では取り込みません。</p>
+<dl style="display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 18px; font-size: 12px; line-height: 1.7; color: #a1a1aa">
+<dt>状態</dt><dd class="m" style="color: #fafafa; overflow-wrap: anywhere"><span class="m" style="color: #ef4444">!</span> 外部で変更あり</dd>
+<dt>同期フォルダー</dt><dd class="m" style="color: #fafafa; overflow-wrap: anywhere">~/src/blog/content</dd>
+</dl>
+<div style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: #a1a1aa"><span>同期フォルダー配下のパス</span><div style="display: flex; gap: 8px"><span class="m" style="flex: 1; min-width: 0; box-sizing: border-box; height: 36px; display: flex; align-items: center; white-space: nowrap; overflow: hidden; border: 1px solid #2a2a2a; background: #0a0a0a; color: #fafafa; padding: 0 10px; font-size: 13px">posts/2026-11-sqlite-crdt.md</span><button style="border: 1px solid #a1a1aa; padding: 0 15px; height: 36px; font-size: 13px; white-space: nowrap; color: #fafafa">指定</button></div></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="display: flex; align-items: baseline; gap: 12px; font-size: 12px; color: #a1a1aa"><span>ファイルとの差分</span><span class="m" style="font-size: 11px">- ファイルの内容 &nbsp; + アプリの本文</span></div><div class="m" style="background: #0a0a0a; padding: 8px 0; font-size: 12px; line-height: 1.8; overflow-wrap: anywhere"><div style="padding: 0 12px; color: #a1a1aa">- サーバーは変更を配るだけにした。</div><div style="padding: 0 12px; background: #1f1f1f">+ サーバーは受け取った変更を保存して配るだけにした。</div></div></div>
+<p style="font-size: 13px; line-height: 1.8; color: #a1a1aa">ファイルへの書き込みだけ止めています。取り込んだ内容は 1 回の取り消しで戻せます。</p>
+<div style="display: flex; justify-content: flex-end; gap: 10px"><button style="border: 1px solid #a1a1aa; padding: 0 15px; height: 36px; font-size: 13px; white-space: nowrap; color: #fafafa">閉じる</button><button style="border: 1px solid #a1a1aa; padding: 0 15px; height: 36px; font-size: 13px; white-space: nowrap; color: #fafafa">アプリの内容で上書き</button><button style="background: #fafafa; color: #0a0a0a; font-weight: 700; padding: 0 16px; height: 36px; font-size: 13px; white-space: nowrap">ファイルの内容を取り込む</button></div>
+</div>
+<div role="dialog" style="flex: none; width: 358px; box-sizing: border-box; border: 1px solid #a1a1aa; background: #141414; padding: 20px; display: flex; flex-direction: column; gap: 16px"><div style="display: flex; align-items: center"><h2 style="flex: 1; font-size: 17px">本文ファイルへの自動同期</h2></div><p style="font-size: 13px; line-height: 1.8; color: #a1a1aa">本文を編集すると、このファイルに自動で書き込みます。ファイル側の変更は自動では取り込みません。</p>
+<dl style="display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 18px; font-size: 12px; line-height: 1.7; color: #a1a1aa">
+<dt>状態</dt><dd class="m" style="color: #fafafa; overflow-wrap: anywhere"><span class="m" style="color: #ef4444">!</span> 外部で変更あり</dd>
+<dt>同期フォルダー</dt><dd class="m" style="color: #fafafa; overflow-wrap: anywhere">~/src/blog/content</dd>
+</dl>
+<div style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: #a1a1aa"><span>同期フォルダー配下のパス</span><div style="display: flex; gap: 8px"><span class="m" style="flex: 1; min-width: 0; box-sizing: border-box; height: 44px; display: flex; align-items: center; white-space: nowrap; overflow: hidden; border: 1px solid #2a2a2a; background: #0a0a0a; color: #fafafa; padding: 0 10px; font-size: 16px">posts/2026-11-sqlite-crdt.md</span><button style="border: 1px solid #a1a1aa; padding: 0 15px; height: 44px; font-size: 13px; white-space: nowrap; color: #fafafa">指定</button></div></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="display: flex; align-items: baseline; gap: 12px; font-size: 12px; color: #a1a1aa"><span>ファイルとの差分</span><span class="m" style="font-size: 11px">- ファイルの内容 &nbsp; + アプリの本文</span></div><div class="m" style="background: #0a0a0a; padding: 8px 0; font-size: 12px; line-height: 1.8; overflow-wrap: anywhere"><div style="padding: 0 12px; color: #a1a1aa">- サーバーは変更を配るだけにした。</div><div style="padding: 0 12px; background: #1f1f1f">+ サーバーは受け取った変更を保存して配るだけにした。</div></div></div>
+<p style="font-size: 13px; line-height: 1.8; color: #a1a1aa">ファイルへの書き込みだけ止めています。取り込んだ内容は 1 回の取り消しで戻せます。</p>
+<div style="display: flex; flex-direction: column-reverse; gap: 10px"><button style="border: 1px solid #a1a1aa; padding: 0 15px; height: 44px; font-size: 13px; white-space: nowrap; color: #fafafa">閉じる</button><button style="border: 1px solid #a1a1aa; padding: 0 15px; height: 44px; font-size: 13px; white-space: nowrap; color: #fafafa">アプリの内容で上書き</button><button style="background: #fafafa; color: #0a0a0a; font-weight: 700; padding: 0 16px; height: 44px; font-size: 13px; white-space: nowrap">ファイルの内容を取り込む</button></div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1030,"height":710}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body></html>

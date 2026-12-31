@@ -1,0 +1,334 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-31T18:19:56.868Z"
+  },
+  "title": "bookmarker web",
+  "launch": {
+    "view": "canvas",
+    "page": "main"
+  },
+  "pages": [
+    {
+      "id": "main",
+      "name": "開始"
+    },
+    {
+      "id": "compose",
+      "name": "記事"
+    },
+    {
+      "id": "hatena",
+      "name": "投稿先"
+    },
+    {
+      "id": "review",
+      "name": "投稿"
+    },
+    {
+      "id": "composeheader",
+      "name": "部品"
+    }
+  ],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 960,
+      "title": "開始 (PC)",
+      "page": "main"
+    },
+    "MainPhone.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "開始 (iPhone)",
+      "page": "main"
+    },
+    "Compose.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 960,
+      "title": "記事 (PC)",
+      "page": "compose"
+    },
+    "ComposePhone.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "記事 (iPhone)",
+      "page": "compose"
+    },
+    "Editing.dc.html": {
+      "x": 0,
+      "y": 1080,
+      "w": 1440,
+      "h": 960,
+      "title": "コメント (PC)",
+      "page": "compose"
+    },
+    "EditingPhone.dc.html": {
+      "x": 1520,
+      "y": 1080,
+      "w": 390,
+      "h": 844,
+      "title": "コメント (iPhone)",
+      "page": "compose"
+    },
+    "Hatena.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 960,
+      "title": "Hatena (PC)",
+      "page": "hatena"
+    },
+    "HatenaPhone.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Hatena (iPhone)",
+      "page": "hatena"
+    },
+    "Review.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 960,
+      "title": "投稿前の確認 (PC)",
+      "page": "review"
+    },
+    "ReviewPhone.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "投稿前の確認 (iPhone)",
+      "page": "review"
+    },
+    "Result.dc.html": {
+      "x": 0,
+      "y": 1080,
+      "w": 1440,
+      "h": 960,
+      "title": "投稿結果 (PC)",
+      "page": "review"
+    },
+    "ResultPhone.dc.html": {
+      "x": 1520,
+      "y": 1080,
+      "w": 390,
+      "h": 844,
+      "title": "投稿結果 (iPhone)",
+      "page": "review"
+    },
+    "Drafts.dc.html": {
+      "x": 0,
+      "y": 1080,
+      "w": 1440,
+      "h": 960,
+      "title": "下書き一覧 (PC)",
+      "page": "main"
+    },
+    "DraftsPhone.dc.html": {
+      "x": 1520,
+      "y": 1080,
+      "w": 390,
+      "h": 844,
+      "title": "下書き一覧 (iPhone)",
+      "page": "main"
+    },
+    "Discard.dc.html": {
+      "x": 0,
+      "y": 2160,
+      "w": 1440,
+      "h": 960,
+      "title": "下書きを破棄 (PC)",
+      "page": "main"
+    },
+    "DiscardPhone.dc.html": {
+      "x": 1520,
+      "y": 2160,
+      "w": 390,
+      "h": 844,
+      "title": "下書きを破棄 (iPhone)",
+      "page": "main"
+    },
+    "Article.dc.html": {
+      "x": 0,
+      "y": 2160,
+      "w": 1440,
+      "h": 960,
+      "title": "記事編集 (PC)",
+      "page": "compose"
+    },
+    "ArticlePhone.dc.html": {
+      "x": 1520,
+      "y": 2160,
+      "w": 390,
+      "h": 844,
+      "title": "記事編集 (iPhone)",
+      "page": "compose"
+    },
+    "Summary.dc.html": {
+      "x": 0,
+      "y": 3240,
+      "w": 1440,
+      "h": 960,
+      "title": "要約 (PC)",
+      "page": "compose"
+    },
+    "SummaryPhone.dc.html": {
+      "x": 1520,
+      "y": 3240,
+      "w": 390,
+      "h": 844,
+      "title": "要約 (iPhone)",
+      "page": "compose"
+    },
+    "Mastodon.dc.html": {
+      "x": 0,
+      "y": 1080,
+      "w": 1440,
+      "h": 960,
+      "title": "Mastodon (PC)",
+      "page": "hatena"
+    },
+    "MastodonPhone.dc.html": {
+      "x": 1520,
+      "y": 1080,
+      "w": 390,
+      "h": 844,
+      "title": "Mastodon (iPhone)",
+      "page": "hatena"
+    },
+    "Raindrop.dc.html": {
+      "x": 0,
+      "y": 2160,
+      "w": 1440,
+      "h": 960,
+      "title": "Raindrop (PC)",
+      "page": "hatena"
+    },
+    "RaindropPhone.dc.html": {
+      "x": 1520,
+      "y": 2160,
+      "w": 390,
+      "h": 844,
+      "title": "Raindrop (iPhone)",
+      "page": "hatena"
+    },
+    "X.dc.html": {
+      "x": 0,
+      "y": 3240,
+      "w": 1440,
+      "h": 960,
+      "title": "X (PC)",
+      "page": "hatena"
+    },
+    "XPhone.dc.html": {
+      "x": 1520,
+      "y": 3240,
+      "w": 390,
+      "h": 844,
+      "title": "X (iPhone)",
+      "page": "hatena"
+    },
+    "ComposeHeader.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1080,
+      "h": 65,
+      "title": "下書きと保存状態",
+      "page": "composeheader"
+    },
+    "ComposeArticle.dc.html": {
+      "x": 0,
+      "y": 185,
+      "w": 460,
+      "h": 240,
+      "title": "記事と要約",
+      "page": "composeheader"
+    },
+    "ComposePostBar.dc.html": {
+      "x": 0,
+      "y": 545,
+      "w": 1080,
+      "h": 96,
+      "title": "投稿バー",
+      "page": "composeheader"
+    },
+    "Destinations.dc.html": {
+      "x": 0,
+      "y": 761,
+      "w": 550,
+      "h": 380,
+      "title": "投稿先",
+      "page": "composeheader"
+    },
+    "StartForm.dc.html": {
+      "x": 0,
+      "y": 1261,
+      "w": 480,
+      "h": 400,
+      "title": "URL 入力",
+      "page": "composeheader"
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "MainPhone.dc.html",
+    "Compose.dc.html",
+    "ComposePhone.dc.html",
+    "Editing.dc.html",
+    "EditingPhone.dc.html",
+    "Hatena.dc.html",
+    "HatenaPhone.dc.html",
+    "Review.dc.html",
+    "ReviewPhone.dc.html",
+    "Result.dc.html",
+    "ResultPhone.dc.html",
+    "Drafts.dc.html",
+    "DraftsPhone.dc.html",
+    "Discard.dc.html",
+    "DiscardPhone.dc.html",
+    "Article.dc.html",
+    "ArticlePhone.dc.html",
+    "Summary.dc.html",
+    "SummaryPhone.dc.html",
+    "Mastodon.dc.html",
+    "MastodonPhone.dc.html",
+    "Raindrop.dc.html",
+    "RaindropPhone.dc.html",
+    "X.dc.html",
+    "XPhone.dc.html",
+    "ComposeHeader.dc.html",
+    "ComposeArticle.dc.html",
+    "ComposePostBar.dc.html",
+    "Destinations.dc.html",
+    "StartForm.dc.html"
+  ],
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "bookmarker",
+      "namespace": "bookmarker",
+      "artifact": "bookmarker/web/design-system",
+      "version": null,
+      "copiedAt": "2026-12-31T18:19:56.868Z"
+    },
+    {
+      "title": "@fohte/ui",
+      "namespace": "fohteui",
+      "artifact": "ui/design-system",
+      "version": null,
+      "copiedAt": "2026-12-31T18:19:56.868Z"
+    }
+  ]
+}

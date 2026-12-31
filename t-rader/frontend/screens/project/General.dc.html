@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja" class="dark">
+<head>
+<meta charset="utf-8">
+<title>全般 (PC)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/fohteui/components/bundle.css">
+<link rel="stylesheet" href="ds/trader/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<div class="dark" style="min-height:100vh">
+<div id="root">
+<div class="flex min-h-screen flex-col bg-background text-foreground">
+<header class="sticky top-0 z-20 border-b border-border bg-background">
+<dc-import name="StrategiesNav" hint-size="100%,70px"></dc-import>
+<div class="flex items-center gap-2 border-t border-border bg-surface-strong px-3 py-1.5 md:gap-3 md:px-5"><a href="#" aria-label="戦略一覧へ戻る" class="flex flex-shrink-0 items-center gap-1 whitespace-nowrap font-mono text-xs text-muted-foreground-strong hover:text-foreground active" data-status="active" aria-current="page"><span aria-hidden="true">←</span><span class="hidden md:inline">戦略一覧</span></a>
+<div class="hidden min-w-0 flex-1 items-stretch gap-0.5 overflow-x-auto [scrollbar-width:none] md:flex [&amp;::-webkit-scrollbar]:hidden"><a href="#" class="relative flex flex-shrink-0 cursor-pointer items-center gap-2 border px-3.5 py-1.5 font-mono text-sm border-border border-b-card bg-card text-foreground"><span class="absolute -inset-x-px -top-px h-0.5 bg-foreground"></span>小型株の定点観測</a><a href="#" class="relative flex flex-shrink-0 cursor-pointer items-center gap-2 border px-3.5 py-1.5 font-mono text-sm border-transparent text-muted-foreground-strong hover:bg-surface-strong hover:text-foreground">季節変動の観察</a></div>
+<div class="min-w-0 flex-1 md:hidden">
+<button type="button" tabindex="0" data-slot="popover-trigger" aria-label="戦略を切り替える" data-base-ui-click-trigger="" id="base-ui-_r_3_" aria-haspopup="dialog" aria-expanded="false" class="group/button inline-flex shrink-0 items-center outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:ring-3 aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*='size-'])]:size-4 rounded-lg border bg-clip-padding text-sm font-mono font-medium whitespace-nowrap transition-all focus-visible:border-ring active:translate-y-px aria-invalid:border-destructive/50 border-border bg-transparent text-muted-foreground-strong hover:border-border-strong hover:text-foreground aria-expanded:border-border-strong aria-expanded:text-foreground h-8 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2 w-full min-w-0 justify-between"><span class="truncate">小型株の定点観測</span>
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down" aria-hidden="true">
+<path d="m6 9 6 6 6-6"></path></svg></button></div>
+<nav aria-label="戦略ページ" class="flex flex-shrink-0 items-center gap-2"><a href="#" class="flex flex-shrink-0 items-center gap-1.5 whitespace-nowrap border px-2.5 py-1 font-mono text-xs border-border text-muted-foreground-strong hover:border-muted-foreground hover:text-foreground">成績</a><a href="#" class="flex flex-shrink-0 items-center gap-1.5 whitespace-nowrap border px-2.5 py-1 font-mono text-xs border-border text-muted-foreground-strong hover:border-muted-foreground hover:text-foreground">実行</a><a href="#" class="flex flex-shrink-0 items-center gap-1.5 whitespace-nowrap border px-2.5 py-1 font-mono text-xs border-border text-muted-foreground-strong hover:border-muted-foreground hover:text-foreground flex flex-shrink-0 items-center gap-1.5 whitespace-nowrap border px-2.5 py-1 font-mono text-xs border-muted-foreground bg-surface-strong text-foreground" data-status="active" aria-current="page">設定</a></nav></div></header>
+<main class="flex-1">
+<div class="mx-auto w-full max-w-7xl px-3 pb-20 pt-5 md:px-5 md:pt-6">
+<div class="space-y-5">
+<header>
+<h1 class="mb-1 text-2xl font-bold leading-tight tracking-tight">戦略設定 — 小型株の定点観測</h1><p class="text-sm text-muted-foreground-strong">基本情報・trigger を編集します。</p></header>
+<div data-orientation="horizontal" data-activation-direction="none" data-slot="tabs">
+<dc-import name="StrategyTabs" hint-size="100%,65px"></dc-import></div>
+<section id="strategy-settings-panel" role="tabpanel" aria-labelledby="strategy-settings-tab-general">
+<div class="max-w-lg space-y-8">
+<div class="space-y-4">
+<div class="space-y-2">
+<label for="strategy-name" class="block font-mono text-2xs uppercase tracking-wide text-muted-foreground">戦略名 *</label>
+<input id="strategy-name" data-slot="input" required="" class="h-8 w-full min-w-0 text-base transition-colors outline-none file:inline-flex file:h-6 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm rounded-none border border-input bg-transparent px-2.5 py-1 focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring/50 disabled:bg-input/50 aria-invalid:border-destructive aria-invalid:ring-1 aria-invalid:ring-destructive/20 dark:bg-input/30 dark:disabled:bg-input/80 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40" value="小型株の定点観測"></div>
+<div class="space-y-2">
+<label for="strategy-description" class="block font-mono text-2xs uppercase tracking-wide text-muted-foreground">説明</label>
+<textarea data-slot="textarea" class="min-h-16 w-full min-w-0 resize-y rounded-none border border-input bg-transparent px-2.5 py-1 text-base transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 disabled:bg-input/50 aria-invalid:border-destructive aria-invalid:ring-1 aria-invalid:ring-destructive/20 dark:bg-input/30 dark:disabled:bg-input/80 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 md:text-sm" id="strategy-description" rows="3">売上と利益率の推移を比較する</textarea></div>
+<div class="flex items-center gap-3">
+<button type="button" data-disabled="" tabindex="0" disabled="" data-slot="button" class="group/button inline-flex shrink-0 items-center justify-center outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:ring-3 aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*='size-'])]:size-4 rounded-lg border bg-clip-padding text-sm font-mono font-medium whitespace-nowrap transition-all focus-visible:border-ring active:translate-y-px aria-invalid:border-destructive/50 border-border-strong bg-surface-strong text-foreground hover:border-foreground h-8 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2">保存</button></div></div>
+<div class="space-y-3 border-t border-destructive/30 pt-6">
+<h2 class="font-mono text-2xs uppercase tracking-wider text-destructive">危険な操作</h2><p class="text-sm text-muted-foreground-strong">戦略を削除すると、紐づくトレード・トリガー・カスタムインジケーター・戦略タスクなどが削除されます。ノートとアノテーションは残ります。この操作は取り消せません。</p>
+<button type="button" tabindex="0" data-slot="button" class="group/button inline-flex shrink-0 items-center justify-center outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:ring-3 aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*='size-'])]:size-4 text-muted-foreground hover:text-destructive">戦略を削除</button></div></div></section></div></div></main>
+<dc-import name="Footer" hint-size="100%,90px"></dc-import>
+<dc-import name="ChatButton" hint-size="100%,110px"></dc-import></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<title>URL 入力</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/fohteui/components/bundle.css">
+<link rel="stylesheet" href="ds/bookmarker/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<div role="form" class="flex shrink-0 flex-col gap-3 px-4 pt-30">
+<label class="text-2xl leading-snug font-bold" for="start-url">Bookmark an article</label>
+<input autocomplete="url" class="h-13 border border-border bg-muted px-3.5 font-mono text-base outline-none placeholder:text-muted-foreground-strong focus-visible:border-border-strong" id="start-url" placeholder="https://" type="url" value="">
+<button class="h-13 bg-foreground text-base font-bold text-background disabled:opacity-50" disabled="" type="button">Start</button><p class="mt-1 text-sm leading-relaxed text-muted-foreground-strong">Or share from Safari with the shortcut. <a href="#" class="text-foreground underline underline-offset-4" rel="noreferrer">Set it up</a></p></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":480,"height":400}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

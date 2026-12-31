@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<title>投稿先</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/fohteui/components/bundle.css">
+<link rel="stylesheet" href="ds/bookmarker/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<section aria-labelledby="post-to" class="border-t border-border">
+<h2 class="px-4 pt-3 pb-0.5 font-mono text-xs font-normal text-muted-foreground-strong md:px-5" id="post-to">post to</h2>
+<ul>
+<li class="border-b border-border ">
+<div class="flex min-h-12 items-center gap-2 pr-2 pl-1.5">
+<button aria-checked="true" aria-label="Post to Hatena" class="flex size-11 shrink-0 items-center justify-center disabled:opacity-50" role="checkbox" type="button"><span aria-hidden="true" class="flex size-4.5 items-center justify-center bg-foreground text-background">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check size-3.5" aria-hidden="true">
+<path d="M20 6 9 17l-5-5"></path></svg></span></button><span class="text-sm font-bold " id="hatena-destination-name">Hatena</span><span class="ml-auto text-xs text-muted-foreground-strong">31 / 100</span>
+<button aria-expanded="false" aria-label="Edit Hatena post and settings" class="flex h-11 w-10 shrink-0 items-center justify-center" type="button">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down size-4 text-muted-foreground-strong" aria-hidden="true">
+<path d="m6 9 6 6 6-6"></path></svg></button></div>
+<button aria-label="Edit Hatena post and settings" class="-mt-1 flex w-full flex-col gap-1.5 pr-4 pb-3 pl-12.5 text-left" type="button"><span class="text-sm leading-relaxed break-words text-muted-foreground-strong"><span class="whitespace-pre-wrap">手漉きの紙と活字の相性が面白い。印圧を変えた見本を見比べたい。</span></span></button></li>
+<li class="border-b border-border ">
+<div class="flex min-h-12 items-center gap-2 pr-2 pl-1.5">
+<button aria-checked="true" aria-label="Post to Mastodon" class="flex size-11 shrink-0 items-center justify-center disabled:opacity-50" role="checkbox" type="button"><span aria-hidden="true" class="flex size-4.5 items-center justify-center bg-foreground text-background">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check size-3.5" aria-hidden="true">
+<path d="M20 6 9 17l-5-5"></path></svg></span></button><span class="text-sm font-bold " id="mastodon-destination-name">Mastodon</span><span class="ml-auto text-xs text-muted-foreground-strong">55 / 500</span>
+<button aria-expanded="false" aria-label="Edit Mastodon post and settings" class="flex h-11 w-10 shrink-0 items-center justify-center" type="button">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down size-4 text-muted-foreground-strong" aria-hidden="true">
+<path d="m6 9 6 6 6-6"></path></svg></button></div>
+<button aria-label="Edit Mastodon post and settings" class="-mt-1 flex w-full flex-col gap-1.5 pr-4 pb-3 pl-12.5 text-left" type="button"><span class="text-sm leading-relaxed break-words text-muted-foreground-strong"><span class="whitespace-pre-wrap">手漉きの紙と活字の相性が面白い。印圧を変えた見本を見比べたい。</span><span class="block text-xs text-primary">folio.example.org/field/printing</span></span><span class="text-xs text-muted-foreground-strong">Public</span></button></li>
+<li class="border-b border-border ">
+<div class="flex min-h-12 items-center gap-2 pr-2 pl-1.5">
+<button aria-checked="false" aria-label="Post to Raindrop" class="flex size-11 shrink-0 items-center justify-center disabled:opacity-50" role="checkbox" type="button"><span aria-hidden="true" class="size-4.5 border border-border-strong"></span></button><span class="text-sm font-bold text-muted-foreground-strong" id="raindrop-destination-name">Raindrop</span><span class="ml-auto pr-3 text-xs text-muted-foreground-strong">off</span></div></li>
+<li class="border-b border-border ">
+<div class="flex min-h-12 items-center gap-2 pr-2 pl-1.5">
+<button aria-checked="false" aria-label="Post to X" class="flex size-11 shrink-0 items-center justify-center disabled:opacity-50" role="checkbox" type="button"><span aria-hidden="true" class="size-4.5 border border-border-strong"></span></button><span class="text-sm font-bold text-muted-foreground-strong" id="x-destination-name">X</span><span class="ml-auto pr-3 text-xs text-muted-foreground-strong">off</span></div></li></ul></section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":550,"height":380}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

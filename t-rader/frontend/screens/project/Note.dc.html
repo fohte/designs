@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja" class="dark">
+<head>
+<meta charset="utf-8">
+<title>ノート詳細 (PC)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/fohteui/components/bundle.css">
+<link rel="stylesheet" href="ds/trader/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<div class="dark" style="min-height:100vh">
+<div id="root">
+<div class="flex min-h-screen flex-col bg-background text-foreground">
+<header class="sticky top-0 z-20 border-b border-border bg-background">
+<dc-import name="NotesNav" hint-size="100%,70px"></dc-import></header>
+<main class="flex-1">
+<div class="mx-auto w-full max-w-7xl px-3 pb-20 pt-5 md:px-5 md:pt-6">
+<div class="space-y-4 font-sans text-foreground "><a href="#" class="inline-flex items-center gap-1 font-mono text-xs text-muted-foreground hover:text-foreground active" data-status="active" aria-current="page">&lt; ノート一覧に戻る</a>
+<div class="flex flex-wrap items-center gap-x-3 gap-y-1 border-y border-border bg-surface-strong px-4 py-2 font-mono text-xs text-muted-foreground-strong"><span>未読はありません · </span><a href="#" class="whitespace-nowrap text-foreground hover:underline">未読一覧へ</a></div>
+<div class="grid grid-cols-1 gap-5 lg:grid-cols-(--grid-cols-note-detail)">
+<article class="space-y-4 border border-border bg-card py-5 pr-5 pl-9 text-foreground">
+<header class="space-y-3 border-b border-border pb-4">
+<div class="flex items-start justify-between gap-3">
+<div class="min-w-0 space-y-2"><a href="#" aria-label="調査 のノートを表示" class="inline-flex max-w-full items-center gap-1 rounded-sm outline-offset-2 focus-visible:outline-2 focus-visible:outline-ring"><span class="inline-flex max-w-full [&amp;&gt;[data-slot=chip]]:max-w-full [&amp;&gt;[data-slot=chip]]:break-words [&amp;&gt;[data-slot=chip]]:whitespace-normal"><span data-slot="chip" class="inline-flex items-center gap-1 border font-mono text-2xs px-1 border-border-strong text-foreground">調査</span></span><span aria-hidden="true">↗</span></a>
+<h1 class="break-words text-2xl font-bold leading-tight tracking-tight text-foreground">設備更新と受注の見通し</h1></div>
+<button type="button" tabindex="0" data-slot="button" aria-label="「設備更新と受注の見通し」についてアナリストに聞く" class="group/button inline-flex shrink-0 items-center justify-center outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:ring-3 aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*='size-'])]:size-4 text-muted-foreground hover:text-destructive"><span class="inline-flex items-center gap-1"><span class="font-bold text-foreground" aria-hidden="true">&gt;_</span>アナリストに聞く</span></button></div>
+<div class="flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-2xs text-muted-foreground"><span class="inline-flex items-center gap-1.5 border border-border px-1.5 py-px font-mono text-2xs text-muted-foreground-strong"><span class="inline-block size-1.5 rounded-full bg-(--status-dot-color)" style="--status-dot-color: var(--color-status-approved);"></span>承認済み</span><span>v1</span></div>
+<div class="flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-2xs text-muted-foreground"><span>ユーザー</span></div>
+<div class="flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-2xs text-muted-foreground"><span data-slot="chip" class="inline-flex items-center gap-1 border font-mono text-2xs px-1 border-border text-muted-foreground">現行</span><span>2026-06-10 作成</span></div></header>
+<div class="text-foreground -ml-5 pl-5">
+<section aria-label="ノート本文">
+<div data-source-block="true" data-source-start-line="1" data-source-end-line="1" class="group relative min-w-0">
+<div class="absolute z-10 -left-11">
+<button type="button" tabindex="0" data-slot="button" aria-label="行 1 にコメント" data-comment-text-ignore="true" data-source-gutter-button="true" class="group/button inline-flex shrink-0 items-center justify-center outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:ring-3 aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*='size-'])]:size-4 text-muted-foreground hover:text-destructive min-h-7 w-11"><span class="w-full pr-2 text-right"><span aria-hidden="true" data-source-gutter-marker="true" class="select-none font-mono text-2xs opacity-0 group-[:hover:not(:has([data-source-block]:hover))]:opacity-100">+</span></span></button></div>
+<h2 class="mt-6 mb-2.5 text-lg font-bold leading-tight tracking-tight">設備の稼働状況</h2></div>
+<div data-source-block="true" data-source-start-line="3" data-source-end-line="3" class="group relative min-w-0">
+<div class="absolute z-10 -left-11">
+<button type="button" tabindex="0" data-slot="button" aria-label="行 3 にコメント" data-comment-text-ignore="true" data-source-gutter-button="true" class="group/button inline-flex shrink-0 items-center justify-center outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:ring-3 aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*='size-'])]:size-4 text-muted-foreground hover:text-destructive min-h-7 w-11"><span class="w-full pr-2 text-right"><span aria-hidden="true" data-source-gutter-marker="true" class="select-none font-mono text-2xs opacity-0 group-[:hover:not(:has([data-source-block]:hover))]:opacity-100">+</span></span></button></div><p class="my-2.5 text-sm leading-relaxed text-foreground">新しいラインが始動。次の四半期は受注から出荷までの日数に注目する。</p></div>
+<div data-source-block="true" data-source-start-line="5" data-source-end-line="5" class="group relative min-w-0">
+<div class="absolute z-10 -left-11">
+<button type="button" tabindex="0" data-slot="button" aria-label="行 5 にコメント" data-comment-text-ignore="true" data-source-gutter-button="true" class="group/button inline-flex shrink-0 items-center justify-center outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:ring-3 aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*='size-'])]:size-4 text-muted-foreground hover:text-destructive min-h-7 w-11"><span class="w-full pr-2 text-right"><span aria-hidden="true" data-source-gutter-marker="true" class="select-none font-mono text-2xs opacity-0 group-[:hover:not(:has([data-source-block]:hover))]:opacity-100">+</span></span></button></div>
+<h2 class="mt-6 mb-2.5 text-lg font-bold leading-tight tracking-tight">次に確認すること</h2></div>
+<ul class="my-2.5 ml-5 list-disc space-y-1 text-sm leading-relaxed">
+<li class="my-1 group relative note-body-list-range-block" data-source-block="true" data-source-start-line="7" data-source-end-line="7">主要部門の稼働率<div class="absolute z-10 -left-11 translate-x-(--markdown-body-list-offset) top-0" style="--markdown-body-list-offset: -1.25rem;">
+<button type="button" tabindex="0" data-slot="button" aria-label="行 7 にコメント" data-comment-text-ignore="true" data-source-gutter-button="true" class="group/button inline-flex shrink-0 items-center justify-center outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:ring-3 aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*='size-'])]:size-4 text-muted-foreground hover:text-destructive min-h-7 w-11"><span class="w-full pr-2 text-right"><span aria-hidden="true" data-source-gutter-marker="true" class="select-none font-mono text-2xs opacity-0">+</span></span></button></div></li>
+<li class="my-1 group relative note-body-list-range-block" data-source-block="true" data-source-start-line="8" data-source-end-line="8">原材料の調達日数<div class="absolute z-10 -left-11 translate-x-(--markdown-body-list-offset) top-0" style="--markdown-body-list-offset: -1.25rem;">
+<button type="button" tabindex="0" data-slot="button" aria-label="行 8 にコメント" data-comment-text-ignore="true" data-source-gutter-button="true" class="group/button inline-flex shrink-0 items-center justify-center outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:ring-3 aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*='size-'])]:size-4 text-muted-foreground hover:text-destructive min-h-7 w-11"><span class="w-full pr-2 text-right"><span aria-hidden="true" data-source-gutter-marker="true" class="select-none font-mono text-2xs opacity-0">+</span></span></button></div></li>
+</ul></section></div></article>
+<aside class="space-y-4">
+<section class="border border-border bg-card" aria-labelledby="note-history-heading">
+<header class="border-b border-border px-3.5 py-2">
+<h2 id="note-history-heading" class="font-mono text-xs font-bold uppercase tracking-wider text-foreground">履歴</h2></header><ol class="divide-y divide-border">
+<li>
+<button type="button" tabindex="0" data-slot="button" aria-current="true" class="group/button inline-flex shrink-0 items-center justify-center outline-none select-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:ring-3 aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*='size-'])]:size-4 rounded-lg border bg-clip-padding text-sm font-mono font-medium transition-all focus-visible:border-ring active:translate-y-px aria-invalid:border-destructive/50 border-border-strong bg-surface-strong text-foreground hover:border-foreground gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2 h-auto w-full flex-col whitespace-normal text-left"><span class="flex w-full flex-col items-center gap-2"><span class="flex items-center justify-between gap-2"><span class="font-mono text-xs font-bold text-foreground">v1</span><span data-slot="chip" class="inline-flex items-center gap-1 border font-mono text-2xs px-1 border-border text-muted-foreground">現行</span></span><span class="line-clamp-2 w-full text-center text-sm leading-snug text-foreground">設備更新と受注の見通し</span><span class="flex flex-wrap items-center justify-between gap-2"><span class="inline-flex items-center gap-1.5 border border-border px-1.5 py-px font-mono text-2xs text-muted-foreground-strong"><span class="inline-block size-1.5 rounded-full bg-(--status-dot-color)" style="--status-dot-color: var(--color-status-approved);"></span>承認済み</span><span class="font-mono text-2xs text-muted-foreground">自分 · 2026-06-10</span></span></span></button></li></ol></section>
+<section class="border border-border bg-card">
+<header class="flex items-center justify-between border-b border-border px-3.5 py-2">
+<h2 class="font-mono text-xs font-bold uppercase tracking-wider text-foreground">バージョンレビュー</h2><span class="inline-flex items-center gap-1.5 border border-border px-1.5 py-px font-mono text-2xs text-muted-foreground-strong"><span class="inline-block size-1.5 rounded-full bg-(--status-dot-color)" style="--status-dot-color: var(--color-status-approved);"></span>承認済み</span></header>
+<div class="space-y-3 px-3.5 py-3 font-mono text-xs">
+<div class="flex flex-wrap items-center justify-between gap-2 text-muted-foreground"><span>行コメント 0 件</span><span data-slot="chip" class="inline-flex items-center gap-1 border font-mono text-2xs px-1 border-border text-muted-foreground">現行</span></div></div></section>
+<section class="border border-border bg-card">
+<header class="border-b border-border px-3.5 py-2">
+<h3 class="font-mono text-xs font-bold uppercase tracking-wider text-foreground">ノートリンク</h3></header>
+<div class="divide-y divide-border">
+<section>
+<h4 class="px-3.5 pt-2.5 font-mono text-2xs uppercase tracking-wider text-muted-foreground">このバージョンから</h4><p class="px-3.5 py-2 font-mono text-2xs text-muted-foreground">このバージョンからのリンクはありません</p></section>
+<section>
+<h4 class="px-3.5 pt-2.5 font-mono text-2xs uppercase tracking-wider text-muted-foreground">このノートへの参照</h4><p class="px-3.5 py-2 font-mono text-2xs text-muted-foreground">現行バージョンからの参照はありません</p></section></div></section></aside></div></div></div></main>
+<dc-import name="Footer" hint-size="100%,90px"></dc-import>
+<dc-import name="ChatButton" hint-size="100%,110px"></dc-import></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

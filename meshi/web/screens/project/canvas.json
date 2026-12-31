@@ -1,0 +1,715 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-31T18:19:56.682Z"
+  },
+  "title": "meshi web",
+  "launch": {
+    "view": "canvas",
+    "page": "main"
+  },
+  "pages": [
+    {
+      "id": "main",
+      "name": "今日"
+    },
+    {
+      "id": "day",
+      "name": "日別の記録"
+    },
+    {
+      "id": "history",
+      "name": "履歴"
+    },
+    {
+      "id": "sets",
+      "name": "マイセット"
+    },
+    {
+      "id": "stock",
+      "name": "在庫"
+    },
+    {
+      "id": "foods",
+      "name": "食品"
+    },
+    {
+      "id": "settings",
+      "name": "設定"
+    },
+    {
+      "id": "weightoutlookcard",
+      "name": "部品"
+    }
+  ],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 960,
+      "title": "今日 (PC)",
+      "page": "main"
+    },
+    "MainPhone.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "今日 (iPhone)",
+      "page": "main"
+    },
+    "Day.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 960,
+      "title": "日別の記録 (PC)",
+      "page": "day"
+    },
+    "DayPhone.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "日別の記録 (iPhone)",
+      "page": "day"
+    },
+    "History.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 960,
+      "title": "履歴 (PC)",
+      "page": "history"
+    },
+    "HistoryPhone.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "履歴 (iPhone)",
+      "page": "history"
+    },
+    "List.dc.html": {
+      "x": 0,
+      "y": 1080,
+      "w": 1440,
+      "h": 960,
+      "title": "リスト (PC)",
+      "page": "history"
+    },
+    "ListPhone.dc.html": {
+      "x": 1520,
+      "y": 1080,
+      "w": 390,
+      "h": 844,
+      "title": "リスト (iPhone)",
+      "page": "history"
+    },
+    "Report.dc.html": {
+      "x": 0,
+      "y": 2160,
+      "w": 1440,
+      "h": 960,
+      "title": "レポート (PC)",
+      "page": "history"
+    },
+    "ReportPhone.dc.html": {
+      "x": 1520,
+      "y": 2160,
+      "w": 390,
+      "h": 844,
+      "title": "レポート (iPhone)",
+      "page": "history"
+    },
+    "Weight.dc.html": {
+      "x": 0,
+      "y": 3240,
+      "w": 1440,
+      "h": 960,
+      "title": "体重 (PC)",
+      "page": "history"
+    },
+    "WeightPhone.dc.html": {
+      "x": 1520,
+      "y": 3240,
+      "w": 390,
+      "h": 844,
+      "title": "体重 (iPhone)",
+      "page": "history"
+    },
+    "Sets.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 960,
+      "title": "マイセット (PC)",
+      "page": "sets"
+    },
+    "SetsPhone.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "マイセット (iPhone)",
+      "page": "sets"
+    },
+    "Stock.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 960,
+      "title": "在庫 (PC)",
+      "page": "stock"
+    },
+    "StockPhone.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "在庫 (iPhone)",
+      "page": "stock"
+    },
+    "Foods.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 960,
+      "title": "食品 (PC)",
+      "page": "foods"
+    },
+    "FoodsPhone.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "食品 (iPhone)",
+      "page": "foods"
+    },
+    "Food.dc.html": {
+      "x": 0,
+      "y": 1080,
+      "w": 1440,
+      "h": 960,
+      "title": "食品詳細 (PC)",
+      "page": "foods"
+    },
+    "FoodPhone.dc.html": {
+      "x": 1520,
+      "y": 1080,
+      "w": 390,
+      "h": 844,
+      "title": "食品詳細 (iPhone)",
+      "page": "foods"
+    },
+    "Settings.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 960,
+      "title": "設定 (PC)",
+      "page": "settings"
+    },
+    "SettingsPhone.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "設定 (iPhone)",
+      "page": "settings"
+    },
+    "Log.dc.html": {
+      "x": 0,
+      "y": 1080,
+      "w": 1440,
+      "h": 960,
+      "title": "食事を記録 (PC)",
+      "page": "main"
+    },
+    "LogPhone.dc.html": {
+      "x": 1520,
+      "y": 1080,
+      "w": 390,
+      "h": 844,
+      "title": "食事を記録 (iPhone)",
+      "page": "main"
+    },
+    "Quantity.dc.html": {
+      "x": 0,
+      "y": 2160,
+      "w": 1440,
+      "h": 960,
+      "title": "数量入力 (PC)",
+      "page": "main"
+    },
+    "QuantityPhone.dc.html": {
+      "x": 1520,
+      "y": 2160,
+      "w": 390,
+      "h": 844,
+      "title": "数量入力 (iPhone)",
+      "page": "main"
+    },
+    "EditSet.dc.html": {
+      "x": 0,
+      "y": 1080,
+      "w": 1440,
+      "h": 960,
+      "title": "セット編集 (PC)",
+      "page": "sets"
+    },
+    "EditSetPhone.dc.html": {
+      "x": 1520,
+      "y": 1080,
+      "w": 390,
+      "h": 844,
+      "title": "セット編集 (iPhone)",
+      "page": "sets"
+    },
+    "DeleteSet.dc.html": {
+      "x": 0,
+      "y": 2160,
+      "w": 1440,
+      "h": 960,
+      "title": "セット削除 (PC)",
+      "page": "sets"
+    },
+    "DeleteSetPhone.dc.html": {
+      "x": 1520,
+      "y": 2160,
+      "w": 390,
+      "h": 844,
+      "title": "セット削除 (iPhone)",
+      "page": "sets"
+    },
+    "Picker.dc.html": {
+      "x": 0,
+      "y": 3240,
+      "w": 1440,
+      "h": 960,
+      "title": "マイセットの選択 (PC)",
+      "page": "main"
+    },
+    "PickerPhone.dc.html": {
+      "x": 1520,
+      "y": 3240,
+      "w": 390,
+      "h": 844,
+      "title": "マイセットの選択 (iPhone)",
+      "page": "main"
+    },
+    "RecordSet.dc.html": {
+      "x": 0,
+      "y": 4320,
+      "w": 1440,
+      "h": 960,
+      "title": "まとめて記録 (PC)",
+      "page": "main"
+    },
+    "RecordSetPhone.dc.html": {
+      "x": 1520,
+      "y": 4320,
+      "w": 390,
+      "h": 844,
+      "title": "まとめて記録 (iPhone)",
+      "page": "main"
+    },
+    "EditLog.dc.html": {
+      "x": 0,
+      "y": 5400,
+      "w": 1440,
+      "h": 960,
+      "title": "食事の編集 (PC)",
+      "page": "main"
+    },
+    "EditLogPhone.dc.html": {
+      "x": 1520,
+      "y": 5400,
+      "w": 390,
+      "h": 844,
+      "title": "食事の編集 (iPhone)",
+      "page": "main"
+    },
+    "SaveSet.dc.html": {
+      "x": 0,
+      "y": 6480,
+      "w": 1440,
+      "h": 960,
+      "title": "マイセットに保存 (PC)",
+      "page": "main"
+    },
+    "SaveSetPhone.dc.html": {
+      "x": 1520,
+      "y": 6480,
+      "w": 390,
+      "h": 844,
+      "title": "マイセットに保存 (iPhone)",
+      "page": "main"
+    },
+    "Plan.dc.html": {
+      "x": 0,
+      "y": 7560,
+      "w": 1440,
+      "h": 960,
+      "title": "予定の変更 (PC)",
+      "page": "main"
+    },
+    "PlanPhone.dc.html": {
+      "x": 1520,
+      "y": 7560,
+      "w": 390,
+      "h": 844,
+      "title": "予定の変更 (iPhone)",
+      "page": "main"
+    },
+    "Eat.dc.html": {
+      "x": 0,
+      "y": 8640,
+      "w": 1440,
+      "h": 960,
+      "title": "予定から記録 (PC)",
+      "page": "main"
+    },
+    "EatPhone.dc.html": {
+      "x": 1520,
+      "y": 8640,
+      "w": 390,
+      "h": 844,
+      "title": "予定から記録 (iPhone)",
+      "page": "main"
+    },
+    "NewSet.dc.html": {
+      "x": 0,
+      "y": 3240,
+      "w": 1440,
+      "h": 960,
+      "title": "セット作成 (PC)",
+      "page": "sets"
+    },
+    "NewSetPhone.dc.html": {
+      "x": 1520,
+      "y": 3240,
+      "w": 390,
+      "h": 844,
+      "title": "セット作成 (iPhone)",
+      "page": "sets"
+    },
+    "Count.dc.html": {
+      "x": 0,
+      "y": 1080,
+      "w": 1440,
+      "h": 960,
+      "title": "棚卸し入力 (PC)",
+      "page": "stock"
+    },
+    "CountPhone.dc.html": {
+      "x": 1520,
+      "y": 1080,
+      "w": 390,
+      "h": 844,
+      "title": "棚卸し入力 (iPhone)",
+      "page": "stock"
+    },
+    "Delivery.dc.html": {
+      "x": 0,
+      "y": 2160,
+      "w": 1440,
+      "h": 960,
+      "title": "予定を登録 (PC)",
+      "page": "stock"
+    },
+    "DeliveryPhone.dc.html": {
+      "x": 1520,
+      "y": 2160,
+      "w": 390,
+      "h": 844,
+      "title": "予定を登録 (iPhone)",
+      "page": "stock"
+    },
+    "Receive.dc.html": {
+      "x": 0,
+      "y": 3240,
+      "w": 1440,
+      "h": 960,
+      "title": "受領 (PC)",
+      "page": "stock"
+    },
+    "ReceivePhone.dc.html": {
+      "x": 1520,
+      "y": 3240,
+      "w": 390,
+      "h": 844,
+      "title": "受領 (iPhone)",
+      "page": "stock"
+    },
+    "DeleteLog.dc.html": {
+      "x": 0,
+      "y": 9720,
+      "w": 1440,
+      "h": 960,
+      "title": "記録の削除 (PC)",
+      "page": "main"
+    },
+    "DeleteLogPhone.dc.html": {
+      "x": 1520,
+      "y": 9720,
+      "w": 390,
+      "h": 844,
+      "title": "記録の削除 (iPhone)",
+      "page": "main"
+    },
+    "WeightEdit.dc.html": {
+      "x": 0,
+      "y": 4320,
+      "w": 1440,
+      "h": 960,
+      "title": "体重の訂正 (PC)",
+      "page": "history"
+    },
+    "WeightEditPhone.dc.html": {
+      "x": 1520,
+      "y": 4320,
+      "w": 390,
+      "h": 844,
+      "title": "体重の訂正 (iPhone)",
+      "page": "history"
+    },
+    "WeightDelete.dc.html": {
+      "x": 0,
+      "y": 5400,
+      "w": 1440,
+      "h": 960,
+      "title": "体重の削除 (PC)",
+      "page": "history"
+    },
+    "WeightDeletePhone.dc.html": {
+      "x": 1520,
+      "y": 5400,
+      "w": 390,
+      "h": 844,
+      "title": "体重の削除 (iPhone)",
+      "page": "history"
+    },
+    "Details.dc.html": {
+      "x": 0,
+      "y": 2160,
+      "w": 1440,
+      "h": 960,
+      "title": "全栄養素 (PC)",
+      "page": "foods"
+    },
+    "DetailsPhone.dc.html": {
+      "x": 1520,
+      "y": 2160,
+      "w": 390,
+      "h": 844,
+      "title": "全栄養素 (iPhone)",
+      "page": "foods"
+    },
+    "Search.dc.html": {
+      "x": 0,
+      "y": 3240,
+      "w": 1440,
+      "h": 960,
+      "title": "食品検索 (PC)",
+      "page": "foods"
+    },
+    "SearchPhone.dc.html": {
+      "x": 1520,
+      "y": 3240,
+      "w": 390,
+      "h": 844,
+      "title": "食品検索 (iPhone)",
+      "page": "foods"
+    },
+    "WeightOutlookCard.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 672,
+      "h": 255,
+      "title": "体重の見通し",
+      "page": "weightoutlookcard"
+    },
+    "NutritionSummary.dc.html": {
+      "x": 0,
+      "y": 375,
+      "w": 672,
+      "h": 370,
+      "title": "栄養の集計",
+      "page": "weightoutlookcard"
+    },
+    "HistoryTabs.dc.html": {
+      "x": 0,
+      "y": 865,
+      "w": 672,
+      "h": 64,
+      "title": "履歴タブ",
+      "page": "weightoutlookcard"
+    },
+    "BodyWeightOutlookChart.dc.html": {
+      "x": 0,
+      "y": 1049,
+      "w": 672,
+      "h": 460,
+      "title": "体重の推移",
+      "page": "weightoutlookcard"
+    },
+    "StockCountForm.dc.html": {
+      "x": 0,
+      "y": 1629,
+      "w": 672,
+      "h": 430,
+      "title": "棚卸し",
+      "page": "weightoutlookcard"
+    },
+    "GoalWeightSection.dc.html": {
+      "x": 0,
+      "y": 2179,
+      "w": 672,
+      "h": 260,
+      "title": "目標体重",
+      "page": "weightoutlookcard"
+    },
+    "Sidebar.dc.html": {
+      "x": 0,
+      "y": 2559,
+      "w": 900,
+      "h": 720,
+      "title": "サイドバー",
+      "page": "weightoutlookcard"
+    },
+    "BottomNavigation.dc.html": {
+      "x": 0,
+      "y": 3399,
+      "w": 390,
+      "h": 60,
+      "title": "下部ナビゲーション",
+      "page": "weightoutlookcard"
+    },
+    "HistoryNavigation.dc.html": {
+      "x": 0,
+      "y": 3579,
+      "w": 390,
+      "h": 60,
+      "title": "下部ナビゲーション (履歴)",
+      "page": "weightoutlookcard"
+    },
+    "SetsNavigation.dc.html": {
+      "x": 0,
+      "y": 3759,
+      "w": 390,
+      "h": 60,
+      "title": "下部ナビゲーション (マイセット)",
+      "page": "weightoutlookcard"
+    },
+    "StockNavigation.dc.html": {
+      "x": 0,
+      "y": 3939,
+      "w": 390,
+      "h": 60,
+      "title": "下部ナビゲーション (在庫)",
+      "page": "weightoutlookcard"
+    },
+    "FoodsNavigation.dc.html": {
+      "x": 0,
+      "y": 4119,
+      "w": 390,
+      "h": 60,
+      "title": "下部ナビゲーション (食品)",
+      "page": "weightoutlookcard"
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "MainPhone.dc.html",
+    "Day.dc.html",
+    "DayPhone.dc.html",
+    "History.dc.html",
+    "HistoryPhone.dc.html",
+    "List.dc.html",
+    "ListPhone.dc.html",
+    "Report.dc.html",
+    "ReportPhone.dc.html",
+    "Weight.dc.html",
+    "WeightPhone.dc.html",
+    "Sets.dc.html",
+    "SetsPhone.dc.html",
+    "Stock.dc.html",
+    "StockPhone.dc.html",
+    "Foods.dc.html",
+    "FoodsPhone.dc.html",
+    "Food.dc.html",
+    "FoodPhone.dc.html",
+    "Settings.dc.html",
+    "SettingsPhone.dc.html",
+    "Log.dc.html",
+    "LogPhone.dc.html",
+    "Quantity.dc.html",
+    "QuantityPhone.dc.html",
+    "EditSet.dc.html",
+    "EditSetPhone.dc.html",
+    "DeleteSet.dc.html",
+    "DeleteSetPhone.dc.html",
+    "Picker.dc.html",
+    "PickerPhone.dc.html",
+    "RecordSet.dc.html",
+    "RecordSetPhone.dc.html",
+    "EditLog.dc.html",
+    "EditLogPhone.dc.html",
+    "SaveSet.dc.html",
+    "SaveSetPhone.dc.html",
+    "Plan.dc.html",
+    "PlanPhone.dc.html",
+    "Eat.dc.html",
+    "EatPhone.dc.html",
+    "NewSet.dc.html",
+    "NewSetPhone.dc.html",
+    "Count.dc.html",
+    "CountPhone.dc.html",
+    "Delivery.dc.html",
+    "DeliveryPhone.dc.html",
+    "Receive.dc.html",
+    "ReceivePhone.dc.html",
+    "DeleteLog.dc.html",
+    "DeleteLogPhone.dc.html",
+    "WeightEdit.dc.html",
+    "WeightEditPhone.dc.html",
+    "WeightDelete.dc.html",
+    "WeightDeletePhone.dc.html",
+    "Details.dc.html",
+    "DetailsPhone.dc.html",
+    "Search.dc.html",
+    "SearchPhone.dc.html",
+    "WeightOutlookCard.dc.html",
+    "NutritionSummary.dc.html",
+    "HistoryTabs.dc.html",
+    "BodyWeightOutlookChart.dc.html",
+    "StockCountForm.dc.html",
+    "GoalWeightSection.dc.html",
+    "Sidebar.dc.html",
+    "BottomNavigation.dc.html",
+    "HistoryNavigation.dc.html",
+    "SetsNavigation.dc.html",
+    "StockNavigation.dc.html",
+    "FoodsNavigation.dc.html"
+  ],
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "meshi",
+      "namespace": "meshi",
+      "artifact": "meshi/web/design-system",
+      "version": null,
+      "copiedAt": "2026-12-31T18:19:56.682Z"
+    },
+    {
+      "title": "@fohte/ui",
+      "namespace": "fohteui",
+      "artifact": "ui/design-system",
+      "version": null,
+      "copiedAt": "2026-12-31T18:19:56.682Z"
+    }
+  ]
+}

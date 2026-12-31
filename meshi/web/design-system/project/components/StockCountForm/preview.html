@@ -1,0 +1,24 @@
+<!-- @dsCard group="画面部品" height=430 -->
+<!doctype html>
+<html lang="ja" class="dark"><head><meta charset="utf-8"><title>棚卸し</title></head><body>
+<div style="max-width:672px;margin:auto">
+<div role="form" class="StockCountForm-form" aria-label="棚卸しを記録">
+<fieldset class="StockCountForm-fieldset"><legend class="StockCountForm-title">棚卸しを記録</legend>
+<label class="StockCountForm-field"><span class="StockCountForm-label">食品</span><select class="StockCountForm-input">
+<option value="food-1" selected="">枝豆のポタージュ</option>
+<option value="food-2">蒸し鶏と雑穀のボウル</option>
+<option value="food-3">キウイヨーグルト</option>
+<option value="food-4">夏野菜のグリル</option>
+<option value="food-5">白身魚の香草焼き</option></select></label>
+<div class="StockCountForm-referenceQuantity"><span>記録上の残数 (参照)</span><output for="stock-count-quantity">1</output></div>
+<label class="StockCountForm-field"><span class="StockCountForm-label">今、数えた実数</span>
+<input id="stock-count-quantity" class="StockCountForm-input" aria-label="今、数えた実数" min="0" step="any" required="" inputmode="decimal" type="number" value=""></label>
+<div class="StockCountForm-optionalFields">
+<label class="StockCountForm-field"><span class="StockCountForm-label">増加分の受領日 (任意)</span>
+<input class="StockCountForm-input" aria-label="増加分の受領日 (任意)" type="date" value=""></label>
+<label class="StockCountForm-field"><span class="StockCountForm-label">増加分の賞味期限 (任意)</span>
+<input class="StockCountForm-input" aria-label="増加分の賞味期限 (任意)" type="date" value=""></label></div>
+<div class="StockCountForm-hint">日付は新たな入荷分に適用されます。</div>
+<button class="StockCountForm-submitButton" type="button" disabled="">実数を記録</button></fieldset></div>
+</div>
+</body></html>

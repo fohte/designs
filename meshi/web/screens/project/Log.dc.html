@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>食事を記録 (PC)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/fohteui/components/bundle.css">
+<link rel="stylesheet" href="ds/meshi/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<div style="min-height:100vh">
+<dc-import name="Main" hint-size="100%,960px"></dc-import>
+<div class="MealLogSheet-overlay">
+<div class="MealLogSheet-sheet">
+<div class="MealLogSheet-header"><span class="MealLogSheet-headerMark">&gt;</span><span class="MealLogSheet-headerTitle">食事を記録</span><span class="MealLogSheet-headerStep">1 / 2 食品を選ぶ</span>
+<button type="button" class="MealLogSheet-closeButton">×</button></div>
+<div class="MealLogSheet-body">
+<div class="MealLogSheet-tabs" role="group" aria-label="記録方法">
+<button type="button" aria-pressed="true" class="MealLogSheet-tabActive">食品</button>
+<button type="button" aria-pressed="false" class="MealLogSheet-tab">マイセット</button></div>
+<div>
+<div class="FoodSearchStep-searchBox">
+<input placeholder="食品名を入力" class="FoodSearchStep-searchInput" value=""></div>
+<div>
+<div class="FoodSearchStep-section">
+<div class="FoodSearchStep-sectionTitle">最近食べた</div>
+<div class="FoodSearchStep-list">
+<button type="button" class="FoodSearchStep-row"><span class="FoodSearchStep-rowMain"><span class="FoodSearchStep-rowName">くるみブレッド</span><span class="FoodSearchStep-rowMeta">手入力</span></span><span class="FoodSearchStep-rowKcal">294</span></button>
+<button type="button" class="FoodSearchStep-row"><span class="FoodSearchStep-rowMain"><span class="FoodSearchStep-rowName">枝豆のポタージュ</span><span class="FoodSearchStep-rowMeta">手入力</span></span><span class="FoodSearchStep-rowKcal">176</span></button>
+<button type="button" class="FoodSearchStep-row"><span class="FoodSearchStep-rowMain"><span class="FoodSearchStep-rowName">蒸し鶏と雑穀のボウル</span><span class="FoodSearchStep-rowMeta">手入力</span></span><span class="FoodSearchStep-rowKcal">546</span></button>
+<button type="button" class="FoodSearchStep-row"><span class="FoodSearchStep-rowMain"><span class="FoodSearchStep-rowName">キウイヨーグルト</span><span class="FoodSearchStep-rowMeta">手入力</span></span><span class="FoodSearchStep-rowKcal">119</span></button>
+<button type="button" class="FoodSearchStep-row"><span class="FoodSearchStep-rowMain"><span class="FoodSearchStep-rowName">夏野菜のグリル</span><span class="FoodSearchStep-rowMeta">手入力</span></span><span class="FoodSearchStep-rowKcal">154</span></button></div></div>
+<div class="FoodSearchStep-section">
+<div class="FoodSearchStep-sectionTitle">よく食べる</div>
+<div class="FoodSearchStep-list">
+<button type="button" class="FoodSearchStep-row"><span class="FoodSearchStep-rowMain"><span class="FoodSearchStep-rowName">白身魚の香草焼き</span><span class="FoodSearchStep-rowMeta">手入力</span></span><span class="FoodSearchStep-rowKcal">263</span></button>
+<button type="button" class="FoodSearchStep-row"><span class="FoodSearchStep-rowMain"><span class="FoodSearchStep-rowName">もち麦ごはん</span><span class="FoodSearchStep-rowMeta">手入力</span></span><span class="FoodSearchStep-rowKcal">229</span></button>
+<button type="button" class="FoodSearchStep-row"><span class="FoodSearchStep-rowMain"><span class="FoodSearchStep-rowName">ほうじ茶プリン</span><span class="FoodSearchStep-rowMeta">手入力</span></span><span class="FoodSearchStep-rowKcal">138</span></button></div></div></div></div></div>
+<div class="MealLogSheet-footer">
+<button type="button" class="MealLogSheet-cancelButton">キャンセル</button></div></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

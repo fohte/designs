@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>食品検索 (PC)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/fohteui/components/bundle.css">
+<link rel="stylesheet" href="ds/meshi/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<div style="min-height:100vh">
+<div id="root">
+<div class="AppShell-root">
+<nav class="Sidebar-sidebar">
+<div class="Sidebar-logo"><span class="Sidebar-logoMark">&gt;</span><span class="Sidebar-logoText">meshi</span></div>
+<div class="Sidebar-nav"><a href="#" class="Sidebar-navItem"><span class="Sidebar-navItemHash">#</span>今日</a><a href="#" class="Sidebar-navItem"><span class="Sidebar-navItemHash">#</span>履歴</a><a href="#" class="Sidebar-navItem"><span class="Sidebar-navItemHash">#</span>マイセット</a><a href="#" class="Sidebar-navItem"><span class="Sidebar-navItemHash">#</span>在庫</a><a href="#" aria-current="page" class="Sidebar-navItem Sidebar-navItemActive"><span class="Sidebar-navItemHash">#</span>食品</a><a href="#" class="Sidebar-navItem"><span class="Sidebar-navItemHash">#</span>設定</a></div>
+<button type="button" class="Sidebar-createButton">+ 記録する</button>
+<div class="Sidebar-footnote">
+<div>登録は Slack がメイン</div>
+<div>web は閲覧と振り返り</div></div></nav>
+<main class="AppShell-main">
+<div class="MobileHeader-header"><span class="MobileHeader-logoMark">&gt;</span><span class="MobileHeader-logoText">meshi</span><span class="MobileHeader-crumb">食品</span></div>
+<div class="AppShell-content">
+<div>
+<h1 class="FoodsPage-heading"><span class="FoodsPage-hash">#</span> 食品</h1>
+<div class="FoodsPage-searchBox"><span class="FoodsPage-searchPrompt">&gt;</span>
+<input placeholder="食品名で検索 (あいまい検索)" class="FoodsPage-searchInput" value="くるみ">
+<button type="button" class="FoodsPage-clearButton">clear</button></div>
+<section class="FoodsPage-section">
+<div class="FoodsPage-sectionHeader"><span class="FoodsPage-sectionMarker">##</span><span class="FoodsPage-sectionTitle">検索結果</span><span class="FoodsPage-sectionCount">1 件</span></div>
+<div class="FoodsPage-list"><a href="#" class="FoodsPage-row"><span class="FoodsPage-rowMain"><span class="FoodsPage-rowName">くるみブレッド</span><span class="FoodsPage-rowMeta">手入力</span></span><span class="FoodsPage-rowKcal">294</span></a></div></section></div></div></main>
+<button type="button" class="TabBar-fab" aria-label="食事を記録">+</button>
+<div class="TabBar-tabBar">
+<dc-import name="FoodsNavigation" hint-size="100%,60px"></dc-import></div></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

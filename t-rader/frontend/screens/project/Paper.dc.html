@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ja" class="dark">
+<head>
+<meta charset="utf-8">
+<title>ペーパートレード (PC)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/fohteui/components/bundle.css">
+<link rel="stylesheet" href="ds/trader/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<div class="dark" style="min-height:100vh">
+<div id="root">
+<div class="flex min-h-screen flex-col bg-background text-foreground">
+<header class="sticky top-0 z-20 border-b border-border bg-background">
+<dc-import name="StrategiesNav" hint-size="100%,70px"></dc-import></header>
+<main class="flex-1">
+<div class="mx-auto w-full max-w-7xl px-3 pb-20 pt-5 md:px-5 md:pt-6">
+<div class="space-y-5 font-sans text-foreground">
+<header>
+<h1 class="mb-2 text-2xl font-bold leading-tight tracking-tight">ペーパートレード</h1></header>
+<div class="overflow-x-auto border border-border bg-card">
+<table class="w-full min-w-260 font-mono text-xs"><thead>
+<tr class="border-b border-border text-2xs uppercase tracking-wider text-muted-foreground"><th class="px-3 py-2 text-left font-normal">口座</th><th class="px-3 py-2 text-left font-normal">戦略</th><th class="px-3 py-2 text-left font-normal">設定 (purpose)</th><th class="px-3 py-2 text-left font-normal">開始日</th><th class="px-3 py-2 text-right font-normal">総資産</th><th class="px-3 py-2 text-right font-normal">開始来</th><th class="px-3 py-2 text-right font-normal">ベンチマーク</th><th class="px-3 py-2 text-right font-normal">超過</th><th class="px-3 py-2 text-right font-normal">勝率</th><th class="px-3 py-2 text-right font-normal">決済</th><th class="px-3 py-2 text-right font-normal">含み損益</th></tr></thead><tbody>
+<tr class="border-b border-border last:border-b-0 hover:bg-surface-strong"><td class="px-3 py-2"><a href="#" class="text-primary hover:underline">試行口座</a></td><td class="px-3 py-2 text-muted-foreground-strong">小型株の定点観測</td><td class="px-3 py-2 text-muted-foreground-strong">売買条件の検証</td><td class="px-3 py-2 tabular-nums text-muted-foreground-strong">2026-05-11</td><td class="px-3 py-2 text-right tabular-nums">¥1,002,300</td><td class="px-3 py-2 text-right tabular-nums text-up">+0.2%</td><td class="px-3 py-2 text-right tabular-nums">
+<div class="text-up">+1.0%</div></td><td class="px-3 py-2 text-right tabular-nums text-down">−0.8%</td><td class="px-3 py-2 text-right tabular-nums">—</td><td class="px-3 py-2 text-right tabular-nums">0</td><td class="px-3 py-2 text-right tabular-nums text-up">+¥2,300</td></tr></tbody></table></div></div></div></main>
+<dc-import name="Footer" hint-size="100%,90px"></dc-import>
+<dc-import name="ChatButton" hint-size="100%,110px"></dc-import></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

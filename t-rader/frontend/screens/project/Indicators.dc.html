@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja" class="dark">
+<head>
+<meta charset="utf-8">
+<title>指標の設定 (PC)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/fohteui/components/bundle.css">
+<link rel="stylesheet" href="ds/trader/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<div class="dark" style="min-height:100vh">
+<div id="root">
+<div class="flex min-h-screen flex-col bg-background text-foreground">
+<header class="sticky top-0 z-20 border-b border-border bg-background">
+<dc-import name="StrategiesNav" hint-size="100%,70px"></dc-import></header>
+<main class="flex-1">
+<div class="mx-auto w-full max-w-7xl px-3 pb-20 pt-5 md:px-5 md:pt-6">
+<div class="space-y-5">
+<div class="space-y-2">
+<div><a href="#" class="font-mono text-xs text-muted-foreground hover:text-foreground active" data-status="active" aria-current="page">&lt; 設定に戻る</a></div>
+<header>
+<h1 class="mb-1 text-2xl font-bold leading-tight tracking-tight">設定 — 自作指標 (共通)</h1><p class="text-sm text-muted-foreground-strong">全体の設定に登録した自作指標は、すべての戦略から参照できます。</p></header></div>
+<div data-orientation="horizontal" data-activation-direction="none" data-slot="tabs">
+<div class="space-y-5">
+<div class="flex flex-wrap items-center gap-2">
+<div data-orientation="horizontal" data-activation-direction="none" role="tablist" data-slot="tabs-list" aria-label="Indicators" class="flex items-center gap-1 border-b border-border" data-testid="indicator-list">
+<button type="button" data-orientation="horizontal" data-activation-direction="none" aria-disabled="false" tabindex="0" role="tab" aria-selected="false" id="base-ui-_r_2_" data-slot="tabs-tab" class="border-b-2 border-transparent px-3 py-1.5 font-mono text-xs uppercase tracking-wider text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 data-active:border-foreground data-active:text-foreground"><span class="inline-flex items-center gap-1.5">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus size-3.5" aria-hidden="true">
+<path d="M5 12h14"></path>
+<path d="M12 5v14"></path></svg>新規 indicator</span></button></div></div>
+<div class="font-mono text-xs text-muted-foreground">indicator を選択するか、「新規 indicator」を押してください。</div></div></div></div></div></main>
+<dc-import name="Footer" hint-size="100%,90px"></dc-import>
+<dc-import name="ChatButton" hint-size="100%,110px"></dc-import></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

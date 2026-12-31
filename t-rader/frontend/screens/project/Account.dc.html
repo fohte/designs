@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja" class="dark">
+<head>
+<meta charset="utf-8">
+<title>口座詳細 (PC)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/fohteui/components/bundle.css">
+<link rel="stylesheet" href="ds/trader/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<div class="dark" style="min-height:100vh">
+<div id="root">
+<div class="flex min-h-screen flex-col bg-background text-foreground">
+<header class="sticky top-0 z-20 border-b border-border bg-background">
+<dc-import name="StrategiesNav" hint-size="100%,70px"></dc-import></header>
+<main class="flex-1">
+<div class="mx-auto w-full max-w-7xl px-3 pb-20 pt-5 md:px-5 md:pt-6">
+<div class="space-y-5 font-sans text-foreground">
+<div><a href="#" class="font-mono text-xs text-muted-foreground hover:text-foreground active" data-status="active" aria-current="page">&lt; ペーパートレード一覧に戻る</a></div>
+<header class="flex flex-wrap items-center gap-x-3 gap-y-2">
+<h1 class="text-2xl font-bold leading-tight tracking-tight">試行口座</h1><span class="border border-border bg-surface-strong px-1.5 py-0.5 font-mono text-2xs text-muted-foreground-strong">小型株の定点観測</span><span class="border border-border bg-surface-strong px-1.5 py-0.5 font-mono text-2xs text-muted-foreground-strong">売買条件の検証</span></header>
+<div class="grid grid-cols-2 gap-px overflow-hidden border border-border bg-border sm:grid-cols-3 lg:grid-cols-5">
+<div class="flex flex-col gap-1 bg-card px-3.5 py-2.5"><span class="font-mono text-2xs uppercase tracking-wider text-muted-foreground">総資産</span><span class="font-mono text-lg font-bold tabular-nums text-foreground">¥1,002,300</span></div>
+<div class="flex flex-col gap-1 bg-card px-3.5 py-2.5"><span class="font-mono text-2xs uppercase tracking-wider text-muted-foreground">現金</span><span class="font-mono text-lg font-bold tabular-nums text-foreground">¥1,000,000</span></div>
+<div class="flex flex-col gap-1 bg-card px-3.5 py-2.5"><span class="font-mono text-2xs uppercase tracking-wider text-muted-foreground">開始来 / ベンチマーク</span><span class="font-mono text-lg font-bold tabular-nums text-foreground"><span class="text-up">+0.2%</span><span class="text-muted-foreground-strong"> / </span><span class="text-up">+1.0%</span></span></div>
+<div class="flex flex-col gap-1 bg-card px-3.5 py-2.5"><span class="font-mono text-2xs uppercase tracking-wider text-muted-foreground">勝率 (決済 0)</span><span class="font-mono text-lg font-bold tabular-nums text-foreground">—</span></div>
+<div class="flex flex-col gap-1 bg-card px-3.5 py-2.5"><span class="font-mono text-2xs uppercase tracking-wider text-muted-foreground">勝ち平均超過</span><span class="font-mono text-lg font-bold tabular-nums text-muted-foreground-strong">—</span></div>
+<div class="flex flex-col gap-1 bg-card px-3.5 py-2.5"><span class="font-mono text-2xs uppercase tracking-wider text-muted-foreground">負け平均超過</span><span class="font-mono text-lg font-bold tabular-nums text-muted-foreground-strong">—</span></div>
+<div class="flex flex-col gap-1 bg-card px-3.5 py-2.5"><span class="font-mono text-2xs uppercase tracking-wider text-muted-foreground">含み損益</span><span class="font-mono text-lg font-bold tabular-nums text-up">+¥2,300</span></div></div>
+<section class="space-y-2">
+<div class="flex items-baseline justify-between">
+<h2 class="font-mono text-2xs uppercase tracking-wider text-muted-foreground"><span class="mr-2 text-primary">&gt;</span>保有ポジション</h2><span class="font-mono text-2xs text-muted-foreground">0 銘柄</span></div>
+<div class="border border-border bg-card px-4 py-8 text-center font-mono text-xs text-muted-foreground">保有ポジションなし</div></section>
+<section class="space-y-2">
+<div class="flex items-baseline justify-between">
+<h2 class="font-mono text-2xs uppercase tracking-wider text-muted-foreground"><span class="mr-2 text-primary">&gt;</span>注文</h2><span class="font-mono text-2xs text-muted-foreground">0 件</span></div>
+<div class="border border-border bg-card px-4 py-8 text-center font-mono text-xs text-muted-foreground">注文はありません。</div></section></div></div></main>
+<dc-import name="Footer" hint-size="100%,90px"></dc-import>
+<dc-import name="ChatButton" hint-size="100%,110px"></dc-import></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

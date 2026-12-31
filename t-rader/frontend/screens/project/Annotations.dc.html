@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja" class="dark">
+<head>
+<meta charset="utf-8">
+<title>注釈 (PC)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/fohteui/components/bundle.css">
+<link rel="stylesheet" href="ds/trader/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<div class="dark" style="min-height:100vh">
+<div id="root">
+<div class="flex min-h-screen flex-col bg-background text-foreground">
+<header class="sticky top-0 z-20 border-b border-border bg-background">
+<dc-import name="NotesNav" hint-size="100%,70px"></dc-import></header>
+<main class="flex-1">
+<div class="mx-auto w-full max-w-7xl px-3 pb-20 pt-5 md:px-5 md:pt-6">
+<div class="space-y-4 font-sans text-foreground">
+<header class="flex flex-wrap items-center justify-between gap-3">
+<h1 class="text-2xl font-bold leading-tight tracking-tight"><span class="font-mono font-bold text-primary">&gt;</span> アノテーション</h1></header>
+<nav role="tablist" aria-label="ノートとアノテーション" class="flex w-full border border-border sm:w-fit"><a href="#" id="notes-tab-notes" role="tab" aria-selected="false" aria-controls="notes-tabpanel" data-active="false" class="flex min-w-0 flex-1 items-center justify-center gap-1.5 border-r border-border px-3 py-1.5 font-mono text-xs uppercase tracking-wider text-muted-foreground last:border-r-0 hover:text-foreground data-[active=true]:bg-surface-strong data-[active=true]:text-foreground sm:flex-none active" data-status="active" aria-current="page"><span aria-hidden="true" class="invisible">&gt;</span>ノート</a><a href="#" id="notes-tab-annotations" role="tab" aria-selected="true" aria-controls="notes-tabpanel" data-active="true" class="flex min-w-0 flex-1 items-center justify-center gap-1.5 border-r border-border px-3 py-1.5 font-mono text-xs uppercase tracking-wider text-muted-foreground last:border-r-0 hover:text-foreground data-[active=true]:bg-surface-strong data-[active=true]:text-foreground sm:flex-none active" data-status="active" aria-current="page"><span aria-hidden="true" class="text-primary">&gt;</span>アノテーション<span aria-label="未読アノテーション 1 件" class="border border-primary px-1 text-2xs leading-4 tabular-nums text-primary">1</span></a></nav>
+<div id="notes-tabpanel" role="tabpanel" aria-labelledby="notes-tab-annotations">
+<div class="space-y-3">
+<div aria-label="表示するアノテーション" data-slot="segmented-control" role="group" class="inline-flex items-center border border-border bg-secondary p-0.5">
+<button data-slot="segmented-control-item" type="button" aria-pressed="true" class="rounded-none px-2.5 py-1 text-xs font-medium transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 bg-background text-foreground">すべて</button>
+<button data-slot="segmented-control-item" type="button" aria-pressed="false" class="rounded-none px-2.5 py-1 text-xs font-medium transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 text-muted-foreground hover:text-foreground">未読・レビュー待ち</button></div>
+<section class="border border-border bg-card ">
+<div class="flex flex-wrap items-center justify-between gap-2 border-b border-border px-3.5 py-2">
+<h2 class="font-mono text-xs font-bold uppercase tracking-wider text-foreground">アノテーション一覧</h2><span class="font-mono text-2xs text-muted-foreground">1</span></div>
+<ul>
+<li class="border-b border-border px-3.5 py-3 last:border-b-0">
+<div class="flex min-w-0 gap-3">
+<div class="min-w-0 flex-1 space-y-1.5"><a href="#" class="block break-words text-sm text-foreground hover:underline">出来高が前週の水準を上回った</a>
+<div class="flex min-w-0 flex-wrap items-center gap-2 font-mono text-2xs"><span class="max-w-full break-all"><span data-slot="chip" class="inline-flex items-center gap-1 border font-mono text-2xs px-1 border-border text-muted-foreground">D001</span></span><span class="inline-flex items-center gap-1.5 border border-border px-1.5 py-px font-mono text-2xs text-muted-foreground-strong"><span class="inline-block size-1.5 rounded-full bg-(--status-dot-color)" style="--status-dot-color: var(--color-status-approved);"></span>承認済み</span><span class="ml-auto whitespace-nowrap text-muted-foreground">1 時間前</span></div></div></div></li></ul></section></div></div></div></div></main>
+<dc-import name="Footer" hint-size="100%,90px"></dc-import>
+<dc-import name="ChatButton" hint-size="100%,110px"></dc-import></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

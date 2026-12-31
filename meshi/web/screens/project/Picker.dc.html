@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>マイセットの選択 (PC)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/fohteui/components/bundle.css">
+<link rel="stylesheet" href="ds/meshi/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<div style="min-height:100vh">
+<dc-import name="Main" hint-size="100%,960px"></dc-import>
+<div class="MealLogSheet-overlay">
+<div class="MealLogSheet-sheet">
+<div class="MealLogSheet-header"><span class="MealLogSheet-headerMark">&gt;</span><span class="MealLogSheet-headerTitle">食事を記録</span><span class="MealLogSheet-headerStep">1 / 2 食品を選ぶ</span>
+<button type="button" class="MealLogSheet-closeButton">×</button></div>
+<div class="MealLogSheet-body">
+<div class="MealLogSheet-tabs" role="group" aria-label="記録方法">
+<button type="button" aria-pressed="false" class="MealLogSheet-tab">食品</button>
+<button type="button" aria-pressed="true" class="MealLogSheet-tabActive">マイセット</button></div>
+<ul class="MealSetPicker-list">
+<li>
+<button type="button" class="MealSetPicker-option"><span class="MealSetPicker-name">パンとスープ</span><span class="MealSetPicker-items">くるみブレッド × 1 · 枝豆のポタージュ × 1</span></button></li>
+<li>
+<button type="button" class="MealSetPicker-option"><span class="MealSetPicker-name">魚のプレート</span><span class="MealSetPicker-items">夏野菜のグリル × 1 · 白身魚の香草焼き × 1 · もち麦ごはん × 1</span></button></li>
+<li>
+<button type="button" class="MealSetPicker-option"><span class="MealSetPicker-name">お昼のセット</span><span class="MealSetPicker-items">蒸し鶏と雑穀のボウル × 1 · キウイヨーグルト × 1</span></button></li></ul></div>
+<div class="MealLogSheet-footer">
+<button type="button" class="MealLogSheet-cancelButton">キャンセル</button></div></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

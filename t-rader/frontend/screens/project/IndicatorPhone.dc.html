@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja" class="dark">
+<head>
+<meta charset="utf-8">
+<title>指標 (iPhone)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/fohteui/components/bundle.css">
+<link rel="stylesheet" href="ds/trader/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<div class="dark" style="min-height:100vh">
+<div id="root">
+<div class="flex min-h-screen flex-col bg-background text-foreground">
+<header class="sticky top-0 z-20 border-b border-border bg-background">
+<dc-import name="StockNav" hint-size="100%,70px"></dc-import></header>
+<main class="flex-1">
+<div class="mx-auto w-full max-w-7xl px-3 pb-20 pt-5 md:px-5 md:pt-6">
+<main class="space-y-5 font-sans text-foreground">
+<header class="space-y-2">
+<div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+<h1 class="text-2xl font-bold leading-tight tracking-tight">製造業受注指数</h1><span class="font-mono text-xs text-muted-foreground">orders</span></div>
+<div class="flex flex-wrap items-baseline gap-x-3 gap-y-1"><span class="font-mono text-3xl font-semibold tabular-nums">113.49869</span><span class="font-mono text-sm tabular-nums text-up">+0.12687268 (+0.11%)</span><span class="font-mono text-xs text-muted-foreground">2026-06-18 時点</span></div></header>
+<div class="grid grid-cols-1 items-start gap-5 lg:grid-cols-3">
+<div class="lg:col-span-2">
+<section class="space-y-3" aria-labelledby="indicator-observation-title">
+<div class="flex flex-wrap items-center justify-between gap-3">
+<h2 id="indicator-observation-title" class="font-mono text-xs font-bold uppercase tracking-wider text-foreground">推移</h2>
+<div aria-label="表示期間" data-slot="segmented-control" role="group" class="inline-flex items-center border border-border bg-secondary p-0.5">
+<button data-slot="segmented-control-item" type="button" aria-pressed="false" class="rounded-none px-2.5 py-1 text-xs font-medium transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 text-muted-foreground hover:text-foreground">1M</button>
+<button data-slot="segmented-control-item" type="button" aria-pressed="false" class="rounded-none px-2.5 py-1 text-xs font-medium transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 text-muted-foreground hover:text-foreground">3M</button>
+<button data-slot="segmented-control-item" type="button" aria-pressed="true" class="rounded-none px-2.5 py-1 text-xs font-medium transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 bg-background text-foreground">1Y</button>
+<button data-slot="segmented-control-item" type="button" aria-pressed="false" class="rounded-none px-2.5 py-1 text-xs font-medium transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 text-muted-foreground hover:text-foreground">全期間</button></div></div>
+<div class="h-64 w-full border border-border bg-card">
+<div class="tv-lightweight-charts" style="overflow: hidden; direction: ltr; width: 364px; height: 254px; user-select: none; -webkit-tap-highlight-color: transparent;"><img alt="チャート" src="/_blob/01655f82151d8552d04bded5f825e432" style="width: 100%; height: 100%; object-fit: contain; display: block;"></div></div></section></div>
+<div class="lg:col-span-1">
+<section class="space-y-2" aria-labelledby="related-notes-title">
+<div class="flex items-baseline justify-between gap-3">
+<h2 id="related-notes-title" class="font-mono text-2xs uppercase tracking-wider text-muted-foreground"><span class="mr-2 text-muted-foreground">&gt;</span>関連ノート</h2><span class="shrink-0 font-mono text-2xs text-muted-foreground">2 件</span></div>
+<div class="divide-y divide-border border border-border bg-card"><a href="#" class="flex min-w-0 flex-col gap-1 px-3.5 py-2.5 hover:bg-surface-strong"><span class="truncate text-sm text-foreground">設備更新と受注の見通し</span><span class="font-mono text-2xs text-muted-foreground">エージェント · 1 時間前</span><span class="flex flex-wrap items-center gap-2 font-mono text-2xs"><span class="inline-flex items-center gap-1.5 border border-border px-1.5 py-px font-mono text-2xs text-muted-foreground-strong"><span class="inline-block size-1.5 rounded-full bg-(--status-dot-color)" style="--status-dot-color: var(--color-status-approved);"></span>承認済み</span></span></a><a href="#" class="flex min-w-0 flex-col gap-1 px-3.5 py-2.5 hover:bg-surface-strong"><span class="truncate text-sm text-foreground">港湾の取扱量と出荷動向</span><span class="font-mono text-2xs text-muted-foreground">エージェント · 1 時間前</span><span class="flex flex-wrap items-center gap-2 font-mono text-2xs"><span class="inline-flex items-center gap-1.5 border border-border px-1.5 py-px font-mono text-2xs text-muted-foreground-strong"><span class="inline-block size-1.5 rounded-full bg-(--status-dot-color)" style="--status-dot-color: var(--color-status-unread);"></span>未レビュー</span><span data-slot="chip" class="inline-flex items-center gap-1 border font-mono text-2xs px-1 border-border text-muted-foreground">現行なし</span><span data-slot="chip" class="inline-flex items-center gap-1 border font-mono text-2xs px-1 border-border text-muted-foreground">未読 1 バージョン</span></span></a></div></section></div></div></main></div></main>
+<dc-import name="Footer" hint-size="100%,90px"></dc-import>
+<dc-import name="ChatButton" hint-size="100%,110px"></dc-import></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

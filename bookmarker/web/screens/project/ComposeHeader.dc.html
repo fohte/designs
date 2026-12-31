@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<title>下書きと保存状態</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/fohteui/components/bundle.css">
+<link rel="stylesheet" href="ds/bookmarker/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<header class="shrink-0 border-b border-border">
+<div class="mx-auto flex h-13 max-w-270 items-center justify-between gap-4 pr-2 pl-3 md:h-14 md:px-6">
+<button aria-label="Switch draft, 1 drafts" class="flex min-h-11 items-center gap-2 px-1 font-mono text-sm font-bold md:px-0" type="button"><span class="text-primary">&gt;</span><span>drafts</span><span class="font-normal text-muted-foreground-strong">1</span>
+<svg aria-hidden="true" class="size-3.5 stroke-muted-foreground-strong" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24">
+<path d="m6 9 6 6 6-6"></path></svg></button>
+<div class="flex items-center gap-3 px-2 font-mono text-xs md:px-0"><span class="text-muted-foreground-strong" role="status">saved</span></div></div></header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1080,"height":65}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

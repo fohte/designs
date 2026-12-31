@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ja" class="dark">
+<head>
+<meta charset="utf-8">
+<title>保有銘柄</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/fohteui/components/bundle.css">
+<link rel="stylesheet" href="ds/trader/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<section class="space-y-2" aria-labelledby="dashboard-positions-title">
+<div class="flex items-baseline justify-between gap-3">
+<h2 id="dashboard-positions-title" class="font-mono text-2xs uppercase tracking-wider text-muted-foreground"><span class="mr-2 text-primary">&gt;</span>保有銘柄</h2>
+<div class="flex items-baseline gap-3"><span class="shrink-0 font-mono text-2xs text-muted-foreground">3 銘柄</span><a href="#" class="shrink-0 font-mono text-2xs text-primary hover:underline">保有をすべて見る →</a></div></div>
+<div class="overflow-x-auto border border-border bg-card">
+<table class="w-full min-w-160 font-mono text-xs"><thead>
+<tr class="border-b border-border text-2xs uppercase tracking-wider text-muted-foreground"><th class="px-3 py-2 text-left font-normal">銘柄</th><th class="px-3 py-2 text-right font-normal">評価額</th><th class="px-3 py-2 text-right font-normal">含み損益</th><th class="px-3 py-2 text-right font-normal">現在値</th><th class="px-3 py-2 text-right font-normal">数量</th><th class="px-3 py-2 text-right font-normal">平均取得</th><th class="px-3 py-2 text-right font-normal">取得簿価</th><th class="px-3 py-2 text-right font-normal">実現損益</th></tr></thead><tbody>
+<tr class="border-b border-border last:border-b-0 hover:bg-surface-strong"><td class="px-3 py-2">
+<div class="flex items-baseline gap-2"><a href="#" class="text-foreground hover:underline">白藍システム</a><span class="ml-2 text-muted-foreground">D003</span></div></td><td class="px-3 py-2 text-right tabular-nums">¥173,000</td><td class="px-3 py-2 text-right tabular-nums text-down"><span>−¥2,000</span> <span class="block text-2xs">−1.1%</span></td><td class="px-3 py-2 text-right tabular-nums">¥1,730</td><td class="px-3 py-2 text-right tabular-nums">100</td><td class="px-3 py-2 text-right tabular-nums">¥1,750</td><td class="px-3 py-2 text-right tabular-nums">¥175,000</td><td class="px-3 py-2 text-right tabular-nums text-muted-foreground-strong">¥0</td></tr>
+<tr class="border-b border-border last:border-b-0 hover:bg-surface-strong"><td class="px-3 py-2">
+<div class="flex items-baseline gap-2"><a href="#" class="text-foreground hover:underline">港坂商会</a><span class="ml-2 text-muted-foreground">D002</span></div></td><td class="px-3 py-2 text-right tabular-nums">¥164,900</td><td class="px-3 py-2 text-right tabular-nums text-up"><span>+¥900</span> <span class="block text-2xs">+0.5%</span></td><td class="px-3 py-2 text-right tabular-nums">¥1,649</td><td class="px-3 py-2 text-right tabular-nums">100</td><td class="px-3 py-2 text-right tabular-nums">¥1,640</td><td class="px-3 py-2 text-right tabular-nums">¥164,000</td><td class="px-3 py-2 text-right tabular-nums text-muted-foreground-strong">¥0</td></tr>
+<tr class="border-b border-border last:border-b-0 hover:bg-surface-strong"><td class="px-3 py-2">
+<div class="flex items-baseline gap-2"><a href="#" class="text-foreground hover:underline">風見精機</a><span class="ml-2 text-muted-foreground">D001</span></div></td><td class="px-3 py-2 text-right tabular-nums">¥156,800</td><td class="px-3 py-2 text-right tabular-nums text-up"><span>+¥3,800</span> <span class="block text-2xs">+2.5%</span></td><td class="px-3 py-2 text-right tabular-nums">¥1,568</td><td class="px-3 py-2 text-right tabular-nums">100</td><td class="px-3 py-2 text-right tabular-nums">¥1,530</td><td class="px-3 py-2 text-right tabular-nums">¥153,000</td><td class="px-3 py-2 text-right tabular-nums text-muted-foreground-strong">¥0</td></tr></tbody></table></div></section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":815,"height":280}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

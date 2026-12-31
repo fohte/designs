@@ -1,0 +1,1242 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-31T18:19:57.038Z"
+  },
+  "title": "T-Rader web",
+  "launch": {
+    "view": "canvas",
+    "page": "main"
+  },
+  "pages": [
+    {
+      "id": "main",
+      "name": "ホーム"
+    },
+    {
+      "id": "portfolio",
+      "name": "ポートフォリオ"
+    },
+    {
+      "id": "trades",
+      "name": "取引"
+    },
+    {
+      "id": "strategies",
+      "name": "戦略"
+    },
+    {
+      "id": "performance",
+      "name": "戦略詳細"
+    },
+    {
+      "id": "stock",
+      "name": "銘柄"
+    },
+    {
+      "id": "indicator",
+      "name": "指標"
+    },
+    {
+      "id": "group",
+      "name": "グループ"
+    },
+    {
+      "id": "notes",
+      "name": "ノート"
+    },
+    {
+      "id": "annotations",
+      "name": "注釈"
+    },
+    {
+      "id": "calendar",
+      "name": "カレンダー"
+    },
+    {
+      "id": "dashboards",
+      "name": "ダッシュボード"
+    },
+    {
+      "id": "paper",
+      "name": "ペーパートレード"
+    },
+    {
+      "id": "screener",
+      "name": "スクリーナー"
+    },
+    {
+      "id": "settings",
+      "name": "設定"
+    },
+    {
+      "id": "appheader",
+      "name": "部品"
+    }
+  ],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 960,
+      "title": "ホーム (PC)",
+      "page": "main"
+    },
+    "MainPhone.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "ホーム (iPhone)",
+      "page": "main"
+    },
+    "Portfolio.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 960,
+      "title": "ポートフォリオ (PC)",
+      "page": "portfolio"
+    },
+    "PortfolioPhone.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "ポートフォリオ (iPhone)",
+      "page": "portfolio"
+    },
+    "Trades.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 960,
+      "title": "取引 (PC)",
+      "page": "trades"
+    },
+    "TradesPhone.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "取引 (iPhone)",
+      "page": "trades"
+    },
+    "Trade.dc.html": {
+      "x": 0,
+      "y": 1080,
+      "w": 1440,
+      "h": 960,
+      "title": "取引詳細 (PC)",
+      "page": "trades"
+    },
+    "TradePhone.dc.html": {
+      "x": 1520,
+      "y": 1080,
+      "w": 390,
+      "h": 844,
+      "title": "取引詳細 (iPhone)",
+      "page": "trades"
+    },
+    "Strategies.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 960,
+      "title": "戦略 (PC)",
+      "page": "strategies"
+    },
+    "StrategiesPhone.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "戦略 (iPhone)",
+      "page": "strategies"
+    },
+    "Runs.dc.html": {
+      "x": 0,
+      "y": 1080,
+      "w": 1440,
+      "h": 960,
+      "title": "実行履歴 (PC)",
+      "page": "strategies"
+    },
+    "RunsPhone.dc.html": {
+      "x": 1520,
+      "y": 1080,
+      "w": 390,
+      "h": 844,
+      "title": "実行履歴 (iPhone)",
+      "page": "strategies"
+    },
+    "Performance.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 960,
+      "title": "パフォーマンス (PC)",
+      "page": "performance"
+    },
+    "PerformancePhone.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "パフォーマンス (iPhone)",
+      "page": "performance"
+    },
+    "General.dc.html": {
+      "x": 0,
+      "y": 1080,
+      "w": 1440,
+      "h": 960,
+      "title": "全般 (PC)",
+      "page": "performance"
+    },
+    "GeneralPhone.dc.html": {
+      "x": 1520,
+      "y": 1080,
+      "w": 390,
+      "h": 844,
+      "title": "全般 (iPhone)",
+      "page": "performance"
+    },
+    "Triggers.dc.html": {
+      "x": 0,
+      "y": 2160,
+      "w": 1440,
+      "h": 960,
+      "title": "トリガー (PC)",
+      "page": "performance"
+    },
+    "TriggersPhone.dc.html": {
+      "x": 1520,
+      "y": 2160,
+      "w": 390,
+      "h": 844,
+      "title": "トリガー (iPhone)",
+      "page": "performance"
+    },
+    "Custom.dc.html": {
+      "x": 0,
+      "y": 3240,
+      "w": 1440,
+      "h": 960,
+      "title": "自作指標 (PC)",
+      "page": "performance"
+    },
+    "CustomPhone.dc.html": {
+      "x": 1520,
+      "y": 3240,
+      "w": 390,
+      "h": 844,
+      "title": "自作指標 (iPhone)",
+      "page": "performance"
+    },
+    "StrategyRuns.dc.html": {
+      "x": 0,
+      "y": 4320,
+      "w": 1440,
+      "h": 960,
+      "title": "戦略の実行履歴 (PC)",
+      "page": "performance"
+    },
+    "StrategyRunsPhone.dc.html": {
+      "x": 1520,
+      "y": 4320,
+      "w": 390,
+      "h": 844,
+      "title": "戦略の実行履歴 (iPhone)",
+      "page": "performance"
+    },
+    "Run.dc.html": {
+      "x": 0,
+      "y": 5400,
+      "w": 1440,
+      "h": 960,
+      "title": "実行詳細 (PC)",
+      "page": "performance"
+    },
+    "RunPhone.dc.html": {
+      "x": 1520,
+      "y": 5400,
+      "w": 390,
+      "h": 844,
+      "title": "実行詳細 (iPhone)",
+      "page": "performance"
+    },
+    "Stock.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 960,
+      "title": "銘柄 (PC)",
+      "page": "stock"
+    },
+    "StockPhone.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "銘柄 (iPhone)",
+      "page": "stock"
+    },
+    "Chart.dc.html": {
+      "x": 0,
+      "y": 1080,
+      "w": 1440,
+      "h": 960,
+      "title": "チャート (PC)",
+      "page": "stock"
+    },
+    "ChartPhone.dc.html": {
+      "x": 1520,
+      "y": 1080,
+      "w": 390,
+      "h": 844,
+      "title": "チャート (iPhone)",
+      "page": "stock"
+    },
+    "Indicator.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 960,
+      "title": "指標 (PC)",
+      "page": "indicator"
+    },
+    "IndicatorPhone.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "指標 (iPhone)",
+      "page": "indicator"
+    },
+    "Group.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 960,
+      "title": "グループ (PC)",
+      "page": "group"
+    },
+    "GroupPhone.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "グループ (iPhone)",
+      "page": "group"
+    },
+    "Notes.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 960,
+      "title": "ノート (PC)",
+      "page": "notes"
+    },
+    "NotesPhone.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "ノート (iPhone)",
+      "page": "notes"
+    },
+    "Note.dc.html": {
+      "x": 0,
+      "y": 1080,
+      "w": 1440,
+      "h": 960,
+      "title": "ノート詳細 (PC)",
+      "page": "notes"
+    },
+    "NotePhone.dc.html": {
+      "x": 1520,
+      "y": 1080,
+      "w": 390,
+      "h": 844,
+      "title": "ノート詳細 (iPhone)",
+      "page": "notes"
+    },
+    "Pending.dc.html": {
+      "x": 0,
+      "y": 2160,
+      "w": 1440,
+      "h": 960,
+      "title": "レビュー待ち (PC)",
+      "page": "notes"
+    },
+    "PendingPhone.dc.html": {
+      "x": 1520,
+      "y": 2160,
+      "w": 390,
+      "h": 844,
+      "title": "レビュー待ち (iPhone)",
+      "page": "notes"
+    },
+    "Annotations.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 960,
+      "title": "注釈 (PC)",
+      "page": "annotations"
+    },
+    "AnnotationsPhone.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "注釈 (iPhone)",
+      "page": "annotations"
+    },
+    "Annotation.dc.html": {
+      "x": 0,
+      "y": 1080,
+      "w": 1440,
+      "h": 960,
+      "title": "注釈詳細 (PC)",
+      "page": "annotations"
+    },
+    "AnnotationPhone.dc.html": {
+      "x": 1520,
+      "y": 1080,
+      "w": 390,
+      "h": 844,
+      "title": "注釈詳細 (iPhone)",
+      "page": "annotations"
+    },
+    "Calendar.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 960,
+      "title": "カレンダー (PC)",
+      "page": "calendar"
+    },
+    "CalendarPhone.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "カレンダー (iPhone)",
+      "page": "calendar"
+    },
+    "Dashboards.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 960,
+      "title": "ダッシュボード (PC)",
+      "page": "dashboards"
+    },
+    "DashboardsPhone.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "ダッシュボード (iPhone)",
+      "page": "dashboards"
+    },
+    "Dashboard.dc.html": {
+      "x": 0,
+      "y": 1080,
+      "w": 1440,
+      "h": 960,
+      "title": "保存済み (PC)",
+      "page": "dashboards"
+    },
+    "DashboardPhone.dc.html": {
+      "x": 1520,
+      "y": 1080,
+      "w": 390,
+      "h": 844,
+      "title": "保存済み (iPhone)",
+      "page": "dashboards"
+    },
+    "Preview.dc.html": {
+      "x": 0,
+      "y": 2160,
+      "w": 1440,
+      "h": 960,
+      "title": "プレビュー (PC)",
+      "page": "dashboards"
+    },
+    "PreviewPhone.dc.html": {
+      "x": 1520,
+      "y": 2160,
+      "w": 390,
+      "h": 844,
+      "title": "プレビュー (iPhone)",
+      "page": "dashboards"
+    },
+    "Paper.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 960,
+      "title": "ペーパートレード (PC)",
+      "page": "paper"
+    },
+    "PaperPhone.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "ペーパートレード (iPhone)",
+      "page": "paper"
+    },
+    "Account.dc.html": {
+      "x": 0,
+      "y": 1080,
+      "w": 1440,
+      "h": 960,
+      "title": "口座詳細 (PC)",
+      "page": "paper"
+    },
+    "AccountPhone.dc.html": {
+      "x": 1520,
+      "y": 1080,
+      "w": 390,
+      "h": 844,
+      "title": "口座詳細 (iPhone)",
+      "page": "paper"
+    },
+    "Screener.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 960,
+      "title": "スクリーナー (PC)",
+      "page": "screener"
+    },
+    "ScreenerPhone.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "スクリーナー (iPhone)",
+      "page": "screener"
+    },
+    "Settings.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 960,
+      "title": "設定 (PC)",
+      "page": "settings"
+    },
+    "SettingsPhone.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "設定 (iPhone)",
+      "page": "settings"
+    },
+    "Indicators.dc.html": {
+      "x": 0,
+      "y": 1080,
+      "w": 1440,
+      "h": 960,
+      "title": "指標の設定 (PC)",
+      "page": "settings"
+    },
+    "IndicatorsPhone.dc.html": {
+      "x": 1520,
+      "y": 1080,
+      "w": 390,
+      "h": 844,
+      "title": "指標の設定 (iPhone)",
+      "page": "settings"
+    },
+    "Ingest.dc.html": {
+      "x": 0,
+      "y": 2160,
+      "w": 1440,
+      "h": 960,
+      "title": "取り込み状況 (PC)",
+      "page": "settings"
+    },
+    "IngestPhone.dc.html": {
+      "x": 1520,
+      "y": 2160,
+      "w": 390,
+      "h": 844,
+      "title": "取り込み状況 (iPhone)",
+      "page": "settings"
+    },
+    "Risk.dc.html": {
+      "x": 0,
+      "y": 3240,
+      "w": 1440,
+      "h": 960,
+      "title": "リスク管理 (PC)",
+      "page": "settings"
+    },
+    "RiskPhone.dc.html": {
+      "x": 1520,
+      "y": 3240,
+      "w": 390,
+      "h": 844,
+      "title": "リスク管理 (iPhone)",
+      "page": "settings"
+    },
+    "Rss.dc.html": {
+      "x": 0,
+      "y": 4320,
+      "w": 1440,
+      "h": 960,
+      "title": "RSS フィード (PC)",
+      "page": "settings"
+    },
+    "RssPhone.dc.html": {
+      "x": 1520,
+      "y": 4320,
+      "w": 390,
+      "h": 844,
+      "title": "RSS フィード (iPhone)",
+      "page": "settings"
+    },
+    "Agents.dc.html": {
+      "x": 0,
+      "y": 5400,
+      "w": 1440,
+      "h": 960,
+      "title": "エージェント (PC)",
+      "page": "settings"
+    },
+    "AgentsPhone.dc.html": {
+      "x": 1520,
+      "y": 5400,
+      "w": 390,
+      "h": 844,
+      "title": "エージェント (iPhone)",
+      "page": "settings"
+    },
+    "Agent.dc.html": {
+      "x": 0,
+      "y": 6480,
+      "w": 1440,
+      "h": 960,
+      "title": "エージェント詳細 (PC)",
+      "page": "settings"
+    },
+    "AgentPhone.dc.html": {
+      "x": 1520,
+      "y": 6480,
+      "w": 390,
+      "h": 844,
+      "title": "エージェント詳細 (iPhone)",
+      "page": "settings"
+    },
+    "Missing.dc.html": {
+      "x": 0,
+      "y": 1080,
+      "w": 1440,
+      "h": 960,
+      "title": "ページなし (PC)",
+      "page": "main"
+    },
+    "MissingPhone.dc.html": {
+      "x": 1520,
+      "y": 1080,
+      "w": 390,
+      "h": 844,
+      "title": "ページなし (iPhone)",
+      "page": "main"
+    },
+    "Menu.dc.html": {
+      "x": 0,
+      "y": 2160,
+      "w": 1440,
+      "h": 960,
+      "title": "メニュー (PC)",
+      "page": "main"
+    },
+    "MenuPhone.dc.html": {
+      "x": 1520,
+      "y": 2160,
+      "w": 390,
+      "h": 844,
+      "title": "メニュー (iPhone)",
+      "page": "main"
+    },
+    "Palette.dc.html": {
+      "x": 0,
+      "y": 3240,
+      "w": 1440,
+      "h": 960,
+      "title": "検索 (PC)",
+      "page": "main"
+    },
+    "PalettePhone.dc.html": {
+      "x": 1520,
+      "y": 3240,
+      "w": 390,
+      "h": 844,
+      "title": "検索 (iPhone)",
+      "page": "main"
+    },
+    "Chat.dc.html": {
+      "x": 0,
+      "y": 4320,
+      "w": 1440,
+      "h": 960,
+      "title": "チャット (PC)",
+      "page": "main"
+    },
+    "ChatPhone.dc.html": {
+      "x": 1520,
+      "y": 4320,
+      "w": 390,
+      "h": 844,
+      "title": "チャット (iPhone)",
+      "page": "main"
+    },
+    "CreateStrategy.dc.html": {
+      "x": 0,
+      "y": 2160,
+      "w": 1440,
+      "h": 960,
+      "title": "戦略を作る (PC)",
+      "page": "strategies"
+    },
+    "CreateStrategyPhone.dc.html": {
+      "x": 1520,
+      "y": 2160,
+      "w": 390,
+      "h": 844,
+      "title": "戦略を作る (iPhone)",
+      "page": "strategies"
+    },
+    "NewTrade.dc.html": {
+      "x": 0,
+      "y": 2160,
+      "w": 1440,
+      "h": 960,
+      "title": "取引を追加 (PC)",
+      "page": "trades"
+    },
+    "NewTradePhone.dc.html": {
+      "x": 1520,
+      "y": 2160,
+      "w": 390,
+      "h": 844,
+      "title": "取引を追加 (iPhone)",
+      "page": "trades"
+    },
+    "Csv.dc.html": {
+      "x": 0,
+      "y": 3240,
+      "w": 1440,
+      "h": 960,
+      "title": "CSV 取込 (PC)",
+      "page": "trades"
+    },
+    "CsvPhone.dc.html": {
+      "x": 1520,
+      "y": 3240,
+      "w": 390,
+      "h": 844,
+      "title": "CSV 取込 (iPhone)",
+      "page": "trades"
+    },
+    "TradeNotes.dc.html": {
+      "x": 0,
+      "y": 4320,
+      "w": 1440,
+      "h": 960,
+      "title": "判断ノート (PC)",
+      "page": "trades"
+    },
+    "TradeNotesPhone.dc.html": {
+      "x": 1520,
+      "y": 4320,
+      "w": 390,
+      "h": 844,
+      "title": "判断ノート (iPhone)",
+      "page": "trades"
+    },
+    "RssNew.dc.html": {
+      "x": 0,
+      "y": 7560,
+      "w": 1440,
+      "h": 960,
+      "title": "フィードを追加 (PC)",
+      "page": "settings"
+    },
+    "RssNewPhone.dc.html": {
+      "x": 1520,
+      "y": 7560,
+      "w": 390,
+      "h": 844,
+      "title": "フィードを追加 (iPhone)",
+      "page": "settings"
+    },
+    "RssEdit.dc.html": {
+      "x": 0,
+      "y": 8640,
+      "w": 1440,
+      "h": 960,
+      "title": "フィードの編集 (PC)",
+      "page": "settings"
+    },
+    "RssEditPhone.dc.html": {
+      "x": 1520,
+      "y": 8640,
+      "w": 390,
+      "h": 844,
+      "title": "フィードの編集 (iPhone)",
+      "page": "settings"
+    },
+    "RssDelete.dc.html": {
+      "x": 0,
+      "y": 9720,
+      "w": 1440,
+      "h": 960,
+      "title": "フィードの削除 (PC)",
+      "page": "settings"
+    },
+    "RssDeletePhone.dc.html": {
+      "x": 1520,
+      "y": 9720,
+      "w": 390,
+      "h": 844,
+      "title": "フィードの削除 (iPhone)",
+      "page": "settings"
+    },
+    "AddAgent.dc.html": {
+      "x": 0,
+      "y": 10800,
+      "w": 1440,
+      "h": 960,
+      "title": "目的の追加 (PC)",
+      "page": "settings"
+    },
+    "AddAgentPhone.dc.html": {
+      "x": 1520,
+      "y": 10800,
+      "w": 390,
+      "h": 844,
+      "title": "目的の追加 (iPhone)",
+      "page": "settings"
+    },
+    "CreateTrigger.dc.html": {
+      "x": 0,
+      "y": 6480,
+      "w": 1440,
+      "h": 960,
+      "title": "トリガーを追加 (PC)",
+      "page": "performance"
+    },
+    "CreateTriggerPhone.dc.html": {
+      "x": 1520,
+      "y": 6480,
+      "w": 390,
+      "h": 844,
+      "title": "トリガーを追加 (iPhone)",
+      "page": "performance"
+    },
+    "Financial.dc.html": {
+      "x": 0,
+      "y": 2160,
+      "w": 1440,
+      "h": 960,
+      "title": "財務 (PC)",
+      "page": "stock"
+    },
+    "FinancialPhone.dc.html": {
+      "x": 1520,
+      "y": 2160,
+      "w": 390,
+      "h": 844,
+      "title": "財務 (iPhone)",
+      "page": "stock"
+    },
+    "StockNotes.dc.html": {
+      "x": 0,
+      "y": 3240,
+      "w": 1440,
+      "h": 960,
+      "title": "銘柄ノート (PC)",
+      "page": "stock"
+    },
+    "StockNotesPhone.dc.html": {
+      "x": 1520,
+      "y": 3240,
+      "w": 390,
+      "h": 844,
+      "title": "銘柄ノート (iPhone)",
+      "page": "stock"
+    },
+    "StockTrades.dc.html": {
+      "x": 0,
+      "y": 4320,
+      "w": 1440,
+      "h": 960,
+      "title": "銘柄の取引 (PC)",
+      "page": "stock"
+    },
+    "StockTradesPhone.dc.html": {
+      "x": 1520,
+      "y": 4320,
+      "w": 390,
+      "h": 844,
+      "title": "銘柄の取引 (iPhone)",
+      "page": "stock"
+    },
+    "NewNote.dc.html": {
+      "x": 0,
+      "y": 3240,
+      "w": 1440,
+      "h": 960,
+      "title": "新しいノート (PC)",
+      "page": "notes"
+    },
+    "NewNotePhone.dc.html": {
+      "x": 1520,
+      "y": 3240,
+      "w": 390,
+      "h": 844,
+      "title": "新しいノート (iPhone)",
+      "page": "notes"
+    },
+    "AgentSkills.dc.html": {
+      "x": 0,
+      "y": 11880,
+      "w": 1440,
+      "h": 960,
+      "title": "Skills (PC)",
+      "page": "settings"
+    },
+    "AgentSkillsPhone.dc.html": {
+      "x": 1520,
+      "y": 11880,
+      "w": 390,
+      "h": 844,
+      "title": "Skills (iPhone)",
+      "page": "settings"
+    },
+    "AgentGraph.dc.html": {
+      "x": 0,
+      "y": 12960,
+      "w": 1440,
+      "h": 960,
+      "title": "Agent (PC)",
+      "page": "settings"
+    },
+    "AgentGraphPhone.dc.html": {
+      "x": 1520,
+      "y": 12960,
+      "w": 390,
+      "h": 844,
+      "title": "Agent (iPhone)",
+      "page": "settings"
+    },
+    "ChartTools.dc.html": {
+      "x": 0,
+      "y": 5400,
+      "w": 1440,
+      "h": 960,
+      "title": "チャートの指標 (PC)",
+      "page": "stock"
+    },
+    "ChartToolsPhone.dc.html": {
+      "x": 1520,
+      "y": 5400,
+      "w": 390,
+      "h": 844,
+      "title": "チャートの指標 (iPhone)",
+      "page": "stock"
+    },
+    "AppHeader.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1200,
+      "h": 70,
+      "title": "ヘッダー",
+      "page": "appheader"
+    },
+    "Positions.dc.html": {
+      "x": 0,
+      "y": 190,
+      "w": 815,
+      "h": 280,
+      "title": "保有銘柄",
+      "page": "appheader"
+    },
+    "RecentTrades.dc.html": {
+      "x": 0,
+      "y": 590,
+      "w": 815,
+      "h": 270,
+      "title": "直近の取引",
+      "page": "appheader"
+    },
+    "RecentNotes.dc.html": {
+      "x": 0,
+      "y": 980,
+      "w": 360,
+      "h": 220,
+      "title": "最近のノート",
+      "page": "appheader"
+    },
+    "RecentRuns.dc.html": {
+      "x": 0,
+      "y": 1320,
+      "w": 360,
+      "h": 180,
+      "title": "直近の実行",
+      "page": "appheader"
+    },
+    "NoteTabs.dc.html": {
+      "x": 0,
+      "y": 1620,
+      "w": 520,
+      "h": 70,
+      "title": "ノートとアノテーション",
+      "page": "appheader"
+    },
+    "StockTabs.dc.html": {
+      "x": 0,
+      "y": 1810,
+      "w": 650,
+      "h": 65,
+      "title": "銘柄情報",
+      "page": "appheader"
+    },
+    "StrategyTabs.dc.html": {
+      "x": 0,
+      "y": 1995,
+      "w": 650,
+      "h": 65,
+      "title": "戦略設定",
+      "page": "appheader"
+    },
+    "Footer.dc.html": {
+      "x": 0,
+      "y": 2180,
+      "w": 1080,
+      "h": 90,
+      "title": "フッター",
+      "page": "appheader"
+    },
+    "ChatButton.dc.html": {
+      "x": 0,
+      "y": 2390,
+      "w": 140,
+      "h": 110,
+      "title": "チャット起動",
+      "page": "appheader"
+    },
+    "StrategiesNav.dc.html": {
+      "x": 0,
+      "y": 2620,
+      "w": 1440,
+      "h": 70,
+      "title": "ナビゲーション (メニュー)",
+      "page": "appheader"
+    },
+    "StockNav.dc.html": {
+      "x": 0,
+      "y": 2810,
+      "w": 1440,
+      "h": 70,
+      "title": "ナビゲーション (銘柄)",
+      "page": "appheader"
+    },
+    "TradesNav.dc.html": {
+      "x": 0,
+      "y": 3000,
+      "w": 1440,
+      "h": 70,
+      "title": "ナビゲーション (取引)",
+      "page": "appheader"
+    },
+    "GeneralNav.dc.html": {
+      "x": 0,
+      "y": 3190,
+      "w": 1440,
+      "h": 135,
+      "title": "ナビゲーション (戦略設定)",
+      "page": "appheader"
+    },
+    "StrategyRunsNav.dc.html": {
+      "x": 0,
+      "y": 3445,
+      "w": 1440,
+      "h": 135,
+      "title": "ナビゲーション (戦略実行)",
+      "page": "appheader"
+    },
+    "NotesNav.dc.html": {
+      "x": 0,
+      "y": 3700,
+      "w": 1440,
+      "h": 70,
+      "title": "ナビゲーション (ノート)",
+      "page": "appheader"
+    },
+    "MainNav.dc.html": {
+      "x": 0,
+      "y": 3890,
+      "w": 1440,
+      "h": 70,
+      "title": "ナビゲーション (ホーム)",
+      "page": "appheader"
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "MainPhone.dc.html",
+    "Portfolio.dc.html",
+    "PortfolioPhone.dc.html",
+    "Trades.dc.html",
+    "TradesPhone.dc.html",
+    "Trade.dc.html",
+    "TradePhone.dc.html",
+    "Strategies.dc.html",
+    "StrategiesPhone.dc.html",
+    "Runs.dc.html",
+    "RunsPhone.dc.html",
+    "Performance.dc.html",
+    "PerformancePhone.dc.html",
+    "General.dc.html",
+    "GeneralPhone.dc.html",
+    "Triggers.dc.html",
+    "TriggersPhone.dc.html",
+    "Custom.dc.html",
+    "CustomPhone.dc.html",
+    "StrategyRuns.dc.html",
+    "StrategyRunsPhone.dc.html",
+    "Run.dc.html",
+    "RunPhone.dc.html",
+    "Stock.dc.html",
+    "StockPhone.dc.html",
+    "Chart.dc.html",
+    "ChartPhone.dc.html",
+    "Indicator.dc.html",
+    "IndicatorPhone.dc.html",
+    "Group.dc.html",
+    "GroupPhone.dc.html",
+    "Notes.dc.html",
+    "NotesPhone.dc.html",
+    "Note.dc.html",
+    "NotePhone.dc.html",
+    "Pending.dc.html",
+    "PendingPhone.dc.html",
+    "Annotations.dc.html",
+    "AnnotationsPhone.dc.html",
+    "Annotation.dc.html",
+    "AnnotationPhone.dc.html",
+    "Calendar.dc.html",
+    "CalendarPhone.dc.html",
+    "Dashboards.dc.html",
+    "DashboardsPhone.dc.html",
+    "Dashboard.dc.html",
+    "DashboardPhone.dc.html",
+    "Preview.dc.html",
+    "PreviewPhone.dc.html",
+    "Paper.dc.html",
+    "PaperPhone.dc.html",
+    "Account.dc.html",
+    "AccountPhone.dc.html",
+    "Screener.dc.html",
+    "ScreenerPhone.dc.html",
+    "Settings.dc.html",
+    "SettingsPhone.dc.html",
+    "Indicators.dc.html",
+    "IndicatorsPhone.dc.html",
+    "Ingest.dc.html",
+    "IngestPhone.dc.html",
+    "Risk.dc.html",
+    "RiskPhone.dc.html",
+    "Rss.dc.html",
+    "RssPhone.dc.html",
+    "Agents.dc.html",
+    "AgentsPhone.dc.html",
+    "Agent.dc.html",
+    "AgentPhone.dc.html",
+    "Missing.dc.html",
+    "MissingPhone.dc.html",
+    "Menu.dc.html",
+    "MenuPhone.dc.html",
+    "Palette.dc.html",
+    "PalettePhone.dc.html",
+    "Chat.dc.html",
+    "ChatPhone.dc.html",
+    "CreateStrategy.dc.html",
+    "CreateStrategyPhone.dc.html",
+    "NewTrade.dc.html",
+    "NewTradePhone.dc.html",
+    "Csv.dc.html",
+    "CsvPhone.dc.html",
+    "TradeNotes.dc.html",
+    "TradeNotesPhone.dc.html",
+    "RssNew.dc.html",
+    "RssNewPhone.dc.html",
+    "RssEdit.dc.html",
+    "RssEditPhone.dc.html",
+    "RssDelete.dc.html",
+    "RssDeletePhone.dc.html",
+    "AddAgent.dc.html",
+    "AddAgentPhone.dc.html",
+    "CreateTrigger.dc.html",
+    "CreateTriggerPhone.dc.html",
+    "Financial.dc.html",
+    "FinancialPhone.dc.html",
+    "StockNotes.dc.html",
+    "StockNotesPhone.dc.html",
+    "StockTrades.dc.html",
+    "StockTradesPhone.dc.html",
+    "NewNote.dc.html",
+    "NewNotePhone.dc.html",
+    "AgentSkills.dc.html",
+    "AgentSkillsPhone.dc.html",
+    "AgentGraph.dc.html",
+    "AgentGraphPhone.dc.html",
+    "ChartTools.dc.html",
+    "ChartToolsPhone.dc.html",
+    "AppHeader.dc.html",
+    "Positions.dc.html",
+    "RecentTrades.dc.html",
+    "RecentNotes.dc.html",
+    "RecentRuns.dc.html",
+    "NoteTabs.dc.html",
+    "StockTabs.dc.html",
+    "StrategyTabs.dc.html",
+    "Footer.dc.html",
+    "ChatButton.dc.html",
+    "StrategiesNav.dc.html",
+    "StockNav.dc.html",
+    "TradesNav.dc.html",
+    "GeneralNav.dc.html",
+    "StrategyRunsNav.dc.html",
+    "NotesNav.dc.html",
+    "MainNav.dc.html"
+  ],
+  "notes": {},
+  "designSystems": [
+    {
+      "title": "T-Rader",
+      "namespace": "trader",
+      "artifact": "t-rader/frontend/design-system",
+      "version": null,
+      "copiedAt": "2026-12-31T18:19:57.038Z"
+    },
+    {
+      "title": "@fohte/ui",
+      "namespace": "fohteui",
+      "artifact": "ui/design-system",
+      "version": null,
+      "copiedAt": "2026-12-31T18:19:57.038Z"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>フッター</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/fohtenet/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,700;1,400&amp;family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<footer class="fn-site fn-footer">
+<div class="fn-bar">
+<span class="fn-footer__text fn-footer__copy">© 2020 fohte</span>
+<div style="display: flex; align-items: center; gap: 16px">
+<button type="button" aria-label="Toggle theme" class="fn-footer__text">theme: {{theme}}</button>
+<a href="#" class="fn-footer__text">privacy_policy</a>
+</div>
+</div>
+</footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":1280,"height":61}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { theme: this.props.theme ?? 'dark' };
+  }
+}
+</script>
+</body>
+</html>

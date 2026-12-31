@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>一覧: カードの右に置く (iPhone)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/fohtenet/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,700;1,400&amp;family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&amp;display=swap">
+<style>
+body{margin:0}
+.g-head{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.g-side{grid-template-columns:minmax(0,1fr) 104px;column-gap:16px}
+.g-side>.g-wide{grid-column:1/-1}
+.g-side>.g-art{align-self:start}
+.g-art{display:block;width:100%;height:auto}
+.g-band{display:flex;align-items:center;justify-content:center;height:220px;padding:20px;border:1px solid #2a2a2a;background:linear-gradient(135deg,#0a0a0a 0%,#1a1a1a 100%)}
+.g-band img{height:100%;width:auto}
+.g-thumb{position:absolute;top:20px;right:20px;width:72px;height:auto}
+.g-row:has(.g-thumb) .fn-post__title{min-height:49px;padding-right:88px}
+.g-row{position:relative;display:flex;gap:16px;padding:20px}
+.g-row>.fn-post__body{flex:1;min-width:0;padding:0}
+.g-bg{position:absolute;right:12px;top:-10%;height:120%;width:auto;max-width:none;opacity:.25}
+@media (min-width:768px){.g-side{grid-template-columns:minmax(0,1fr) 180px;column-gap:32px}.g-side{grid-template-rows:1fr auto auto auto 1fr}.g-side>.g-wide{grid-column:1}.g-side>.fn-prompt{grid-row:2}.g-side>div{grid-row:3}.g-side>h1{grid-row:4}.g-side>.g-art{grid-column:2;grid-row:1/6;align-self:center}.g-band{height:320px;padding:24px}.g-thumb{position:static;flex:none;width:112px;align-self:center}.g-row:has(.g-thumb) .fn-post__title{min-height:0;padding-right:0}.g-row{gap:24px}}
+</style>
+</helmet>
+<div style="width: 100%"><dc-import name="ListTop" mode="thumb" hint-size="100%,844px"></dc-import></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

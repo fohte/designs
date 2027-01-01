@@ -13,18 +13,18 @@
 body{margin:0}
 </style>
 </helmet>
-<div style="width: 100%; min-height: 44px; display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; color: #fafafa; font-family: 'JetBrains Mono', 'IBM Plex Mono', monospace">
-<span aria-hidden="true" style="color: #ef4444; font-size: 12px; line-height: 20px; font-weight: 700; letter-spacing: -0.05em">###</span>
-<h3 style="margin: 0; display: flex; align-items: baseline; gap: 10px; font-size: 14px; line-height: 20px; font-weight: 700">{{label}}<sc-if value="{{hasCount}}" hint-placeholder-val="{{ true }}"><span style="font-size: 12px; line-height: 16px; font-weight: 400; color: #a1a1aa">{{count}}</span></sc-if></h3>
+<div style="width: 100%; min-height: 44px; display: flex; align-items: center; justify-content: space-between; color: {{color}}; font-family: 'JetBrains Mono', 'IBM Plex Mono', monospace">
+<h3 style="margin: 0; display: flex; align-items: baseline; gap: 10px; font-size: {{size}}; line-height: 20px; font-weight: {{weight}}">{{label}}<sc-if value="{{hasCount}}" hint-placeholder-val="{{ true }}"><span style="font-size: 12px; line-height: 16px; font-weight: 400; color: #71717a">{{count}}</span></sc-if></h3>
 <sc-if value="{{hasAction}}" hint-placeholder-val="{{ false }}"><button type="button" style="min-height: 44px; padding: 0; border: 0; background: transparent; color: #a1a1aa; font-family: inherit; font-size: 12px; line-height: 16px">{{action}}</button></sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"label":{"editor":"text","default":"subtasks"},"count":{"editor":"text","default":"1/3"},"action":{"editor":"text","default":""},"$preview":{"width":358,"height":44}}'>
+<script type="text/x-dc" data-dc-script data-props='{"label":{"editor":"text","default":"subtasks"},"count":{"editor":"text","default":"1/3"},"action":{"editor":"text","default":""},"look":{"editor":"enum","options":["plain","quiet"],"default":"plain"},"$preview":{"width":358,"height":44}}'>
 class Component extends DCLogic {
   renderVals() {
     const count = this.props.count ?? '1/3';
     const action = this.props.action ?? '';
-    return { label: this.props.label ?? 'subtasks', count, hasCount: count !== '', action, hasAction: action !== '' };
+    const quiet = this.props.look === 'quiet';
+    return { color: quiet ? '#a1a1aa' : '#fafafa', size: quiet ? '12px' : '14px', weight: quiet ? '500' : '700', label: this.props.label ?? 'subtasks', count, hasCount: count !== '', action, hasAction: action !== '' };
   }
 }
 </script>

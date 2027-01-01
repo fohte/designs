@@ -29,7 +29,7 @@ body{margin:0}
 class Component extends DCLogic {
   renderVals() {
     const e = (name, text, at) => ({ name, text, at, body: '', glyph: '·', mark: '#52525b', who: '#71717a', pad: '5px 0' });
-    const c = (name, text, at, body) => ({ name, text, at, body, glyph: '>', mark: '#ef4444', who: '#fafafa', pad: '14px 0' });
+    const c = (name, text, at, body) => ({ name, text, at, body, glyph: '', mark: '#52525b', who: '#fafafa', pad: '14px 0' });
     return {
       composer: this.props.composer !== false && this.props.composer !== 'false',
       items: this.props.empty === true || this.props.empty === 'true' ? [e('you', 'created this task', 'just now')] : [

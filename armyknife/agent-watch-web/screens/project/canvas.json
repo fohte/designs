@@ -364,7 +364,7 @@
     "Main.dc.html": {
       "x": 0,
       "y": -600,
-      "w": 2360,
+      "w": 2480,
       "h": 8000,
       "title": "仕様のまとめ",
       "page": "inbox"
@@ -1776,7 +1776,7 @@
     "NewSessionForm.dc.html": {
       "x": 0,
       "y": 7700,
-      "w": 740,
+      "w": 768,
       "h": 520,
       "title": "NewSessionForm",
       "page": "components"
@@ -4041,7 +4041,7 @@
     "NewSessionModelStates.dc.html": {
       "x": 0,
       "y": 31980,
-      "w": 2360,
+      "w": 2420,
       "h": 930,
       "page": "inbox",
       "title": "新しいセッション · Model の一覧の読み込みと失敗"
@@ -4049,18 +4049,10 @@
     "NewSessionStartFrom.dc.html": {
       "x": 0,
       "y": 36004,
-      "w": 3820,
-      "h": 1440,
-      "page": "inbox",
-      "title": "新しいセッション · Start from で main、既存の PR、ブランチから選ぶ"
-    },
-    "PhoneNewSessionStartFrom.dc.html": {
-      "x": 3900,
-      "y": 36004,
-      "w": 1660,
+      "w": 5620,
       "h": 1840,
       "page": "inbox",
-      "title": "iPhone · Start from で選ぶ"
+      "title": "新しいセッション · Start from で main、既存の PR、ブランチから選ぶ (右は iPhone)"
     },
     "StartFrom.dc.html": {
       "x": 2252,
@@ -4069,6 +4061,14 @@
       "h": 420,
       "page": "components",
       "title": "StartFrom"
+    },
+    "NewSessionVibe.dc.html": {
+      "x": 0,
+      "y": 38368,
+      "w": 4422,
+      "h": 1840,
+      "page": "inbox",
+      "title": "新しいセッション · Vibe を on にして始める (右は iPhone)"
     }
   },
   "order": [
@@ -4581,7 +4581,7 @@
     "StartFrom.dc.html",
     "NewSessionModelStates.dc.html",
     "NewSessionStartFrom.dc.html",
-    "PhoneNewSessionStartFrom.dc.html"
+    "NewSessionVibe.dc.html"
   ],
   "pages": [
     {
@@ -5323,6 +5323,14 @@
       "text": "新しいセッション · 既存の PR やブランチの続きから始める",
       "kind": "title1",
       "maxW": 5560,
+      "page": "inbox"
+    },
+    "rowNewSessionVibe": {
+      "x": 0,
+      "y": 38068,
+      "text": "新しいセッション · Vibe を on にした状態で始める",
+      "kind": "title1",
+      "maxW": 4422,
       "page": "inbox"
     }
   },

@@ -17,12 +17,12 @@ body{margin:0}
 <div style="flex: none; height: 54px; display: flex; align-items: center; gap: 12px; padding: 0 16px; border-bottom: 1px solid #2a2a2a"><span aria-hidden="true" style="color: #8b8b94; font-size: 17px">⌕</span><input aria-label="Jump to" value="{{query}}" style="flex: 1; min-width: 0; padding: 0; border: 0; outline: none; background: transparent; color: #fafafa; font-family: inherit; font-size: 16px"><kbd style="padding: 1px 6px; border: 1px solid #3f3f46; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #a1a1aa">esc</kbd></div>
 <div style="flex: none; height: 34px; display: flex; gap: 16px; padding: 0 16px; border-bottom: 1px solid #2a2a2a; font-size: 12.5px; white-space: nowrap"><sc-for list="{{scopes}}" as="s" hint-placeholder-count="5"><span style="display: flex; align-items: center; box-sizing: border-box; border-bottom: 2px solid {{s.u}}; color: {{s.c}}; font-weight: {{s.b}}">{{s.t}}</span></sc-for></div>
 <div style="flex: 1; min-height: 0; overflow: hidden; padding: 4px 0">
-<sc-if value="{{missing}}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 8px 16px 6px; color: #8b8b94">No results with <span style="color: #fafafa">billing</span></p></sc-if>
+<sc-if value="{{missing}}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 8px 16px 6px; color: #8b8b94">No results with <span style="color: #fafafa">billing</span>, <span style="color: #fafafa">invoice</span></p></sc-if>
 <sc-for list="{{groups}}" as="g" hint-placeholder-count="2">
 <sc-if value="{{g.title}}" hint-placeholder-val="{{ true }}"><h2 style="height: 28px; display: flex; align-items: center; margin: 0; padding: 0 16px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em; color: #8b8b94">{{g.title}}</h2></sc-if>
 <sc-for list="{{g.items}}" as="it" hint-placeholder-count="3">
 <sc-if value="{{it.isSession}}" hint-placeholder-val="{{ true }}"><dc-import name="SessionRow" s="{{ it }}" density="compact" hint-size="100%,69px"></dc-import></sc-if>
-<sc-if value="{{it.isOther}}" hint-placeholder-val="{{ false }}"><div style="min-height: 44px; box-sizing: border-box; display: grid; grid-template-columns: 16px minmax(0, 1fr); align-items: center; gap: 12px; padding: 5px 16px; background: {{it.bg}}"><span aria-hidden="true" style="color: #a1a1aa; text-align: center">{{it.glyph}}</span><div style="min-width: 0"><div style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #d4d4d8"><sc-for list="{{it.titleSeg}}" as="x" hint-placeholder-count="1"><span style="{{x.s}}">{{x.t}}</span></sc-for></div><div style="font-size: 11.5px; color: #8b8b94; white-space: nowrap; overflow: hidden; text-overflow: ellipsis"><sc-for list="{{it.subSeg}}" as="x" hint-placeholder-count="1"><span style="{{x.s}}">{{x.t}}</span></sc-for></div></div></div></sc-if>
+<sc-if value="{{it.isOther}}" hint-placeholder-val="{{ false }}"><div style="min-height: 44px; box-sizing: border-box; display: grid; grid-template-columns: 16px minmax(0, 1fr); align-items: center; gap: 6px; padding: 5px 16px; background: {{it.bg}}"><span aria-hidden="true" style="color: #a1a1aa; text-align: center">{{it.glyph}}</span><div style="min-width: 0"><div style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #d4d4d8"><sc-for list="{{it.titleSeg}}" as="x" hint-placeholder-count="1"><span style="{{x.s}}">{{x.t}}</span></sc-for></div><div style="font-size: 11.5px; color: #8b8b94; white-space: nowrap; overflow: hidden; text-overflow: ellipsis"><sc-for list="{{it.subSeg}}" as="x" hint-placeholder-count="1"><span style="{{x.s}}">{{x.t}}</span></sc-for></div></div></div></sc-if>
 </sc-for>
 </sc-for>
 </div>
@@ -33,9 +33,9 @@ body{margin:0}
 class Component extends DCLogic {
   renderVals() {
     // fields: words match in any order and across fields. kinds: the kind holding the best match comes first. task: matched on a linked task the row hides.
-    // state: matched on the state and the project. many: over 50 of a kind. missing: no row has every word. number: # narrows to tq tasks.
+    // state: matched on the state and the project. many: over 50 of a kind. missing: no row has every word. number: # narrows to tq tasks; the project they matched on goes last in the second line.
     const phone = this.props.form === 'phone', scene = this.props.scene ?? 'fields';
-    const query = { fields: 'pm example', kinds: 'restart all', task: 'バックアップ', state: 'waiting billing', many: 'example', missing: 'pm billing', number: '#20' }[scene];
+    const query = { fields: 'pm example', kinds: 'restart all', task: 'バックアップ', state: 'waiting billing', many: 'example', missing: 'pm billing invoice', number: '#20 billing' }[scene];
     const words = query.replace('#', '').split(' ');
     const seg = (t) => t.split(new RegExp('(' + words.join('|') + ')', 'i')).filter((x) => x !== '').map((x) => ({ t: x, s: words.includes(x.toLowerCase()) ? 'background: #52525b; color: #fafafa' : '' }));
     // extra: the fields SessionRow spells out only because they matched (roleText, stateText, projectText).
@@ -82,10 +82,10 @@ class Component extends DCLogic {
       many: [{ title: 'SESSIONS 50 of 132', items: [
         worker('再送の上限を決める', '5m', 'retry-limit'), worker('送信キューを分ける', '1h', 'split-queue'), worker('接続を使い回す', '3h', 'reuse-connection'), worker('記録の形を揃える', '8h', 'log-format'), worker('止め方を揃える', '1d', 'graceful-stop')
       ] }],
-      // The rows that match the words left after dropping billing.
+      // The rows that match the words left after dropping billing and invoice.
       missing: [{ title: 'SESSIONS', items: pm }, { title: 'TQ TASKS', items: [oth('#', 'tq-2071 PM の引き継ぎを整える', 'P1 · 1 session')] }],
       number: [{ title: 'TQ TASKS', items: [
-        oth('#', 'tq-2048 通知の信頼性を上げる', 'P1 · 3 sessions'), oth('#', 'tq-2050 配信チェックを入れる', 'P2 · 1 session'), oth('#', 'tq-2055 監視を整える', 'P3 · 2 sessions')
+        oth('#', 'tq-2048 通知の信頼性を上げる', 'P1 · 3 sessions · Billing'), oth('#', 'tq-2050 配信チェックを入れる', 'P2 · 1 session · Billing'), oth('#', 'tq-2055 監視を整える', 'P3 · 2 sessions · Billing')
       ] }]
     }[scene];
     groups.forEach((g, n) => g.items.forEach((i, m) => { i.bg = n + m === 0 ? '#2a2a2e' : 'transparent'; }));

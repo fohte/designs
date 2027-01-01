@@ -31,8 +31,8 @@ class Component extends DCLogic {
       ['task', '行に隠れている tq タスクに一致したら、行のタスクを入れ替える (2 行目)'],
       ['state', '状態は時間の左、project はブランチの右に、一致したときだけ足す'],
       ['many', '1 つの種類で 50 件を超えたら、見出しに数を出す'],
-      ['missing', 'billing に合うものがないので、残りの pm の結果を出す'],
-      ['number', '# で tq タスクに絞る']
+      ['missing', 'billing と invoice に合うものがないので、残りの pm の結果を出す'],
+      ['number', '# で tq タスクに絞る。タスクの project は、一致したときだけ 2 行目の右端に足す']
     ].map(([scene, label]) => ({ scene, label })) };
   }
 }

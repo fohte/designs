@@ -67,7 +67,7 @@ body{margin:0}
 <sc-if value="{{it.isPr}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><path d="M13 6h3a2 2 0 0 1 2 2v7"></path><line x1="6" x2="6" y1="9" y2="21"></line></svg></sc-if>
 <sc-if value="{{it.isIssue}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="1.5" fill="currentColor"></circle></svg></sc-if>
 </span>
-<div style="min-width: 0"><div style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #fafafa"><span style="font-family: 'JetBrains Mono', monospace; font-size: 0.92em">{{it.ref}}</span> {{it.title}}</div><div style="font-size: {{metaFs}}; color: #a1a1aa; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{it.sub}}</div></div>
+<div style="min-width: 0"><div style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #fafafa"><span style="font-family: 'JetBrains Mono', monospace; font-size: 0.92em">{{it.ref}}</span> <sc-for list="{{it.titleSeg}}" as="x" hint-placeholder-count="1"><span style="{{x.s}}">{{x.t}}</span></sc-for></div><div style="font-size: {{metaFs}}; color: #a1a1aa; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{it.sub}}</div></div>
 </div>
 </sc-if>
 <span style="display: flex; align-items: center; gap: 8px; padding-left: 8px; font-size: {{metaFs}}; white-space: nowrap">
@@ -118,8 +118,11 @@ class Component extends DCLogic {
     const link = step === 'link', sub = this.props.sub ?? '', early = this.props.early ?? '';
     const cond = this.props.cond ?? 'merged';
     const repo = 'example/service';
-    const ses = (o) => ({ isSession: true, isOther: false, s: { pad: phone ? '10px 0 10px 16px' : '6px 0 7px 16px', repo, ...o } });
-    const oth = (kind, ref, title, sub) => ({ isSession: false, isOther: true, isTask: kind === 'task', isPr: kind === 'pr', isIssue: kind === 'issue', ref, title, sub });
+    // The typed word gets a gray background wherever it matches, as in the rest of ⌘K.
+    const word = chosen && !early ? '再送' : '';
+    const seg = (t) => t.split(word ? new RegExp('(' + word + ')') : /$^/).filter((x) => x !== '').map((x) => ({ t: x, s: x === word ? 'background: #52525b; color: #fafafa' : '' }));
+    const ses = (o) => ({ isSession: true, isOther: false, s: { hit: word ? [word] : [], pad: phone ? '10px 0 10px 16px' : '6px 0 7px 16px', repo, ...o } });
+    const oth = (kind, ref, title, sub) => ({ isSession: false, isOther: true, isTask: kind === 'task', isPr: kind === 'pr', isIssue: kind === 'issue', ref, titleSeg: seg(title), sub });
     const I = {
       t58: oth('task', 'tq-58', '再送キューを作り直す', 'tq task · P1 · subtask of tq-2048 · waits until it is closed'),
       p2051: oth('pr', 'PR #2051', '配信のリトライを直す', 'PR · service · CI running · waits until it is ' + cond),

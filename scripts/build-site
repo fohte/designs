@@ -33,7 +33,7 @@ cp "$tmp/package/LICENSE" "$out/licenses/openartifactsai-cli/LICENSE.txt"
 cp "$tmp/package/NOTICE" "$out/licenses/openartifactsai-cli/NOTICE.txt"
 
 # artboard は画像を /_blob/<id> で参照する。id が同じ asset は canvas をまたいで同じ画像
-git ls-files -- '*/project/assets/*' | jq -Rrn '
+git -c core.quotePath=false ls-files -- '*/project/assets/*' | jq -Rrn '
   [inputs | select(endswith("/index.json") | not) | {id: (split("/") | last | sub("\\.[^.]*$"; "")), path: .}]
   | unique_by(.id)[]
   | "/_blob/\(.id) /\(.path) 302"
@@ -48,7 +48,7 @@ for file in "${canvases[@]}"; do
   project=${file%/canvas.json}
 
   # support.js は artboard からの相対 path で読まれるので、サブディレクトリにも置く
-  git ls-files -- "$project/*.dc.html" | sed 's|/[^/]*$||' | sort -u | while IFS= read -r dir; do
+  git -c core.quotePath=false ls-files -- "$project/*.dc.html" | sed 's|/[^/]*$||' | sort -u | while IFS= read -r dir; do
     cp "$tmp/package/vendor/type-server/support.js" "$out/$dir/support.js"
   done
 

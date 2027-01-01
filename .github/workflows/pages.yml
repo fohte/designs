@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      # secrets が渡らない fork からの PR では、生成だけを行う
+      # secrets が未設定のときや、secrets が渡らない fork からの PR では、生成だけを行う
       CLOUDFLARE_API_TOKEN_AVAILABLE: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

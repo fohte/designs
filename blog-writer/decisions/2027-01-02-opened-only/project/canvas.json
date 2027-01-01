@@ -1,0 +1,27 @@
+{
+  "v": 3,
+  "createdOnFiles": { "v": 1, "at": "2027-01-02T00:00:00Z" },
+  "title": "blog-writer 開いた記事だけを端末に置く",
+  "launch": { "view": "canvas", "page": "offline" },
+  "pages": [
+    { "id": "offline", "name": "オフラインの一覧" },
+    { "id": "search", "name": "検索" },
+    { "id": "wait", "name": "届くまでと失敗" },
+    { "id": "current", "name": "今の画面" }
+  ],
+  "boards": {
+    "offline-row.dc.html": { "x": 0, "y": 0, "w": 1100, "h": 620, "title": "PC その場に出す", "page": "offline" },
+    "offline-row-phone.dc.html": { "x": 1180, "y": 0, "w": 390, "h": 980, "title": "iPhone その場に出す", "page": "offline" },
+    "offline-group.dc.html": { "x": 1650, "y": 0, "w": 1100, "h": 690, "title": "PC 開ける記事を先に出す", "page": "offline" },
+    "offline-group-phone.dc.html": { "x": 2830, "y": 0, "w": 390, "h": 1060, "title": "iPhone 開ける記事を先に出す", "page": "offline" },
+    "search-group.dc.html": { "x": 0, "y": 0, "w": 1262, "h": 1680, "title": "本文の一致を下に分ける (PC / iPhone)", "page": "search" },
+    "search-mix.dc.html": { "x": 1342, "y": 0, "w": 1262, "h": 1540, "title": "1 つの一覧に混ぜる (PC / iPhone)", "page": "search" },
+    "counts-notice.dc.html": { "x": 0, "y": 0, "w": 1262, "h": 600, "title": "数の失敗を知らせる (PC / iPhone)", "page": "wait" },
+    "counts-quiet.dc.html": { "x": 1342, "y": 0, "w": 1262, "h": 570, "title": "数の失敗を知らせない (PC / iPhone)", "page": "wait" },
+    "opening.dc.html": { "x": 0, "y": 620, "w": 1262, "h": 1110, "title": "この端末にない記事を開いたとき (PC / iPhone)", "page": "wait" },
+    "duplicating.dc.html": { "x": 1342, "y": 620, "w": 1262, "h": 860, "title": "この端末にない記事を複製したとき (PC / iPhone)", "page": "wait" },
+    "opened-only-current.dc.html": { "x": 0, "y": 0, "w": 1100, "h": 620, "title": "PC 今のオフラインの一覧", "page": "current" },
+    "opened-only-current-phone.dc.html": { "x": 1180, "y": 0, "w": 390, "h": 980, "title": "iPhone 今のオフラインの一覧", "page": "current" }
+  },
+  "order": ["offline-row.dc.html", "offline-row-phone.dc.html", "offline-group.dc.html", "offline-group-phone.dc.html", "search-group.dc.html", "search-mix.dc.html", "counts-notice.dc.html", "counts-quiet.dc.html", "opening.dc.html", "duplicating.dc.html", "opened-only-current.dc.html", "opened-only-current-phone.dc.html"]
+}

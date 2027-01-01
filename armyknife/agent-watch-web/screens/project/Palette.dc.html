@@ -40,7 +40,7 @@ body{margin:0}
 <sc-if value="{{it.isOther}}" hint-placeholder-val="{{ false }}">
 <div role="option" aria-selected="{{it.selected}}" style="min-height: 44px; box-sizing: border-box; display: grid; grid-template-columns: 16px 1fr; align-items: center; gap: 12px; padding: 5px 16px; background: {{it.bg}}">
 <span aria-hidden="true" style="color: #a1a1aa; text-align: center">{{it.glyph}}</span>
-<div style="min-width: 0"><div style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #fafafa">{{it.title}}</div><div style="font-size: 11.5px; color: #a1a1aa; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{it.sub}}</div></div>
+<div style="min-width: 0"><div style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #fafafa"><sc-for list="{{it.titleSeg}}" as="x" hint-placeholder-count="1"><span style="{{x.s}}">{{x.t}}</span></sc-for></div><div style="font-size: 11.5px; color: #a1a1aa; white-space: nowrap; overflow: hidden; text-overflow: ellipsis"><sc-for list="{{it.subSeg}}" as="x" hint-placeholder-count="1"><span style="{{x.s}}">{{x.t}}</span></sc-for></div></div>
 </div>
 </sc-if>
 </sc-for>
@@ -75,7 +75,10 @@ class Component extends DCLogic {
       const on = first; first = false;
       return { ...o, selected: on ? 'true' : 'false', bg: on ? '#2a2a2e' : 'transparent' };
     };
-    const it = (glyph, title, sub) => pick({ isOther: true, isSession: false, glyph, title, sub });
+    // The typed word gets a gray background wherever it matches (the results while typing: PaletteSearch).
+    const word = tasks ? '20' : close ? 'close' : '';
+    const seg = (t) => t.split(word ? new RegExp('(' + word + ')', 'i') : /$^/).filter((x) => x !== '').map((x) => ({ t: x, s: x.toLowerCase() === word ? 'background: #52525b; color: #fafafa' : '' }));
+    const it = (glyph, title, sub) => pick({ isOther: true, isSession: false, glyph, titleSeg: seg(title), subSeg: seg(sub) });
     const ses = (status, unread, title, age, role, engine, taskRef, taskTitle, repo) =>
       pick({ isSession: true, isOther: false, pad: '6px 16px 7px', w: 680, status, unread, title, age, role, engine, taskRef, taskTitle, repo });
     // Close this session acts on the open conversation; only a Done session closes without asking.

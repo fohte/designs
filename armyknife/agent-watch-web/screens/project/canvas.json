@@ -426,7 +426,7 @@
       "page": "palette"
     },
     "PaletteClose.dc.html": {
-      "x": 3040,
+      "x": 1520,
       "y": 300,
       "w": 1440,
       "h": 900,
@@ -442,11 +442,11 @@
       "page": "palette"
     },
     "PaletteQuery.dc.html": {
-      "x": 1520,
+      "x": 10060,
       "y": 300,
-      "w": 1440,
-      "h": 900,
-      "title": "⌘K · # で tq タスクに絞る",
+      "w": 7660,
+      "h": 620,
+      "title": "⌘K · 打っているあいだの結果 (PC、iPhone)",
       "page": "palette"
     },
     "PhoneActionActivity.dc.html": {
@@ -3846,7 +3846,7 @@
       "page": "inbox"
     },
     "PaletteTaskActions.dc.html": {
-      "x": 4560,
+      "x": 3040,
       "y": 300,
       "w": 1440,
       "h": 900,
@@ -3854,7 +3854,7 @@
       "page": "palette"
     },
     "PhonePaletteTaskActions.dc.html": {
-      "x": 6080,
+      "x": 4560,
       "y": 300,
       "w": 390,
       "h": 844,
@@ -3862,23 +3862,15 @@
       "page": "palette"
     },
     "PaletteTaskSessions.dc.html": {
-      "x": 6550,
+      "x": 5030,
       "y": 300,
-      "w": 1440,
+      "w": 1910,
       "h": 900,
-      "title": "⌘K · tq タスクの行で ↵ を押した · そのセッションの一覧に変わる",
-      "page": "palette"
-    },
-    "PhonePaletteTaskSessions.dc.html": {
-      "x": 8070,
-      "y": 300,
-      "w": 390,
-      "h": 844,
-      "title": "iPhone · tq タスクの行を押した",
+      "title": "⌘K · tq タスクの行で ↵ を押した · そのセッションの一覧に変わる (PC、iPhone)",
       "page": "palette"
     },
     "PaletteSessionActions.dc.html": {
-      "x": 8540,
+      "x": 7020,
       "y": 300,
       "w": 1440,
       "h": 900,
@@ -4015,7 +4007,7 @@
       "page": "conversation"
     },
     "PaletteCommands.dc.html": {
-      "x": 10060,
+      "x": 8540,
       "y": 300,
       "w": 1440,
       "h": 900,
@@ -4069,6 +4061,14 @@
       "h": 1840,
       "page": "inbox",
       "title": "新しいセッション · Vibe を on にして始める (右は iPhone)"
+    },
+    "PaletteSearch.dc.html": {
+      "x": 2392,
+      "y": 9280,
+      "w": 680,
+      "h": 480,
+      "title": "PaletteSearch",
+      "page": "components"
     }
   },
   "order": [
@@ -4557,7 +4557,7 @@
     "PaletteTaskActions.dc.html",
     "PhonePaletteTaskActions.dc.html",
     "PaletteTaskSessions.dc.html",
-    "PhonePaletteTaskSessions.dc.html",
+    "PaletteSearch.dc.html",
     "PaletteSessionActions.dc.html",
     "PeerMessage.dc.html",
     "OwnMessageTicks.dc.html",
@@ -4744,9 +4744,9 @@
     "rowPaletteBasic": {
       "x": 0,
       "y": 0,
-      "text": "⌘K · 開く、# で絞る、Close this session、→ で操作を選ぶ",
+      "text": "⌘K · 開く、→ で操作を選ぶ、↵ でセッションの一覧に変える、打って探す",
       "kind": "title1",
-      "maxW": 9980,
+      "maxW": 17720,
       "page": "palette"
     },
     "rowPaletteNewSession": {

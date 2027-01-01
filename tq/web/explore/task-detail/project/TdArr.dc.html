@@ -16,7 +16,7 @@ body{margin:0}
 <div style="width: 100%; display: flex; flex-direction: column; gap: {{gap}}; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', sans-serif; font-size: 14px; line-height: 20px">
 <sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
 <section style="{{g.wrap}}">
-<sc-if value="{{g.head}}" hint-placeholder-val="{{ true }}"><div style="{{g.headStyle}}"><span style="{{g.nameStyle}}">{{g.name}}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 16px; color: #71717a">{{g.count}}</span><sc-if value="{{g.bar}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="flex: none; width: 64px; height: 2px; margin-left: auto; background: #2a2a2a"><span style="display: block; width: {{g.bar}}; height: 2px; background: #a1a1aa"></span></span></sc-if><sc-if value="{{g.more}}" hint-placeholder-val="{{ false }}"><button type="button" aria-label="{{g.more}}" style="{{g.moreStyle}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"></path></svg></button></sc-if></div></sc-if>
+<sc-if value="{{g.head}}" hint-placeholder-val="{{ true }}"><div style="{{g.headStyle}}"><span style="{{g.nameStyle}}">{{g.name}}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 16px; color: #71717a">{{g.count}}</span><sc-if value="{{g.bar}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="{{g.barStyle}}"><span style="display: block; width: {{g.bar}}; height: 2px; background: #a1a1aa"></span></span></sc-if><sc-if value="{{g.more}}" hint-placeholder-val="{{ false }}"><button type="button" aria-label="{{g.more}}" style="{{g.moreStyle}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"></path></svg></button></sc-if></div></sc-if>
 <div style="{{g.body}}">
 <sc-for list="{{g.rows}}" as="r" hint-placeholder-count="3">
 <div style="{{r.wrap}}">
@@ -54,7 +54,7 @@ body{margin:0}
 </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"part":{"editor":"enum","options":["steps","links","log"],"default":"links"},"layout":{"editor":"enum","options":["box","focus","label"],"default":"box"},"dense":{"editor":"boolean","default":false},"composer":{"editor":"boolean","default":false},"$preview":{"width":358,"height":760}}'>
+<script type="text/x-dc" data-dc-script data-props='{"part":{"editor":"enum","options":["steps","links","log"],"default":"links"},"layout":{"editor":"enum","options":["box","focus","label","mix","mixcol"],"default":"box"},"dense":{"editor":"boolean","default":false},"composer":{"editor":"boolean","default":false},"$preview":{"width":358,"height":760}}'>
 const I = {
   todo: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18',
   done: 'M20 6 9 17l-5-5',
@@ -97,7 +97,7 @@ const LINKS = [
     { icon: I.issue, tone: '#c3e88d', title: 'returnTo を保持するオプションがほしい', meta: [M('auth-lib#45'), M('until closed ▾', G)] },
   ] },
   { name: 'github', count: '1', rows: [
-    { icon: I.issue, tone: '#f07178', title: '再ログインするとトップページに戻される', meta: [M('web#198'), M('notify closed, comments ▾', G)], side: 'web#198' },
+    { icon: I.issue, tone: '#f07178', title: '再ログインするとトップページに戻される', meta: [M('web#198'), M('notify closed, comments ▾', G)], side: 'web#198', stack: true },
   ] },
   { name: 'pages', count: '3', rows: [
     { icon: I.page, tone: G, title: '調査メモ', side: '2h ago', flat: true },
@@ -110,9 +110,14 @@ const LINKS = [
     { more: '', icon: I.done, tone: '#c792ea', on: true, title: 'セッション期限を延ばす', meta: [M('#118'), M('mentioned here')], side: '#118' },
   ] },
 ];
+// 左の列に関係の名前を出す。行の右には番号を出さず、タイトルに幅を渡す
+const LINKS_MIX = [...LINKS.slice(0, 3),
+  { name: 'blocks', count: '1', rows: [{ ...LINKS[3].rows[0], side: '' }] },
+  { name: 'mentions', count: '5', foot: 'show 3 more', rows: LINKS[3].rows.slice(1).map((r) => ({ ...r, side: '' })) },
+];
 const SESSIONS = [{ name: 'sessions', count: '', rows: [
-  { icon: I.dot, fill: '#ef4444', tone: '#ef4444', title: 'リダイレクト修正', meta: [M('~/src/web', G), M('5m ago'), M('1h20m')], side: '5m ago', more: 'Open terminal', moreIcon: I.term },
-  { icon: I.dot, tone: '#71717a', title: '~/src/auth-lib', meta: [M('2d ago'), M('45m')], side: '2d ago', more: 'Open terminal', moreIcon: I.term },
+  { icon: I.dot, fill: '#ef4444', tone: '#ef4444', title: 'リダイレクト修正', meta: [M('~/src/web', G), M('5m ago'), M('1h20m')], side: '5m ago', wide: '~/src/web · 1h20m · 5m ago', more: 'Open terminal', moreIcon: I.term },
+  { icon: I.dot, tone: '#71717a', title: '~/src/auth-lib', meta: [M('2d ago'), M('45m')], side: '2d ago', wide: '45m · 2d ago', more: 'Open terminal', moreIcon: I.term },
 ] }];
 const LOG = [
   { name: 'you', text: 'created this task', at: 'Nov 2' },
@@ -128,55 +133,60 @@ class Component extends DCLogic {
     const layout = this.props.layout ?? 'box';
     const dense = this.props.dense === true || this.props.dense === 'true';
     const isBox = layout === 'box';
-    const isFocus = layout === 'focus';
-    const isLabel = layout === 'label';
+    const isMix = layout === 'mix' || layout === 'mixcol';
+    const isFocus = layout === 'focus' || isMix;
+    const isLabel = layout === 'label' || isMix;
     const isLinks = part === 'links';
     const aside = dense && isLinks;
     // 名前を左の列に置けるのは、本文の列が十分に広いか、名前が短い links のときだけ
-    const columns = isLabel && (dense || isLinks);
+    const columns = isLabel && (dense || isLinks || (isMix && part === 'log'));
     const labelW = aside ? '76px' : dense ? '120px' : '72px';
     const rowH = dense ? (isFocus ? '30px' : '36px') : isFocus ? '40px' : '44px';
     const py = dense ? (isFocus ? '5px' : '8px') : isFocus ? '10px' : '12px';
-    const source = part === 'steps' ? STEPS : isLinks ? LINKS : SESSIONS;
+    const source = part === 'steps' ? STEPS : isLinks ? (isMix ? LINKS_MIX : LINKS) : SESSIONS;
     const groups = source.map((g, gi) => {
       const major = g.major === true;
       const head = isBox ? g.name !== '' && (major || !isLinks) && part !== 'log'
-        : isFocus ? major || (part === 'steps' && g.name !== '')
+        : isFocus && !isMix ? major || (part === 'steps' && g.name !== '')
         : columns || (part === 'steps' && g.name !== '');
-      const ruled = isLabel && gi > 0;
-      const panel = isFocus && major;
-      const indent = isLabel && !columns && part === 'steps' ? '24px' : '0';
+      const panel = isFocus && major && layout !== 'mixcol';
+      const side = columns && !panel;
+      const ruled = isLabel && gi > 0 && !(layout === 'mix' && source[gi - 1].major);
+      const indent = isLabel && !isMix && !columns && part === 'steps' ? '24px' : '0';
       return {
-        name: g.name, count: g.count, head, bar: isLabel ? '' : (g.bar ?? ''), foot: g.foot ?? "", plus: g.plus ?? "", more: g.plus && g.name ? "Checklist actions" : "",
+        name: g.name, count: isMix && isLinks && !panel ? '' : g.count, head, bar: isLabel && !isMix ? '' : (g.bar ?? ''), barStyle: `flex: none; width: ${side ? '40px' : '64px'}; height: 2px; margin-left: ${side ? '0' : 'auto'}; background: #2a2a2a`, foot: g.foot ?? "", plus: g.plus ?? "", more: g.plus && g.name ? "Checklist actions" : "",
         wrap: isBox ? `border: 1px solid ${major ? '#52525b' : '#2a2a2a'}`
-          : panel ? 'padding: 4px 12px 8px; background: #141414; border-left: 2px solid #fafafa'
+          : panel ? `padding: 4px 12px 8px; background: #141414; border-left: 2px solid #fafafa${isMix ? '; margin-bottom: 8px' : ''}`
           : columns ? `display: flex; align-items: flex-start; padding: 4px 0; border-top: ${ruled ? '1px solid #1f1f1f' : '0'}`
           : isLabel ? `padding: 4px 0; border-top: ${ruled ? '1px solid #1f1f1f' : '0'}` : '',
         headStyle: isBox ? `min-height: 36px; padding: 0 12px; display: flex; align-items: center; gap: 10px; background: #141414; border-bottom: 1px solid #2a2a2a`
-          : columns ? `flex: none; width: ${labelW}; padding-top: ${dense ? '8px' : '12px'}; display: flex; flex-direction: column; gap: 2px`
+          : side && isMix ? `flex: none; box-sizing: border-box; width: ${labelW}; padding: ${py} 12px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px`
+          : side ? `flex: none; width: ${labelW}; padding-top: ${dense ? '8px' : '12px'}; display: flex; flex-direction: column; gap: 2px`
           : `min-height: ${dense ? '32px' : '40px'}; display: flex; align-items: center; gap: 10px`,
-        moreStyle: `flex: none; width: 36px; height: 28px; margin: 0 -10px 0 ${columns ? '-10px' : isLabel ? 'auto' : '-4px'}; padding: 0; display: flex; align-items: center; justify-content: center; border: 0; background: transparent; color: #52525b`,
-        nameStyle: columns ? `${MONO}; line-height: 20px; color: #a1a1aa; font-weight: 500` : isLinks ? `${MONO}; color: #fafafa; font-weight: 700` : 'font-weight: 700',
+        moreStyle: `flex: none; width: 36px; height: 28px; margin: 0 -10px 0 ${side && !isMix ? '-10px' : isLabel && !isMix ? 'auto' : '-4px'}; padding: 0; display: flex; align-items: center; justify-content: center; border: 0; background: transparent; color: #52525b`,
+        nameStyle: side ? `${MONO}; line-height: 20px; color: ${major && isMix ? '#fafafa' : G}; font-weight: ${major && isMix ? '700' : '500'}${isMix ? '; flex: 1 0 100%; overflow-wrap: anywhere' : ''}` : isLinks ? `${MONO}; color: #fafafa; font-weight: 700` : 'font-weight: 700',
         body: `min-width: 0; flex: 1; padding: ${isBox ? "0 12px" : "0"}; margin-left: ${indent}`,
         footStyle: `min-height: ${rowH}; width: 100%; padding: 0; border: 0; border-top: ${isBox ? '1px solid #1f1f1f' : '0'}; background: transparent; color: #71717a; text-align: left; ${MONO}`,
         rows: g.rows.map((r, i) => {
           const depth = r.depth ?? 0;
-          const meta = r.meta ?? [];
+          // PC の右側は狭いので、番号をタイトルの横に置くとタイトルが 3 行に折り返す
+          const stack = isMix && aside && r.stack === true;
+          const meta = stack ? r.meta.slice(0, 1) : (r.meta ?? []);
           // 強弱の案では、待ち以外の行を 1 行に詰める
-          const oneLine = r.flat === true || r.check === true || (isFocus && !major);
+          const oneLine = r.flat === true || r.check === true || (isFocus && !major && !stack);
           const strong = isFocus && (major || (r.check && depth === 0 && !r.on));
           const child = isFocus && depth > 0;
           const color = r.on ? '#71717a' : isFocus && !strong ? '#d4d4d8' : '#fafafa';
-          const narrow = aside || (!dense && isLinks && layout !== 'focus');
+          const narrow = aside || (!dense && isLinks && !panel);
           return {
             title: r.title, check: r.check === true, on: r.on === true, edge: r.on ? '#3f3f46' : '#71717a',
             icon: r.icon ?? '', tone: r.tone ?? G, fill: r.fill ?? 'none',
-            guides: Array.from({ length: depth }, () => ({ style: isLabel ? 'flex: none; width: 24px' : 'flex: none; align-self: stretch; width: 15px; margin-left: 8px; border-left: 1px solid #2a2a2a' })),
+            guides: Array.from({ length: depth }, () => ({ style: isLabel && !isMix ? 'flex: none; width: 24px' : 'flex: none; align-self: stretch; width: 15px; margin-left: 8px; border-left: 1px solid #2a2a2a' })),
             wrap: `display: flex; align-items: flex-start; border-top: ${isBox && i > 0 && depth === 0 ? '1px solid #1f1f1f' : '0'}`,
             titleStyle: `color: ${color}; font-weight: ${strong ? '700' : '400'}; text-decoration: ${r.on ? 'line-through' : 'none'}; overflow-wrap: anywhere${child ? '; font-size: 14px' : ''}`,
             sub: r.sub ?? '', subColor: child ? '#71717a' : G,
             meta, hasMeta: !oneLine && meta.length > 0,
-            side: oneLine ? (r.side ?? '') : '', sideColor: r.sideColor ?? '#71717a',
+            side: oneLine ? ((isMix && dense && r.wide) || (r.side ?? '')) : '', sideColor: r.sideColor ?? '#71717a',
             under: narrow ? (r.button ?? '') : '', button: narrow ? '' : (r.button ?? ''),
             more: r.more ?? 'More actions', moreIcon: r.moreIcon ?? I.more,
           };
@@ -191,6 +201,7 @@ class Component extends DCLogic {
         name: e.name, text: e.text, body: e.body ?? '', who: talk ? '#fafafa' : '#71717a', weight: talk ? '700' : '400',
         left: byTime ? (e.same ? ' ' : e.at) : '', right: byTime ? '' : e.at,
         wrap: boxed ? 'margin: 8px 0; border: 1px solid #2a2a2a'
+          : isMix ? `display: flex; padding: ${talk ? '10px 0' : e.same ? '0 0 6px' : '6px 0'}; border-top: ${e.same ? '0' : '1px solid #1f1f1f'}`
           : `display: flex; padding: ${talk ? (isFocus ? '16px 0' : '8px 0') : '2px 0'}; border-top: ${byTime && !e.same ? '1px solid #1f1f1f' : '0'}`,
         headStyle: `display: flex; gap: 12px; ${MONO}; line-height: 20px; color: #71717a${boxed ? '; padding: 6px 12px; background: #141414; border-bottom: 1px solid #2a2a2a' : isBox ? '; padding: 2px 12px' : ''}`,
         bodyStyle: `margin: 0; padding: ${boxed ? '10px 12px' : '4px 0 0'}; line-height: 24px; overflow-wrap: anywhere`,
@@ -198,7 +209,7 @@ class Component extends DCLogic {
     });
     return {
       groups, entries, rowH, py, labelW, isLog: part === 'log',
-      gap: isBox ? '12px' : isFocus ? '16px' : '0',
+      gap: isBox ? '12px' : isFocus && !isMix ? '16px' : '0',
       composer: part === 'log' && (this.props.composer === true || this.props.composer === 'true'),
       composerStyle: `min-height: 48px; margin-top: 12px; display: flex; align-items: center; ${isBox ? 'padding: 0 12px; border: 1px solid #2a2a2a' : 'border-top: 1px solid #2a2a2a; border-bottom: 1px solid #2a2a2a'}`,
     };

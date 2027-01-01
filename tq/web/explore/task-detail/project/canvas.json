@@ -1,0 +1,397 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2027-01-01T15:04:24Z"
+  },
+  "title": "tq タスク詳細の見直し",
+  "launch": {
+    "view": "canvas",
+    "page": "options"
+  },
+  "pages": [
+    {
+      "id": "options",
+      "name": "案"
+    },
+    {
+      "id": "parts",
+      "name": "部品"
+    }
+  ],
+  "boards": {
+    "task-detail-current.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "いま スマホ",
+      "page": "options"
+    },
+    "task-detail-current-pc.dc.html": {
+      "x": 470,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "いま PC",
+      "page": "options"
+    },
+    "PhoneSheet.dc.html": {
+      "x": 0,
+      "y": 1020,
+      "w": 390,
+      "h": 844,
+      "title": "属性を要約してシートで開く",
+      "page": "options",
+      "is_interactive": true
+    },
+    "PhoneSheetOpen.dc.html": {
+      "x": 470,
+      "y": 1020,
+      "w": 390,
+      "h": 844,
+      "title": "シートを開いた状態",
+      "page": "options"
+    },
+    "PhoneSheetFull.dc.html": {
+      "x": 940,
+      "y": 1020,
+      "w": 390,
+      "h": 3600,
+      "title": "全体",
+      "page": "options"
+    },
+    "PhoneTabs.dc.html": {
+      "x": 0,
+      "y": 4740,
+      "w": 390,
+      "h": 844,
+      "title": "4 つのタブに分ける",
+      "page": "options",
+      "is_interactive": true
+    },
+    "PhoneTabsChecklist.dc.html": {
+      "x": 470,
+      "y": 4740,
+      "w": 390,
+      "h": 844,
+      "title": "checklist タブ",
+      "page": "options"
+    },
+    "PhoneTabsRelated.dc.html": {
+      "x": 940,
+      "y": 4740,
+      "w": 390,
+      "h": 844,
+      "title": "related タブ",
+      "page": "options"
+    },
+    "PhoneTabsActivity.dc.html": {
+      "x": 1410,
+      "y": 4740,
+      "w": 390,
+      "h": 844,
+      "title": "activity タブ",
+      "page": "options"
+    },
+    "PhoneFold.dc.html": {
+      "x": 0,
+      "y": 5704,
+      "w": 390,
+      "h": 844,
+      "title": "次にやることを出し、ほかは 1 行に畳む",
+      "page": "options",
+      "is_interactive": true
+    },
+    "PhoneFoldFull.dc.html": {
+      "x": 470,
+      "y": 5704,
+      "w": 390,
+      "h": 1180,
+      "title": "全体",
+      "page": "options"
+    },
+    "PhoneFoldOpen.dc.html": {
+      "x": 940,
+      "y": 5704,
+      "w": 390,
+      "h": 1380,
+      "title": "subtasks を開いた状態",
+      "page": "options"
+    },
+    "PcPlainTop.dc.html": {
+      "x": 0,
+      "y": 7204,
+      "w": 1440,
+      "h": 900,
+      "title": "PC も同じ部品でそろえる",
+      "page": "options"
+    },
+    "PcPlain.dc.html": {
+      "x": 1520,
+      "y": 7204,
+      "w": 1440,
+      "h": 2940,
+      "title": "PC 全体",
+      "page": "options"
+    },
+    "TdHeading.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 358,
+      "h": 44,
+      "title": "TdHeading",
+      "page": "parts"
+    },
+    "TdTitle.dc.html": {
+      "x": 438,
+      "y": 0,
+      "w": 358,
+      "h": 56,
+      "title": "TdTitle",
+      "page": "parts"
+    },
+    "TdBar.dc.html": {
+      "x": 876,
+      "y": 0,
+      "w": 390,
+      "h": 48,
+      "title": "TdBar",
+      "page": "parts"
+    },
+    "TdDock.dc.html": {
+      "x": 1346,
+      "y": 0,
+      "w": 390,
+      "h": 49,
+      "title": "TdDock",
+      "page": "parts"
+    },
+    "TdBody.dc.html": {
+      "x": 1816,
+      "y": 0,
+      "w": 334,
+      "h": 220,
+      "title": "TdBody",
+      "page": "parts"
+    },
+    "TdProps.dc.html": {
+      "x": 2230,
+      "y": 0,
+      "w": 358,
+      "h": 560,
+      "title": "TdProps",
+      "page": "parts"
+    },
+    "TdChecklists.dc.html": {
+      "x": 2668,
+      "y": 0,
+      "w": 358,
+      "h": 560,
+      "title": "TdChecklists",
+      "page": "parts"
+    },
+    "TdRows.dc.html": {
+      "x": 3106,
+      "y": 0,
+      "w": 358,
+      "h": 260,
+      "title": "TdRows",
+      "page": "parts"
+    },
+    "TdActivity.dc.html": {
+      "x": 3544,
+      "y": 0,
+      "w": 358,
+      "h": 420,
+      "title": "TdActivity",
+      "page": "parts"
+    },
+    "TabBar.dc.html": {
+      "x": 3982,
+      "y": 0,
+      "w": 390,
+      "h": 53,
+      "title": "TabBar",
+      "page": "parts"
+    },
+    "StatusLine.dc.html": {
+      "x": 4452,
+      "y": 0,
+      "w": 1240,
+      "h": 40,
+      "title": "StatusLine",
+      "page": "parts"
+    },
+    "TaskRow.dc.html": {
+      "x": 5772,
+      "y": 0,
+      "w": 800,
+      "h": 57,
+      "title": "TaskRow",
+      "page": "parts"
+    },
+    "TaskDetailHead.dc.html": {
+      "x": 6620,
+      "y": 0,
+      "w": 768,
+      "h": 420,
+      "title": "TaskDetailHead",
+      "page": "parts"
+    },
+    "TaskDetailChecklists.dc.html": {
+      "x": 7468,
+      "y": 0,
+      "w": 768,
+      "h": 700,
+      "title": "TaskDetailChecklists",
+      "page": "parts"
+    },
+    "TaskDetailPages.dc.html": {
+      "x": 8316,
+      "y": 0,
+      "w": 768,
+      "h": 420,
+      "title": "TaskDetailPages",
+      "page": "parts"
+    },
+    "TaskDetailSubtasks.dc.html": {
+      "x": 9164,
+      "y": 0,
+      "w": 768,
+      "h": 300,
+      "title": "TaskDetailSubtasks",
+      "page": "parts"
+    },
+    "TaskDetailGithub.dc.html": {
+      "x": 10012,
+      "y": 0,
+      "w": 768,
+      "h": 120,
+      "title": "TaskDetailGithub",
+      "page": "parts"
+    },
+    "TaskDetailDeps.dc.html": {
+      "x": 10860,
+      "y": 0,
+      "w": 768,
+      "h": 560,
+      "title": "TaskDetailDeps",
+      "page": "parts"
+    },
+    "TaskDetailLinked.dc.html": {
+      "x": 11708,
+      "y": 0,
+      "w": 768,
+      "h": 200,
+      "title": "TaskDetailLinked",
+      "page": "parts"
+    },
+    "TaskDetailSessions.dc.html": {
+      "x": 12556,
+      "y": 0,
+      "w": 768,
+      "h": 100,
+      "title": "TaskDetailSessions",
+      "page": "parts"
+    },
+    "TaskDetailActivity.dc.html": {
+      "x": 13404,
+      "y": 0,
+      "w": 768,
+      "h": 640,
+      "title": "TaskDetailActivity",
+      "page": "parts"
+    },
+    "Nav.dc.html": {
+      "x": 14252,
+      "y": 0,
+      "w": 200,
+      "h": 900,
+      "title": "Nav",
+      "page": "parts"
+    },
+    "TaskDetailSidebar.dc.html": {
+      "x": 14532,
+      "y": 0,
+      "w": 240,
+      "h": 1060,
+      "title": "TaskDetailSidebar",
+      "page": "parts"
+    },
+    "TaskDetailPhone.dc.html": {
+      "x": 14852,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "TaskDetailPhone",
+      "page": "parts"
+    },
+    "TaskDetail.dc.html": {
+      "x": 15322,
+      "y": 0,
+      "w": 1440,
+      "h": 3680,
+      "title": "TaskDetail",
+      "page": "parts"
+    }
+  },
+  "notes": {},
+  "order": [
+    "task-detail-current.dc.html",
+    "task-detail-current-pc.dc.html",
+    "PhoneSheet.dc.html",
+    "PhoneSheetOpen.dc.html",
+    "PhoneSheetFull.dc.html",
+    "PhoneTabs.dc.html",
+    "PhoneTabsChecklist.dc.html",
+    "PhoneTabsRelated.dc.html",
+    "PhoneTabsActivity.dc.html",
+    "PhoneFold.dc.html",
+    "PhoneFoldFull.dc.html",
+    "PhoneFoldOpen.dc.html",
+    "PcPlainTop.dc.html",
+    "PcPlain.dc.html",
+    "TdHeading.dc.html",
+    "TdTitle.dc.html",
+    "TdBar.dc.html",
+    "TdDock.dc.html",
+    "TdBody.dc.html",
+    "TdProps.dc.html",
+    "TdChecklists.dc.html",
+    "TdRows.dc.html",
+    "TdActivity.dc.html",
+    "TabBar.dc.html",
+    "StatusLine.dc.html",
+    "TaskRow.dc.html",
+    "TaskDetailHead.dc.html",
+    "TaskDetailChecklists.dc.html",
+    "TaskDetailPages.dc.html",
+    "TaskDetailSubtasks.dc.html",
+    "TaskDetailGithub.dc.html",
+    "TaskDetailDeps.dc.html",
+    "TaskDetailLinked.dc.html",
+    "TaskDetailSessions.dc.html",
+    "TaskDetailActivity.dc.html",
+    "Nav.dc.html",
+    "TaskDetailSidebar.dc.html",
+    "TaskDetailPhone.dc.html",
+    "TaskDetail.dc.html"
+  ],
+  "designSystems": [
+    {
+      "title": "tq",
+      "namespace": "tq",
+      "artifact": "tq/web/design-system",
+      "version": null,
+      "copiedAt": "2026-11-27T17:48:15Z"
+    },
+    {
+      "title": "@fohte/ui",
+      "namespace": "fohteui",
+      "artifact": "ui/design-system",
+      "version": null,
+      "copiedAt": "2026-11-27T17:48:15Z"
+    }
+  ]
+}

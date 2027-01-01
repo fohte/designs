@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>部品: 行 (サブタスク、ページ、GitHub、依存、関連、セッション)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 100%; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', sans-serif">
+<sc-for list="{{rows}}" as="row" hint-placeholder-count="3">
+<sc-if value="{{row.group}}" hint-placeholder-val="{{ false }}"><div style="padding: 8px 0 2px 24px; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 16px; color: #71717a">{{row.group}}</div></sc-if>
+<div style="display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: start">
+<span style="height: 20px; padding-top: {{py}}; display: flex; align-items: center; color: {{row.tone}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="{{row.fill}}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{row.icon}}"></path></svg></span>
+<div style="min-width: 0; padding: {{py}} 0; display: flex; flex-direction: column; gap: 2px">
+<a href="#" style="color: {{row.color}}; text-decoration: {{row.deco}}; font-size: 14px; line-height: 20px; overflow-wrap: anywhere; {{clamp}}">{{row.title}}</a>
+<div style="display: flex; flex-wrap: wrap; gap: 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 18px; color: #71717a"><sc-for list="{{row.meta}}" as="m" hint-placeholder-count="2"><span style="color: {{m.color}}; white-space: nowrap">{{m.text}}</span></sc-for></div>
+</div>
+<div style="display: flex; align-items: center; height: {{actH}}">
+<sc-if value="{{row.button}}" hint-placeholder-val="{{ false }}"><button type="button" style="height: 28px; margin-left: 12px; padding: 0 10px; border: 1px solid #2a2a2a; background: transparent; color: #a1a1aa; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 16px; font-weight: 500">{{row.button}}</button></sc-if>
+<sc-if value="{{row.more}}" hint-placeholder-val="{{ true }}"><button type="button" aria-label="{{row.more}}" style="width: 44px; height: {{actH}}; margin-right: -14px; display: flex; align-items: center; justify-content: center; border: 0; background: transparent; color: #71717a"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{row.moreIcon}}"></path></svg></button></sc-if>
+</div>
+</div>
+</sc-for>
+<sc-if value="{{add}}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; min-height: 44px; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 16px; color: #71717a">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"></path></svg>
+<button type="button" style="min-height: 44px; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left">{{add}}</button>
+<sc-if value="{{add2}}" hint-placeholder-val="{{ false }}"><button type="button" style="min-height: 44px; padding: 0; border: 0; background: transparent; color: inherit; font: inherit">{{add2}}</button></sc-if>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"kind":{"editor":"enum","options":["subtasks","pages","github","deps","linked","sessions","waits"],"default":"subtasks"},"dense":{"editor":"boolean","default":false},"$preview":{"width":358,"height":260}}'>
+const I = {
+  todo: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18',
+  done: 'M20 6 9 17l-5-5',
+  wait: 'M5 22h14M5 2h14M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2',
+  page: 'M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v4a2 2 0 0 0 2 2h4M16 13H8M16 17H8',
+  html: 'm18 16 4-4-4-4M6 8l-4 4 4 4M14.5 4l-5 16',
+  pr: 'M18 15a3 3 0 1 0 0 6a3 3 0 1 0 0-6M6 3a3 3 0 1 0 0 6a3 3 0 1 0 0-6M13 6h3a2 2 0 0 1 2 2v7M6 9v12',
+  issue: 'M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M12 11a1 1 0 1 0 0 2a1 1 0 1 0 0-2',
+  dot: 'M12 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10',
+  more: 'M5 12h.01M12 12h.01M19 12h.01',
+  term: 'm4 17 6-6-6-6M12 19h8',
+};
+const M = (text, color) => ({ text, color: color ?? '#71717a' });
+const WAIT = [
+  { icon: I.wait, tone: '#fafafa', title: 'デザインレビューの返事を待つ。ログイン画面の文言も一緒に確認してもらう。', meta: [M('follow up Nov 29', '#a1a1aa')], button: 'resolve' },
+  { icon: I.todo, tone: '#a1a1aa', title: '認証ライブラリを更新する', meta: [M('#120'), M('#backend'), M('work')] },
+  { icon: I.issue, tone: '#c3e88d', title: 'returnTo を保持するオプションがほしい', meta: [M('example-org/auth-lib#45'), M('until closed ▾', '#a1a1aa')] },
+];
+const DATA = {
+  subtasks: { add: 'add subtask', add2: 'link existing task', rows: [
+    { icon: I.todo, tone: '#a1a1aa', title: 'ログイン画面にリダイレクト先を渡す', meta: [M('#130'), M('Nov 27 → Nov 28', '#a1a1aa')] },
+    { icon: I.wait, tone: '#fafafa', title: 'Cookie 属性の見直し', meta: [M('#131'), M('見積もりの返信、follow up Mar 3', '#a1a1aa')] },
+    { icon: I.done, tone: '#c792ea', off: true, title: 'returnTo を検証する関数を切り出す', meta: [M('#129')] },
+  ] },
+  pages: { add: 'add page', rows: [
+    { icon: I.page, tone: '#a1a1aa', title: '調査メモ', meta: [M('2h ago')] },
+    { icon: I.html, tone: '#a1a1aa', title: 'リダイレクトの流れ', meta: [M('1d ago'), M('assistant-a')] },
+    { icon: I.page, tone: '#a1a1aa', title: 'リリース手順', meta: [M('Nov 20')] },
+  ] },
+  github: { add: 'link issue or PR', rows: [
+    { icon: I.pr, tone: '#c3e88d', title: 'ログイン後のリダイレクト先を復元する', meta: [M('example-org/web#212'), M('notify all ▾', '#a1a1aa')] },
+    { icon: I.issue, tone: '#f07178', title: '再ログインするとトップページに戻される', meta: [M('example-org/web#198'), M('notify closed, comments ▾', '#a1a1aa')] },
+  ] },
+  deps: { add: 'add blocker', rows: [
+    { group: 'blocked by', ...WAIT[0] }, WAIT[1], WAIT[2],
+    { group: 'subject PR waits', icon: I.pr, tone: '#c3e88d', title: 'レビュアーの返事を待つ', meta: [M('example-org/web#212'), M('follow up Nov 28', '#a1a1aa')], button: 'resolve' },
+    { group: 'blocking', more: '', icon: I.todo, tone: '#a1a1aa', title: 'ログイン導線の計測を入れる', meta: [M('#140'), M('#frontend'), M('会員サイト改修')] },
+  ] },
+  waits: { rows: [
+    ...WAIT,
+  ] },
+  linked: { rows: [
+    { group: 'mentions', more: '', icon: I.done, tone: '#c792ea', off: true, title: 'セッション期限を延ばす', meta: [M('#118'), M('#auth'), M('会員サイト改修')] },
+    { group: 'mentioned by', more: '', icon: I.todo, tone: '#a1a1aa', title: '問い合わせの多い不具合をまとめる', meta: [M('#102'), M('work')] },
+  ] },
+  sessions: { rows: [
+    { icon: I.dot, fill: '#ef4444', tone: '#ef4444', title: 'リダイレクト修正', meta: [M('~/src/web', '#a1a1aa'), M('5m ago'), M('1h20m')], more: 'Open terminal', moreIcon: I.term },
+    { icon: I.dot, tone: '#71717a', title: '~/src/auth-lib', meta: [M('2d ago'), M('45m')], more: 'Open terminal', moreIcon: I.term },
+  ] },
+};
+class Component extends DCLogic {
+  renderVals() {
+    const d = DATA[this.props.kind ?? 'subtasks'];
+    const dense = this.props.dense === true || this.props.dense === 'true';
+    return {
+      actH: dense ? "36px" : "44px",
+      py: dense ? '8px' : '12px',
+      clamp: this.props.kind === 'waits' ? 'display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden' : '',
+      add: d.add ?? '',
+      add2: d.add2 ?? '',
+      rows: d.rows.map((r) => ({
+        group: '', button: '', more: 'More actions', moreIcon: I.more, fill: 'none', ...r,
+        color: r.off ? '#71717a' : '#fafafa', deco: r.off ? 'line-through' : 'none',
+      })),
+    };
+  }
+}
+</script>
+</body>
+</html>

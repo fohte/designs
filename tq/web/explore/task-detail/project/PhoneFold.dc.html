@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>案: 次にやることを出し、ほかは 1 行に畳む</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 100%; height: {{h}}; overflow: hidden; display: flex; flex-direction: column; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', sans-serif">
+<dc-import name="TdBar" stuck="{{stuck}}" hint-size="100%,48px"></dc-import>
+<main onScroll="{{onScroll}}" style="flex: 1; min-height: 0; overflow-x: hidden; overflow-y: auto">
+<div style="padding: 12px 16px 24px">
+<dc-import name="TdTitle" hint-size="100%,56px"></dc-import>
+<div style="padding: 12px 0 0 24px"><dc-import name="TdBody" clamp="true" hint-size="100%,104px"></dc-import></div>
+
+<section style="margin: 0 -16px; padding: 4px 16px 8px; border-top: 1px solid #1f1f1f; background: #141414">
+<dc-import name="TdHeading" label="next" count="{{nextCount}}" hint-size="100%,44px"></dc-import>
+<dc-import name="TdRows" kind="waits" dense="true" hint-size="100%,140px"></dc-import>
+<sc-for list="{{next}}" as="n" hint-placeholder-count="3"><button type="button" role="checkbox" aria-checked="{{n.on}}" onClick="{{n.flip}}" style="width: 100%; min-height: 44px; padding: 0; display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: center; border: 0; background: transparent; color: {{n.color}}; font: inherit; font-size: 14px; line-height: 20px; text-align: left; text-decoration: {{n.deco}}; cursor: pointer"><span style="width: 16px; height: 16px; display: flex; align-items: center; justify-content: center; border: 1px solid {{n.border}}; color: #a1a1aa"><sc-if value="{{n.on}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></sc-if></span><span>{{n.text}}</span></button></sc-for>
+</section>
+
+<sc-for list="{{sections}}" as="s" hint-placeholder-count="9">
+<section style="margin: 0 -16px; padding: 0 16px; border-top: 1px solid #2a2a2a">
+<button type="button" aria-expanded="{{s.open}}" onClick="{{s.flip}}" style="width: 100%; min-height: 48px; padding: 0; display: grid; grid-template-columns: 24px auto minmax(0, 1fr) 16px; align-items: center; border: 0; background: transparent; color: #fafafa; font-family: 'JetBrains Mono', 'Hiragino Kaku Gothic ProN', monospace; font-size: 12px; line-height: 16px; text-align: left; cursor: pointer"><span aria-hidden="true" style="color: #ef4444; font-weight: 700; letter-spacing: -0.05em">###</span><span style="font-size: 14px; line-height: 20px; font-weight: 700">{{s.label}}</span><span style="min-width: 0; padding: 0 10px 0 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: right; color: #a1a1aa">{{s.brief}}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#71717a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{s.chev}}"></path></svg></button>
+<sc-if value="{{s.open}}" hint-placeholder-val="{{ false }}"><div style="padding-bottom: 12px">
+<sc-if value="{{s.isProps}}" hint-placeholder-val="{{ false }}"><div style="padding-left: 24px"><dc-import name="TdProps" hint-size="100%,560px"></dc-import></div></sc-if>
+<sc-if value="{{s.isChecks}}" hint-placeholder-val="{{ false }}"><dc-import name="TdChecklists" done="{{done}}" toggle="{{toggle}}" hint-size="100%,560px"></dc-import></sc-if>
+<sc-if value="{{s.kind}}" hint-placeholder-val="{{ false }}"><dc-import name="TdRows" kind="{{s.kind}}" hint-size="100%,200px"></dc-import></sc-if>
+<sc-if value="{{s.isActivity}}" hint-placeholder-val="{{ false }}"><dc-import name="TdActivity" composer="false" hint-size="100%,400px"></dc-import></sc-if>
+</div></sc-if>
+</section>
+</sc-for>
+<div style="margin: 0 -16px; padding: 16px 16px 0 40px; border-top: 1px solid #2a2a2a; color: #71717a; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 16px">opened Nov 2, updated 3h ago</div>
+</div>
+</main>
+<dc-import name="TdDock" hint-size="100%,49px"></dc-import>
+<dc-import name="TabBar" view="tasks" hint-size="100%,53px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"height":{"editor":"text","default":"844px"},"open":{"editor":"text","default":""},"$preview":{"width":390,"height":844}}'>
+const LEFT = [['rel', '相対パスのみ許可する'], ['e2e', 'E2E テストを追加する'], ['cookie', 'Cookie の属性を見直す'], ['staging', 'ステージングで確認する'], ['notice', '告知文を書く']];
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { stuck: false, open: Object.fromEntries((props.open ?? '').split(' ').filter(Boolean).map((k) => [k, true])), done: { state: true, scope: true } };
+  }
+  renderVals() {
+    const { done, stuck, open } = this.state;
+    const set = (ids, on) => this.setState((s) => ({ done: { ...s.done, ...Object.fromEntries(ids.map((i) => [i, on])) } }));
+    const n = Object.values(done).filter(Boolean).length;
+    let left = 0;
+    const next = LEFT.filter(([id]) => done[id] || ++left <= 2);
+    const S = (label, brief, kind) => ({ label, brief, kind: kind ?? '' });
+    return {
+      h: this.props.height ?? '844px',
+      stuck, done, toggle: set,
+      onScroll: (e) => { const s = e.currentTarget.scrollTop > 60; if (s !== this.state.stuck) this.setState({ stuck: s }); },
+      nextCount: "3 waiting, " + LEFT.filter(([id]) => !done[id]).length + " to do",
+      next: next.map(([id, text]) => { const on = !!done[id]; return { text, on, flip: () => set([id], !on), color: on ? '#71717a' : '#fafafa', deco: on ? 'line-through' : 'none', border: on ? '#3f3f46' : '#71717a' }; }),
+      sections: [
+        S('details', 'today, due Nov 28'),
+        S('checklists', n + '/7'),
+        S('pages', '3', 'pages'),
+        S('subtasks', '1/3', 'subtasks'),
+        S('github', '2', 'github'),
+        S('dependencies', 'blocked by 3', 'deps'),
+        S('linked tasks', '2', 'linked'),
+        S('sessions', '1 running', 'sessions'),
+        S('activity', 'you, 1h ago'),
+      ].map((s) => ({
+        ...s, open: !!open[s.label], chev: open[s.label] ? 'm6 9 6 6 6-6' : 'm9 18 6-6-6-6',
+        isProps: s.label === 'details', isChecks: s.label === 'checklists', isActivity: s.label === 'activity',
+        flip: () => this.setState((st) => ({ open: { ...st.open, [s.label]: !st.open[s.label] } })),
+      })),
+    };
+  }
+}
+</script>
+</body>
+</html>

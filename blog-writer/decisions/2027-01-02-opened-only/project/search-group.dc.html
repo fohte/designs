@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<title>記事一覧の検索 · 本文の一致を下に分ける (PC / iPhone)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#0a0a0a}
+a{color:#ef4444;text-decoration:none}a:hover{text-decoration:underline}
+.m{font-family:'JetBrains Mono','IBM Plex Mono',ui-monospace,monospace}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+p,h1,h2,h3,dl,dd,ol{margin:0}
+ol{padding:0;list-style:none}
+kbd{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;border:1px solid #2a2a2a;border-radius:2px;padding:0 4px;color:#a1a1aa;background:#141414}
+</style>
+</helmet>
+<div style="position: relative; width: 1262px; height: 1680px; box-sizing: border-box; overflow: hidden; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif"><div style="padding: 28px 32px; display: flex; gap: 48px; align-items: flex-start">
+<section style="flex: none; width: 760px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px"><span class="m" style="font-size: 12px; color: #a1a1aa">PC · 本文を探している間</span>
+<div style="border: 1px solid #2a2a2a; padding: 16px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex"><span style="display: flex; align-items: center; gap: 8px; border: 1px solid #2a2a2a; background: #141414; padding: 0 10px; flex: 1 1 280px; max-width: 360px; box-sizing: border-box; height: 34px; font-size: 14px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><span style="flex: 1; ">同期</span></span></div>
+<ul style="list-style: none; margin: 0; padding: 0; border-top: 1px solid #2a2a2a">
+<li style="border-bottom: 1px solid #2a2a2a; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; padding: 16px 8px"><span style="flex: 1 1 352px; min-width: 0; font-size: 16px; font-weight: 700; color: #fafafa">SQLite を CRDT で同期する個人用 PWA を作った</span><span class="m" style="font-size: 11px; color: #4ade80">提案 3</span><span class="m" style="font-size: 11px; color: #a1a1aa">メモ 11</span><span class="m" style="font-size: 11px; color: #a1a1aa; width: 112px; text-align: right">作成 11-02</span><button aria-label="記事の操作" style="border: 1px solid #a1a1aa; padding: 0 8px; font-size: 13px; ">⋯</button></li>
+</ul>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: 13px"><h3 style="font-size: 13px; color: #a1a1aa">本文に一致</h3><span class="m" role="status" style="font-size: 12px; color: #a1a1aa">◐ 検索中…</span></div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px"><span class="m" style="font-size: 12px; color: #a1a1aa">PC · 本文の一致が届いたあと</span>
+<div style="border: 1px solid #2a2a2a; padding: 16px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex"><span style="display: flex; align-items: center; gap: 8px; border: 1px solid #2a2a2a; background: #141414; padding: 0 10px; flex: 1 1 280px; max-width: 360px; box-sizing: border-box; height: 34px; font-size: 14px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><span style="flex: 1; ">同期</span></span></div>
+<ul style="list-style: none; margin: 0; padding: 0; border-top: 1px solid #2a2a2a">
+<li style="border-bottom: 1px solid #2a2a2a; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; padding: 16px 8px"><span style="flex: 1 1 352px; min-width: 0; font-size: 16px; font-weight: 700; color: #fafafa">SQLite を CRDT で同期する個人用 PWA を作った</span><span class="m" style="font-size: 11px; color: #4ade80">提案 3</span><span class="m" style="font-size: 11px; color: #a1a1aa">メモ 11</span><span class="m" style="font-size: 11px; color: #a1a1aa; width: 112px; text-align: right">作成 11-02</span><button aria-label="記事の操作" style="border: 1px solid #a1a1aa; padding: 0 8px; font-size: 13px; ">⋯</button></li>
+</ul>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: 13px"><h3 style="font-size: 13px; color: #a1a1aa">本文に一致</h3></div>
+<ul style="list-style: none; margin: 0; padding: 0; border-top: 1px solid #2a2a2a">
+<li style="border-bottom: 1px solid #2a2a2a; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; padding: 16px 8px"><span style="flex: 1 1 352px; min-width: 0; font-size: 16px; font-weight: 700; color: #fafafa">PWA の更新を知らせる</span><span class="m" style="font-size: 11px; color: #a1a1aa">メモ 1</span><span class="m" style="font-size: 11px; color: #a1a1aa; width: 112px; text-align: right">作成 09-28</span><button aria-label="記事の操作" style="border: 1px solid #a1a1aa; padding: 0 8px; font-size: 13px; ">⋯</button></li>
+<li style="border-bottom: 1px solid #2a2a2a; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; padding: 16px 8px"><span style="flex: 1 1 352px; min-width: 0; font-size: 16px; font-weight: 700; color: #fafafa">個人用の Feature Flag を 100 行で作る</span><span class="m" style="font-size: 11px; color: #a1a1aa">メモ 4</span><span class="m" style="font-size: 11px; color: #a1a1aa; width: 112px; text-align: right">作成 10-05</span><button aria-label="記事の操作" style="border: 1px solid #a1a1aa; padding: 0 8px; font-size: 13px; ">⋯</button></li>
+</ul>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px"><span class="m" style="font-size: 12px; color: #a1a1aa">PC · 本文を検索できなかったとき</span>
+<div style="border: 1px solid #2a2a2a; padding: 16px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex"><span style="display: flex; align-items: center; gap: 8px; border: 1px solid #2a2a2a; background: #141414; padding: 0 10px; flex: 1 1 280px; max-width: 360px; box-sizing: border-box; height: 34px; font-size: 14px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><span style="flex: 1; ">同期</span></span></div>
+<ul style="list-style: none; margin: 0; padding: 0; border-top: 1px solid #2a2a2a">
+<li style="border-bottom: 1px solid #2a2a2a; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; padding: 16px 8px"><span style="flex: 1 1 352px; min-width: 0; font-size: 16px; font-weight: 700; color: #fafafa">SQLite を CRDT で同期する個人用 PWA を作った</span><span class="m" style="font-size: 11px; color: #4ade80">提案 3</span><span class="m" style="font-size: 11px; color: #a1a1aa">メモ 11</span><span class="m" style="font-size: 11px; color: #a1a1aa; width: 112px; text-align: right">作成 11-02</span><button aria-label="記事の操作" style="border: 1px solid #a1a1aa; padding: 0 8px; font-size: 13px; ">⋯</button></li>
+</ul>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: 13px"><h3 style="font-size: 13px; color: #a1a1aa">本文に一致</h3><span role="alert" style="font-size: 13px"><span class="m" style="color: #ef4444">!</span> 本文を検索できませんでした。</span><span style="font-size: 13px; color: #a1a1aa; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap">もう一度検索</span></div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px"><span class="m" style="font-size: 12px; color: #a1a1aa">PC · オフライン</span>
+<div style="border: 1px solid #2a2a2a; padding: 16px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex"><span style="display: flex; align-items: center; gap: 8px; border: 1px solid #2a2a2a; background: #141414; padding: 0 10px; flex: 1 1 280px; max-width: 360px; box-sizing: border-box; height: 34px; font-size: 14px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><span style="flex: 1; ">同期</span></span></div>
+<ul style="list-style: none; margin: 0; padding: 0; border-top: 1px solid #2a2a2a">
+<li style="border-bottom: 1px solid #2a2a2a; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; padding: 16px 8px"><span style="flex: 1 1 352px; min-width: 0; font-size: 16px; font-weight: 700; color: #fafafa">SQLite を CRDT で同期する個人用 PWA を作った</span><span class="m" style="font-size: 11px; color: #4ade80">提案 3</span><span class="m" style="font-size: 11px; color: #a1a1aa">メモ 11</span><span class="m" style="font-size: 11px; color: #a1a1aa; width: 112px; text-align: right">作成 11-02</span><button aria-label="記事の操作" style="border: 1px solid #a1a1aa; padding: 0 8px; font-size: 13px; ">⋯</button></li>
+</ul>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: 13px"><h3 style="font-size: 13px; color: #a1a1aa">本文に一致</h3><span style="font-size: 12px; color: #a1a1aa">オフラインのため、この端末で開いた記事だけを探しました。</span></div>
+<ul style="list-style: none; margin: 0; padding: 0; border-top: 1px solid #2a2a2a">
+<li style="border-bottom: 1px solid #2a2a2a; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; padding: 16px 8px"><span style="flex: 1 1 352px; min-width: 0; font-size: 16px; font-weight: 700; color: #fafafa">個人用の Feature Flag を 100 行で作る</span><span class="m" style="font-size: 11px; color: #a1a1aa">メモ 4</span><span class="m" style="font-size: 11px; color: #a1a1aa; width: 112px; text-align: right">作成 10-05</span><button aria-label="記事の操作" style="border: 1px solid #a1a1aa; padding: 0 8px; font-size: 13px; ">⋯</button></li>
+</ul>
+</div>
+</div>
+</section>
+<section style="flex: none; width: 390px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px"><span class="m" style="font-size: 12px; color: #a1a1aa">iPhone · 本文を探している間</span>
+<div style="border: 1px solid #2a2a2a; padding: 16px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex"><span style="display: flex; align-items: center; gap: 8px; border: 1px solid #2a2a2a; background: #141414; padding: 0 10px; flex: 1 1 280px; max-width: none; box-sizing: border-box; height: 44px; font-size: 16px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><span style="flex: 1; ">同期</span></span></div>
+<ul style="list-style: none; margin: 0; padding: 0; border-top: 1px solid #2a2a2a">
+<li style="border-bottom: 1px solid #2a2a2a; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; padding: 16px 8px"><span style="flex: 1 1 352px; min-width: 0; font-size: 16px; font-weight: 700; color: #fafafa">SQLite を CRDT で同期する個人用 PWA を作った</span><span class="m" style="font-size: 11px; color: #4ade80">提案 3</span><span class="m" style="font-size: 11px; color: #a1a1aa">メモ 11</span><span class="m" style="font-size: 11px; color: #a1a1aa; width: 112px; text-align: right">作成 11-02</span><button aria-label="記事の操作" style="border: 1px solid #a1a1aa; padding: 0 8px; font-size: 13px; min-width: 44px; min-height: 44px">⋯</button></li>
+</ul>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: 13px"><h3 style="font-size: 13px; color: #a1a1aa">本文に一致</h3><span class="m" role="status" style="font-size: 12px; color: #a1a1aa">◐ 検索中…</span></div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px"><span class="m" style="font-size: 12px; color: #a1a1aa">iPhone · 本文の一致が届いたあと</span>
+<div style="border: 1px solid #2a2a2a; padding: 16px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex"><span style="display: flex; align-items: center; gap: 8px; border: 1px solid #2a2a2a; background: #141414; padding: 0 10px; flex: 1 1 280px; max-width: none; box-sizing: border-box; height: 44px; font-size: 16px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><span style="flex: 1; ">同期</span></span></div>
+<ul style="list-style: none; margin: 0; padding: 0; border-top: 1px solid #2a2a2a">
+<li style="border-bottom: 1px solid #2a2a2a; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; padding: 16px 8px"><span style="flex: 1 1 352px; min-width: 0; font-size: 16px; font-weight: 700; color: #fafafa">SQLite を CRDT で同期する個人用 PWA を作った</span><span class="m" style="font-size: 11px; color: #4ade80">提案 3</span><span class="m" style="font-size: 11px; color: #a1a1aa">メモ 11</span><span class="m" style="font-size: 11px; color: #a1a1aa; width: 112px; text-align: right">作成 11-02</span><button aria-label="記事の操作" style="border: 1px solid #a1a1aa; padding: 0 8px; font-size: 13px; min-width: 44px; min-height: 44px">⋯</button></li>
+</ul>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: 13px"><h3 style="font-size: 13px; color: #a1a1aa">本文に一致</h3></div>
+<ul style="list-style: none; margin: 0; padding: 0; border-top: 1px solid #2a2a2a">
+<li style="border-bottom: 1px solid #2a2a2a; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; padding: 16px 8px"><span style="flex: 1 1 352px; min-width: 0; font-size: 16px; font-weight: 700; color: #fafafa">PWA の更新を知らせる</span><span class="m" style="font-size: 11px; color: #a1a1aa">メモ 1</span><span class="m" style="font-size: 11px; color: #a1a1aa; width: 112px; text-align: right">作成 09-28</span><button aria-label="記事の操作" style="border: 1px solid #a1a1aa; padding: 0 8px; font-size: 13px; min-width: 44px; min-height: 44px">⋯</button></li>
+<li style="border-bottom: 1px solid #2a2a2a; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; padding: 16px 8px"><span style="flex: 1 1 352px; min-width: 0; font-size: 16px; font-weight: 700; color: #fafafa">個人用の Feature Flag を 100 行で作る</span><span class="m" style="font-size: 11px; color: #a1a1aa">メモ 4</span><span class="m" style="font-size: 11px; color: #a1a1aa; width: 112px; text-align: right">作成 10-05</span><button aria-label="記事の操作" style="border: 1px solid #a1a1aa; padding: 0 8px; font-size: 13px; min-width: 44px; min-height: 44px">⋯</button></li>
+</ul>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px"><span class="m" style="font-size: 12px; color: #a1a1aa">iPhone · 本文を検索できなかったとき</span>
+<div style="border: 1px solid #2a2a2a; padding: 16px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex"><span style="display: flex; align-items: center; gap: 8px; border: 1px solid #2a2a2a; background: #141414; padding: 0 10px; flex: 1 1 280px; max-width: none; box-sizing: border-box; height: 44px; font-size: 16px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><span style="flex: 1; ">同期</span></span></div>
+<ul style="list-style: none; margin: 0; padding: 0; border-top: 1px solid #2a2a2a">
+<li style="border-bottom: 1px solid #2a2a2a; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; padding: 16px 8px"><span style="flex: 1 1 352px; min-width: 0; font-size: 16px; font-weight: 700; color: #fafafa">SQLite を CRDT で同期する個人用 PWA を作った</span><span class="m" style="font-size: 11px; color: #4ade80">提案 3</span><span class="m" style="font-size: 11px; color: #a1a1aa">メモ 11</span><span class="m" style="font-size: 11px; color: #a1a1aa; width: 112px; text-align: right">作成 11-02</span><button aria-label="記事の操作" style="border: 1px solid #a1a1aa; padding: 0 8px; font-size: 13px; min-width: 44px; min-height: 44px">⋯</button></li>
+</ul>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: 13px"><h3 style="font-size: 13px; color: #a1a1aa">本文に一致</h3><span role="alert" style="font-size: 13px"><span class="m" style="color: #ef4444">!</span> 本文を検索できませんでした。</span><span style="font-size: 13px; color: #a1a1aa; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap">もう一度検索</span></div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px"><span class="m" style="font-size: 12px; color: #a1a1aa">iPhone · オフライン</span>
+<div style="border: 1px solid #2a2a2a; padding: 16px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex"><span style="display: flex; align-items: center; gap: 8px; border: 1px solid #2a2a2a; background: #141414; padding: 0 10px; flex: 1 1 280px; max-width: none; box-sizing: border-box; height: 44px; font-size: 16px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><span style="flex: 1; ">同期</span></span></div>
+<ul style="list-style: none; margin: 0; padding: 0; border-top: 1px solid #2a2a2a">
+<li style="border-bottom: 1px solid #2a2a2a; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; padding: 16px 8px"><span style="flex: 1 1 352px; min-width: 0; font-size: 16px; font-weight: 700; color: #fafafa">SQLite を CRDT で同期する個人用 PWA を作った</span><span class="m" style="font-size: 11px; color: #4ade80">提案 3</span><span class="m" style="font-size: 11px; color: #a1a1aa">メモ 11</span><span class="m" style="font-size: 11px; color: #a1a1aa; width: 112px; text-align: right">作成 11-02</span><button aria-label="記事の操作" style="border: 1px solid #a1a1aa; padding: 0 8px; font-size: 13px; min-width: 44px; min-height: 44px">⋯</button></li>
+</ul>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: 13px"><h3 style="font-size: 13px; color: #a1a1aa">本文に一致</h3><span style="font-size: 12px; color: #a1a1aa">オフラインのため、この端末で開いた記事だけを探しました。</span></div>
+<ul style="list-style: none; margin: 0; padding: 0; border-top: 1px solid #2a2a2a">
+<li style="border-bottom: 1px solid #2a2a2a; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; padding: 16px 8px"><span style="flex: 1 1 352px; min-width: 0; font-size: 16px; font-weight: 700; color: #fafafa">個人用の Feature Flag を 100 行で作る</span><span class="m" style="font-size: 11px; color: #a1a1aa">メモ 4</span><span class="m" style="font-size: 11px; color: #a1a1aa; width: 112px; text-align: right">作成 10-05</span><button aria-label="記事の操作" style="border: 1px solid #a1a1aa; padding: 0 8px; font-size: 13px; min-width: 44px; min-height: 44px">⋯</button></li>
+</ul>
+</div>
+</div>
+</section>
+</div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1262,"height":1680}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body></html>

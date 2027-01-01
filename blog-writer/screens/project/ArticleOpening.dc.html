@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<title>この端末にない記事を開いたとき (PC / iPhone)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#0a0a0a}
+a{color:#ef4444;text-decoration:none}a:hover{text-decoration:underline}
+.m{font-family:'JetBrains Mono','IBM Plex Mono',ui-monospace,monospace}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+p,h1,h2,h3,dl,dd,ol{margin:0}
+ol{padding:0;list-style:none}
+kbd{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;border:1px solid #2a2a2a;border-radius:2px;padding:0 4px;color:#a1a1aa;background:#141414}
+</style>
+</helmet>
+<div style="position: relative; width: 1262px; height: 1110px; box-sizing: border-box; overflow: hidden; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif"><div style="padding: 28px 32px; display: flex; gap: 48px; align-items: flex-start">
+<section style="flex: none; width: 760px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px"><span class="m" style="font-size: 12px; color: #a1a1aa">PC · 本文が届くまで (タイトルも直せない)</span>
+<div style="border: 1px solid #2a2a2a; padding: 28px 30px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 28px; font-weight: 700; line-height: 1.4">SQLite を CRDT で同期する個人用 PWA を作った</span>
+<div role="status" aria-label="記事を開いています" style="display: flex; flex-direction: column; gap: 12px"><span aria-hidden="true" style="display: block; height: 16px; width: 60%; background: #1f1f1f"></span>
+<span aria-hidden="true" style="display: block; height: 16px; width: 100%; background: #1f1f1f"></span>
+<span aria-hidden="true" style="display: block; height: 16px; width: 92%; background: #1f1f1f"></span>
+<span aria-hidden="true" style="display: block; height: 16px; width: 80%; background: #1f1f1f"></span>
+<span aria-hidden="true" style="display: block; height: 16px; width: 66%; background: #1f1f1f"></span></div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px"><span class="m" style="font-size: 12px; color: #a1a1aa">PC · URL を直接開き、タイトルもまだ無いとき</span>
+<div style="border: 1px solid #2a2a2a; padding: 28px 30px; display: flex; flex-direction: column; gap: 14px">
+<span aria-hidden="true" style="display: block; height: 16px; width: 70%; background: #1f1f1f"></span>
+<div role="status" aria-label="記事を開いています" style="display: flex; flex-direction: column; gap: 12px"><span aria-hidden="true" style="display: block; height: 16px; width: 60%; background: #1f1f1f"></span>
+<span aria-hidden="true" style="display: block; height: 16px; width: 100%; background: #1f1f1f"></span>
+<span aria-hidden="true" style="display: block; height: 16px; width: 92%; background: #1f1f1f"></span>
+<span aria-hidden="true" style="display: block; height: 16px; width: 80%; background: #1f1f1f"></span>
+<span aria-hidden="true" style="display: block; height: 16px; width: 66%; background: #1f1f1f"></span></div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px"><span class="m" style="font-size: 12px; color: #a1a1aa">PC · 読み込めなかったとき</span>
+<div style="border: 1px solid #2a2a2a; padding: 28px 30px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 28px; font-weight: 700; line-height: 1.4">SQLite を CRDT で同期する個人用 PWA を作った</span>
+<div role="alert" style="border: 1px solid #fafafa; padding: 12px 14px; font-size: 13px; line-height: 1.8; display: flex; flex-direction: column; gap: 10px; align-items: flex-start"><span><span class="m" style="color: #ef4444">!</span> 記事を読み込めませんでした。</span><button style="border: 1px solid #a1a1aa; font-size: 13px; padding: 8px 15px">もう一度読み込む</button></div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px"><span class="m" style="font-size: 12px; color: #a1a1aa">PC · オフライン</span>
+<div style="border: 1px solid #2a2a2a; padding: 28px 30px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 28px; font-weight: 700; line-height: 1.4">SQLite を CRDT で同期する個人用 PWA を作った</span>
+<div role="status" style="border: 1px solid #2a2a2a; background: #141414; padding: 12px 14px; font-size: 13px; line-height: 1.8; color: #a1a1aa"><span style="color: #fafafa">オフラインです。</span>この記事は、まだこの端末にありません。つながったら読み込みます。</div>
+</div>
+</div>
+</section>
+<section style="flex: none; width: 390px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px"><span class="m" style="font-size: 12px; color: #a1a1aa">iPhone · 本文が届くまで (タイトルも直せない)</span>
+<div style="border: 1px solid #2a2a2a; padding: 20px 16px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 22px; font-weight: 700; line-height: 1.4">SQLite を CRDT で同期する個人用 PWA を作った</span>
+<div role="status" aria-label="記事を開いています" style="display: flex; flex-direction: column; gap: 12px"><span aria-hidden="true" style="display: block; height: 16px; width: 60%; background: #1f1f1f"></span>
+<span aria-hidden="true" style="display: block; height: 16px; width: 100%; background: #1f1f1f"></span>
+<span aria-hidden="true" style="display: block; height: 16px; width: 92%; background: #1f1f1f"></span>
+<span aria-hidden="true" style="display: block; height: 16px; width: 80%; background: #1f1f1f"></span>
+<span aria-hidden="true" style="display: block; height: 16px; width: 66%; background: #1f1f1f"></span></div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px"><span class="m" style="font-size: 12px; color: #a1a1aa">iPhone · URL を直接開き、タイトルもまだ無いとき</span>
+<div style="border: 1px solid #2a2a2a; padding: 20px 16px; display: flex; flex-direction: column; gap: 14px">
+<span aria-hidden="true" style="display: block; height: 16px; width: 70%; background: #1f1f1f"></span>
+<div role="status" aria-label="記事を開いています" style="display: flex; flex-direction: column; gap: 12px"><span aria-hidden="true" style="display: block; height: 16px; width: 60%; background: #1f1f1f"></span>
+<span aria-hidden="true" style="display: block; height: 16px; width: 100%; background: #1f1f1f"></span>
+<span aria-hidden="true" style="display: block; height: 16px; width: 92%; background: #1f1f1f"></span>
+<span aria-hidden="true" style="display: block; height: 16px; width: 80%; background: #1f1f1f"></span>
+<span aria-hidden="true" style="display: block; height: 16px; width: 66%; background: #1f1f1f"></span></div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px"><span class="m" style="font-size: 12px; color: #a1a1aa">iPhone · 読み込めなかったとき</span>
+<div style="border: 1px solid #2a2a2a; padding: 20px 16px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 22px; font-weight: 700; line-height: 1.4">SQLite を CRDT で同期する個人用 PWA を作った</span>
+<div role="alert" style="border: 1px solid #fafafa; padding: 12px 14px; font-size: 13px; line-height: 1.8; display: flex; flex-direction: column; gap: 10px; align-items: flex-start"><span><span class="m" style="color: #ef4444">!</span> 記事を読み込めませんでした。</span><button style="border: 1px solid #a1a1aa; font-size: 13px; padding: 8px 15px">もう一度読み込む</button></div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px"><span class="m" style="font-size: 12px; color: #a1a1aa">iPhone · オフライン</span>
+<div style="border: 1px solid #2a2a2a; padding: 20px 16px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 22px; font-weight: 700; line-height: 1.4">SQLite を CRDT で同期する個人用 PWA を作った</span>
+<div role="status" style="border: 1px solid #2a2a2a; background: #141414; padding: 12px 14px; font-size: 13px; line-height: 1.8; color: #a1a1aa"><span style="color: #fafafa">オフラインです。</span>この記事は、まだこの端末にありません。つながったら読み込みます。</div>
+</div>
+</div>
+</section>
+</div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1262,"height":1110}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body></html>

@@ -19,8 +19,8 @@ body{margin:0}
 <span style="font-size: 12px; line-height: 16px; color: #71717a">{{row.label}}</span>
 <sc-if value="{{row.plan}}" hint-placeholder-val="{{ false }}">
 <span style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px">
-<span role="group" aria-label="Plan" style="display: flex; padding: 1px; border: 1px solid #2a2a2a; background: #141414; font-size: 12px; line-height: 16px"><button type="button" aria-pressed="false" style="{{segOff}}">none</button><button type="button" aria-pressed="true" style="{{segOn}}">today</button><button type="button" aria-pressed="false" style="{{segOff}}">this week</button></span>
-<span style="font-size: 12px; line-height: 16px; color: #a1a1aa">2nd of 5</span>
+<span role="group" aria-label="Plan" style="display: flex; padding: 1px; border: 1px solid #2a2a2a; background: #141414; font-size: 12px; line-height: 16px"><button type="button" aria-pressed="{{empty}}" style="{{segNone}}">none</button><button type="button" aria-pressed="{{filled}}" style="{{segToday}}">today</button><button type="button" aria-pressed="false" style="{{segOff}}">this week</button></span>
+<sc-if value="{{filled}}" hint-placeholder-val="{{ true }}"><span style="font-size: 12px; line-height: 16px; color: #a1a1aa">2nd of 5</span></sc-if>
 </span>
 </sc-if>
 <sc-if value="{{row.tags}}" hint-placeholder-val="{{ false }}">
@@ -31,20 +31,21 @@ body{margin:0}
 </sc-if>
 </div>
 </sc-for>
-<div style="min-height: {{rowH}}; display: grid; grid-template-columns: {{labelW}} minmax(0, 1fr); align-items: start">
+<sc-if value="{{filled}}" hint-placeholder-val="{{ true }}"><div style="min-height: {{rowH}}; display: grid; grid-template-columns: {{labelW}} minmax(0, 1fr); align-items: start">
 <span style="padding-top: {{blockPad}}; font-size: 12px; line-height: 20px; color: #71717a">time</span>
 <div style="padding: {{blockPad}} 0; display: flex; flex-direction: column; gap: 6px; font-size: 12px; line-height: 20px">
 <span style="display: flex; flex-wrap: wrap; gap: 0 12px"><span>Nov 25 09:00–10:30</span><span style="color: #71717a">1h30m</span></span>
 <span style="display: flex; flex-wrap: wrap; gap: 0 12px"><span>Nov 26 14:00–14:45</span><span style="color: #71717a">45m manual</span></span>
 </div>
-</div>
-<button type="button" style="min-height: {{rowH}}; padding: 0; border: 0; background: transparent; color: #71717a; font: inherit; font-size: 12px; text-align: left">+ repeat</button>
+</div></sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 0 16px; color: #71717a; font-size: 12px"><span aria-hidden="true" style="min-height: {{rowH}}; display: flex; align-items: center">+</span><sc-for list="{{unset}}" as="u" hint-placeholder-count="1"><button type="button" style="min-height: {{rowH}}; padding: 0; border: 0; background: transparent; color: inherit; font: inherit">{{u}}</button></sc-for></div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"dense":{"editor":"boolean","default":false},"$preview":{"width":358,"height":560}}'>
+<script type="text/x-dc" data-dc-script data-props='{"dense":{"editor":"boolean","default":false},"empty":{"editor":"boolean","default":false},"$preview":{"width":358,"height":560}}'>
 class Component extends DCLogic {
   renderVals() {
     const dense = this.props.dense === true || this.props.dense === 'true';
+    const empty = this.props.empty === true || this.props.empty === 'true';
     const seg = (on) => 'padding: ' + (dense ? '3px 8px' : '7px 8px') + '; border: 0; font-family: inherit; font-size: 12px; line-height: 16px; font-weight: 500; background: ' + (on ? '#0a0a0a' : 'transparent') + '; color: ' + (on ? '#fafafa' : '#71717a');
     const v = (label, value) => ({ label, value, plan: false, tags: false });
     return {
@@ -52,9 +53,12 @@ class Component extends DCLogic {
       rowH: dense ? '32px' : '44px',
       labelW: dense ? '76px' : '76px',
       blockPad: dense ? '6px' : '12px',
-      segOn: seg(true),
+      empty, filled: !empty,
+      unset: empty ? ['start', 'due', 'remind', 'project', 'tags', 'parent', 'repeat'] : ['repeat'],
+      segNone: seg(empty),
+      segToday: seg(!empty),
       segOff: seg(false),
-      rows: [
+      rows: empty ? [v('status', 'todo'), { label: 'plan', value: '', plan: true, tags: false }, v('priority', 'Inbox'), v('context', 'work')] : [
         v('status', 'todo'),
         { label: 'plan', value: '', plan: true, tags: false },
         v('start', 'Nov 27'),

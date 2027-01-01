@@ -25,14 +25,14 @@ body{margin:0}
 <sc-if value="{{composer}}" hint-placeholder-val="{{ true }}"><div style="margin-top: 12px; border-top: 1px solid #2a2a2a; border-bottom: 1px solid #2a2a2a"><div style="display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; min-height: 48px"><span style="color: #ef4444; font-size: 14px; font-weight: 700">›</span><input aria-label="Comment" placeholder="Add a comment..." style="min-width: 0; height: 46px; padding: 0; border: 0; outline: 0; background: transparent; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', sans-serif; font-size: 16px"><button type="button" style="height: 44px; padding: 0; border: 0; background: transparent; color: #a1a1aa; font-family: inherit; font-size: 12px; font-weight: 500">comment</button></div></div></sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"composer":{"editor":"boolean","default":true},"$preview":{"width":358,"height":420}}'>
+<script type="text/x-dc" data-dc-script data-props='{"composer":{"editor":"boolean","default":true},"empty":{"editor":"boolean","default":false},"$preview":{"width":358,"height":420}}'>
 class Component extends DCLogic {
   renderVals() {
     const e = (name, text, at) => ({ name, text, at, body: '', glyph: '·', mark: '#52525b', who: '#71717a', pad: '5px 0' });
     const c = (name, text, at, body) => ({ name, text, at, body, glyph: '>', mark: '#ef4444', who: '#fafafa', pad: '14px 0' });
     return {
       composer: this.props.composer !== false && this.props.composer !== 'false',
-      items: [
+      items: this.props.empty === true || this.props.empty === 'true' ? [e('you', 'created this task', 'just now')] : [
         e('you', 'created this task', 'Nov 2'),
         e('you', 'linked web#198', 'Nov 2'),
         c('assistant-a', '', '3h ago', 'OAuth のコールバックで state から returnTo を取り出していないのが原因でした。修正の PR を出しています。'),

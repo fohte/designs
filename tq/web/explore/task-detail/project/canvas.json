@@ -17,6 +17,10 @@
     {
       "id": "parts",
       "name": "部品"
+    },
+    {
+      "id": "kinds",
+      "name": "種類を減らす案"
     }
   ],
   "boards": {
@@ -334,6 +338,110 @@
       "h": 3680,
       "title": "TaskDetail",
       "page": "parts"
+    },
+    "PhoneKindsHide.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "空の項目だけ隠す (related)",
+      "page": "kinds"
+    },
+    "PhoneKindsOverview.dc.html": {
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "2 つにまとめる (overview)",
+      "page": "kinds"
+    },
+    "PhoneKindsSteps.dc.html": {
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "steps タブ",
+      "page": "kinds"
+    },
+    "PhoneKindsLinks.dc.html": {
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "links タブ",
+      "page": "kinds"
+    },
+    "PhoneKindsActivity.dc.html": {
+      "x": 1880,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "activity タブ",
+      "page": "kinds"
+    },
+    "PhoneKindsEmpty.dc.html": {
+      "x": 2350,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "空のタスク",
+      "page": "kinds"
+    },
+    "PhoneKindsEmptyLinks.dc.html": {
+      "x": 2820,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "空の links",
+      "page": "kinds"
+    },
+    "PcKindsHide.dc.html": {
+      "x": 0,
+      "y": 964,
+      "w": 1440,
+      "h": 2920,
+      "title": "空の項目だけ隠す",
+      "page": "kinds"
+    },
+    "PcKindsMerge.dc.html": {
+      "x": 1520,
+      "y": 964,
+      "w": 1440,
+      "h": 2480,
+      "title": "2 つにまとめる",
+      "page": "kinds"
+    },
+    "PcKinds.dc.html": {
+      "x": 3040,
+      "y": 964,
+      "w": 1440,
+      "h": 1720,
+      "title": "2 つにまとめ、links は右に置く",
+      "page": "kinds"
+    },
+    "PcKindsHideTypical.dc.html": {
+      "x": 4560,
+      "y": 964,
+      "w": 1440,
+      "h": 1760,
+      "title": "空の項目だけ隠す (よくあるタスク)",
+      "page": "kinds"
+    },
+    "PcKindsEmpty.dc.html": {
+      "x": 6080,
+      "y": 964,
+      "w": 1440,
+      "h": 900,
+      "title": "空のタスク",
+      "page": "kinds"
+    },
+    "TdAdd.dc.html": {
+      "x": 16842,
+      "y": 0,
+      "w": 358,
+      "h": 44,
+      "title": "TdAdd",
+      "page": "parts"
     }
   },
   "notes": {},
@@ -376,7 +484,20 @@
     "Nav.dc.html",
     "TaskDetailSidebar.dc.html",
     "TaskDetailPhone.dc.html",
-    "TaskDetail.dc.html"
+    "TaskDetail.dc.html",
+    "PhoneKindsHide.dc.html",
+    "PhoneKindsOverview.dc.html",
+    "PhoneKindsSteps.dc.html",
+    "PhoneKindsLinks.dc.html",
+    "PhoneKindsActivity.dc.html",
+    "PhoneKindsEmpty.dc.html",
+    "PhoneKindsEmptyLinks.dc.html",
+    "PcKindsHide.dc.html",
+    "PcKindsMerge.dc.html",
+    "PcKinds.dc.html",
+    "PcKindsHideTypical.dc.html",
+    "PcKindsEmpty.dc.html",
+    "TdAdd.dc.html"
   ],
   "designSystems": [
     {

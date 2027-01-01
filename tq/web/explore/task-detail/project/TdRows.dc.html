@@ -21,6 +21,7 @@ body{margin:0}
 <div style="min-width: 0; padding: {{py}} 0; display: flex; flex-direction: column; gap: 2px">
 <a href="#" style="color: {{row.color}}; text-decoration: {{row.deco}}; font-size: 14px; line-height: 20px; overflow-wrap: anywhere; {{clamp}}">{{row.title}}</a>
 <div style="display: flex; flex-wrap: wrap; gap: 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 18px; color: #71717a"><sc-for list="{{row.meta}}" as="m" hint-placeholder-count="2"><span style="color: {{m.color}}; white-space: nowrap">{{m.text}}</span></sc-for></div>
+<sc-if value="{{row.under}}" hint-placeholder-val="{{ false }}"><button type="button" style="align-self: flex-start; height: 28px; margin-top: 6px; padding: 0 10px; border: 1px solid #2a2a2a; background: transparent; color: #a1a1aa; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 16px; font-weight: 500">{{row.under}}</button></sc-if>
 </div>
 <div style="display: flex; align-items: center; height: {{actH}}">
 <sc-if value="{{row.button}}" hint-placeholder-val="{{ false }}"><button type="button" style="height: 28px; margin-left: 12px; padding: 0 10px; border: 1px solid #2a2a2a; background: transparent; color: #a1a1aa; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 16px; font-weight: 500">{{row.button}}</button></sc-if>
@@ -28,6 +29,7 @@ body{margin:0}
 </div>
 </div>
 </sc-for>
+<sc-if value="{{rest}}" hint-placeholder-val="{{ false }}"><button type="button" style="min-height: {{actH}}; padding: 0 0 0 24px; border: 0; background: transparent; color: #a1a1aa; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 16px">{{rest}}</button></sc-if>
 <sc-if value="{{add}}" hint-placeholder-val="{{ true }}">
 <div style="display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; min-height: 44px; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 16px; color: #71717a">
 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"></path></svg>
@@ -37,7 +39,7 @@ body{margin:0}
 </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"kind":{"editor":"enum","options":["subtasks","pages","github","deps","linked","sessions","waits"],"default":"subtasks"},"dense":{"editor":"boolean","default":false},"$preview":{"width":358,"height":260}}'>
+<script type="text/x-dc" data-dc-script data-props='{"kind":{"editor":"enum","options":["subtasks","pages","github","deps","linked","sessions","waits","links"],"default":"subtasks"},"dense":{"editor":"boolean","default":false},"narrow":{"editor":"boolean","default":false},"adds":{"editor":"boolean","default":true},"$preview":{"width":358,"height":260}}'>
 const I = {
   todo: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18',
   done: 'M20 6 9 17l-5-5',
@@ -56,7 +58,21 @@ const WAIT = [
   { icon: I.todo, tone: '#a1a1aa', title: '認証ライブラリを更新する', meta: [M('#120'), M('#backend'), M('work')] },
   { icon: I.issue, tone: '#c3e88d', title: 'returnTo を保持するオプションがほしい', meta: [M('example-org/auth-lib#45'), M('until closed ▾', '#a1a1aa')] },
 ];
+const LINKS = [
+  { ...WAIT[0], meta: [M('waiting', '#a1a1aa'), M('follow up Nov 29', '#a1a1aa')] },
+  { ...WAIT[1], meta: [M('#120'), M('blocks this', '#a1a1aa')] },
+  { ...WAIT[2], meta: [M('example-org/auth-lib#45'), M('blocks this until closed ▾', '#a1a1aa')] },
+  { icon: I.pr, tone: '#c3e88d', title: 'ログイン後のリダイレクト先を復元する', meta: [M('example-org/web#212'), M('notify all ▾', '#a1a1aa'), M('レビュアーの返事を待つ、follow up Nov 28', '#a1a1aa')], button: 'resolve' },
+  { icon: I.issue, tone: '#f07178', title: '再ログインするとトップページに戻される', meta: [M('example-org/web#198'), M('notify closed, comments ▾', '#a1a1aa')] },
+  { icon: I.page, tone: '#a1a1aa', title: '調査メモ', meta: [M('2h ago')] },
+  { icon: I.html, tone: '#a1a1aa', title: 'リダイレクトの流れ', meta: [M('1d ago'), M('assistant-a')] },
+  { icon: I.page, tone: '#a1a1aa', title: 'リリース手順', meta: [M('Nov 20')] },
+  { more: '', icon: I.todo, tone: '#a1a1aa', title: 'ログイン導線の計測を入れる', meta: [M('#140'), M('blocked by this', '#a1a1aa')] },
+  { more: '', icon: I.todo, tone: '#a1a1aa', title: '問い合わせの多い不具合をまとめる', meta: [M('#102'), M('mentions this')] },
+  { more: '', icon: I.done, tone: '#c792ea', off: true, title: 'セッション期限を延ばす', meta: [M('#118'), M('mentioned here')] },
+];
 const DATA = {
+  links: { rest: 'show 3 more tasks', rows: LINKS },
   subtasks: { add: 'add subtask', add2: 'link existing task', rows: [
     { icon: I.todo, tone: '#a1a1aa', title: 'ログイン画面にリダイレクト先を渡す', meta: [M('#130'), M('Nov 27 → Nov 28', '#a1a1aa')] },
     { icon: I.wait, tone: '#fafafa', title: 'Cookie 属性の見直し', meta: [M('#131'), M('見積もりの返信、follow up Mar 3', '#a1a1aa')] },
@@ -92,14 +108,17 @@ class Component extends DCLogic {
   renderVals() {
     const d = DATA[this.props.kind ?? 'subtasks'];
     const dense = this.props.dense === true || this.props.dense === 'true';
+    const narrow = this.props.narrow === true || this.props.narrow === 'true';
+    const adds = this.props.adds !== false && this.props.adds !== 'false';
     return {
       actH: dense ? "36px" : "44px",
       py: dense ? '8px' : '12px',
       clamp: this.props.kind === 'waits' ? 'display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden' : '',
-      add: d.add ?? '',
+      rest: d.rest ?? '',
+      add: adds ? (d.add ?? '') : '',
       add2: d.add2 ?? '',
       rows: d.rows.map((r) => ({
-        group: '', button: '', more: 'More actions', moreIcon: I.more, fill: 'none', ...r,
+        group: '', button: '', more: 'More actions', moreIcon: I.more, fill: 'none', ...r, under: narrow ? (r.button ?? '') : '', ...(narrow ? { button: '' } : {}),
         color: r.off ? '#71717a' : '#fafafa', deco: r.off ? 'line-through' : 'none',
       })),
     };

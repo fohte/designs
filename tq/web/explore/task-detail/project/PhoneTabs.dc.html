@@ -22,17 +22,27 @@ body{margin:0}
 </div>
 <div style="padding: 0 16px 32px">
 <sc-if value="{{at.overview}}" hint-placeholder-val="{{ true }}">
-<div style="padding: 16px 0 16px 24px"><dc-import name="TdBody" hint-size="100%,200px"></dc-import></div>
-<div style="margin: 0 -16px; padding: 8px 16px 0 40px; border-top: 1px solid #1f1f1f"><dc-import name="TdProps" hint-size="100%,560px"></dc-import><div style="padding: 12px 0; color: #71717a; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 16px">opened Nov 2, updated 3h ago</div></div>
+<div style="padding: 16px 0 16px 24px"><dc-import name="TdBody" task="{{task}}" hint-size="100%,200px"></dc-import></div>
+<div style="margin: 0 -16px; padding: 8px 16px 0 40px; border-top: 1px solid #1f1f1f"><dc-import name="TdProps" empty="{{isEmpty}}" hint-size="100%,560px"></dc-import><div style="padding: 12px 0; color: #71717a; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 16px">opened Nov 2, updated 3h ago</div></div>
 </sc-if>
 <sc-if value="{{at.checklist}}" hint-placeholder-val="{{ false }}">
 <div style="padding-top: 8px"><dc-import name="TdChecklists" done="{{done}}" toggle="{{toggle}}" hint-size="100%,560px"></dc-import></div>
 </sc-if>
+<sc-if value="{{at.steps}}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{hasItems}}" hint-placeholder-val="{{ true }}"><div style="padding-top: 8px"><dc-import name="TdChecklists" done="{{done}}" toggle="{{toggle}}" hint-size="100%,560px"></dc-import><div style="min-height: 44px; margin-top: 8px; display: flex; align-items: center; gap: 10px; border-top: 1px solid #1f1f1f; font-size: 14px; line-height: 20px; font-weight: 700">subtasks<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 16px; font-weight: 400; color: #71717a">1/3</span></div><dc-import name="TdRows" kind="subtasks" adds="false" hint-size="100%,200px"></dc-import></div></sc-if>
+<div style="margin-top: 8px; padding-top: 4px; border-top: {{addRule}}"><dc-import name="TdAdd" kinds="checklist, subtask" hint-size="100%,44px"></dc-import></div>
+</sc-if>
+<sc-if value="{{at.links}}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{hasItems}}" hint-placeholder-val="{{ true }}"><div style="padding-top: 8px"><dc-import name="TdRows" kind="links" hint-size="100%,760px"></dc-import></div></sc-if>
+<div style="margin-top: 8px; padding-top: 4px; border-top: {{addRule}}"><dc-import name="TdAdd" kinds="page, issue or PR, blocker" hint-size="100%,44px"></dc-import></div>
+</sc-if>
 <sc-if value="{{at.related}}" hint-placeholder-val="{{ false }}">
-<sc-for list="{{sections}}" as="s" hint-placeholder-count="6"><div style="margin: 0 -16px 20px; padding: 8px 16px 0; border-top: {{s.rule}}"><dc-import name="TdHeading" label="{{s.label}}" count="{{s.count}}" hint-size="100%,44px"></dc-import><dc-import name="TdRows" kind="{{s.kind}}" hint-size="100%,200px"></dc-import></div></sc-for>
+<sc-for list="{{sections}}" as="s" hint-placeholder-count="6"><div style="margin: 0 -16px 20px; padding: 8px 16px 0; border-top: {{s.rule}}"><dc-import name="TdHeading" label="{{s.label}}" count="{{s.count}}" hint-size="100%,44px"></dc-import><dc-import name="TdRows" kind="{{s.kind}}" adds="{{eachAdds}}" hint-size="100%,200px"></dc-import></div></sc-for>
+<sc-if value="{{oneAdd}}" hint-placeholder-val="{{ false }}"><div style="margin: 0 -16px; padding: 4px 16px 0; border-top: 1px solid #1f1f1f"><dc-import name="TdAdd" kinds="subtask, page, issue or PR, blocker" hint-size="100%,44px"></dc-import></div></sc-if>
 </sc-if>
 <sc-if value="{{at.activity}}" hint-placeholder-val="{{ false }}">
-<div style="padding-top: 12px"><dc-import name="TdActivity" composer="false" hint-size="100%,400px"></dc-import></div>
+<sc-if value="{{withSessions}}" hint-placeholder-val="{{ false }}"><div style="margin: 0 -16px; padding: 4px 16px; border-bottom: 1px solid #1f1f1f"><dc-import name="TdRows" kind="sessions" hint-size="100%,128px"></dc-import></div></sc-if>
+<div style="padding-top: 12px"><dc-import name="TdActivity" composer="false" empty="{{isEmpty}}" hint-size="100%,400px"></dc-import></div>
 </sc-if>
 </div>
 </main>
@@ -40,7 +50,7 @@ body{margin:0}
 <dc-import name="TabBar" view="tasks" hint-size="100%,53px"></dc-import>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"height":{"editor":"text","default":"844px"},"tab":{"editor":"enum","options":["overview","checklist","related","activity"],"default":"overview"},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"height":{"editor":"text","default":"844px"},"tab":{"editor":"enum","options":["overview","checklist","related","steps","links","activity"],"default":"overview"},"merge":{"editor":"boolean","default":false},"task":{"editor":"enum","options":["full","empty","long"],"default":"full"},"hide":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -50,13 +60,22 @@ class Component extends DCLogic {
   renderVals() {
     const { tab, done, stuck } = this.state;
     const n = Object.values(done).filter(Boolean).length;
+    const merge = this.props.merge === true || this.props.merge === 'true';
+    const task = this.props.task ?? 'full';
+    const hide = this.props.hide === true || this.props.hide === 'true';
+    const isEmpty = task === 'empty';
+    const names = !merge ? [['overview', ''], ['checklist', n + '/7'], ['related', '17'], ['activity', '2']]
+      : isEmpty ? [['overview', ''], ['steps', ''], ['links', ''], ['activity', '']]
+      : [['overview', ''], ['steps', n + 1 + '/10'], ['links', '14'], ['activity', '2']];
     return {
       h: this.props.height ?? '844px',
       main: (el) => { this.el = el; },
       stuck, done,
       onScroll: (e) => { const s = e.currentTarget.scrollTop > 60; if (s !== this.state.stuck) this.setState({ stuck: s }); },
       at: { [tab]: true },
-      tabs: [['overview', ''], ['checklist', n + '/7'], ['related', '17'], ['activity', '2']].map(([label, count]) => ({
+      eachAdds: !hide, oneAdd: hide,
+      task, isEmpty, hasItems: !isEmpty, withSessions: merge && !isEmpty, addRule: isEmpty ? '0' : '1px solid #1f1f1f',
+      tabs: names.map(([label, count]) => ({
         label, count, gap: count ? '6px' : '0', on: tab === label,
         line: tab === label ? '#fafafa' : 'transparent', color: tab === label ? '#fafafa' : '#a1a1aa',
         pick: () => { if (this.el) this.el.scrollTop = Math.min(this.el.scrollTop, 80); this.setState({ tab: label }); },

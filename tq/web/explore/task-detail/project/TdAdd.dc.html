@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>部品: 追加の行</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 100%; display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: start; color: #71717a; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 16px">
+<span aria-hidden="true" style="height: {{h}}; display: flex; align-items: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5v14"></path></svg></span>
+<div style="display: flex; flex-wrap: wrap; gap: 0 20px"><sc-for list="{{kinds}}" as="k" hint-placeholder-count="3"><button type="button" aria-label="{{k.act}}" style="min-height: {{h}}; padding: 0; border: 0; background: transparent; color: inherit; font: inherit">{{k.text}}</button></sc-for></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"kinds":{"editor":"text","default":"page, issue or PR, blocker"},"dense":{"editor":"boolean","default":false},"$preview":{"width":358,"height":44}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const dense = this.props.dense === true || this.props.dense === 'true';
+    return { h: dense ? '36px' : '44px', kinds: (this.props.kinds ?? 'page, issue or PR, blocker').split(', ').map((text) => ({ text, act: 'Add ' + text })) };
+  }
+}
+</script>
+</body>
+</html>

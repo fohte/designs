@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>部品: チェックリスト</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 100%; display: flex; flex-direction: column; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', sans-serif">
+<sc-for list="{{lists}}" as="list" hint-placeholder-count="2">
+<div style="margin-top: {{list.top}}; border-top: {{list.rule}}">
+<sc-if value="{{list.name}}" hint-placeholder-val="{{ true }}">
+<div style="min-height: {{rowH}}; display: flex; align-items: center; gap: 10px; font-size: 14px; line-height: 20px; font-weight: 700"><span>{{list.name}}</span><span style="flex: 1; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 16px; font-weight: 400; color: #71717a">{{list.count}}</span><button type="button" aria-label="Checklist actions" style="width: 44px; height: {{rowH}}; margin-right: -14px; display: flex; align-items: center; justify-content: center; border: 0; background: transparent; color: #71717a"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"></path></svg></button></div>
+</sc-if>
+<sc-for list="{{list.rows}}" as="row" hint-placeholder-count="5">
+<div style="min-height: {{rowH}}; padding-left: {{row.pad}}; display: flex; align-items: flex-start">
+<button type="button" role="checkbox" aria-checked="{{row.on}}" aria-label="{{row.text}}" onClick="{{row.toggle}}" style="flex: none; width: 24px; height: {{rowH}}; padding: 0; display: flex; align-items: center; border: 0; background: transparent; cursor: pointer"><span style="width: 16px; height: 16px; display: flex; align-items: center; justify-content: center; border: 1px solid {{row.border}}; color: #a1a1aa"><sc-if value="{{row.on}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></sc-if></span></button>
+<div style="flex: 1; min-width: 0; padding: {{py}} 0; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 14px; line-height: 20px; color: {{row.color}}; text-decoration: {{row.deco}}; overflow-wrap: anywhere">{{row.text}}</span>
+<sc-if value="{{row.note}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; line-height: 18px; color: #a1a1aa">{{row.note}}</span></sc-if>
+<sc-if value="{{row.link}}" hint-placeholder-val="{{ false }}"><a href="#" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 18px; color: {{row.linkColor}}; text-decoration: none">{{row.link}}</a></sc-if>
+</div>
+<sc-if value="{{row.hasKids}}" hint-placeholder-val="{{ false }}"><button type="button" aria-label="Toggle sub-items" aria-expanded="{{row.open}}" onClick="{{row.fold}}" style="flex: none; height: {{rowH}}; padding: 0 0 0 10px; display: flex; align-items: center; gap: 6px; border: 0; background: transparent; color: #71717a; font-family: 'JetBrains Mono', monospace; font-size: 12px; cursor: pointer">{{row.count}}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{row.chev}}"></path></svg></button></sc-if>
+<button type="button" aria-label="Item actions" style="flex: none; width: 44px; height: {{rowH}}; margin-right: -14px; display: flex; align-items: center; justify-content: center; border: 0; background: transparent; color: #52525b"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"></path></svg></button>
+</div>
+</sc-for>
+<button type="button" style="width: 100%; min-height: {{rowH}}; padding: 0; display: grid; grid-template-columns: 24px 1fr; align-items: center; border: 0; background: transparent; color: #71717a; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 16px; text-align: left"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"></path></svg>add item</button>
+</div>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"done":{"editor":null},"toggle":{"editor":null},"dense":{"editor":"boolean","default":false},"$preview":{"width":358,"height":560}}'>
+const LISTS = [
+  { name: 'リリース前', items: [
+    { id: 'server', text: 'サーバー側の修正', kids: [
+      { id: 'state', text: 'returnTo を state に保存する' },
+      { id: 'restore', text: 'コールバックで復元する', note: '外部ドメインへのリダイレクトは弾く。', kids: [{ id: 'rel', text: '相対パスのみ許可する' }] },
+    ] },
+    { id: 'e2e', text: 'E2E テストを追加する', link: 'web#212', linkColor: '#c3e88d' },
+    { id: 'cookie', text: 'Cookie の属性を見直す', link: '#131 Cookie 属性の見直し', linkColor: '#a1a1aa' },
+    { id: 'staging', text: 'ステージングで確認する' },
+  ] },
+  { name: '', items: [{ id: 'scope', text: '影響範囲を洗い出す' }, { id: 'notice', text: '告知文を書く' }] },
+];
+const leaves = (it) => (it.kids ? it.kids.flatMap(leaves) : [it.id]);
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { done: { state: true, scope: true }, closed: {} };
+  }
+  renderVals() {
+    const dense = this.props.dense === true || this.props.dense === 'true';
+    const done = this.props.done ?? this.state.done;
+    const toggle = this.props.toggle ?? ((ids, on) => this.setState((s) => ({ done: { ...s.done, ...Object.fromEntries(ids.map((i) => [i, on])) } })));
+    const walk = (items, depth) => items.flatMap((it) => {
+      const ids = leaves(it);
+      const n = ids.filter((i) => done[i]).length;
+      const on = n === ids.length;
+      const open = !this.state.closed[it.id];
+      const row = {
+        text: it.text, note: it.note ?? '', link: it.link ?? '', linkColor: it.linkColor ?? '', on,
+        pad: depth * 24 + 'px', border: on ? '#3f3f46' : '#71717a', color: on ? '#71717a' : '#fafafa', deco: on ? 'line-through' : 'none',
+        hasKids: !!it.kids, open, count: n + '/' + ids.length, chev: open ? 'm6 9 6 6 6-6' : 'm9 18 6-6-6-6',
+        toggle: () => toggle(ids, !on),
+        fold: () => this.setState((s) => ({ closed: { ...s.closed, [it.id]: open } })),
+      };
+      return [row, ...(it.kids && open ? walk(it.kids, depth + 1) : [])];
+    });
+    return {
+      rowH: dense ? '36px' : '44px',
+      py: dense ? '8px' : '12px',
+      lists: LISTS.map((l, i) => {
+        const ids = l.items.flatMap(leaves);
+        return { name: l.name, count: ids.filter((x) => done[x]).length + '/' + ids.length, rows: walk(l.items, 0), top: i ? '8px' : '0', rule: i ? '1px solid #1f1f1f' : '0' };
+      }),
+    };
+  }
+}
+</script>
+</body>
+</html>

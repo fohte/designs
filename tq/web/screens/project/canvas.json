@@ -648,93 +648,13 @@
       "x": 0,
       "y": 0,
       "w": 1440,
-      "h": 3680,
-      "title": "タスク詳細 (全体)",
-      "page": "task"
-    },
-    "TaskDetailHead.dc.html": {
-      "x": 0,
-      "y": 15140,
-      "w": 768,
-      "h": 420,
-      "title": "見出し・説明",
-      "page": "task"
-    },
-    "TaskDetailChecklists.dc.html": {
-      "x": 848,
-      "y": 15140,
-      "w": 768,
-      "h": 700,
-      "title": "チェックリスト",
-      "page": "task"
-    },
-    "TaskDetailPages.dc.html": {
-      "x": 1696,
-      "y": 15140,
-      "w": 768,
-      "h": 420,
-      "title": "ページ一覧",
-      "page": "task"
-    },
-    "TaskDetailSubtasks.dc.html": {
-      "x": 2544,
-      "y": 15140,
-      "w": 768,
-      "h": 300,
-      "title": "サブタスク",
-      "page": "task"
-    },
-    "TaskDetailGithub.dc.html": {
-      "x": 3392,
-      "y": 15140,
-      "w": 768,
-      "h": 120,
-      "title": "GitHub リンク",
-      "page": "task"
-    },
-    "TaskDetailDeps.dc.html": {
-      "x": 4240,
-      "y": 15140,
-      "w": 768,
-      "h": 560,
-      "title": "依存関係・wait",
-      "page": "task"
-    },
-    "TaskDetailLinked.dc.html": {
-      "x": 5088,
-      "y": 15140,
-      "w": 768,
-      "h": 200,
-      "title": "言及",
-      "page": "task"
-    },
-    "TaskDetailSessions.dc.html": {
-      "x": 5936,
-      "y": 15140,
-      "w": 768,
-      "h": 100,
-      "title": "セッション",
-      "page": "task"
-    },
-    "TaskDetailActivity.dc.html": {
-      "x": 6784,
-      "y": 15140,
-      "w": 768,
-      "h": 640,
-      "title": "アクティビティ",
-      "page": "task"
-    },
-    "TaskDetailSidebar.dc.html": {
-      "x": 7632,
-      "y": 15140,
-      "w": 240,
-      "h": 1060,
-      "title": "サイドバー",
+      "h": 1560,
+      "title": "タスク詳細",
       "page": "task"
     },
     "TaskDetailGithubParts.dc.html": {
       "x": 0,
-      "y": 16320,
+      "y": 11780,
       "w": 960,
       "h": 820,
       "title": "GitHub 部品",
@@ -742,7 +662,7 @@
     },
     "TaskDetailRefParts.dc.html": {
       "x": 1040,
-      "y": 16320,
+      "y": 11780,
       "w": 960,
       "h": 1180,
       "title": "参照チップ・カード",
@@ -750,7 +670,7 @@
     },
     "TaskDetailCompleted.dc.html": {
       "x": 0,
-      "y": 5020,
+      "y": 1680,
       "w": 1440,
       "h": 900,
       "title": "完了",
@@ -758,7 +678,7 @@
     },
     "TaskDetailDuplicate.dc.html": {
       "x": 1990,
-      "y": 5020,
+      "y": 1680,
       "w": 1440,
       "h": 900,
       "title": "重複",
@@ -766,7 +686,7 @@
     },
     "TaskDetailWaiting.dc.html": {
       "x": 3980,
-      "y": 5020,
+      "y": 1680,
       "w": 1440,
       "h": 900,
       "title": "wait 中",
@@ -774,15 +694,15 @@
     },
     "TaskDetailEmpty.dc.html": {
       "x": 0,
-      "y": 6040,
+      "y": 2700,
       "w": 1440,
-      "h": 1240,
-      "title": "空のセクション",
+      "h": 900,
+      "title": "空のタスク",
       "page": "task"
     },
     "TaskDetailLoading.dc.html": {
       "x": 1990,
-      "y": 6040,
+      "y": 2700,
       "w": 1440,
       "h": 900,
       "title": "読み込み中",
@@ -790,7 +710,7 @@
     },
     "TaskDetailNotFound.dc.html": {
       "x": 3980,
-      "y": 6040,
+      "y": 2700,
       "w": 1440,
       "h": 900,
       "title": "見つからない",
@@ -798,39 +718,39 @@
     },
     "TaskDetailMenusStatus.dc.html": {
       "x": 0,
-      "y": 8000,
+      "y": 3720,
       "w": 1440,
       "h": 900,
-      "title": "ステータス・繰り返し・操作メニュー",
+      "title": "ステータス・コンテキスト・繰り返し・操作メニュー",
       "page": "task"
     },
     "TaskDetailMenusRemind.dc.html": {
       "x": 2460,
-      "y": 8000,
+      "y": 3720,
       "w": 1440,
       "h": 900,
-      "title": "リマインド・プロジェクト",
+      "title": "リマインド",
       "page": "task"
     },
     "TaskDetailMenusParent.dc.html": {
       "x": 0,
-      "y": 9020,
+      "y": 4740,
       "w": 1440,
       "h": 900,
-      "title": "親タスク",
+      "title": "プロジェクト・親タスク",
       "page": "task"
     },
     "TaskDetailMenusTags.dc.html": {
       "x": 1990,
-      "y": 9020,
+      "y": 4740,
       "w": 1440,
       "h": 900,
-      "title": "コンテキスト・タグ",
+      "title": "タグ",
       "page": "task"
     },
     "TaskDetailMenusPriority.dc.html": {
       "x": 0,
-      "y": 10040,
+      "y": 5760,
       "w": 1440,
       "h": 900,
       "title": "優先度・項目メニュー",
@@ -838,7 +758,7 @@
     },
     "TaskDetailMention.dc.html": {
       "x": 2460,
-      "y": 10040,
+      "y": 5760,
       "w": 1440,
       "h": 900,
       "title": "メンション補完",
@@ -846,7 +766,7 @@
     },
     "TaskDetailDeleteDialog.dc.html": {
       "x": 0,
-      "y": 11060,
+      "y": 6780,
       "w": 1440,
       "h": 900,
       "title": "タスク削除",
@@ -854,7 +774,7 @@
     },
     "TaskDetailSearchDialog.dc.html": {
       "x": 0,
-      "y": 12080,
+      "y": 7800,
       "w": 1440,
       "h": 900,
       "title": "ブロッカー追加",
@@ -862,7 +782,7 @@
     },
     "TaskDetailBlockerGithub.dc.html": {
       "x": 1990,
-      "y": 12080,
+      "y": 7800,
       "w": 1440,
       "h": 900,
       "title": "ブロッカー追加 (GitHub URL)",
@@ -870,7 +790,7 @@
     },
     "TaskDetailLinkTask.dc.html": {
       "x": 3980,
-      "y": 12080,
+      "y": 7800,
       "w": 1440,
       "h": 900,
       "title": "既存タスクをリンク",
@@ -878,7 +798,7 @@
     },
     "TaskDetailDuplicateSearch.dc.html": {
       "x": 0,
-      "y": 13100,
+      "y": 8820,
       "w": 1440,
       "h": 900,
       "title": "重複先の選択",
@@ -886,7 +806,7 @@
     },
     "TaskDetailMoveConfirm.dc.html": {
       "x": 1990,
-      "y": 11060,
+      "y": 6780,
       "w": 1440,
       "h": 900,
       "title": "親タスク変更の確認",
@@ -894,7 +814,7 @@
     },
     "TaskDetailWaitDialog.dc.html": {
       "x": 3980,
-      "y": 11060,
+      "y": 6780,
       "w": 1440,
       "h": 900,
       "title": "wait の追加",
@@ -902,7 +822,7 @@
     },
     "TaskDetailGithubDialog.dc.html": {
       "x": 1990,
-      "y": 13100,
+      "y": 8820,
       "w": 1440,
       "h": 900,
       "title": "GitHub issue をリンク",
@@ -910,7 +830,7 @@
     },
     "TaskDetailLinkPrDialog.dc.html": {
       "x": 3980,
-      "y": 13100,
+      "y": 8820,
       "w": 1440,
       "h": 900,
       "title": "PR をリンク (チェックリスト)",
@@ -921,20 +841,12 @@
       "y": 0,
       "w": 390,
       "h": 844,
-      "title": "タスク詳細",
-      "page": "task"
-    },
-    "TaskDetailPhoneFull.dc.html": {
-      "x": 1990,
-      "y": 0,
-      "w": 390,
-      "h": 4900,
-      "title": "タスク詳細 (スクロール後)",
+      "title": "タスク詳細 (overview) · スマホ",
       "page": "task"
     },
     "TaskDetailPhoneActions.dc.html": {
       "x": 1990,
-      "y": 8000,
+      "y": 3720,
       "w": 390,
       "h": 844,
       "title": "操作シート",
@@ -942,7 +854,7 @@
     },
     "TaskPage.dc.html": {
       "x": 0,
-      "y": 14120,
+      "y": 9840,
       "w": 1440,
       "h": 900,
       "title": "Markdown ページ",
@@ -950,7 +862,7 @@
     },
     "TaskPageHtml.dc.html": {
       "x": 1990,
-      "y": 14120,
+      "y": 9840,
       "w": 1440,
       "h": 900,
       "title": "HTML ページ",
@@ -958,7 +870,7 @@
     },
     "TaskPagePhone.dc.html": {
       "x": 1520,
-      "y": 14120,
+      "y": 9840,
       "w": 390,
       "h": 844,
       "title": "ページ (モバイル)",
@@ -1366,7 +1278,7 @@
     },
     "TaskDetailDeleteDialogPhone.dc.html": {
       "x": 1520,
-      "y": 11060,
+      "y": 6780,
       "w": 390,
       "h": 844,
       "title": "タスク削除 · スマホ",
@@ -1374,7 +1286,7 @@
     },
     "TaskDetailSearchDialogPhone.dc.html": {
       "x": 1520,
-      "y": 12080,
+      "y": 7800,
       "w": 390,
       "h": 844,
       "title": "ブロッカー追加 · スマホ",
@@ -1382,7 +1294,7 @@
     },
     "TaskDetailBlockerGithubPhone.dc.html": {
       "x": 3510,
-      "y": 12080,
+      "y": 7800,
       "w": 390,
       "h": 844,
       "title": "ブロッカー追加 (GitHub URL) · スマホ",
@@ -1390,7 +1302,7 @@
     },
     "TaskDetailLinkTaskPhone.dc.html": {
       "x": 5500,
-      "y": 12080,
+      "y": 7800,
       "w": 390,
       "h": 844,
       "title": "既存タスクをリンク · スマホ",
@@ -1398,7 +1310,7 @@
     },
     "TaskDetailDuplicateSearchPhone.dc.html": {
       "x": 1520,
-      "y": 13100,
+      "y": 8820,
       "w": 390,
       "h": 844,
       "title": "重複先の選択 · スマホ",
@@ -1406,7 +1318,7 @@
     },
     "TaskDetailMoveConfirmPhone.dc.html": {
       "x": 3510,
-      "y": 11060,
+      "y": 6780,
       "w": 390,
       "h": 844,
       "title": "親タスク変更の確認 · スマホ",
@@ -1414,7 +1326,7 @@
     },
     "TaskDetailWaitDialogPhone.dc.html": {
       "x": 5500,
-      "y": 11060,
+      "y": 6780,
       "w": 390,
       "h": 844,
       "title": "wait の追加 · スマホ",
@@ -1422,7 +1334,7 @@
     },
     "TaskDetailGithubDialogPhone.dc.html": {
       "x": 3510,
-      "y": 13100,
+      "y": 8820,
       "w": 390,
       "h": 844,
       "title": "GitHub issue をリンク · スマホ",
@@ -1430,7 +1342,7 @@
     },
     "TaskDetailLinkPrDialogPhone.dc.html": {
       "x": 5500,
-      "y": 13100,
+      "y": 8820,
       "w": 390,
       "h": 844,
       "title": "PR をリンク (チェックリスト) · スマホ",
@@ -1438,7 +1350,7 @@
     },
     "TaskPageHtmlPhone.dc.html": {
       "x": 3510,
-      "y": 14120,
+      "y": 9840,
       "w": 390,
       "h": 844,
       "title": "HTML ページ · スマホ",
@@ -1518,7 +1430,7 @@
     },
     "TaskDetailCompletedPhone.dc.html": {
       "x": 1520,
-      "y": 5020,
+      "y": 1680,
       "w": 390,
       "h": 844,
       "title": "完了 · スマホ",
@@ -1526,7 +1438,7 @@
     },
     "TaskDetailDuplicatePhone.dc.html": {
       "x": 3510,
-      "y": 5020,
+      "y": 1680,
       "w": 390,
       "h": 844,
       "title": "重複 · スマホ",
@@ -1534,7 +1446,7 @@
     },
     "TaskDetailWaitingPhone.dc.html": {
       "x": 5500,
-      "y": 5020,
+      "y": 1680,
       "w": 390,
       "h": 844,
       "title": "wait 中 · スマホ",
@@ -1542,15 +1454,15 @@
     },
     "TaskDetailEmptyPhone.dc.html": {
       "x": 1520,
-      "y": 6040,
+      "y": 2700,
       "w": 390,
-      "h": 1840,
-      "title": "空のセクション · スマホ",
+      "h": 844,
+      "title": "空のタスク · スマホ",
       "page": "task"
     },
     "TaskDetailLoadingPhone.dc.html": {
       "x": 3510,
-      "y": 6040,
+      "y": 2700,
       "w": 390,
       "h": 844,
       "title": "読み込み中 · スマホ",
@@ -1558,7 +1470,7 @@
     },
     "TaskDetailNotFoundPhone.dc.html": {
       "x": 5500,
-      "y": 6040,
+      "y": 2700,
       "w": 390,
       "h": 844,
       "title": "見つからない · スマホ",
@@ -1566,7 +1478,7 @@
     },
     "TaskDetailMenusStatusPhone.dc.html": {
       "x": 1520,
-      "y": 8000,
+      "y": 3720,
       "w": 390,
       "h": 844,
       "title": "ステータス・繰り返し · スマホ",
@@ -1574,7 +1486,7 @@
     },
     "TaskDetailMenusRemindPhone.dc.html": {
       "x": 3980,
-      "y": 8000,
+      "y": 3720,
       "w": 390,
       "h": 844,
       "title": "リマインド · スマホ",
@@ -1582,31 +1494,31 @@
     },
     "TaskDetailMenusParentPhone.dc.html": {
       "x": 1520,
-      "y": 9020,
+      "y": 4740,
       "w": 390,
       "h": 844,
-      "title": "親タスク · スマホ",
+      "title": "プロジェクト・親タスク · スマホ",
       "page": "task"
     },
     "TaskDetailMenusTagsPhone.dc.html": {
       "x": 3510,
-      "y": 9020,
+      "y": 4740,
       "w": 390,
       "h": 844,
-      "title": "コンテキスト・タグ · スマホ",
+      "title": "タグ · スマホ",
       "page": "task"
     },
     "TaskDetailMenusPriorityPhone.dc.html": {
       "x": 1520,
-      "y": 10040,
+      "y": 5760,
       "w": 390,
       "h": 844,
-      "title": "優先度・プロジェクト · スマホ",
+      "title": "優先度 · スマホ",
       "page": "task"
     },
     "TaskDetailMentionPhone.dc.html": {
       "x": 3980,
-      "y": 10040,
+      "y": 5760,
       "w": 390,
       "h": 844,
       "title": "メンション補完 · スマホ",
@@ -1614,19 +1526,91 @@
     },
     "TaskDetailMenusChecklistPhone.dc.html": {
       "x": 1990,
-      "y": 10040,
+      "y": 5760,
       "w": 390,
       "h": 844,
       "title": "項目メニュー · スマホ",
       "page": "task"
     },
-    "TaskDetailPhoneStates.dc.html": {
-      "x": 2800,
+    "TaskDetailPhoneSteps.dc.html": {
+      "x": 1990,
+      "y": 0,
+      "w": 390,
+      "h": 1000,
+      "title": "タスク詳細 (steps) · スマホ",
+      "page": "task"
+    },
+    "TaskDetailPhoneLinks.dc.html": {
+      "x": 2460,
+      "y": 0,
+      "w": 390,
+      "h": 1120,
+      "title": "タスク詳細 (links) · スマホ",
+      "page": "task"
+    },
+    "TaskDetailPhoneActivity.dc.html": {
+      "x": 2930,
       "y": 0,
       "w": 390,
       "h": 844,
-      "title": "タスク詳細 · 状態別 (スマホ部品)",
-      "page": "components"
+      "title": "タスク詳細 (activity) · スマホ",
+      "page": "task"
+    },
+    "TaskDetailTitle.dc.html": {
+      "x": 0,
+      "y": 10860,
+      "w": 768,
+      "h": 40,
+      "title": "タイトル",
+      "page": "task"
+    },
+    "TaskDetailBody.dc.html": {
+      "x": 848,
+      "y": 10860,
+      "w": 744,
+      "h": 154,
+      "title": "説明",
+      "page": "task"
+    },
+    "TaskDetailFields.dc.html": {
+      "x": 1672,
+      "y": 10860,
+      "w": 320,
+      "h": 431,
+      "title": "項目の一覧",
+      "page": "task"
+    },
+    "TaskDetailLists.dc.html": {
+      "x": 2072,
+      "y": 10860,
+      "w": 320,
+      "h": 741,
+      "title": "steps・links・activity の行",
+      "page": "task"
+    },
+    "TaskDetailMenu.dc.html": {
+      "x": 2472,
+      "y": 10860,
+      "w": 176,
+      "h": 225,
+      "title": "操作メニューの項目",
+      "page": "task"
+    },
+    "TaskDetailAdd.dc.html": {
+      "x": 2728,
+      "y": 10860,
+      "w": 320,
+      "h": 40,
+      "title": "追加の行",
+      "page": "task"
+    },
+    "TaskDetailBar.dc.html": {
+      "x": 3128,
+      "y": 10860,
+      "w": 390,
+      "h": 48,
+      "title": "上のバー · スマホ",
+      "page": "task"
     }
   },
   "order": [
@@ -1704,17 +1688,14 @@
     "CreateTaskDiscard.dc.html",
     "InboxDesktop.dc.html",
     "InboxPhone.dc.html",
+    "TaskDetailTitle.dc.html",
+    "TaskDetailBody.dc.html",
+    "TaskDetailFields.dc.html",
+    "TaskDetailMenu.dc.html",
+    "TaskDetailLists.dc.html",
+    "TaskDetailAdd.dc.html",
+    "TaskDetailBar.dc.html",
     "TaskDetail.dc.html",
-    "TaskDetailHead.dc.html",
-    "TaskDetailChecklists.dc.html",
-    "TaskDetailPages.dc.html",
-    "TaskDetailSubtasks.dc.html",
-    "TaskDetailGithub.dc.html",
-    "TaskDetailDeps.dc.html",
-    "TaskDetailLinked.dc.html",
-    "TaskDetailSessions.dc.html",
-    "TaskDetailActivity.dc.html",
-    "TaskDetailSidebar.dc.html",
     "TaskDetailGithubParts.dc.html",
     "TaskDetailRefParts.dc.html",
     "TaskDetailCompleted.dc.html",
@@ -1739,7 +1720,9 @@
     "TaskDetailGithubDialog.dc.html",
     "TaskDetailLinkPrDialog.dc.html",
     "TaskDetailPhone.dc.html",
-    "TaskDetailPhoneFull.dc.html",
+    "TaskDetailPhoneSteps.dc.html",
+    "TaskDetailPhoneLinks.dc.html",
+    "TaskDetailPhoneActivity.dc.html",
     "TaskDetailPhoneActions.dc.html",
     "TaskPage.dc.html",
     "TaskPageHtml.dc.html",
@@ -1825,8 +1808,7 @@
     "TaskDetailMenusTagsPhone.dc.html",
     "TaskDetailMenusPriorityPhone.dc.html",
     "TaskDetailMentionPhone.dc.html",
-    "TaskDetailMenusChecklistPhone.dc.html",
-    "TaskDetailPhoneStates.dc.html"
+    "TaskDetailMenusChecklistPhone.dc.html"
   ],
   "notes": {
     "nophone-dayblockpreview": {

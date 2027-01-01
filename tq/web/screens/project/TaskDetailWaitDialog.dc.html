@@ -19,7 +19,7 @@ body{margin:0}
 <div role="dialog" aria-modal="true" aria-labelledby="wait-title" style="position: relative; width: 384px; box-sizing: border-box; display: grid; gap: 16px; padding: 16px; background: #0a0a0a; box-shadow: 0 0 0 1px rgba(250,250,250,0.1); color: #fafafa; font-size: 14px; line-height: 20px">
 <h2 id="wait-title" style="margin: 0; font-size: 16px; line-height: 1; font-weight: 500">{{title}}</h2>
 <form style="display: flex; flex-direction: column; gap: 16px">
-<textarea aria-label="Wait description" rows="4" placeholder="What are you waiting for?" style="min-height: 64px; box-sizing: border-box; padding: 8px 10px; border: 1px solid #ef4444; box-shadow: 0 0 0 3px rgba(239,68,68,0.2); background: transparent; color: #fafafa; font-family: inherit; font-size: 14px; line-height: 20px; resize: none; outline: none">{{body}}</textarea>
+<textarea aria-label="Wait description" value="{{body}}" rows="4" placeholder="What are you waiting for?" style="min-height: 64px; box-sizing: border-box; padding: 8px 10px; border: 1px solid #ef4444; box-shadow: 0 0 0 3px rgba(239,68,68,0.2); background: transparent; color: #fafafa; font-family: inherit; font-size: 14px; line-height: 20px; resize: none; outline: none"></textarea>
 <div style="display: flex; flex-direction: column; gap: 6px">
 <label for="wait-follow-up" style="font-family: 'JetBrains Mono', monospace; font-size: 10px; line-height: 14px; color: #52525b">FOLLOW UP</label>
 <input id="wait-follow-up" type="text" value="2026/11/29" style="width: 100%; height: 32px; box-sizing: border-box; padding: 4px 10px; border: 1px solid #2a2a2a; background: transparent; color: #fafafa; font-family: inherit; font-size: 14px; outline: none">
@@ -40,7 +40,7 @@ class Component extends DCLogic {
     const github = (this.props.mode ?? 'wait') === 'github-reply';
     return {
       h: 900,
-      scroll: 2076,
+      scroll: 540,
       title: github ? 'Wait for GitHub reply' : 'Wait for',
       submit: github ? 'Enable' : 'Add',
       body: github ? 'レビューコメントへの返信を待つ' : 'デザインレビューの返事',

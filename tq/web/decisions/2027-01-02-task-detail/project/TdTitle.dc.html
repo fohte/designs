@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>部品: 状態の丸とタイトル</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 100%; display: grid; grid-template-columns: {{col}} minmax(0, 1fr); align-items: start; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', sans-serif">
+<button type="button" aria-label="{{act}}" onClick="{{flip}}" style="width: 44px; height: 44px; margin: {{pull}}; padding: 0; display: flex; align-items: center; justify-content: center; border: 0; background: transparent; color: {{tone}}; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{icon}}"></path></svg></button>
+<h1 style="margin: 0; font-size: {{fs}}; line-height: {{lh}}; font-weight: 700; color: {{color}}; text-wrap: pretty; word-break: auto-phrase; overflow-wrap: anywhere">ログイン後に元のページへ戻らない</h1>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"wide":{"editor":"boolean","default":false},"$preview":{"width":358,"height":56}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { done: false };
+  }
+  renderVals() {
+    const wide = this.props.wide === true || this.props.wide === 'true';
+    const d = this.state.done;
+    return {
+      col: wide ? '32px' : '24px',
+      pull: wide ? '-6px 0 -6px -6px' : '-8px 0 -8px -14px',
+      fs: wide ? '24px' : '20px',
+      lh: wide ? '32px' : '28px',
+      act: d ? 'Reopen' : 'Complete',
+      tone: d ? '#c792ea' : '#a1a1aa',
+      color: d ? '#71717a' : '#fafafa',
+      icon: 'M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20' + (d ? 'M8 12l3 3 5-6' : ''),
+      flip: () => this.setState({ done: !d }),
+    };
+  }
+}
+</script>
+</body>
+</html>

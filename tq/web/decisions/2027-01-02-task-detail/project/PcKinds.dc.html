@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>案: PC で種類を減らす</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1440px; height: {{h}}; overflow: hidden; display: flex; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', sans-serif">
+<div style="flex: none; width: 200px"><dc-import name="Nav" view="tasks" h="{{navH}}" hint-size="200px,{{h}}"></dc-import></div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<main style="flex: 1; min-height: 0; overflow: hidden; padding: 20px 40px; display: grid; grid-template-columns: minmax(0, 768px) {{sideW}}; justify-content: space-between; align-items: start">
+<div style="display: flex; flex-direction: column">
+<div style="min-height: 28px; display: flex; align-items: center; gap: 4px; color: #71717a; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 16px"><span style="flex: 1">tasks / <span style="color: #a1a1aa">#128</span></span><button type="button" aria-label="Edit title and description" style="width: 28px; height: 28px; padding: 0; display: flex; align-items: center; justify-content: center; border: 0; background: transparent; color: #a1a1aa"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497zM15 5l4 4"></path></svg></button><button type="button" aria-label="Task actions" style="width: 28px; height: 28px; padding: 0; margin-right: -6px; display: flex; align-items: center; justify-content: center; border: 0; background: transparent; color: #a1a1aa"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"></path></svg></button></div>
+<div style="margin: 12px 0 16px -8px"><dc-import name="TdTitle" wide="true" hint-size="100%,32px"></dc-import></div>
+<div style="padding-left: 24px"><dc-import name="TdBody" task="{{task}}" hint-size="100%,200px"></dc-import></div>
+<sc-if value="{{isEmpty}}" hint-placeholder-val="{{ false }}"><div style="margin-top: 12px"><dc-import name="TdAdd" dense="true" kinds="{{emptyAdds}}" hint-size="100%,36px"></dc-import></div></sc-if>
+
+<sc-if value="{{split}}" hint-placeholder-val="{{ false }}">
+<div style="{{sec}}"><dc-import name="TdHeading" look="{{look}}" label="checklists" count="2/7" hint-size="100%,44px"></dc-import><dc-import name="TdChecklists" dense="true" hint-size="100%,460px"></dc-import></div>
+<sc-for list="{{sections}}" as="s" hint-placeholder-count="6"><div style="{{sec}}"><dc-import name="TdHeading" look="{{look}}" label="{{s.label}}" count="{{s.count}}" hint-size="100%,44px"></dc-import><dc-import name="TdRows" kind="{{s.kind}}" adds="false" dense="true" hint-size="100%,200px"></dc-import></div></sc-for>
+<div style="{{sec}}"><dc-import name="TdAdd" kinds="{{emptyAdds}}" dense="true" hint-size="100%,36px"></dc-import></div>
+</sc-if>
+
+<sc-if value="{{arrSteps}}" hint-placeholder-val="{{ false }}"><div style="{{sec}}"><dc-import name="TdHeading" look="{{look}}" label="steps" count="3/10" hint-size="100%,44px"></dc-import><dc-import name="TdArr" part="steps" layout="{{arr}}" dense="true" hint-size="100%,560px"></dc-import><dc-import name="TdAdd" kinds="checklist, subtask" dense="true" hint-size="100%,36px"></dc-import></div></sc-if>
+<sc-if value="{{steps}}" hint-placeholder-val="{{ true }}">
+<div style="{{sec}}"><dc-import name="TdHeading" look="{{look}}" label="steps" count="3/10" hint-size="100%,44px"></dc-import><dc-import name="TdChecklists" dense="true" hint-size="100%,460px"></dc-import><div style="min-height: 36px; margin-top: 8px; display: flex; align-items: center; gap: 10px; border-top: 1px solid #1f1f1f; font-size: 14px; line-height: 20px; font-weight: 700">subtasks<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 16px; font-weight: 400; color: #71717a">1/3</span></div><dc-import name="TdRows" kind="subtasks" adds="false" dense="true" hint-size="100%,160px"></dc-import><dc-import name="TdAdd" kinds="checklist, subtask" dense="true" hint-size="100%,36px"></dc-import></div>
+</sc-if>
+<sc-if value="{{linksMain}}" hint-placeholder-val="{{ false }}">
+<div style="{{sec}}"><dc-import name="TdHeading" look="{{look}}" label="links" count="14" hint-size="100%,44px"></dc-import><dc-import name="TdRows" kind="links" dense="true" hint-size="100%,660px"></dc-import><dc-import name="TdAdd" kinds="page, issue or PR, blocker" dense="true" hint-size="100%,36px"></dc-import></div>
+</sc-if>
+
+<sc-if value="{{arrSteps}}" hint-placeholder-val="{{ false }}"><div style="{{sec}}"><dc-import name="TdHeading" look="{{look}}" label="activity" count="" hint-size="100%,44px"></dc-import><dc-import name="TdArr" part="log" layout="{{arr}}" dense="true" composer="true" hint-size="100%,420px"></dc-import></div></sc-if>
+<sc-if value="{{plainLog}}" hint-placeholder-val="{{ true }}"><div style="{{sec}}"><dc-import name="TdHeading" look="{{look}}" label="activity" count="" hint-size="100%,44px"></dc-import><sc-if value="{{sessionsInLog}}" hint-placeholder-val="{{ true }}"><div style="margin-bottom: 8px; padding-bottom: 4px; border-bottom: 1px solid #1f1f1f"><dc-import name="TdRows" kind="sessions" dense="true" hint-size="100%,112px"></dc-import></div></sc-if><dc-import name="TdActivity" empty="{{isEmpty}}" hint-size="100%,400px"></dc-import></div></sc-if>
+</div>
+<aside aria-label="Details" style="padding-top: 28px"><dc-import name="TdHeading" look="{{look}}" label="details" count="" hint-size="100%,44px"></dc-import><div><dc-import name="TdProps" dense="true" empty="{{isEmpty}}" hint-size="100%,420px"></dc-import><div style="padding-top: 12px; color: #71717a; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 18px">opened Nov 2, updated 3h ago</div></div>
+<sc-if value="{{arrSteps}}" hint-placeholder-val="{{ false }}"><div style="{{sec}}"><dc-import name="TdHeading" look="{{look}}" label="links" count="14" hint-size="100%,44px"></dc-import><dc-import name="TdArr" part="links" layout="{{arr}}" dense="true" hint-size="100%,760px"></dc-import><dc-import name="TdAdd" kinds="page, issue or PR, blocker" dense="true" hint-size="100%,36px"></dc-import></div></sc-if>
+<sc-if value="{{linksSide}}" hint-placeholder-val="{{ true }}"><div style="{{sec}}"><dc-import name="TdHeading" look="{{look}}" label="links" count="14" hint-size="100%,44px"></dc-import><dc-import name="TdRows" kind="links" dense="true" narrow="true" hint-size="100%,760px"></dc-import><dc-import name="TdAdd" kinds="page, issue or PR, blocker" dense="true" hint-size="100%,36px"></dc-import></div></sc-if>
+</aside>
+</main>
+<dc-import name="StatusLine" path="/tasks/128" hint-size="100%,24px"></dc-import>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["hide","merge","side"],"default":"side"},"task":{"editor":"enum","options":["full","typical","empty"],"default":"full"},"look":{"editor":"enum","options":["plain","quiet"],"default":"plain"},"arr":{"editor":"enum","options":["","box","focus","label","mix","mixcol"],"default":""},"height":{"editor":"int","default":1720},"$preview":{"width":1440,"height":1720}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const h = Number(this.props.height ?? 1720);
+    const mode = this.props.mode ?? 'side';
+    const task = this.props.task ?? 'full';
+    const isEmpty = task === 'empty';
+    const arr = this.props.arr ?? '';
+    const all = [
+      { label: 'pages', count: '3', kind: 'pages' },
+      { label: 'subtasks', count: '1/3', kind: 'subtasks' },
+      { label: 'github', count: '2', kind: 'github' },
+      { label: 'dependencies', count: '', kind: 'deps' },
+      { label: 'linked tasks', count: '2', kind: 'linked' },
+      { label: 'sessions', count: '2', kind: 'sessions' },
+    ];
+    return {
+      look: this.props.look ?? 'plain', h: h + 'px', navH: h, isEmpty, task: isEmpty ? 'empty' : 'full',
+      sideW: mode === 'side' ? '320px' : '288px',
+      split: !isEmpty && mode === 'hide',
+      arr, arrSteps: arr !== '', plainLog: arr === '',
+      steps: !isEmpty && mode !== 'hide' && arr === '',
+      linksMain: !isEmpty && mode === 'merge',
+      linksSide: !isEmpty && mode === 'side' && arr === '',
+      sessionsInLog: !isEmpty && mode !== 'hide',
+      emptyAdds: 'checklist, subtask, page, issue or PR, blocker',
+      sections: task === 'typical' ? all.filter((s) => s.kind === 'github' || s.kind === 'linked') : all,
+      sec: 'margin-top: 20px; padding-top: 8px; border-top: 1px solid #1f1f1f',
+    };
+  }
+}
+</script>
+</body>
+</html>

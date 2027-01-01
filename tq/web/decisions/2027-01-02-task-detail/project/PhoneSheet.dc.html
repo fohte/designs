@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>案: 属性を要約してシートで開く</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 100%; height: {{h}}; overflow: hidden; display: flex; flex-direction: column; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', sans-serif">
+<dc-import name="TdBar" stuck="{{stuck}}" hint-size="100%,48px"></dc-import>
+<main onScroll="{{onScroll}}" style="flex: 1; min-height: 0; overflow-x: hidden; overflow-y: auto">
+<div style="padding: 12px 16px 32px">
+<dc-import name="TdTitle" hint-size="100%,56px"></dc-import>
+
+<button type="button" aria-label="Details" onClick="{{openSheet}}" style="width: 100%; min-height: 56px; margin-top: 4px; padding: 8px 0 8px 24px; display: flex; align-items: center; gap: 12px; border: 0; background: transparent; color: #a1a1aa; font-family: 'JetBrains Mono', 'Hiragino Kaku Gothic ProN', monospace; font-size: 12px; line-height: 20px; text-align: left; cursor: pointer">
+<span style="flex: 1; min-width: 0; display: flex; flex-wrap: wrap; gap: 0 14px"><span style="color: #fafafa">today, 2nd of 5</span><span style="color: #fafafa">due Nov 28</span><span>会員サイト改修</span><span>work</span><span>#backend</span><span>#auth</span></span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="m9 18 6-6-6-6"></path></svg>
+</button>
+
+<div style="padding: 12px 0 0 24px"><dc-import name="TdBody" hint-size="100%,200px"></dc-import></div>
+
+<div style="{{sec}}"><dc-import name="TdHeading" label="checklists" count="{{count}}" hint-size="100%,44px"></dc-import><dc-import name="TdChecklists" done="{{done}}" toggle="{{toggle}}" hint-size="100%,560px"></dc-import></div>
+<sc-for list="{{sections}}" as="s" hint-placeholder-count="6"><div style="{{sec}}"><dc-import name="TdHeading" label="{{s.label}}" count="{{s.count}}" hint-size="100%,44px"></dc-import><dc-import name="TdRows" kind="{{s.kind}}" hint-size="100%,200px"></dc-import></div></sc-for>
+<div style="{{sec}}"><dc-import name="TdHeading" label="activity" count="" hint-size="100%,44px"></dc-import><dc-import name="TdActivity" hint-size="100%,400px"></dc-import></div>
+</div>
+</main>
+<dc-import name="TabBar" view="tasks" hint-size="100%,53px"></dc-import>
+
+<sc-if value="{{sheet}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 10; display: flex; flex-direction: column; justify-content: flex-end">
+<button type="button" aria-label="Close" onClick="{{closeSheet}}" style="position: absolute; inset: 0; width: 100%; border: 0; background: rgba(0,0,0,0.6)"></button>
+<div role="dialog" aria-label="Details" style="position: relative; max-height: 85%; box-sizing: border-box; display: flex; flex-direction: column; border-top: 1px solid #2a2a2a; background: #141414">
+<div aria-hidden="true" style="flex: none; width: 32px; height: 2px; margin: 8px auto 0; background: #3f3f46"></div>
+<div style="flex: none; padding: 0 16px; display: flex; align-items: center; justify-content: space-between"><div style="flex: 1"><dc-import name="TdHeading" label="details" count="" hint-size="100%,44px"></dc-import></div><button type="button" onClick="{{closeSheet}}" style="height: 44px; padding: 0; border: 0; background: transparent; color: #a1a1aa; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; cursor: pointer">done</button></div>
+<div style="flex: 1; min-height: 0; overflow-y: auto; padding: 0 16px 16px"><dc-import name="TdProps" hint-size="100%,560px"></dc-import><div style="padding-top: 12px; border-top: 1px solid #2a2a2a; color: #71717a; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 16px">opened Nov 2, updated 3h ago</div></div>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"height":{"editor":"text","default":"844px"},"sheet":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { stuck: false, sheet: props.sheet === true || props.sheet === 'true', done: { state: true, scope: true } };
+  }
+  renderVals() {
+    const { done, stuck, sheet } = this.state;
+    return {
+      h: this.props.height ?? '844px',
+      stuck, sheet, done,
+      onScroll: (e) => { const s = e.currentTarget.scrollTop > 60; if (s !== this.state.stuck) this.setState({ stuck: s }); },
+      openSheet: () => this.setState({ sheet: true }),
+      closeSheet: () => this.setState({ sheet: false }),
+      toggle: (ids, on) => this.setState((s) => ({ done: { ...s.done, ...Object.fromEntries(ids.map((i) => [i, on])) } })),
+      count: Object.values(done).filter(Boolean).length + '/7',
+      sec: 'margin: 20px -16px 0; padding: 8px 16px 0; border-top: 1px solid #1f1f1f',
+      sections: [
+        { label: 'pages', count: '3', kind: 'pages' },
+        { label: 'subtasks', count: '1/3', kind: 'subtasks' },
+        { label: 'github', count: '2', kind: 'github' },
+        { label: 'dependencies', count: '', kind: 'deps' },
+        { label: 'linked tasks', count: '2', kind: 'linked' },
+        { label: 'sessions', count: '2', kind: 'sessions' },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

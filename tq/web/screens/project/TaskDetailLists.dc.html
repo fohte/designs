@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Task detail steps, links and activity rows</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="background: #0a0a0a; width: 100%; display: flex; flex-direction: column; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', sans-serif; font-size: 14px; line-height: 20px">
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+<section style="{{g.wrap}}">
+<sc-if value="{{g.head}}" hint-placeholder-val="{{ true }}"><div style="{{g.headStyle}}"><span style="{{g.nameStyle}}">{{g.name}}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 16px; color: #71717a">{{g.count}}</span><sc-if value="{{g.bar}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="{{g.barStyle}}"><span style="display: block; width: {{g.bar}}; height: 2px; background: #a1a1aa"></span></span></sc-if><sc-if value="{{g.more}}" hint-placeholder-val="{{ false }}"><button type="button" aria-label="{{g.more}}" style="flex: none; width: 36px; height: 28px; margin: 0 -10px 0 -4px; padding: 0; display: flex; align-items: center; justify-content: center; border: 0; background: transparent; color: #52525b"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"></path></svg></button></sc-if></div></sc-if>
+<div style="flex: 1; min-width: 0">
+<sc-for list="{{g.rows}}" as="r" hint-placeholder-count="3">
+<div style="position: relative; display: flex; align-items: flex-start">
+<sc-for list="{{r.guides}}" as="gd" hint-placeholder-count="0"><span aria-hidden="true" style="flex: none; align-self: stretch; width: {{gd.w}}; margin-left: 8px; border-left: 1px solid #2a2a2a"></span></sc-for>
+<sc-if value="{{r.check}}" hint-placeholder-val="{{ false }}"><button type="button" role="checkbox" aria-checked="{{r.on}}" aria-label="{{r.title}}" style="flex: none; width: 24px; height: {{rowH}}; padding: 0; display: flex; align-items: center; border: 0; background: transparent"><span style="width: 16px; height: 16px; display: flex; align-items: center; justify-content: center; border: 1px solid {{r.edge}}; color: #a1a1aa"><sc-if value="{{r.on}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></sc-if></span></button></sc-if>
+<sc-if value="{{r.icon}}" hint-placeholder-val="{{ true }}"><span style="flex: none; width: 24px; height: {{rowH}}; display: flex; align-items: center; color: {{r.tone}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="{{r.fill}}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{r.icon}}"></path></svg></span></sc-if>
+<div style="flex: 1; min-width: 0; padding: {{py}} 0; display: flex; flex-direction: column; gap: 2px">
+<span style="{{r.titleStyle}}">{{r.title}}</span>
+<sc-if value="{{r.sub}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; line-height: 18px; color: #71717a">{{r.sub}}</span></sc-if>
+<sc-if value="{{r.hasMeta}}" hint-placeholder-val="{{ false }}"><span style="position: relative; display: flex; flex-wrap: wrap; gap: 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 18px"><sc-for list="{{r.meta}}" as="m" hint-placeholder-count="2"><span style="color: {{m.color}}">{{m.text}}</span></sc-for>
+<sc-if value="{{r.waitMenu}}" hint-placeholder-val="{{ false }}"><span role="listbox" aria-label="Wait mode" style="position: absolute; top: 100%; right: 0; z-index: 5; width: 144px; box-sizing: border-box; display: block; padding: 4px; background: #141414; box-shadow: 0 0 0 1px rgba(250,250,250,0.1), 0 4px 12px rgba(0,0,0,0.5); color: #fafafa; line-height: 16px"><span role="option" aria-selected="true" style="min-height: 28px; box-sizing: border-box; display: flex; align-items: center; gap: 6px; padding: 4px 6px; background: #1f1f1f"><span style="flex: 1">until closed</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span role="option" aria-selected="false" style="min-height: 28px; box-sizing: border-box; display: flex; align-items: center; padding: 4px 6px">until reply</span></span></sc-if></span></sc-if>
+<sc-if value="{{r.under}}" hint-placeholder-val="{{ false }}"><button type="button" style="align-self: flex-start; height: 28px; margin: 6px 0 4px; padding: 0 10px; border: 1px solid #3f3f46; background: transparent; color: #fafafa; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 16px; font-weight: 500">{{r.under}}</button></sc-if>
+</div>
+<sc-if value="{{r.side}}" hint-placeholder-val="{{ false }}"><span style="flex: none; height: {{rowH}}; margin-left: 12px; display: flex; align-items: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 16px; color: {{r.sideColor}}">{{r.side}}</span></sc-if>
+<sc-if value="{{r.more}}" hint-placeholder-val="{{ true }}"><button type="button" aria-label="{{r.more}}" style="flex: none; width: 36px; height: {{rowH}}; margin-right: -10px; padding: 0; display: flex; align-items: center; justify-content: center; border: 0; background: transparent; color: {{r.moreColor}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{r.moreIcon}}"></path></svg></button></sc-if>
+<sc-if value="{{r.hasMenu}}" hint-placeholder-val="{{ false }}"><div role="menu" aria-label="{{r.more}}" style="position: absolute; top: {{rowH}}; right: -6px; z-index: 5; min-width: 176px; box-sizing: border-box; padding: 4px; background: #141414; box-shadow: 0 0 0 1px rgba(250,250,250,0.1), 0 4px 12px rgba(0,0,0,0.5)"><dc-import name="TaskDetailMenu" kind="{{r.menu}}" form="desktop" hint-size="100%,228px"></dc-import></div></sc-if>
+</div>
+</sc-for>
+<sc-if value="{{g.foot}}" hint-placeholder-val="{{ false }}"><button type="button" style="min-height: {{rowH}}; width: 100%; padding: 0; border: 0; background: transparent; color: #71717a; text-align: left; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 16px"><span aria-hidden="true" style="display: inline-block; width: 24px">{{g.plus}}</span>{{g.foot}}</button></sc-if>
+</div>
+</section>
+</sc-for>
+<sc-for list="{{entries}}" as="e" hint-placeholder-count="0">
+<div style="{{e.wrap}}">
+<span style="flex: none; width: {{labelW}}; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 20px; color: #71717a">{{e.at}}</span>
+<div style="flex: 1; min-width: 0">
+<div style="display: flex; align-items: flex-start; font-family: 'JetBrains Mono', 'Hiragino Kaku Gothic ProN', monospace; font-size: 12px; line-height: 20px; color: #71717a"><span style="flex: 1; min-width: 0"><span style="color: {{e.who}}; font-weight: {{e.weight}}">{{e.name}}</span> {{e.text}}</span><sc-if value="{{e.body}}" hint-placeholder-val="{{ false }}"><button type="button" aria-label="Comment actions" style="flex: none; width: 36px; height: {{rowH}}; margin: {{pull}} -10px {{pull}} 0; padding: 0; display: flex; align-items: center; justify-content: center; border: 0; background: transparent; color: #52525b"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"></path></svg></button></sc-if></div>
+<sc-if value="{{e.body}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding-top: 4px; line-height: 24px; overflow-wrap: anywhere">{{e.body}}</p></sc-if>
+</div>
+</div>
+</sc-for>
+<sc-if value="{{noLog}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: {{py}} 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 20px; color: #71717a">No activity yet.</p></sc-if>
+<sc-if value="{{composer}}" hint-placeholder-val="{{ false }}"><div style="min-height: 48px; margin-top: 12px; display: flex; align-items: center; border-top: 1px solid #2a2a2a; border-bottom: 1px solid #2a2a2a"><span aria-hidden="true" style="flex: none; width: 24px; color: #ef4444; font-family: 'JetBrains Mono', monospace; font-weight: 700">›</span><input type="text" aria-label="Comment" placeholder="Add a comment..." style="flex: 1; min-width: 0; height: 46px; padding: 0; border: 0; outline: 0; background: transparent; color: #fafafa; font-family: inherit; font-size: 16px"><button type="button" style="height: 46px; padding: 0; border: 0; background: transparent; color: #a1a1aa; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500">comment</button></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"part":{"editor":"enum","options":["steps","links","log"],"default":"links"},"variant":{"editor":"enum","options":["full","completed","duplicate","waiting","empty","replied","github"],"default":"full"},"menu":{"editor":"enum","options":["none","item","github","wait"],"default":"none"},"form":{"editor":"enum","options":["desktop","phone"],"default":"desktop"},"$preview":{"width":320,"height":741}}'>
+const I = {
+  todo: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18',
+  done: 'M20 6 9 17l-5-5',
+  wait: 'M5 22h14M5 2h14M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2',
+  page: 'M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v4a2 2 0 0 0 2 2h4M16 13H8M16 17H8',
+  html: 'm18 16 4-4-4-4M6 8l-4 4 4 4M14.5 4l-5 16',
+  pr: 'M18 15a3 3 0 1 0 0 6a3 3 0 1 0 0-6M6 3a3 3 0 1 0 0 6a3 3 0 1 0 0-6M13 6h3a2 2 0 0 1 2 2v7M6 9v12',
+  issue: 'M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M12 11a1 1 0 1 0 0 2a1 1 0 1 0 0-2',
+  dot: 'M12 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10',
+  more: 'M5 12h.01M12 12h.01M19 12h.01',
+  term: 'm4 17 6-6-6-6M12 19h8',
+};
+const MUTED = '#71717a', SOFT = '#a1a1aa', OPEN = '#c3e88d', MERGED = '#c792ea', CLOSED = '#f07178', RED = '#ef4444';
+const M = (text, color) => ({ text, color: color ?? MUTED });
+const check = (title, depth, o) => ({ check: true, title, depth, more: 'Item actions', ...o });
+
+// `side` is the one short fact a single-line row keeps at its right edge.
+const STEPS = [
+  { name: 'リリース前', count: '1/5', bar: '20%', plus: '+', foot: 'add item', rows: [
+    check('サーバー側の修正', 0, { side: '1/2 ▾' }),
+    check('returnTo を state に保存する', 1, { on: true }),
+    check('コールバックで復元する', 1, { sub: '外部ドメインへのリダイレクトは弾く。', side: '0/1 ▾' }),
+    check('相対パスのみ許可する', 2),
+    check('E2E テストを追加する', 0, { side: 'web#212', sideColor: OPEN }),
+    check('Cookie の属性を見直す', 0, { side: '#131', sideColor: SOFT }),
+    check('ステージングで確認する', 0, { opens: 'item' }),
+  ] },
+  { name: '', count: '1/2', plus: '+', foot: 'add item', rows: [check('影響範囲を洗い出す', 0, { on: true }), check('告知文を書く', 0)] },
+  { name: 'subtasks', count: '1/3', bar: '33%', rows: [
+    { icon: I.todo, tone: SOFT, title: 'ログイン画面にリダイレクト先を渡す', side: 'Nov 28' },
+    { icon: I.wait, tone: '#fafafa', title: 'Cookie 属性の見直し', side: 'follow up Mar 3' },
+    { icon: I.done, tone: MERGED, on: true, title: 'returnTo を検証する関数を切り出す', side: '#129' },
+  ] },
+];
+
+const REVIEW = { icon: I.wait, tone: '#fafafa', title: 'デザインレビューの返事を待つ。ログイン画面の文言も一緒に確認してもらう。', meta: [M('follow up Nov 29', SOFT)], button: 'resolve' };
+const OPTION = { icon: I.issue, tone: OPEN, title: 'returnTo を保持するオプションがほしい', meta: [M('auth-lib#45'), M('until closed ▾', SOFT)], opens: 'wait' };
+const API = { icon: I.pr, tone: OPEN, title: 'セッション API に redirect パラメータを追加' };
+const waiting = (rows) => ({ name: 'waiting', strong: true, rows });
+const GITHUB = { name: 'github', rows: [{ icon: I.issue, tone: CLOSED, title: '再ログインするとトップページに戻される', meta: [M('web#198')], opens: 'github' }] };
+const REST = [GITHUB,
+  { name: 'pages', rows: [
+    { icon: I.page, tone: SOFT, title: '調査メモ', side: '2h ago' },
+    { icon: I.html, tone: SOFT, title: 'リダイレクトの流れ', side: '1d ago' },
+    { icon: I.page, tone: SOFT, title: 'リリース手順', side: 'Nov 20' },
+  ] },
+  { name: 'blocks', rows: [{ more: '', icon: I.todo, tone: SOFT, title: 'ログイン導線の計測を入れる' }] },
+  { name: 'mentions', foot: 'show 3 more', rows: [
+    { more: '', icon: I.todo, tone: SOFT, title: '問い合わせの多い不具合をまとめる' },
+    { more: '', icon: I.done, tone: MERGED, on: true, title: 'セッション期限を延ばす' },
+  ] },
+];
+const FULL = [waiting([REVIEW,
+  { icon: I.pr, tone: OPEN, title: 'ログイン後のリダイレクト先を復元する', meta: [M('web#212'), M('レビュアーの返事を待つ、follow up Nov 28', SOFT)], button: 'resolve' },
+  { icon: I.todo, tone: SOFT, title: '認証ライブラリを更新する', meta: [M('#120')] },
+  OPTION,
+]), ...REST];
+const LINKS = {
+  full: FULL,
+  completed: FULL,
+  duplicate: [{ name: 'duplicate of', rows: [{ more: '', icon: I.todo, tone: SOFT, title: 'ログイン後にトップへ戻される' }] }, ...FULL],
+  waiting: [waiting([
+    REVIEW,
+    { icon: I.wait, tone: RED, title: 'インフラ担当にセッションストアの TTL を確認する', meta: [M('wait resolved', RED), M('resolved Nov 25')], button: 'acknowledge' },
+    { icon: I.wait, tone: MUTED, on: true, title: '再現環境を用意してもらう', meta: [M('resolved Nov 20')] },
+    { ...API, meta: [M('api#77'), M('until reply ▾', SOFT), M('レビューコメントへの返信を待つ、follow up Dec 1', SOFT)], button: 'resolve' },
+  ]), ...REST],
+  replied: [waiting([
+    { ...API, meta: [M('api#77'), M('wait resolved', RED), M('resolved Nov 25')], button: 'acknowledge' },
+    OPTION,
+    { icon: I.pr, tone: MERGED, on: true, title: 'コールバックの state 検証を直す', meta: [M('auth-lib#40'), M('resolved Nov 20')] },
+  ])],
+  github: [GITHUB],
+  empty: [],
+};
+
+const SESSIONS = [{ name: 'sessions', rows: [
+  { icon: I.dot, fill: RED, tone: RED, title: 'リダイレクト修正', side: '5m ago', wide: '~/src/web · 1h20m · 5m ago', more: 'Focus session', moreIcon: I.term },
+  { icon: I.dot, tone: MUTED, title: '~/src/auth-lib', side: '2d ago', wide: '45m · 2d ago', more: 'Resume session', moreIcon: I.term },
+] }];
+const log = (statusEvent) => [
+  { name: 'you', text: 'created this task', at: 'Nov 2' },
+  { name: 'you', text: 'linked web#198', at: 'Nov 2', same: true },
+  { name: 'assistant-a', text: '', at: '3h ago', body: 'OAuth のコールバックで state から returnTo を取り出していないのが原因でした。修正の PR を出しています。' },
+  { name: 'assistant-a', text: 'linked web#212', at: '3h ago', same: true },
+  { name: 'you', text: 'changed status ' + statusEvent, at: '2h ago' },
+  { name: 'you', text: 'edited', at: '1h ago', body: 'ステージングで確認しました。リリース前に E2E を足します。' },
+];
+
+class Component extends DCLogic {
+  renderVals() {
+    const part = this.props.part ?? 'links';
+    const variant = this.props.variant ?? 'full';
+    const phone = this.props.form === 'phone';
+    const empty = variant === 'empty';
+    const links = part === 'links';
+    // Names go in a left column, except steps on a phone: checklist names are free text and need the full width.
+    const column = !(phone && part === 'steps');
+    const labelW = phone ? '72px' : links ? '76px' : '120px';
+    const rowH = phone ? '40px' : '30px';
+    const py = phone ? '10px' : '5px';
+    const source = links ? LINKS[variant] : empty ? [] : part === 'steps' ? STEPS : SESSIONS;
+    return {
+      rowH, py, labelW, pull: phone ? '-10px' : '-5px',
+      groups: source.map((g, gi) => ({
+        name: g.name, count: g.count ?? '', head: column || g.name !== '', bar: g.bar ?? '', foot: g.foot ?? '', plus: g.plus ?? '',
+        more: g.plus && g.name ? 'Checklist actions' : '',
+        barStyle: `flex: none; width: ${column ? '40px' : '64px'}; height: 2px; margin-left: ${column ? '0' : 'auto'}; background: #2a2a2a`,
+        wrap: `${column ? 'display: flex; align-items: flex-start; ' : ''}padding: 4px 0; border-top: ${gi > 0 ? '1px solid #1f1f1f' : '0'}`,
+        headStyle: column ? `flex: none; box-sizing: border-box; width: ${labelW}; padding: ${py} ${links ? 6 : 12}px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px` : 'min-height: 40px; display: flex; align-items: center; gap: 10px',
+        nameStyle: column ? `flex: 1 0 100%; font-family: 'JetBrains Mono', 'Hiragino Kaku Gothic ProN', monospace; font-size: 12px; line-height: 20px; overflow-wrap: anywhere; color: ${g.strong ? '#fafafa' : SOFT}; font-weight: ${g.strong ? '700' : '500'}` : 'font-weight: 700',
+        rows: g.rows.map((r) => {
+          const depth = r.depth ?? 0;
+          const on = r.on === true;
+          const strong = !on && (g.strong === true || (r.check === true && depth === 0));
+          // A phone's GitHub row keeps its number at the right; the narrower desktop column puts it under the title.
+          const inline = phone && g.name === 'github';
+          const meta = inline ? [] : (r.meta ?? []);
+          const opened = r.opens !== undefined && r.opens === this.props.menu;
+          return {
+            title: r.title, check: r.check === true, on, edge: on ? '#3f3f46' : MUTED,
+            icon: r.icon ?? '', tone: r.tone ?? SOFT, fill: r.fill ?? 'none',
+            guides: Array.from({ length: depth }, () => ({ w: '15px' })),
+            titleStyle: `color: ${on ? MUTED : strong ? '#fafafa' : '#d4d4d8'}; font-weight: ${strong ? '700' : '400'}; text-decoration: ${on ? 'line-through' : 'none'}; overflow-wrap: anywhere`,
+            sub: r.sub ?? '', meta, hasMeta: meta.length > 0, under: r.button ?? '',
+            side: inline ? r.meta[0].text : (!phone && r.wide) || (r.side ?? ''), sideColor: r.sideColor ?? MUTED,
+            more: r.more ?? 'More actions', moreIcon: r.moreIcon ?? I.more, moreColor: opened && r.opens !== 'wait' ? '#fafafa' : '#52525b',
+            menu: r.opens ?? '', hasMenu: opened && r.opens !== 'wait', waitMenu: opened && r.opens === 'wait',
+          };
+        }),
+      })),
+      entries: part !== 'log' || empty ? [] : log(variant === 'completed' || variant === 'duplicate' ? 'todo → completed' : 'completed → todo').map((e) => ({
+        name: e.name, text: e.text, body: e.body ?? '', who: e.body ? '#fafafa' : MUTED, weight: e.body ? '700' : '400',
+        at: e.same ? ' ' : e.at,
+        wrap: `display: flex; padding: ${e.body ? '10px 0' : e.same ? '0 0 6px' : '6px 0'}; border-top: ${e.same ? '0' : '1px solid #1f1f1f'}`,
+      })),
+      noLog: part === 'log' && empty,
+      composer: part === 'log' && !phone,
+    };
+  }
+}
+</script>
+</body>
+</html>

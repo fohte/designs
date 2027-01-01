@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>左に名前を置き、待ちだけ面で目立たせる (iPhone: steps, links, activity)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1250px; height: 1200px; display: flex; gap: 40px; background: #ececec"><div style="flex: none; width: 390px"><dc-import name="PhoneTabs" merge="true" tab="steps" arr="mix" height="1200px" hint-size="390px,1200px"></dc-import></div><div style="flex: none; width: 390px"><dc-import name="PhoneTabs" merge="true" tab="links" arr="mix" height="1200px" hint-size="390px,1200px"></dc-import></div><div style="flex: none; width: 390px"><dc-import name="PhoneTabs" merge="true" tab="activity" arr="mix" height="1200px" hint-size="390px,1200px"></dc-import></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1250,"height":1200}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

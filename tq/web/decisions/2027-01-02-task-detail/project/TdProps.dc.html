@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>部品: 属性</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 100%; display: flex; flex-direction: column; color: #fafafa; font-family: 'JetBrains Mono', 'IBM Plex Mono', 'Hiragino Kaku Gothic ProN', monospace; font-size: {{fs}}; line-height: 20px">
+<sc-for list="{{rows}}" as="row" hint-placeholder-count="10">
+<div style="min-height: {{rowH}}; display: grid; grid-template-columns: {{labelW}} minmax(0, 1fr); align-items: center">
+<span style="font-size: 12px; line-height: 16px; color: #71717a">{{row.label}}</span>
+<sc-if value="{{row.plan}}" hint-placeholder-val="{{ false }}">
+<span style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px">
+<span role="group" aria-label="Plan" style="display: flex; padding: 1px; border: 1px solid #2a2a2a; background: #141414; font-size: 12px; line-height: 16px"><button type="button" aria-pressed="{{empty}}" style="{{segNone}}">none</button><button type="button" aria-pressed="{{filled}}" style="{{segToday}}">today</button><button type="button" aria-pressed="false" style="{{segOff}}">this week</button></span>
+<sc-if value="{{filled}}" hint-placeholder-val="{{ true }}"><span style="font-size: 12px; line-height: 16px; color: #a1a1aa">2nd of 5</span></sc-if>
+</span>
+</sc-if>
+<sc-if value="{{row.tags}}" hint-placeholder-val="{{ false }}">
+<span style="display: flex; flex-wrap: wrap; gap: 0 14px"><span><span style="color: #ef4444">#</span>backend</span><span><span style="color: #ef4444">#</span>auth</span></span>
+</sc-if>
+<sc-if value="{{row.value}}" hint-placeholder-val="{{ true }}">
+<button type="button" style="min-width: 0; min-height: {{rowH}}; padding: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; border: 0; background: transparent; color: #fafafa; font: inherit; text-align: left"><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{row.value}}</span></button>
+</sc-if>
+</div>
+</sc-for>
+<sc-if value="{{filled}}" hint-placeholder-val="{{ true }}"><div style="min-height: {{rowH}}; display: grid; grid-template-columns: {{labelW}} minmax(0, 1fr); align-items: start">
+<span style="padding-top: {{blockPad}}; font-size: 12px; line-height: 20px; color: #71717a">time</span>
+<div style="padding: {{blockPad}} 0; display: flex; flex-direction: column; gap: 6px; font-size: 12px; line-height: 20px">
+<span style="display: flex; flex-wrap: wrap; gap: 0 12px"><span>Nov 25 09:00–10:30</span><span style="color: #71717a">1h30m</span></span>
+<span style="display: flex; flex-wrap: wrap; gap: 0 12px"><span>Nov 26 14:00–14:45</span><span style="color: #71717a">45m manual</span></span>
+</div>
+</div></sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 0 16px; color: #71717a; font-size: 12px"><span aria-hidden="true" style="min-height: {{rowH}}; display: flex; align-items: center">+</span><sc-for list="{{unset}}" as="u" hint-placeholder-count="1"><button type="button" style="min-height: {{rowH}}; padding: 0; border: 0; background: transparent; color: inherit; font: inherit">{{u}}</button></sc-for></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dense":{"editor":"boolean","default":false},"empty":{"editor":"boolean","default":false},"$preview":{"width":358,"height":560}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const dense = this.props.dense === true || this.props.dense === 'true';
+    const empty = this.props.empty === true || this.props.empty === 'true';
+    const seg = (on) => 'padding: ' + (dense ? '3px 8px' : '7px 8px') + '; border: 0; font-family: inherit; font-size: 12px; line-height: 16px; font-weight: 500; background: ' + (on ? '#0a0a0a' : 'transparent') + '; color: ' + (on ? '#fafafa' : '#71717a');
+    const v = (label, value) => ({ label, value, plan: false, tags: false });
+    return {
+      fs: dense ? '12px' : '14px',
+      rowH: dense ? '32px' : '44px',
+      labelW: dense ? '76px' : '76px',
+      blockPad: dense ? '6px' : '12px',
+      empty, filled: !empty,
+      unset: empty ? ['start', 'due', 'remind', 'project', 'tags', 'parent', 'repeat'] : ['repeat'],
+      segNone: seg(empty),
+      segToday: seg(!empty),
+      segOff: seg(false),
+      rows: empty ? [v('status', 'todo'), { label: 'plan', value: '', plan: true, tags: false }, v('priority', 'Inbox'), v('context', 'work')] : [
+        v('status', 'todo'),
+        { label: 'plan', value: '', plan: true, tags: false },
+        v('start', 'Nov 27'),
+        v('due', 'Nov 28'),
+        v('remind', 'tomorrow 09:00'),
+        v('priority', 'Normal'),
+        v('project', '会員サイト改修'),
+        v('context', 'work'),
+        { label: 'tags', value: '', plan: false, tags: true },
+        v('parent', '#112 ログイン周りの不具合'),
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

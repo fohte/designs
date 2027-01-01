@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<title>New task with empty sections on a phone, whole page</title>
+<title>New task with empty sections on a phone</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -13,14 +13,14 @@
 body{margin:0}
 </style>
 </helmet>
-<div style="width: 390px; height: 1840px; overflow: hidden; background: #0a0a0a">
-<dc-import name="TaskDetailPhoneStates" variant="empty" height="{{h}}" hint-size="390px,1840px"></dc-import>
+<div style="width: 390px; height: 844px; overflow: hidden; background: #0a0a0a">
+<dc-import name="TaskDetailPhone" variant="empty" height="{{h}}" hint-size="390px,844px"></dc-import>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1840}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
   renderVals() {
-    return { h: 1840 };
+    return { h: 844 };
   }
 }
 </script>

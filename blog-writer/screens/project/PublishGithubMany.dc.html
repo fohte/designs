@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<title>PC 公開 · 同じ所の変更が 2 件以上あるとき</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#0a0a0a}
+a{color:#ef4444;text-decoration:none}a:hover{text-decoration:underline}
+.m{font-family:'JetBrains Mono','IBM Plex Mono',ui-monospace,monospace}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+p,h1,h2,h3,dl,dd,ol{margin:0}
+ol{padding:0;list-style:none}
+kbd{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;border:1px solid #2a2a2a;border-radius:2px;padding:0 4px;color:#a1a1aa;background:#141414}
+</style>
+</helmet>
+<div style="position: relative; width: 1100px; height: 2090px; box-sizing: border-box; overflow: hidden; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; display: flex; flex-direction: column">
+<header style="flex: none; display: flex; align-items: center; gap: 20px; padding: 8px 16px; min-height: 48px; box-sizing: border-box; border-bottom: 1px solid #2a2a2a; font-size: 13px; color: #a1a1aa"><a style="color: #a1a1aa">← 本文に戻る</a><span style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">SQLite を CRDT で同期する個人用 PWA を作った</span><span class="m" style="font-size: 12px">● 同期済み</span></header>
+<main style="flex: 1; min-height: 0; width: 760px; margin: 0 auto; padding: 36px 0; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 6px"><h1 style="font-size: 22px">公開</h1><p style="font-size: 13px; line-height: 1.8; color: #a1a1aa">この記事はまだ公開していません。</p></div>
+<ol style="display: flex; flex-direction: column">
+<li style="display: flex; gap: 16px"><div style="flex: none; width: 24px; display: flex; flex-direction: column; align-items: center"><span class="m" style="flex: none; width: 24px; height: 24px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; border: 1px solid #fafafa; background: #fafafa; color: #0a0a0a">1</span><span style="flex: 1; width: 1px; background: #2a2a2a"></span></div><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding-bottom: 32px"><h2 style="font-size: 16px; line-height: 24px; color: #fafafa">PR</h2>
+<p style="font-size: 13px; line-height: 1.8; color: #fafafa"><span class="m" style="color: #ef4444">!</span> <a class="m" style="font-size: 12px">PR #14</a> と本文の両方に変更があります。<span style="text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; color: #a1a1aa">内容を見る</span></p>
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="display: flex; align-items: baseline; gap: 12px; font-size: 12px; color: #a1a1aa"><span>GitHub での変更</span><span class="m" style="font-size: 11px"><span style="color: #4ade80">+1</span> <span style="color: #f87171">−1</span></span></div><div class="m" style="background: #141414; padding: 8px 0; font-size: 12px; line-height: 1.8; overflow-wrap: anywhere">
+<div style="padding: 0 12px; color: #f87171; background: rgba(248, 113, 113, 0.12)">- 計測は iPhone 15 で行なった。</div>
+<div style="padding: 0 12px; color: #4ade80; background: rgba(74, 222, 128, 0.12)">+ 計測は iPhone 15 で行った。</div>
+</div></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><div style="display: flex; align-items: baseline; gap: 12px; font-size: 12px; color: #a1a1aa"><span>本文での変更</span><span class="m" style="font-size: 11px"><span style="color: #4ade80">+1</span> <span style="color: #f87171">−0</span></span></div><div class="m" style="background: #141414; padding: 8px 0; font-size: 12px; line-height: 1.8; overflow-wrap: anywhere">
+<div style="padding: 0 12px; color: #4ade80; background: rgba(74, 222, 128, 0.12)">+ 次は、メモの検索を速くしたい。</div>
+</div></div>
+<div style="display: flex; flex-direction: column; gap: 18px">
+<span style="font-size: 12px; color: #a1a1aa">同じ所の変更が 4 件あります。残す方を選んでください。</span>
+<div role="radiogroup" aria-label="説明 の残す方" style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; font-weight: 700; color: #fafafa">説明</span>
+<button role="radio" aria-checked="true" style="border: 1px solid #fafafa; padding: 10px 14px; display: flex; gap: 12px; align-items: baseline; text-align: left; font-size: 13px; line-height: 1.8; color: #fafafa; width: 100%; box-sizing: border-box"><span aria-hidden="true" style="flex: none; align-self: flex-start; margin-top: 5px; width: 14px; height: 14px; box-sizing: border-box; border: 4px solid #fafafa; border-radius: 50%"></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #a1a1aa">GitHub</span><span style="overflow-wrap: anywhere">PC と iPhone で同じ記事を書くために、SQLite の変更を CRDT で同期する仕組みを作った。</span></span></button>
+<button role="radio" aria-checked="false" style="border: 1px solid #3f3f46; padding: 10px 14px; display: flex; gap: 12px; align-items: baseline; text-align: left; font-size: 13px; line-height: 1.8; color: #a1a1aa; width: 100%; box-sizing: border-box"><span aria-hidden="true" style="flex: none; align-self: flex-start; margin-top: 5px; width: 14px; height: 14px; box-sizing: border-box; border: 1px solid #a1a1aa; border-radius: 50%"></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #a1a1aa">本文</span><span style="overflow-wrap: anywhere">PC と iPhone のメモを、CRDT で同期する仕組みを作った。</span></span></button>
+</div>
+<div role="radiogroup" aria-label="タグ の残す方" style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; font-weight: 700; color: #fafafa">タグ</span>
+<button role="radio" aria-checked="false" style="border: 1px solid #3f3f46; padding: 10px 14px; display: flex; gap: 12px; align-items: baseline; text-align: left; font-size: 13px; line-height: 1.8; color: #a1a1aa; width: 100%; box-sizing: border-box"><span aria-hidden="true" style="flex: none; align-self: flex-start; margin-top: 5px; width: 14px; height: 14px; box-sizing: border-box; border: 1px solid #a1a1aa; border-radius: 50%"></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #a1a1aa">GitHub</span><span style="display: flex; flex-wrap: wrap; gap: 6px; padding: 3px 0">
+<span class="m" style="background: #262626; font-size: 12px; line-height: 1; padding: 6px 9px">sqlite</span>
+<span class="m" style="background: #262626; font-size: 12px; line-height: 1; padding: 6px 9px">crdt</span>
+</span></span></button>
+<button role="radio" aria-checked="true" style="border: 1px solid #fafafa; padding: 10px 14px; display: flex; gap: 12px; align-items: baseline; text-align: left; font-size: 13px; line-height: 1.8; color: #fafafa; width: 100%; box-sizing: border-box"><span aria-hidden="true" style="flex: none; align-self: flex-start; margin-top: 5px; width: 14px; height: 14px; box-sizing: border-box; border: 4px solid #fafafa; border-radius: 50%"></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #a1a1aa">本文</span><span style="display: flex; flex-wrap: wrap; gap: 6px; padding: 3px 0">
+<span class="m" style="background: #262626; font-size: 12px; line-height: 1; padding: 6px 9px">sqlite</span>
+<span class="m" style="background: #262626; font-size: 12px; line-height: 1; padding: 6px 9px">crdt</span>
+<span class="m" style="background: #262626; font-size: 12px; line-height: 1; padding: 6px 9px">pwa</span>
+<span class="m" style="background: #262626; font-size: 12px; line-height: 1; padding: 6px 9px">offline</span>
+</span></span></button>
+</div>
+<div role="radiogroup" aria-label="本文 の残す方" style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; font-weight: 700; color: #fafafa">本文</span>
+<button role="radio" aria-checked="false" style="border: 1px solid #3f3f46; padding: 10px 14px; display: flex; gap: 12px; align-items: baseline; text-align: left; font-size: 13px; line-height: 1.8; color: #fafafa; width: 100%; box-sizing: border-box"><span aria-hidden="true" style="flex: none; align-self: flex-start; margin-top: 5px; width: 14px; height: 14px; box-sizing: border-box; border: 1px solid #a1a1aa; border-radius: 50%"></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #a1a1aa">GitHub</span><span class="m" style="font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere">```sql
+CREATE TABLE changes (
+  id TEXT PRIMARY KEY,
+  note_id TEXT NOT NULL,
+  column_name TEXT NOT NULL,
+  value TEXT,</span><span style="font-size: 12px; color: #a1a1aa; text-decoration: underline; text-underline-offset: 3px">残りの 12 行を見る</span></span></button>
+<button role="radio" aria-checked="false" style="border: 1px solid #3f3f46; padding: 10px 14px; display: flex; gap: 12px; align-items: baseline; text-align: left; font-size: 13px; line-height: 1.8; color: #fafafa; width: 100%; box-sizing: border-box"><span aria-hidden="true" style="flex: none; align-self: flex-start; margin-top: 5px; width: 14px; height: 14px; box-sizing: border-box; border: 1px solid #a1a1aa; border-radius: 50%"></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #a1a1aa">本文</span><span class="m" style="font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere">```sql
+CREATE TABLE changes (
+  id TEXT PRIMARY KEY,
+  note_id TEXT NOT NULL,
+  field TEXT NOT NULL,
+  value TEXT,</span><span style="font-size: 12px; color: #a1a1aa; text-decoration: underline; text-underline-offset: 3px">残りの 12 行を見る</span></span></button>
+</div>
+<div role="radiogroup" aria-label="本文 の残す方" style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; font-weight: 700; color: #fafafa">本文</span>
+<button role="radio" aria-checked="false" style="border: 1px solid #3f3f46; padding: 10px 14px; display: flex; gap: 12px; align-items: baseline; text-align: left; font-size: 13px; line-height: 1.8; color: #fafafa; width: 100%; box-sizing: border-box"><span aria-hidden="true" style="flex: none; align-self: flex-start; margin-top: 5px; width: 14px; height: 14px; box-sizing: border-box; border: 1px solid #a1a1aa; border-radius: 50%"></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #a1a1aa">GitHub</span><span style="color: #a1a1aa">消しました</span></span></button>
+<button role="radio" aria-checked="false" style="border: 1px solid #3f3f46; padding: 10px 14px; display: flex; gap: 12px; align-items: baseline; text-align: left; font-size: 13px; line-height: 1.8; color: #fafafa; width: 100%; box-sizing: border-box"><span aria-hidden="true" style="flex: none; align-self: flex-start; margin-top: 5px; width: 14px; height: 14px; box-sizing: border-box; border: 1px solid #a1a1aa; border-radius: 50%"></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #a1a1aa">本文</span><span style="overflow-wrap: anywhere">計測には iPhone 15 と、2 台の PC を使った。</span></span></button>
+</div>
+</div>
+<div style="display: flex; gap: 12px">
+<button disabled style="background: #262626; color: #71717a; font-weight: 700; font-size: 13px; padding: 9px 16px; white-space: nowrap">本文に取り込む</button>
+<button style="border: 1px solid #a1a1aa; font-size: 13px; padding: 8px 15px; white-space: nowrap; color: #fafafa">取り込まずに PR を更新</button>
+</div>
+<p style="font-size: 13px; line-height: 1.8; color: #a1a1aa">あと 2 件選ぶと、取り込めます。取り込むと、ほかの変更はどちらも残ります。取り込まずに更新すると、GitHub での変更は PR から消えます。</p>
+<div>
+<button style="border: 1px solid #a1a1aa; font-size: 13px; padding: 8px 15px; white-space: nowrap; color: #fafafa">preview を開く ↗</button>
+</div>
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 8px"><span style="font-size: 12px; color: #a1a1aa">OG 画像</span><button aria-label="OG 画像を原寸で開く" style="display: block; width: 400px"><svg viewBox="0 0 1200 630" role="img" aria-label="記事の OG 画像" style="display: block; box-sizing: border-box; border: 1px solid #2a2a2a; background: #161616; width: 100%"><g fill="#fafafa" font-family="'Helvetica Neue', 'Hiragino Sans', 'Noto Sans JP', sans-serif" font-weight="700" font-size="68"><text x="80" y="160">SQLite を CRDT で同期する</text><text x="80" y="256">個人用 PWA を作った</text></g><text x="80" y="550" fill="#a1a1aa" font-family="'JetBrains Mono', monospace" font-size="34">blog.example.com</text><g transform="translate(640 300) scale(2.1)" fill="none" stroke-width="2.5"><g stroke="#fafafa"><rect x='34' y='36' width='66' height='44'/><path d='M26 88h82'/><rect x='170' y='30' width='32' height='58'/><path d='M182 81h8'/></g><g stroke="#ef4444"><path d='M112 52h44M148 45l8 7-8 7M156 70h-44M120 63l-8 7 8 7'/></g></g></svg></button></div>
+</div></li>
+<li style="display: flex; gap: 16px"><div style="flex: none; width: 24px; display: flex; flex-direction: column; align-items: center"><span class="m" style="flex: none; width: 24px; height: 24px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; border: 1px solid #52525b; color: #a1a1aa">2</span></div><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding-bottom: 0px"><h2 style="font-size: 16px; line-height: 24px; color: #a1a1aa">本番公開</h2>
+<p style="font-size: 13px; line-height: 1.8; color: #a1a1aa">PR をマージして、読者が見られるようにします。</p>
+<p style="font-size: 13px; line-height: 1.8; color: #a1a1aa">GitHub での変更を取り込むか、PR を更新すると、公開できるようになります。</p>
+</div></li>
+</ol>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1100,"height":2090}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body></html>

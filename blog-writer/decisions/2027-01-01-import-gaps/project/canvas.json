@@ -1,0 +1,39 @@
+{
+  "v": 3,
+  "createdOnFiles": { "v": 1, "at": "2027-01-01T00:00:00Z" },
+  "title": "blog-writer GitHub での変更の取り込み · 足りない状態",
+  "launch": { "view": "canvas", "page": "many" },
+  "pages": [
+    { "id": "many", "name": "同じ所の変更が 2 件以上あるとき" },
+    { "id": "same", "name": "どちらの案でも同じ状態" },
+    { "id": "current", "name": "今の画面" }
+  ],
+  "boards": {
+    "list.dc.html": { "x": 0, "y": 0, "w": 1100, "h": 2090, "title": "PC · 同じ所の変更が 2 件以上あるとき (全部並べる)", "page": "many" },
+    "list-phone.dc.html": { "x": 1180, "y": 0, "w": 390, "h": 2220, "title": "iPhone · 同じ所の変更が 2 件以上あるとき (全部並べる)", "page": "many" },
+    "one.dc.html": { "x": 1650, "y": 0, "w": 1100, "h": 1290, "title": "PC · 同じ所の変更が 2 件以上あるとき (1 件ずつ出す)", "page": "many" },
+    "one-phone.dc.html": { "x": 2830, "y": 0, "w": 390, "h": 1350, "title": "iPhone · 同じ所の変更が 2 件以上あるとき (1 件ずつ出す)", "page": "many" },
+    "after.dc.html": { "x": 0, "y": 0, "w": 1100, "h": 1117, "title": "PC · 取り込んだあとも、本文だけの変更が残るとき", "page": "same" },
+    "after-phone.dc.html": { "x": 1180, "y": 0, "w": 390, "h": 1375, "title": "iPhone · 取り込んだあとも、本文だけの変更が残るとき", "page": "same" },
+    "chosen.dc.html": { "x": 1650, "y": 0, "w": 1100, "h": 1160, "title": "PC · 残す方を選んだあと", "page": "same" },
+    "chosen-phone.dc.html": { "x": 2830, "y": 0, "w": 390, "h": 1300, "title": "iPhone · 残す方を選んだあと", "page": "same" },
+    "revise.dc.html": { "x": 3300, "y": 0, "w": 1100, "h": 690, "title": "PC · 公開済みの記事と本文の両方に変更があるとき", "page": "same" },
+    "revise-phone.dc.html": { "x": 4480, "y": 0, "w": 390, "h": 770, "title": "iPhone · 公開済みの記事と本文の両方に変更があるとき", "page": "same" },
+    "import-gaps-current.dc.html": { "x": 0, "y": 0, "w": 1100, "h": 1160, "title": "PC 公開 · PR と本文の両方に変更があるとき", "page": "current" },
+    "import-gaps-current-phone.dc.html": { "x": 1180, "y": 0, "w": 390, "h": 1300, "title": "iPhone 公開 · PR と本文の両方に変更があるとき", "page": "current" }
+  },
+  "order": [
+    "list.dc.html",
+    "list-phone.dc.html",
+    "one.dc.html",
+    "one-phone.dc.html",
+    "after.dc.html",
+    "after-phone.dc.html",
+    "chosen.dc.html",
+    "chosen-phone.dc.html",
+    "revise.dc.html",
+    "revise-phone.dc.html",
+    "import-gaps-current.dc.html",
+    "import-gaps-current-phone.dc.html"
+  ]
+}

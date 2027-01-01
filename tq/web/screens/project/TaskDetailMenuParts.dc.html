@@ -13,15 +13,16 @@
 body{margin:0}
 </style>
 </helmet>
-<div style="width: 960px; height: 940px; box-sizing: border-box; overflow: hidden; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; align-content: start; padding: 32px; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', sans-serif">
-<sc-for list="{{menus}}" as="m" hint-placeholder-count="10"><section><h2 style="{{label}}">{{m.name}}</h2><div role="menu" aria-label="{{m.name}}" style="width: 184px; box-sizing: border-box; padding: 4px; background: #141414; box-shadow: 0 0 0 1px rgba(250,250,250,0.1), 0 4px 12px rgba(0,0,0,0.5)"><dc-import name="TaskDetailMenu" kind="{{m.kind}}" form="desktop" hint-size="100%,112px"></dc-import></div></section></sc-for>
+<div style="width: 960px; height: 1030px; box-sizing: border-box; overflow: hidden; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; align-content: start; padding: 32px; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', sans-serif">
+<sc-for list="{{menus}}" as="m" hint-placeholder-count="11"><section><h2 style="{{label}}">{{m.name}}</h2><div role="menu" aria-label="{{m.name}}" style="width: 184px; box-sizing: border-box; padding: 4px; background: #141414; box-shadow: 0 0 0 1px rgba(250,250,250,0.1), 0 4px 12px rgba(0,0,0,0.5)"><dc-import name="TaskDetailMenu" kind="{{m.kind}}" form="desktop" hint-size="100%,112px"></dc-import></div></section></sc-for>
 <section style="grid-column: 1 / -1"><h2 style="{{label}}">CHECKLIST · TYPING A NAME</h2><dc-import name="TaskDetailLists" part="steps" variant="rename" form="desktop" hint-size="100%,100px"></dc-import></section>
 <section style="grid-column: 1 / -1"><h2 style="{{label}}">SESSION · TYPING A NAME</h2><dc-import name="TaskDetailLists" part="log" variant="rename" form="desktop" hint-size="100%,40px"></dc-import></section>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":960,"height":940}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":960,"height":1030}}'>
 const MENUS = [
-  ['WAIT', 'wait'], ['TASK BLOCKER', 'blocker'], ['GITHUB BLOCKER', 'github-blocker'], ['PR · WAITING FOR REPLY', 'github-reply'],
+  ['WAIT', 'wait'], ['TASK BLOCKER', 'blocker'], ['GITHUB BLOCKER', 'github-blocker'], ['GITHUB BLOCKER · UNTIL REPLY', 'github-blocker-reply'],
+  ['PR · WAITING FOR REPLY', 'github-reply'],
   ['GITHUB LINK', 'github'], ['PAGE', 'page'], ['CHECKLIST', 'checklist'], ['CHECKLIST · NO NAME', 'unnamed'],
   ['SESSION', 'session'], ['COMMENT', 'comment'],
 ];

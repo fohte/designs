@@ -17,7 +17,7 @@ body{margin:0}
 <sc-for list="{{items}}" as="i" hint-placeholder-count="3"><sc-if value="{{i.head}}" hint-placeholder-val="{{ false }}"><div style="{{i.style}}">{{i.text}}</div></sc-if><sc-if value="{{i.act}}" hint-placeholder-val="{{ true }}"><button type="button" role="{{i.role}}" aria-checked="{{i.on}}" style="{{i.style}}"><sc-if value="{{i.icon}}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="{{i.icon}}"></path></svg></sc-if><span style="flex: 1">{{i.text}}</span><sc-if value="{{i.on}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M20 6 9 17l-5-5"></path></svg></sc-if></button></sc-if></sc-for>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"kind":{"editor":"enum","options":["task","item","checklist","unnamed","wait","blocker","github","github-blocker","github-reply","page","session","comment"],"default":"item"},"form":{"editor":"enum","options":["desktop","phone"],"default":"desktop"},"$preview":{"width":176,"height":225}}'>
+<script type="text/x-dc" data-dc-script data-props='{"kind":{"editor":"enum","options":["task","item","checklist","unnamed","wait","blocker","github","github-blocker","github-blocker-reply","github-reply","page","session","comment"],"default":"item"},"form":{"editor":"enum","options":["desktop","phone"],"default":"desktop"},"$preview":{"width":176,"height":225}}'>
 const PENCIL = 'M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497zM15 5l4 4';
 const TRASH = 'M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2M10 11v6M14 11v6';
 const CROSS = 'M18 6 6 18M6 6l12 12';
@@ -48,6 +48,7 @@ const MENUS = {
   blocker: [{ text: 'remove blocker', icon: CROSS }],
   github: [...notify(false), { text: 'unlink', icon: CROSS, rule: true }],
   'github-blocker': [...notify(false), { text: 'remove blocker', icon: CROSS, rule: true }],
+  'github-blocker-reply': [EDIT, ...notify(true), { text: 'remove blocker', icon: CROSS, rule: true }],
   'github-reply': [EDIT, DELETE, ...notify(true), { text: 'unlink', icon: CROSS, rule: true }],
   page: [EDIT, DELETE],
   session: [{ text: 'rename', icon: PENCIL }],

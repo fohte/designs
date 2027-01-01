@@ -1,0 +1,195 @@
+#!/usr/bin/env bash
+# Usage: build-site <out-dir>
+# canvas をエディタなしで閲覧できる静的サイトを、空の <out-dir> に生成する。
+set -euo pipefail
+
+# artboard が読む ./support.js は repo に無く、この package が配布している。
+# renovate: datasource=npm depName=@openartifactsai/cli
+OPENARTIFACTS_CLI_VERSION=0.43.4
+
+if [ $# -ne 1 ]; then
+  echo "usage: build-site <out-dir>" >&2
+  exit 2
+fi
+
+mkdir -p "$1"
+out=$(cd "$1" && pwd)
+if [ -n "$(ls -A "$out")" ]; then
+  echo "build-site: $out is not empty" >&2
+  exit 1
+fi
+cd "$(dirname "$0")/.."
+
+tmp=$(mktemp -d)
+trap 'rm -r "$tmp"' EXIT
+curl -fsSL -o "$tmp/cli.tgz" "https://registry.npmjs.org/@openartifactsai/cli/-/cli-$OPENARTIFACTS_CLI_VERSION.tgz"
+tar -xzf "$tmp/cli.tgz" -C "$tmp" package/vendor/type-server/support.js package/LICENSE package/NOTICE
+
+git ls-files -z -- '*/project/*' | tar -cf - --null -T - | tar -xf - -C "$out"
+
+mkdir -p "$out/licenses/openartifactsai-cli"
+# 拡張子が無いと、ブラウザで表示されずにダウンロードになる
+cp "$tmp/package/LICENSE" "$out/licenses/openartifactsai-cli/LICENSE.txt"
+cp "$tmp/package/NOTICE" "$out/licenses/openartifactsai-cli/NOTICE.txt"
+
+# artboard は画像を /_blob/<id> で参照する。id が同じ asset は canvas をまたいで同じ画像
+git ls-files -- '*/project/assets/*' | jq -Rrn '
+  [inputs | select(endswith("/index.json") | not) | {id: (split("/") | last | sub("\\.[^.]*$"; "")), path: .}]
+  | unique_by(.id)[]
+  | "/_blob/\(.id) /\(.path) 302"
+' > "$out/_redirects"
+
+canvases=()
+while IFS= read -r -d '' file; do
+  canvases+=("$file")
+done < <(git ls-files -z -- '*/project/canvas.json')
+
+for file in "${canvases[@]}"; do
+  project=${file%/canvas.json}
+
+  # support.js は artboard からの相対 path で読まれるので、サブディレクトリにも置く
+  git ls-files -- "$project/*.dc.html" | sed 's|/[^/]*$||' | sort -u | while IFS= read -r dir; do
+    cp "$tmp/package/vendor/type-server/support.js" "$out/$dir/support.js"
+  done
+
+  jq -r --arg canvas "${project%/project}" '
+    def url: split("/") | map(@uri) | join("/");
+    # 改行せずに並べたときの幅 (em) の概算
+    def ems: [explode[] | if . > 11904 then 1 else 0.6 end] | add // 0;
+    def px: . * 0.25 | "\(.)px";
+    # title の行の高さ (縮小前)
+    64 as $label
+
+    | (.pages // []) as $pages
+    | (if $pages == [] then [{id: null}] else $pages end) as $sections
+    | [$sections[].id] as $ids
+    # page の指定が無いものは最初の page に属する
+    | def section: .page as $page | if any($ids[]; . == $page) then $page else $ids[0] end;
+
+    [.boards | to_entries[] | .value + {file: .key} | . + {section: section, left: .x, top: (.y - $label), right: (.x + .w), bottom: (.y + .h)}] as $boards
+    | [(.notes // {})[] | select(.text) | . + {section: section}
+        | ({s: 14, m: 24, l: 40, xl: 72, xxl: 120}[.size // ""]) as $size
+        | if .kind == "title1" then
+            ([.text | split("\n")[] | ems] | max) as $ems
+            | .font = ([($size // 72), (if .maxW then .maxW / ([$ems, 1] | max) else empty end)] | min)
+            | .width = (.maxW // ($ems * .font))
+            | .height = (.font * 1.3 * (.text | split("\n") | length))
+          else
+            .font = ($size // 14) | .width = (.w // 240) | .height = (.width * 4 / 3)
+          end
+        | . + {left: .x, top: .y, right: (.x + .width), bottom: (.y + .height)}
+      ] as $notes
+
+    | (.title // $canvas) as $title
+    | "<!doctype html>",
+      "<html lang=\"ja\">",
+      "<head>",
+      "<meta charset=\"utf-8\">",
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+      "<title>\($title | @html)</title>",
+      "<link rel=\"stylesheet\" href=\"/style.css\">",
+      "</head>",
+      "<body>",
+      "<p><a href=\"/\">designs</a> / \($canvas | @html)</p>",
+      "<h1>\($title | @html)</h1>",
+      ($sections[] as $section
+        | [$boards[] | select(.section == $section.id)] as $b
+        | [$notes[] | select(.section == $section.id)] as $n
+        | ($b + $n) as $all
+        | ([$all[].left] | min // 0) as $x
+        | ([$all[].top] | min // 0) as $y
+        | (if $section.name then "<h2>\($section.name | @html)</h2>" else empty end),
+          "<div class=\"page\" style=\"width:\((([$all[].right] | max // 0) - $x) | px);height:\((([$all[].bottom] | max // 0) - $y) | px)\">",
+          "<div class=\"stage\">",
+          ($b[]
+            | (.title // (.file | rtrimstr(".dc.html")) | @html) as $name
+            | (.file | url) as $href
+            | "/view.html?w=\(.w)&amp;h=\(.h)&amp;src=\("/\($canvas)/project/\(.file)" | @uri)" as $view
+            | "<div class=\"board\" style=\"left:\(.left - $x)px;top:\(.top - $y)px;width:\(.w)px\">"
+              + "<a href=\"\($view)\" title=\"\($name)\">\($name)</a>"
+              + "<iframe src=\"\($href)\" title=\"\($name)\" width=\"\(.w)\" height=\"\(.h)\" loading=\"lazy\" tabindex=\"-1\" scrolling=\"no\"></iframe>"
+              + "</div>"),
+          ($n[]
+            | "<div class=\"note \(if .kind == "title1" then "title1" else "sticky \(.fill // "" | @html)" end)\""
+              + " style=\"left:\(.left - $x)px;top:\(.top - $y)px;width:\(.width)px;max-height:\(.height)px;font-size:\(.font)px\">"
+              + "\(.text | @html)</div>"),
+          "</div>",
+          "</div>"),
+      "</body>",
+      "</html>"
+  ' "$file" > "$out/$project/index.html"
+done
+
+jq -rn '
+  [inputs
+    | (input_filename | rtrimstr("/project/canvas.json")) as $path
+    | ($path | capture("^(?<app>.*)/(?<name>screens|(explore|decisions)/[^/]+)$"))
+      + {path: $path, title: (.title // "")}]
+  | "<!doctype html>",
+    "<html lang=\"ja\">",
+    "<head>",
+    "<meta charset=\"utf-8\">",
+    "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+    "<title>designs</title>",
+    "<link rel=\"stylesheet\" href=\"/style.css\">",
+    "</head>",
+    "<body>",
+    "<h1>designs</h1>",
+    (group_by(.app)[]
+      | "<h2>\(.[0].app | @html)</h2>",
+        "<ul>",
+        (sort_by([({screens: 0, explore: 1, decisions: 2}[.name | split("/")[0]]), .name])[]
+          | "<li><a href=\"/\(.path | split("/") | map(@uri) | join("/"))/project/\">\(.name | @html)</a> \(.title | @html)</li>"),
+        "</ul>"),
+    "<footer>support.js: @openartifactsai/cli (<a href=\"/licenses/openartifactsai-cli/LICENSE.txt\">LICENSE</a>, <a href=\"/licenses/openartifactsai-cli/NOTICE.txt\">NOTICE</a>)</footer>",
+    "</body>",
+    "</html>"
+' "${canvases[@]}" > "$out/index.html"
+
+# 404.html が無いと、Pages は存在しない path に 200 でトップページを返す
+echo '<!doctype html><meta charset="utf-8"><title>404</title><p>Not found. <a href="/">designs</a>' > "$out/404.html"
+
+# artboard は viewport を指定しないので、直接開くと画面の幅に引き伸ばされる。canvas の枠の大きさで表示する
+cat > "$out/view.html" << 'HTML'
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>designs</title>
+<style>body { margin: 0; background: #ececec; } iframe { display: block; margin: 0 auto; border: 0; background: #fff; }</style>
+<iframe title="artboard"></iframe>
+<script>
+  const query = new URLSearchParams(location.search)
+  const src = new URL(query.get('src') ?? '/', location.origin)
+  // javascript: などの URL を iframe に渡さない
+  if (src.origin === location.origin) {
+    const frame = document.querySelector('iframe')
+    document.querySelector('meta[name="viewport"]').content = `width=${Number(query.get('w'))}`
+    frame.width = query.get('w')
+    frame.height = query.get('h')
+    frame.onload = () => { document.title = frame.contentDocument.title || src.pathname.split('/').pop() }
+    frame.src = src.href
+  }
+</script>
+HTML
+
+cat > "$out/style.css" << 'CSS'
+body { margin: 16px; background: #ececec; color: #222; font-family: system-ui, sans-serif; overflow-wrap: anywhere; }
+a { color: #0550ae; }
+.page { position: relative; margin-bottom: 48px; }
+.stage { position: absolute; top: 0; left: 0; transform: scale(0.25); transform-origin: 0 0; }
+.board, .note { position: absolute; }
+.board a { display: block; height: 64px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 48px; line-height: 64px; }
+/* iframe が touch や wheel を奪うと、一覧を scroll できない */
+iframe { display: block; border: 0; background: #fff; box-shadow: 0 0 0 4px #ccc; pointer-events: none; }
+.note { box-sizing: border-box; overflow: auto; white-space: pre-wrap; line-height: 1.3; }
+.title1 { font-weight: bold; }
+.sticky { padding: 12px; background: #fff3b0; line-height: 1.5; }
+.gray { background: #ddd; }
+.red { background: #ffd0d0; }
+.orange { background: #ffdcb8; }
+.green { background: #ccefc8; }
+.teal { background: #c4ecea; }
+.blue { background: #cfe2ff; }
+.purple { background: #e6d5fa; }
+.pink { background: #fbd3e8; }
+CSS

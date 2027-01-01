@@ -22,6 +22,20 @@ claude "/designer <owner>/<repo>"
 
 If the repository is omitted, the designer asks which repository it owns. It sets the session title to `designer <owner>/<repo>`, which PMs use with the `designer` work type to find the right session. See [AGENTS.md](AGENTS.md) for the request, handoff, and implementation workflow.
 
+## View designs in a browser
+
+Every canvas under `screens/`, `explore/` and `decisions/` is published to <https://fohte-designs.pages.dev>. A push to `main` updates that site, and each PR gets its own preview, whose URL is posted in a PR comment. Paths on the site match paths in this repository, and `<repo>/<app>/<canvas>/project/` shows a whole canvas.
+
+To build and serve the site locally (requires `curl`, `jq` and [wrangler](https://developers.cloudflare.com/workers/wrangler/)):
+
+```sh
+out=$(mktemp -d)
+scripts/build-site "$out"
+wrangler pages dev "$out"
+```
+
+Only files tracked by git are included.
+
 ## Open a design
 
 Run these commands outside Claude Code's sandbox. Each command starts a local editor and prints its URL:

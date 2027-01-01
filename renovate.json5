@@ -1,4 +1,14 @@
 {
   $schema: 'https://docs.renovatebot.com/renovate-schema.json',
   extends: ['github>fohte/renovate-config:base.json5'],
+  customManagers: [
+    {
+      // script 内の version は、共通設定の customManager の対象外
+      customType: 'regex',
+      managerFilePatterns: ['/^scripts/build-site$/'],
+      matchStrings: [
+        '# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\n[A-Z_]+_VERSION=(?<currentValue>\\S+)',
+      ],
+    },
+  ],
 }

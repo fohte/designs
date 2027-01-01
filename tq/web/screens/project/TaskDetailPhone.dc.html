@@ -22,7 +22,7 @@ body{margin:0}
 <div style="padding: 0 16px 32px">
 <sc-if value="{{overview}}" hint-placeholder-val="{{ true }}">
 <div style="padding: 16px 0 16px 24px"><dc-import name="TaskDetailBody" desc="{{desc}}" form="phone" hint-size="100%,220px"></dc-import></div>
-<div style="margin: 0 -16px; padding: 8px 16px 0 40px; border-top: 1px solid #1f1f1f"><dc-import name="TaskDetailFields" status="{{status}}" variant="{{fields}}" open="{{open}}" form="phone" hint-size="100%,600px"></dc-import><div style="padding: 12px 0; color: #71717a; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 16px">opened Nov 2, updated 3h ago</div></div>
+<div style="margin: 0 -16px; padding: 8px 16px 0 40px; border-top: 1px solid #1f1f1f"><dc-import name="TaskDetailFields" status="{{status}}" variant="{{fields}}" open="{{open}}" form="phone" hint-size="100%,600px"></dc-import><div style="padding: 12px 0; color: #71717a; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 16px">opened Nov 2 by assistant-a, updated 3h ago</div></div>
 </sc-if>
 <sc-if value="{{listed}}" hint-placeholder-val="{{ false }}"><div style="padding-top: 16px"><dc-import name="TaskDetailLists" part="{{part}}" variant="{{variant}}" form="phone" hint-size="100%,760px"></dc-import></div></sc-if>
 <sc-if value="{{adds}}" hint-placeholder-val="{{ false }}"><div style="margin-top: 8px"><dc-import name="TaskDetailAdd" kinds="{{adds}}" form="phone" hint-size="100%,44px"></dc-import></div></sc-if>
@@ -48,7 +48,7 @@ class Component extends DCLogic {
     const variant = this.props.variant ?? 'full';
     const empty = variant === 'empty';
     const sheet = this.props.sheet ?? 'none';
-    const counts = empty ? {} : { steps: '3/10', links: variant === 'duplicate' ? '15' : '14', activity: '2' };
+    const counts = empty ? {} : { steps: '3/11', links: variant === 'duplicate' ? '15' : '14', activity: '2' };
     return {
       h: (this.props.height ?? 844) + 'px', shift: -Number(this.props.scroll ?? 0) + 'px',
       main: (el) => { this.el = el; },

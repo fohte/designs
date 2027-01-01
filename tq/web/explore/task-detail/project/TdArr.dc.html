@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>部品: 並べ方 (枠 / 強弱 / 左に名前)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 100%; display: flex; flex-direction: column; gap: {{gap}}; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', sans-serif; font-size: 14px; line-height: 20px">
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+<section style="{{g.wrap}}">
+<sc-if value="{{g.head}}" hint-placeholder-val="{{ true }}"><div style="{{g.headStyle}}"><span style="{{g.nameStyle}}">{{g.name}}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 16px; color: #71717a">{{g.count}}</span><sc-if value="{{g.bar}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="flex: none; width: 64px; height: 2px; margin-left: auto; background: #2a2a2a"><span style="display: block; width: {{g.bar}}; height: 2px; background: #a1a1aa"></span></span></sc-if><sc-if value="{{g.more}}" hint-placeholder-val="{{ false }}"><button type="button" aria-label="{{g.more}}" style="{{g.moreStyle}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"></path></svg></button></sc-if></div></sc-if>
+<div style="{{g.body}}">
+<sc-for list="{{g.rows}}" as="r" hint-placeholder-count="3">
+<div style="{{r.wrap}}">
+<sc-for list="{{r.guides}}" as="gd" hint-placeholder-count="0"><span aria-hidden="true" style="{{gd.style}}"></span></sc-for>
+<sc-if value="{{r.check}}" hint-placeholder-val="{{ false }}"><button type="button" role="checkbox" aria-checked="{{r.on}}" aria-label="{{r.title}}" style="flex: none; width: 24px; height: {{rowH}}; padding: 0; display: flex; align-items: center; border: 0; background: transparent"><span style="width: 16px; height: 16px; display: flex; align-items: center; justify-content: center; border: 1px solid {{r.edge}}; color: #a1a1aa"><sc-if value="{{r.on}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></sc-if></span></button></sc-if>
+<sc-if value="{{r.icon}}" hint-placeholder-val="{{ true }}"><span style="flex: none; width: 24px; height: {{rowH}}; display: flex; align-items: center; color: {{r.tone}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="{{r.fill}}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{r.icon}}"></path></svg></span></sc-if>
+<div style="flex: 1; min-width: 0; padding: {{py}} 0; display: flex; flex-direction: column; gap: 2px">
+<span style="{{r.titleStyle}}">{{r.title}}</span>
+<sc-if value="{{r.sub}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; line-height: 18px; color: {{r.subColor}}">{{r.sub}}</span></sc-if>
+<sc-if value="{{r.hasMeta}}" hint-placeholder-val="{{ false }}"><span style="display: flex; flex-wrap: wrap; gap: 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 18px"><sc-for list="{{r.meta}}" as="m" hint-placeholder-count="2"><span style="color: {{m.color}}">{{m.text}}</span></sc-for></span></sc-if>
+<sc-if value="{{r.under}}" hint-placeholder-val="{{ false }}"><button type="button" style="align-self: flex-start; height: 28px; margin: 6px 0 4px; padding: 0 10px; border: 1px solid #3f3f46; background: transparent; color: #fafafa; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 16px; font-weight: 500">{{r.under}}</button></sc-if>
+</div>
+<sc-if value="{{r.side}}" hint-placeholder-val="{{ false }}"><span style="flex: none; height: {{rowH}}; margin-left: 12px; display: flex; align-items: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 16px; color: {{r.sideColor}}">{{r.side}}</span></sc-if>
+<sc-if value="{{r.button}}" hint-placeholder-val="{{ false }}"><span style="flex: none; height: {{rowH}}; margin-left: 12px; display: flex; align-items: center"><button type="button" style="height: 28px; padding: 0 10px; border: 1px solid #3f3f46; background: transparent; color: #fafafa; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 16px; font-weight: 500">{{r.button}}</button></span></sc-if>
+<sc-if value="{{r.more}}" hint-placeholder-val="{{ true }}"><button type="button" aria-label="{{r.more}}" style="flex: none; width: 36px; height: {{rowH}}; margin-right: -10px; padding: 0; display: flex; align-items: center; justify-content: center; border: 0; background: transparent; color: #52525b"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{r.moreIcon}}"></path></svg></button></sc-if>
+</div>
+</sc-for>
+<sc-if value="{{g.foot}}" hint-placeholder-val="{{ false }}"><button type="button" style="{{g.footStyle}}"><span aria-hidden="true" style="display: inline-block; width: 24px">{{g.plus}}</span>{{g.foot}}</button></sc-if>
+</div>
+</section>
+</sc-for>
+<sc-if value="{{isLog}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column">
+<sc-for list="{{entries}}" as="e" hint-placeholder-count="6">
+<div style="{{e.wrap}}">
+<sc-if value="{{e.left}}" hint-placeholder-val="{{ false }}"><span style="flex: none; width: {{labelW}}; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 20px; color: #71717a">{{e.left}}</span></sc-if>
+<div style="flex: 1; min-width: 0">
+<div style="{{e.headStyle}}"><span style="flex: 1; min-width: 0"><span style="color: {{e.who}}; font-weight: {{e.weight}}">{{e.name}}</span> {{e.text}}</span><span style="color: #71717a">{{e.right}}</span></div>
+<sc-if value="{{e.body}}" hint-placeholder-val="{{ false }}"><p style="{{e.bodyStyle}}">{{e.body}}</p></sc-if>
+</div>
+</div>
+</sc-for>
+<sc-if value="{{composer}}" hint-placeholder-val="{{ false }}"><div style="{{composerStyle}}"><span style="flex: none; width: 24px; color: #ef4444; font-family: 'JetBrains Mono', monospace; font-weight: 700">›</span><span style="flex: 1; color: #71717a; font-size: 16px">Add a comment...</span><span style="color: #a1a1aa; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500">comment</span></div></sc-if>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"part":{"editor":"enum","options":["steps","links","log"],"default":"links"},"layout":{"editor":"enum","options":["box","focus","label"],"default":"box"},"dense":{"editor":"boolean","default":false},"composer":{"editor":"boolean","default":false},"$preview":{"width":358,"height":760}}'>
+const I = {
+  todo: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18',
+  done: 'M20 6 9 17l-5-5',
+  wait: 'M5 22h14M5 2h14M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2',
+  page: 'M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v4a2 2 0 0 0 2 2h4M16 13H8M16 17H8',
+  html: 'm18 16 4-4-4-4M6 8l-4 4 4 4M14.5 4l-5 16',
+  pr: 'M18 15a3 3 0 1 0 0 6a3 3 0 1 0 0-6M6 3a3 3 0 1 0 0 6a3 3 0 1 0 0-6M13 6h3a2 2 0 0 1 2 2v7M6 9v12',
+  issue: 'M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M12 11a1 1 0 1 0 0 2a1 1 0 1 0 0-2',
+  dot: 'M12 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10',
+  more: 'M5 12h.01M12 12h.01M19 12h.01',
+  term: 'm4 17 6-6-6-6M12 19h8',
+};
+const MONO = "font-family: 'JetBrains Mono', 'Hiragino Kaku Gothic ProN', monospace; font-size: 12px; line-height: 16px";
+const M = (text, color) => ({ text, color: color ?? '#71717a' });
+const G = '#a1a1aa';
+const check = (title, depth, o) => ({ check: true, title, depth, more: 'Item actions', ...o });
+// side: 1 行に詰めるときに行の右へ出す、いちばん短い情報
+const STEPS = [
+  { name: 'リリース前', count: '1/5', bar: '20%', plus: '+', foot: 'add item', rows: [
+    check('サーバー側の修正', 0, { side: '1/2 ▾' }),
+    check('returnTo を state に保存する', 1, { on: true }),
+    check('コールバックで復元する', 1, { sub: '外部ドメインへのリダイレクトは弾く。', side: '0/1 ▾' }),
+    check('相対パスのみ許可する', 2),
+    check('E2E テストを追加する', 0, { side: 'web#212', sideColor: '#c3e88d' }),
+    check('Cookie の属性を見直す', 0, { side: '#131', sideColor: G }),
+    check('ステージングで確認する', 0),
+  ] },
+  { name: '', count: '1/2', plus: '+', foot: 'add item', rows: [check('影響範囲を洗い出す', 0, { on: true }), check('告知文を書く', 0)] },
+  { name: 'subtasks', count: '1/3', bar: '33%', rows: [
+    { icon: I.todo, tone: G, title: 'ログイン画面にリダイレクト先を渡す', meta: [M('#130'), M('Nov 27 → Nov 28', G)], side: 'Nov 28' },
+    { icon: I.wait, tone: '#fafafa', title: 'Cookie 属性の見直し', meta: [M('#131'), M('見積もりの返信、follow up Mar 3', G)], side: 'follow up Mar 3' },
+    { icon: I.done, tone: '#c792ea', on: true, title: 'returnTo を検証する関数を切り出す', meta: [M('#129')], side: '#129' },
+  ] },
+];
+const LINKS = [
+  { name: 'waiting', count: '4', major: true, rows: [
+    { icon: I.wait, tone: '#fafafa', title: 'デザインレビューの返事を待つ。ログイン画面の文言も一緒に確認してもらう。', meta: [M('follow up Nov 29', G)], button: 'resolve' },
+    { icon: I.pr, tone: '#c3e88d', title: 'ログイン後のリダイレクト先を復元する', meta: [M('web#212'), M('レビュアーの返事を待つ、follow up Nov 28', G)], button: 'resolve' },
+    { icon: I.todo, tone: G, title: '認証ライブラリを更新する', meta: [M('#120')] },
+    { icon: I.issue, tone: '#c3e88d', title: 'returnTo を保持するオプションがほしい', meta: [M('auth-lib#45'), M('until closed ▾', G)] },
+  ] },
+  { name: 'github', count: '1', rows: [
+    { icon: I.issue, tone: '#f07178', title: '再ログインするとトップページに戻される', meta: [M('web#198'), M('notify closed, comments ▾', G)], side: 'web#198' },
+  ] },
+  { name: 'pages', count: '3', rows: [
+    { icon: I.page, tone: G, title: '調査メモ', side: '2h ago', flat: true },
+    { icon: I.html, tone: G, title: 'リダイレクトの流れ', side: '1d ago', flat: true },
+    { icon: I.page, tone: G, title: 'リリース手順', side: 'Nov 20', flat: true },
+  ] },
+  { name: 'tasks', count: '6', foot: 'show 3 more tasks', rows: [
+    { more: '', icon: I.todo, tone: G, title: 'ログイン導線の計測を入れる', meta: [M('#140'), M('blocked by this', G)], side: '#140' },
+    { more: '', icon: I.todo, tone: G, title: '問い合わせの多い不具合をまとめる', meta: [M('#102'), M('mentions this')], side: '#102' },
+    { more: '', icon: I.done, tone: '#c792ea', on: true, title: 'セッション期限を延ばす', meta: [M('#118'), M('mentioned here')], side: '#118' },
+  ] },
+];
+const SESSIONS = [{ name: 'sessions', count: '', rows: [
+  { icon: I.dot, fill: '#ef4444', tone: '#ef4444', title: 'リダイレクト修正', meta: [M('~/src/web', G), M('5m ago'), M('1h20m')], side: '5m ago', more: 'Open terminal', moreIcon: I.term },
+  { icon: I.dot, tone: '#71717a', title: '~/src/auth-lib', meta: [M('2d ago'), M('45m')], side: '2d ago', more: 'Open terminal', moreIcon: I.term },
+] }];
+const LOG = [
+  { name: 'you', text: 'created this task', at: 'Nov 2' },
+  { name: 'you', text: 'linked web#198', at: 'Nov 2', same: true },
+  { name: 'assistant-a', text: '', at: '3h ago', body: 'OAuth のコールバックで state から returnTo を取り出していないのが原因でした。修正の PR を出しています。' },
+  { name: 'assistant-a', text: 'linked web#212', at: '3h ago', same: true },
+  { name: 'you', text: 'changed status completed → todo', at: '2h ago' },
+  { name: 'you', text: 'edited', at: '1h ago', body: 'ステージングで確認しました。リリース前に E2E を足します。' },
+];
+class Component extends DCLogic {
+  renderVals() {
+    const part = this.props.part ?? 'links';
+    const layout = this.props.layout ?? 'box';
+    const dense = this.props.dense === true || this.props.dense === 'true';
+    const isBox = layout === 'box';
+    const isFocus = layout === 'focus';
+    const isLabel = layout === 'label';
+    const isLinks = part === 'links';
+    const aside = dense && isLinks;
+    // 名前を左の列に置けるのは、本文の列が十分に広いか、名前が短い links のときだけ
+    const columns = isLabel && (dense || isLinks);
+    const labelW = aside ? '76px' : dense ? '120px' : '72px';
+    const rowH = dense ? (isFocus ? '30px' : '36px') : isFocus ? '40px' : '44px';
+    const py = dense ? (isFocus ? '5px' : '8px') : isFocus ? '10px' : '12px';
+    const source = part === 'steps' ? STEPS : isLinks ? LINKS : SESSIONS;
+    const groups = source.map((g, gi) => {
+      const major = g.major === true;
+      const head = isBox ? g.name !== '' && (major || !isLinks) && part !== 'log'
+        : isFocus ? major || (part === 'steps' && g.name !== '')
+        : columns || (part === 'steps' && g.name !== '');
+      const ruled = isLabel && gi > 0;
+      const panel = isFocus && major;
+      const indent = isLabel && !columns && part === 'steps' ? '24px' : '0';
+      return {
+        name: g.name, count: g.count, head, bar: isLabel ? '' : (g.bar ?? ''), foot: g.foot ?? "", plus: g.plus ?? "", more: g.plus && g.name ? "Checklist actions" : "",
+        wrap: isBox ? `border: 1px solid ${major ? '#52525b' : '#2a2a2a'}`
+          : panel ? 'padding: 4px 12px 8px; background: #141414; border-left: 2px solid #fafafa'
+          : columns ? `display: flex; align-items: flex-start; padding: 4px 0; border-top: ${ruled ? '1px solid #1f1f1f' : '0'}`
+          : isLabel ? `padding: 4px 0; border-top: ${ruled ? '1px solid #1f1f1f' : '0'}` : '',
+        headStyle: isBox ? `min-height: 36px; padding: 0 12px; display: flex; align-items: center; gap: 10px; background: #141414; border-bottom: 1px solid #2a2a2a`
+          : columns ? `flex: none; width: ${labelW}; padding-top: ${dense ? '8px' : '12px'}; display: flex; flex-direction: column; gap: 2px`
+          : `min-height: ${dense ? '32px' : '40px'}; display: flex; align-items: center; gap: 10px`,
+        moreStyle: `flex: none; width: 36px; height: 28px; margin: 0 -10px 0 ${columns ? '-10px' : isLabel ? 'auto' : '-4px'}; padding: 0; display: flex; align-items: center; justify-content: center; border: 0; background: transparent; color: #52525b`,
+        nameStyle: columns ? `${MONO}; line-height: 20px; color: #a1a1aa; font-weight: 500` : isLinks ? `${MONO}; color: #fafafa; font-weight: 700` : 'font-weight: 700',
+        body: `min-width: 0; flex: 1; padding: ${isBox ? "0 12px" : "0"}; margin-left: ${indent}`,
+        footStyle: `min-height: ${rowH}; width: 100%; padding: 0; border: 0; border-top: ${isBox ? '1px solid #1f1f1f' : '0'}; background: transparent; color: #71717a; text-align: left; ${MONO}`,
+        rows: g.rows.map((r, i) => {
+          const depth = r.depth ?? 0;
+          const meta = r.meta ?? [];
+          // 強弱の案では、待ち以外の行を 1 行に詰める
+          const oneLine = r.flat === true || r.check === true || (isFocus && !major);
+          const strong = isFocus && (major || (r.check && depth === 0 && !r.on));
+          const child = isFocus && depth > 0;
+          const color = r.on ? '#71717a' : isFocus && !strong ? '#d4d4d8' : '#fafafa';
+          const narrow = aside || (!dense && isLinks && layout !== 'focus');
+          return {
+            title: r.title, check: r.check === true, on: r.on === true, edge: r.on ? '#3f3f46' : '#71717a',
+            icon: r.icon ?? '', tone: r.tone ?? G, fill: r.fill ?? 'none',
+            guides: Array.from({ length: depth }, () => ({ style: isLabel ? 'flex: none; width: 24px' : 'flex: none; align-self: stretch; width: 15px; margin-left: 8px; border-left: 1px solid #2a2a2a' })),
+            wrap: `display: flex; align-items: flex-start; border-top: ${isBox && i > 0 && depth === 0 ? '1px solid #1f1f1f' : '0'}`,
+            titleStyle: `color: ${color}; font-weight: ${strong ? '700' : '400'}; text-decoration: ${r.on ? 'line-through' : 'none'}; overflow-wrap: anywhere${child ? '; font-size: 14px' : ''}`,
+            sub: r.sub ?? '', subColor: child ? '#71717a' : G,
+            meta, hasMeta: !oneLine && meta.length > 0,
+            side: oneLine ? (r.side ?? '') : '', sideColor: r.sideColor ?? '#71717a',
+            under: narrow ? (r.button ?? '') : '', button: narrow ? '' : (r.button ?? ''),
+            more: r.more ?? 'More actions', moreIcon: r.moreIcon ?? I.more,
+          };
+        }),
+      };
+    });
+    const byTime = isLabel;
+    const entries = part !== 'log' ? [] : LOG.map((e, i) => {
+      const talk = !!e.body;
+      const boxed = isBox && talk;
+      return {
+        name: e.name, text: e.text, body: e.body ?? '', who: talk ? '#fafafa' : '#71717a', weight: talk ? '700' : '400',
+        left: byTime ? (e.same ? ' ' : e.at) : '', right: byTime ? '' : e.at,
+        wrap: boxed ? 'margin: 8px 0; border: 1px solid #2a2a2a'
+          : `display: flex; padding: ${talk ? (isFocus ? '16px 0' : '8px 0') : '2px 0'}; border-top: ${byTime && !e.same ? '1px solid #1f1f1f' : '0'}`,
+        headStyle: `display: flex; gap: 12px; ${MONO}; line-height: 20px; color: #71717a${boxed ? '; padding: 6px 12px; background: #141414; border-bottom: 1px solid #2a2a2a' : isBox ? '; padding: 2px 12px' : ''}`,
+        bodyStyle: `margin: 0; padding: ${boxed ? '10px 12px' : '4px 0 0'}; line-height: 24px; overflow-wrap: anywhere`,
+      };
+    });
+    return {
+      groups, entries, rowH, py, labelW, isLog: part === 'log',
+      gap: isBox ? '12px' : isFocus ? '16px' : '0',
+      composer: part === 'log' && (this.props.composer === true || this.props.composer === 'true'),
+      composerStyle: `min-height: 48px; margin-top: 12px; display: flex; align-items: center; ${isBox ? 'padding: 0 12px; border: 1px solid #2a2a2a' : 'border-top: 1px solid #2a2a2a; border-bottom: 1px solid #2a2a2a'}`,
+    };
+  }
+}
+</script>
+</body>
+</html>

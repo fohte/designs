@@ -21,6 +21,10 @@
     {
       "id": "kinds",
       "name": "種類を減らす案"
+    },
+    {
+      "id": "arrange",
+      "name": "並べ方の案"
     }
   ],
   "boards": {
@@ -442,6 +446,62 @@
       "h": 44,
       "title": "TdAdd",
       "page": "parts"
+    },
+    "PcArrBox.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 1700,
+      "title": "枠でまとめる",
+      "page": "arrange"
+    },
+    "PhoneArrBox.dc.html": {
+      "x": 0,
+      "y": 1920,
+      "w": 1250,
+      "h": 1200,
+      "title": "枠でまとめる (iPhone)",
+      "page": "arrange"
+    },
+    "PcArrFocus.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 1500,
+      "title": "大事な行だけ大きくする",
+      "page": "arrange"
+    },
+    "PhoneArrFocus.dc.html": {
+      "x": 1520,
+      "y": 1920,
+      "w": 1250,
+      "h": 1200,
+      "title": "大事な行だけ大きくする (iPhone)",
+      "page": "arrange"
+    },
+    "PcArrLabel.dc.html": {
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 1600,
+      "title": "左に名前の列を置く",
+      "page": "arrange"
+    },
+    "PhoneArrLabel.dc.html": {
+      "x": 3040,
+      "y": 1920,
+      "w": 1250,
+      "h": 1200,
+      "title": "左に名前の列を置く (iPhone)",
+      "page": "arrange"
+    },
+    "TdArr.dc.html": {
+      "x": 17280,
+      "y": 0,
+      "w": 358,
+      "h": 760,
+      "title": "TdArr",
+      "page": "parts"
     }
   },
   "notes": {},
@@ -497,7 +557,14 @@
     "PcKinds.dc.html",
     "PcKindsHideTypical.dc.html",
     "PcKindsEmpty.dc.html",
-    "TdAdd.dc.html"
+    "TdAdd.dc.html",
+    "PcArrBox.dc.html",
+    "PhoneArrBox.dc.html",
+    "PcArrFocus.dc.html",
+    "PhoneArrFocus.dc.html",
+    "PcArrLabel.dc.html",
+    "PhoneArrLabel.dc.html",
+    "TdArr.dc.html"
   ],
   "designSystems": [
     {

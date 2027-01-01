@@ -38,7 +38,7 @@ body{margin:0}
 <div role="option" aria-selected="{{it.selected}}"><dc-import name="SessionRow" s="{{ it }}" density="compact" hint-size="100%,69px"></dc-import></div>
 </sc-if>
 <sc-if value="{{it.isOther}}" hint-placeholder-val="{{ false }}">
-<div role="option" aria-selected="{{it.selected}}" style="min-height: 44px; box-sizing: border-box; display: grid; grid-template-columns: 16px 1fr; align-items: center; gap: 12px; padding: 5px 16px; background: {{it.bg}}">
+<div role="option" aria-selected="{{it.selected}}" style="min-height: 44px; box-sizing: border-box; display: grid; grid-template-columns: 16px 1fr; align-items: center; gap: 6px; padding: 5px 16px; background: {{it.bg}}">
 <span aria-hidden="true" style="color: #a1a1aa; text-align: center">{{it.glyph}}</span>
 <div style="min-width: 0"><div style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #fafafa"><sc-for list="{{it.titleSeg}}" as="x" hint-placeholder-count="1"><span style="{{x.s}}">{{x.t}}</span></sc-for></div><div style="font-size: 11.5px; color: #a1a1aa; white-space: nowrap; overflow: hidden; text-overflow: ellipsis"><sc-for list="{{it.subSeg}}" as="x" hint-placeholder-count="1"><span style="{{x.s}}">{{x.t}}</span></sc-for></div></div>
 </div>

@@ -55,26 +55,25 @@ body{margin:0}
 
 <sc-if value="{{hasList}}" hint-placeholder-val="{{ true }}">
 <div role="listbox" aria-multiselectable="true" style="flex: 1; min-height: 0; overflow: hidden; padding: 4px 0">
-<sc-if value="{{skel}}" hint-placeholder-val="{{ false }}"><div role="status" aria-label="Loading tq tasks"><h2 style="height: 28px; display: flex; align-items: center; margin: 0; padding: 0 16px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em; color: #8b8b94">OPEN TQ TASKS</h2><sc-for list="{{skelRows}}" as="k" hint-placeholder-count="4"><div style="height: {{rowH}}; box-sizing: border-box; display: grid; grid-template-columns: 16px 1fr; align-items: center; gap: 12px; padding: 5px 16px"><span style="width: 14px; height: 14px; background: #2a2a2e"></span><span style="display: flex; flex-direction: column; gap: 8px"><span style="width: {{k.a}}; height: 11px; background: #2a2a2e"></span><span style="width: {{k.b}}; height: 9px; background: #2a2a2e"></span></span></div></sc-for></div></sc-if><sc-if value="{{hasMsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 12px 16px"><p style="margin: 0; color: {{msgColor}}">{{msg}}</p><sc-if value="{{hasMsgBtn}}" hint-placeholder-val="{{ false }}"><button type="button" style="min-height: {{btnH}}; padding: 0 12px; border: 1px solid #3f3f46; background: transparent; color: #fafafa; font-family: inherit; font-size: {{subFs}}">{{msgBtn}}</button></sc-if></div></sc-if><sc-for list="{{groups}}" as="g" hint-placeholder-count="2">
+<sc-if value="{{skel}}" hint-placeholder-val="{{ false }}"><div role="status" aria-label="Loading tq tasks"><h2 style="height: 28px; display: flex; align-items: center; margin: 0; padding: 0 16px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em; color: #8b8b94">OPEN TQ TASKS</h2><sc-for list="{{skelRows}}" as="k" hint-placeholder-count="4"><div style="height: {{rowH}}; box-sizing: border-box; display: grid; grid-template-columns: 16px minmax(0, 1fr); align-items: center; gap: {{iconGap}}; padding: 5px 16px"><span style="width: 14px; height: 14px; background: #2a2a2e"></span><span style="display: flex; flex-direction: column; gap: 8px"><span style="width: {{k.a}}; height: 11px; background: #2a2a2e"></span><span style="width: {{k.b}}; height: 9px; background: #2a2a2e"></span></span></div></sc-for></div></sc-if><sc-if value="{{hasMsg}}" hint-placeholder-val="{{ false }}"><div role="status" style="display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 12px 16px"><p style="margin: 0; color: {{msgColor}}">{{msg}}</p><sc-if value="{{hasMsgBtn}}" hint-placeholder-val="{{ false }}"><button type="button" style="min-height: {{btnH}}; padding: 0 12px; border: 1px solid #3f3f46; background: transparent; color: #fafafa; font-family: inherit; font-size: {{subFs}}">{{msgBtn}}</button></sc-if></div></sc-if><sc-for list="{{groups}}" as="g" hint-placeholder-count="2">
 <h2 style="height: 28px; display: flex; align-items: center; margin: 0; padding: 0 16px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em; color: #8b8b94">{{g.title}}</h2>
 <sc-for list="{{g.items}}" as="it" hint-placeholder-count="3">
-<div role="option" aria-selected="{{it.selectedStr}}" aria-disabled="{{it.disabledStr}}" style="display: grid; grid-template-columns: 1fr auto; align-items: center; padding-right: 16px; background: {{it.bg}}; opacity: {{it.opacity}}">
+<div role="option" aria-selected="{{it.selectedStr}}" aria-disabled="{{it.disabledStr}}" style="display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; background: {{it.bg}}; opacity: {{it.opacity}}">
 <sc-if value="{{it.isSession}}" hint-placeholder-val="{{ true }}"><dc-import name="SessionRow" s="{{ it.s }}" density="{{sessionDensity}}" hint-size="100%,69px"></dc-import></sc-if>
 <sc-if value="{{it.isOther}}" hint-placeholder-val="{{ false }}">
-<div style="min-height: {{rowH}}; box-sizing: border-box; display: grid; grid-template-columns: 16px 1fr; align-items: center; gap: 12px; padding: 5px 0 5px 16px">
+<div style="min-height: {{rowH}}; box-sizing: border-box; display: grid; grid-template-columns: 16px minmax(0, 1fr); align-items: center; gap: {{iconGap}}; padding: 5px 0 5px 16px">
 <span aria-hidden="true" style="display: grid; place-items: center; color: #a1a1aa; font-family: 'JetBrains Mono', monospace; font-weight: 700">
 <sc-if value="{{it.isTask}}" hint-placeholder-val="{{ true }}">#</sc-if>
 <sc-if value="{{it.isPr}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><path d="M13 6h3a2 2 0 0 1 2 2v7"></path><line x1="6" x2="6" y1="9" y2="21"></line></svg></sc-if>
 <sc-if value="{{it.isIssue}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="1.5" fill="currentColor"></circle></svg></sc-if>
 </span>
-<div style="min-width: 0"><div style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #fafafa"><span style="font-family: 'JetBrains Mono', monospace; font-size: 0.92em">{{it.ref}}</span> <sc-for list="{{it.titleSeg}}" as="x" hint-placeholder-count="1"><span style="{{x.s}}">{{x.t}}</span></sc-for></div><div style="font-size: {{metaFs}}; color: #a1a1aa; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{it.sub}}</div></div>
+<div style="min-width: 0"><div style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #fafafa"><span style="font-family: 'JetBrains Mono', monospace; font-size: 0.92em"><sc-for list="{{it.refSeg}}" as="x" hint-placeholder-count="1"><span style="{{x.s}}">{{x.t}}</span></sc-for></span> <sc-for list="{{it.titleSeg}}" as="x" hint-placeholder-count="1"><span style="{{x.s}}">{{x.t}}</span></sc-for></div><div style="font-size: {{metaFs}}; color: #a1a1aa; white-space: nowrap; overflow: hidden; text-overflow: ellipsis"><sc-for list="{{it.subSeg}}" as="x" hint-placeholder-count="1"><span style="{{x.s}}">{{x.t}}</span></sc-for></div></div>
 </div>
 </sc-if>
-<span style="display: flex; align-items: center; gap: 8px; padding-left: 8px; font-size: {{metaFs}}; white-space: nowrap">
-<sc-if value="{{it.hasNote}}" hint-placeholder-val="{{ false }}"><span style="color: {{it.noteColor}}">{{it.note}}</span></sc-if>
+<sc-if value="{{it.isOther}}" hint-placeholder-val="{{ false }}"><span style="display: flex; align-items: center; gap: 8px; padding: 0 16px 0 8px; font-size: {{metaFs}}; white-space: nowrap">
 <sc-if value="{{it.picked}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="color: #fafafa; font-weight: 700">✓</span></sc-if>
 <sc-if value="{{it.hasKey}}" hint-placeholder-val="{{ false }}"><kbd style="font-family: 'JetBrains Mono', monospace; color: #a1a1aa">{{it.key}}</kbd></sc-if>
-</span>
+</span></sc-if>
 </div>
 </sc-for>
 </sc-for>
@@ -121,8 +120,8 @@ class Component extends DCLogic {
     // The typed word gets a gray background wherever it matches, as in the rest of ⌘K.
     const word = chosen && !early ? '再送' : '';
     const seg = (t) => t.split(word ? new RegExp('(' + word + ')') : /$^/).filter((x) => x !== '').map((x) => ({ t: x, s: x === word ? 'background: #52525b; color: #fafafa' : '' }));
-    const ses = (o) => ({ isSession: true, isOther: false, s: { hit: word ? [word] : [], pad: phone ? '10px 0 10px 16px' : '6px 0 7px 16px', repo, ...o } });
-    const oth = (kind, ref, title, sub) => ({ isSession: false, isOther: true, isTask: kind === 'task', isPr: kind === 'pr', isIssue: kind === 'issue', ref, titleSeg: seg(title), sub });
+    const ses = (o) => ({ isSession: true, isOther: false, s: { hit: word ? [word] : [], pad: phone ? '10px 16px' : '6px 16px 7px', repo, ...o } });
+    const oth = (kind, ref, title, sub) => ({ isSession: false, isOther: true, isTask: kind === 'task', isPr: kind === 'pr', isIssue: kind === 'issue', refSeg: seg(ref), titleSeg: seg(title), subSeg: seg(sub) });
     const I = {
       t58: oth('task', 'tq-58', '再送キューを作り直す', 'tq task · P1 · subtask of tq-2048 · waits until it is closed'),
       p2051: oth('pr', 'PR #2051', '配信のリトライを直す', 'PR · service · CI running · waits until it is ' + cond),
@@ -133,10 +132,10 @@ class Component extends DCLogic {
       t2055: oth('task', 'tq-2055', '監視を整える', 'tq task · P3 · observability · 1d ago'),
       t2063: oth('task', 'tq-2063', 'ステージングの設定を見直す', 'tq task · service · 3d ago'),
       i2039: oth('issue', 'issue #2039', '再送が二重に走る', 'Issue · service · open'),
-      // Picking a session waits for its tq task, so the row names that task.
-      child: { ...ses({ status: 'Working', title: '再送キューを作り直す', age: '2m', role: 'development', engine: 'codex', taskRef: 'P1 tq-58', taskTitle: '再送キューを作り直す' }), note: 'waits for tq-58', noteColor: '#a1a1aa' },
+      // Picking a session waits for its tq task, which its second line names.
+      child: ses({ status: 'Working', title: '再送キューを作り直す', age: '2m', role: 'development', engine: 'codex', taskRef: 'P1 tq-58', taskTitle: '再送キューを作り直す' }),
       // A session without a tq task has nothing to wait for, so it cannot be picked.
-      noTask: { ...ses({ status: 'Plan', title: '配信ログの保存期間を決める', age: '1h', role: 'PM', engine: 'claude', taskRef: '' }), note: 'No tq task', noteColor: '#8b8b94', disabled: true }
+      noTask: { ...ses({ status: 'Plan', title: '配信ログの保存期間を決める', age: '1h', role: 'PM', engine: 'claude', taskRef: '' }), disabled: true }
     };
     const isPicked = (k) => chosen && (early ? k === 'p2051' || k === 't2050' : k === 'p2051' || k === 't58');
     const list = link ? this.props.list ?? '' : '';
@@ -148,8 +147,8 @@ class Component extends DCLogic {
       const focus = !picked && !it.disabled && first && !phone;
       if (focus) first = false;
       return {
-        ...it, picked, hasNote: !!it.note, note: it.note ?? '', noteColor: it.noteColor ?? '#a1a1aa',
-        hasKey: focus, key: focus ? (link ? '↵' : 'Space') : '',
+        ...it, s: it.s && { ...it.s, picked }, picked,
+        hasKey: focus && link, key: '↵',
         selectedStr: picked || focus ? 'true' : 'false', disabledStr: it.disabled ? 'true' : 'false',
         bg: focus ? '#2a2a2e' : picked ? '#202024' : 'transparent', opacity: it.disabled ? 0.55 : 1
       };
@@ -192,7 +191,7 @@ class Component extends DCLogic {
       fs: phone ? '15px' : '13px', subFs: phone ? '14px' : '12.5px', metaFs: phone ? '12.5px' : '11.5px', rowH: phone ? '60px' : '44px',
       chipWrap: phone && noTask ? 'nowrap' : 'wrap', sessionFlex: phone && noTask ? '0 1 auto' : 'none', chipRowH: phone ? '56px' : '54px', chipH: phone ? '32px' : '24px', chipX: phone ? '36px' : '20px',
       btnH: phone ? '48px' : '30px', noTaskCols: phone ? '1fr' : 'auto auto',
-      sessionDensity: phone ? 'compact-phone' : 'compact'
+      iconGap: phone ? '8px' : '6px', sessionDensity: phone ? 'compact-phone' : 'compact'
     };
   }
 }

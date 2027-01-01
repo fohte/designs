@@ -82,7 +82,7 @@ body{margin:0}
 
 <sc-if value="{{hasEarly}}" hint-placeholder-val="{{ false }}"><div role="status" style="flex: none; padding: 8px 16px; border-top: 1px solid #2a2a2a; font-size: {{metaFs}}; color: #a1a1aa">{{earlyText}}</div></sc-if>
 <sc-if value="{{hasSummary}}" hint-placeholder-val="{{ false }}">
-<div style="flex: none; padding: 8px 16px; border-top: 1px solid #2a2a2a; font-size: {{metaFs}}"><div style="color: #fafafa">Waits until PR #2051 is <span style="position: relative; display: inline-flex"><button type="button" aria-haspopup="menu" aria-label="Wait until PR #2051 is {{cond}}" style="min-height: {{condH}}; display: inline-flex; align-items: center; gap: 4px; padding: 0 7px; border: 1px solid #52525b; background: transparent; color: #fafafa; font-family: inherit; font-size: inherit; font-weight: 700">{{cond}}<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="m6 9 6 6 6-6"></path></svg></button><sc-if value="{{menu}}" hint-placeholder-val="{{ false }}"><span role="menu" aria-label="Wait until PR #2051 is" style="position: absolute; z-index: 5; bottom: calc(100% + 4px); left: 0; width: 190px; box-sizing: border-box; display: flex; flex-direction: column; border: 1px solid #3f3f46; background: #1f1f1f; box-shadow: 0 12px 36px rgb(0 0 0 / 45%); font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif"><button type="button" role="menuitemradio" aria-checked="{{mOn}}" style="min-height: {{optH}}; display: grid; grid-template-columns: 16px 1fr; align-items: center; gap: 8px; padding: 0 12px; border: 0; background: transparent; color: #fafafa; font-family: inherit; font-size: {{subFs}}; text-align: left"><span aria-hidden="true">{{mTick}}</span>merged</button><button type="button" role="menuitemradio" aria-checked="{{aOn}}" style="min-height: {{optH}}; display: grid; grid-template-columns: 16px 1fr; align-items: center; gap: 8px; padding: 0 12px; border: 0; background: #2a2a2e; color: #fafafa; font-family: inherit; font-size: {{subFs}}; text-align: left"><span aria-hidden="true">{{aTick}}</span>approved</button></span></sc-if></span> and {{sumTask}} is closed</div><div style="color: #8b8b94">{{saved}}</div></div>
+<div style="flex: none; padding: 8px 16px; border-top: 1px solid #2a2a2a; font-size: {{metaFs}}"><div style="color: #fafafa">Waits until <sc-if value="{{sumPr}}" hint-placeholder-val="{{ true }}">PR #2051 is <span style="position: relative; display: inline-flex"><button type="button" aria-haspopup="menu" aria-label="Wait until PR #2051 is {{cond}}" style="min-height: {{condH}}; display: inline-flex; align-items: center; gap: 4px; padding: 0 7px; border: 1px solid #52525b; background: transparent; color: #fafafa; font-family: inherit; font-size: inherit; font-weight: 700">{{cond}}<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="m6 9 6 6 6-6"></path></svg></button><sc-if value="{{menu}}" hint-placeholder-val="{{ false }}"><span role="menu" aria-label="Wait until PR #2051 is" style="position: absolute; z-index: 5; bottom: calc(100% + 4px); left: 0; width: 190px; box-sizing: border-box; display: flex; flex-direction: column; border: 1px solid #3f3f46; background: #1f1f1f; box-shadow: 0 12px 36px rgb(0 0 0 / 45%); font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif"><button type="button" role="menuitemradio" aria-checked="{{mOn}}" style="min-height: {{optH}}; display: grid; grid-template-columns: 16px 1fr; align-items: center; gap: 8px; padding: 0 12px; border: 0; background: transparent; color: #fafafa; font-family: inherit; font-size: {{subFs}}; text-align: left"><span aria-hidden="true">{{mTick}}</span>merged</button><button type="button" role="menuitemradio" aria-checked="{{aOn}}" style="min-height: {{optH}}; display: grid; grid-template-columns: 16px 1fr; align-items: center; gap: 8px; padding: 0 12px; border: 0; background: #2a2a2e; color: #fafafa; font-family: inherit; font-size: {{subFs}}; text-align: left"><span aria-hidden="true">{{aTick}}</span>approved</button></span></sc-if></span> and </sc-if>{{sumTask}} is closed</div><div style="color: #8b8b94">{{saved}}</div></div>
 </sc-if>
 
 <sc-if value="{{pcList}}" hint-placeholder-val="{{ true }}">
@@ -102,25 +102,25 @@ body{margin:0}
 </sc-if>
 </section>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"form":{"editor":"enum","options":["pc","phone"],"default":"pc"},"step":{"editor":"enum","options":["open","chosen","noTask","link"],"default":"open"},"sub":{"editor":"enum","options":["","failed","partial","linkFailed","norepo"],"default":""},"list":{"editor":"enum","options":["","loading","none","noMatch","failed"],"default":""},"early":{"editor":"enum","options":["","creating","linking"],"default":""},"cond":{"editor":"enum","options":["merged","approved"],"default":"merged"},"menu":{"editor":"boolean","default":false},"$preview":{"width":680,"height":660}}'>
+<script type="text/x-dc" data-dc-script data-props='{"form":{"editor":"enum","options":["pc","phone"],"default":"pc"},"step":{"editor":"enum","options":["open","chosen","match","noTask","link"],"default":"open"},"sub":{"editor":"enum","options":["","failed","partial","linkFailed","norepo"],"default":""},"list":{"editor":"enum","options":["","loading","none","noMatch","failed"],"default":""},"early":{"editor":"enum","options":["","creating","linking"],"default":""},"cond":{"editor":"enum","options":["merged","approved"],"default":"merged"},"menu":{"editor":"boolean","default":false},"$preview":{"width":680,"height":660}}'>
 class Component extends DCLogic {
   renderVals() {
     const phone = (this.props.form ?? 'pc') === 'phone';
-    // step: open (nothing picked yet); chosen (PR #2051 and tq-58 picked as chips, 再送 typed); noTask (the session has no tq task to save them on).
+    // step: open (nothing picked yet); chosen (PR #2051 and tq-58 picked as chips, 再送 typed); match (waiting pm typed, which only the state and the role match, and a session picked); noTask (the session has no tq task to save them on).
     // Space or a tap adds a chip, and Wait saves them all at once.
     // cond: what the picked PR is waited for, chosen from the word in the summary. menu: its choices are open.
     const step = this.props.step ?? 'open';
-    const chosen = step === 'chosen';
+    const chosen = step === 'chosen', match = step === 'match';
     const noTask = step === 'noTask';
     // list: the list of tq tasks to link, when it has no rows to show yet or at all.
     // sub: why this screen came back after creating or linking the task failed (norepo: a session without a repository). early: the list is already open while the task is still being created or linked, so only Wait is off, and the summary says where the wait will be saved.
     const link = step === 'link', sub = this.props.sub ?? '', early = this.props.early ?? '';
     const cond = this.props.cond ?? 'merged';
     const repo = 'example/service';
-    // The typed word gets a gray background wherever it matches, as in the rest of ⌘K.
-    const word = chosen && !early ? '再送' : '';
-    const seg = (t) => t.split(word ? new RegExp('(' + word + ')') : /$^/).filter((x) => x !== '').map((x) => ({ t: x, s: x === word ? 'background: #52525b; color: #fafafa' : '' }));
-    const ses = (o) => ({ isSession: true, isOther: false, s: { hit: word ? [word] : [], pad: phone ? '10px 16px' : '6px 16px 7px', repo, ...o } });
+    // The typed words get a gray background wherever they match, as in the rest of ⌘K.
+    const words = match ? ['waiting', 'pm'] : chosen && !early ? ['再送'] : [];
+    const seg = (t) => t.split(words.length ? new RegExp('(' + words.join('|') + ')', 'i') : /$^/).filter((x) => x !== '').map((x) => ({ t: x, s: words.includes(x.toLowerCase()) ? 'background: #52525b; color: #fafafa' : '' }));
+    const ses = (o) => ({ isSession: true, isOther: false, s: { hit: words, pad: phone ? '10px 16px' : '6px 16px 7px', repo, ...o } });
     const oth = (kind, ref, title, sub) => ({ isSession: false, isOther: true, isTask: kind === 'task', isPr: kind === 'pr', isIssue: kind === 'issue', refSeg: seg(ref), titleSeg: seg(title), subSeg: seg(sub) });
     const I = {
       t58: oth('task', 'tq-58', '再送キューを作り直す', 'tq task · P1 · subtask of tq-2048 · waits until it is closed'),
@@ -137,7 +137,15 @@ class Component extends DCLogic {
       // A session without a tq task has nothing to wait for, so it cannot be picked.
       noTask: { ...ses({ status: 'Plan', title: '配信ログの保存期間を決める', age: '1h', role: 'PM', engine: 'claude', taskRef: '' }), disabled: true }
     };
-    const isPicked = (k) => chosen && (early ? k === 'p2051' || k === 't2050' : k === 'p2051' || k === 't58');
+    // The row does not spell out the state and the role, so it adds them only because they matched.
+    const hitSes = (title, age, engine, taskRef, taskTitle, branch) => ses({ status: 'Waiting', title, age, role: 'PM', engine, taskRef, taskTitle, branch, roleText: 'PM', stateText: 'Waiting' });
+    Object.assign(I, {
+      m1: hitSes('今週の残りを配る', '12m', 'claude', 'P2 tq-2075', '残りのタスクを配る'),
+      m2: hitSes('配信の障害を振り返って、次の四半期の対策を決める', '1h', 'codex', 'P1 tq-2080', '振り返りの記録を残す', 'delivery-review'),
+      m3: hitSes('監視の担当を決める', '3h', 'claude', 'P3 tq-2055', '監視を整える'),
+      m4: { ...hitSes('採用の進み方を見る', '2d', 'claude', ''), disabled: true }
+    });
+    const isPicked = (k) => match ? k === 'm3' : chosen && (early ? k === 'p2051' || k === 't2050' : k === 'p2051' || k === 't58');
     const list = link ? this.props.list ?? '' : '';
     let first = true;
     const row = (k) => {
@@ -153,7 +161,7 @@ class Component extends DCLogic {
         bg: focus ? '#2a2a2e' : picked ? '#202024' : 'transparent', opacity: it.disabled ? 0.55 : 1
       };
     };
-    const groups = noTask ? [] : list ? [] : link ? [{ title: 'OPEN TQ TASKS', items: ['t2061', 't2048', 't2055', 't2063'].map(row) }] : early ? [{ title: 'RECENT', items: ['t2050', 'p2051', 'child', 'p2047', 'i2039'].map(row) }] : chosen ? [
+    const groups = noTask ? [] : match ? [{ title: 'SESSIONS', items: ['m1', 'm2', 'm3', 'm4'].map(row) }] : list ? [] : link ? [{ title: 'OPEN TQ TASKS', items: ['t2061', 't2048', 't2055', 't2063'].map(row) }] : early ? [{ title: 'RECENT', items: ['t2050', 'p2051', 'child', 'p2047', 'i2039'].map(row) }] : chosen ? [
       { title: 'TQ TASKS', items: ['t58'].map(row) },
       { title: 'ISSUES AND PRS', items: ['p2051', 'p2047', 'i2039'].map(row) },
       { title: 'SESSIONS', items: ['child'].map(row) }
@@ -166,7 +174,7 @@ class Component extends DCLogic {
       const on = id === 'all';
       return { label, selected: on ? 'true' : 'false', color: on ? '#fafafa' : '#a1a1aa', weight: on ? 700 : 400, underline: on ? '#fafafa' : 'transparent' };
     });
-    const chips = chosen && early ? [{ label: 'PR #2051' }, { label: 'tq-2050' }] : chosen ? [{ label: 'PR #2051' }, { label: 'tq-58' }] : [];
+    const chips = match ? [{ label: 'tq-2055' }] : chosen && early ? [{ label: 'PR #2051' }, { label: 'tq-2050' }] : chosen ? [{ label: 'PR #2051' }, { label: 'tq-58' }] : [];
     const n = chips.length;
     return {
       phone, phoneSearch: phone && !noTask, phoneNoTask: phone && noTask, pcSearch: !phone && !noTask, pcScopes: !phone && !noTask && !link, pcList: !phone && !noTask && !link, pcLinkFoot: !phone && link, phoneList: phone && !noTask && !link, hasList: !noTask, noTask,
@@ -177,17 +185,17 @@ class Component extends DCLogic {
       foot: sub === 'partial' ? 'Links the task that was already created. Then you pick what to wait for.' : 'The new task is titled 配信ログの保存期間を決める' + (sub === 'norepo' ? '' : ' in example/service') + '. Then you pick what to wait for.',
       hasEarly: !!early, earlyText: early === 'linking' ? 'Linking tq-2061 to this session…' : 'Creating the tq task for this session…',
       sessionTitle: noTask || link || early ? '配信ログの保存期間を決める' : '通知の再送処理を見直す',
-      query: list === 'noMatch' ? '保管' : chosen && !early ? '再送' : '',
+      query: list === 'noMatch' ? '保管' : words.join(' '),
       chips, groups, scopes,
-      hasSummary: chosen,
+      hasSummary: chosen || match, sumPr: !match,
       skel: list === 'loading', skelRows: [['46%', '30%'], ['38%', '28%'], ['30%', '34%'], ['42%', '24%']].map(([a, b]) => ({ a, b })),
       hasMsg: !!list && list !== 'loading', msg: { none: 'No open tq tasks.', noMatch: 'No tq tasks found.', failed: 'Could not load tq tasks.' }[list] ?? '', msgColor: list === 'failed' ? '#f87171' : '#a1a1aa',
       hasMsgBtn: list === 'none' || list === 'failed', msgBtn: list === 'none' ? 'Create a tq task for it' : 'Retry',
-      sumTask: early ? 'tq-2050' : 'tq-58', saved: early === 'creating' ? 'Will be saved on the new tq task, so only this session goes to Later.' : early === 'linking' ? 'Will be saved on tq-2061, so all of its sessions go to Later.' : 'Saved on tq-2048, so both of its sessions go to Later.',
+      sumTask: match ? 'tq-2055' : early ? 'tq-2050' : 'tq-58', saved: early === 'creating' ? 'Will be saved on the new tq task, so only this session goes to Later.' : early === 'linking' ? 'Will be saved on tq-2061, so all of its sessions go to Later.' : 'Saved on tq-2048, so both of its sessions go to Later.',
       cond, menu: this.props.menu ?? false, condH: phone ? '44px' : '22px', optH: phone ? '44px' : '30px',
       mOn: String(cond === 'merged'), aOn: String(cond === 'approved'), mTick: cond === 'merged' ? '✓' : '', aTick: cond === 'approved' ? '✓' : '',
       action: n ? 'Wait for ' + n : 'Wait', disabledStr: n && !early ? 'false' : 'true', actionOpacity: n && !early ? 1 : 0.4,
-      h: phone ? '844px' : noTask ? (sub && sub !== 'norepo' ? '310px' : '260px') : list && list !== 'loading' ? '200px' : link ? '330px' : early ? (chosen ? '510px' : '460px') : '660px', bg: phone ? '#0a0a0a' : '#161616', border: phone ? '0' : '1px solid #3f3f46',
+      h: phone ? '844px' : noTask ? (sub && sub !== 'norepo' ? '310px' : '260px') : list && list !== 'loading' ? '200px' : link ? '330px' : early ? (chosen ? '510px' : '460px') : match ? '510px' : '660px', bg: phone ? '#0a0a0a' : '#161616', border: phone ? '0' : '1px solid #3f3f46',
       fs: phone ? '15px' : '13px', subFs: phone ? '14px' : '12.5px', metaFs: phone ? '12.5px' : '11.5px', rowH: phone ? '60px' : '44px',
       chipWrap: phone && noTask ? 'nowrap' : 'wrap', sessionFlex: phone && noTask ? '0 1 auto' : 'none', chipRowH: phone ? '56px' : '54px', chipH: phone ? '32px' : '24px', chipX: phone ? '36px' : '20px',
       btnH: phone ? '48px' : '30px', noTaskCols: phone ? '1fr' : 'auto auto',

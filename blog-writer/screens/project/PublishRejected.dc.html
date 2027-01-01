@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<title>公開 · 本番公開を始められないとき (PC / iPhone)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#0a0a0a}
+a{color:#ef4444;text-decoration:none}a:hover{text-decoration:underline}
+.m{font-family:'JetBrains Mono','IBM Plex Mono',ui-monospace,monospace}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+p,h1,h2,h3,dl,dd,ol{margin:0}
+ol{padding:0;list-style:none}
+kbd{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;border:1px solid #2a2a2a;border-radius:2px;padding:0 4px;color:#a1a1aa;background:#141414}
+</style>
+</helmet>
+<div style="position: relative; width: 1262px; height: 640px; box-sizing: border-box; overflow: hidden; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif"><div style="padding: 28px 32px; display: flex; gap: 48px; align-items: flex-start">
+<section style="flex: none; width: 760px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px"><span class="m" style="font-size: 12px; color: #a1a1aa">PC · 同じ名前の記事ファイルがあるとき</span><section style="border: 1px solid #2a2a2a; padding: 16px 18px; display: flex; flex-direction: column; gap: 14px"><div style="display: flex; align-items: center; gap: 16px"><span class="m" style="width: 24px; height: 24px; background: #fafafa; color: #0a0a0a; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700">2</span><h2 style="font-size: 16px">本番公開</h2></div>
+<div role="alert" style="border: 1px solid #fafafa; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; line-height: 1.8"><p><span class="m" style="color: #ef4444">!</span> 同じ日付と slug の記事が、公開先にすでにあります。</p><p>公開は始まっていません。PR は残っています。</p></div>
+<p style="font-size: 13px; line-height: 1.8; color: #a1a1aa">slug を変えて PR を更新してから、もう一度公開してください。</p>
+</section></div>
+<div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px"><span class="m" style="font-size: 12px; color: #a1a1aa">PC · slug や YAML が正しくないとき</span><section style="border: 1px solid #2a2a2a; padding: 16px 18px; display: flex; flex-direction: column; gap: 14px"><div style="display: flex; align-items: center; gap: 16px"><span class="m" style="width: 24px; height: 24px; background: #fafafa; color: #0a0a0a; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700">2</span><h2 style="font-size: 16px">本番公開</h2></div>
+<div role="alert" style="border: 1px solid #fafafa; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; line-height: 1.8"><p><span class="m" style="color: #ef4444">!</span> 記事の slug か YAML に、使えない内容があります。</p><p>公開は始まっていません。PR は残っています。</p><p class="m" style="font-size: 12px; overflow-wrap: anywhere">Invalid publication slug, date, article file, or frontmatter</p></div>
+<p style="font-size: 13px; line-height: 1.8; color: #a1a1aa">slug か YAML を直して PR を更新してから、もう一度公開してください。</p>
+</section></div>
+</section>
+<section style="flex: none; width: 390px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px"><span class="m" style="font-size: 12px; color: #a1a1aa">iPhone · 同じ名前の記事ファイルがあるとき</span><section style="border: 1px solid #2a2a2a; padding: 16px 18px; display: flex; flex-direction: column; gap: 14px"><div style="display: flex; align-items: center; gap: 16px"><span class="m" style="width: 24px; height: 24px; background: #fafafa; color: #0a0a0a; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700">2</span><h2 style="font-size: 16px">本番公開</h2></div>
+<div role="alert" style="border: 1px solid #fafafa; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; line-height: 1.8"><p><span class="m" style="color: #ef4444">!</span> 同じ日付と slug の記事が、公開先にすでにあります。</p><p>公開は始まっていません。PR は残っています。</p></div>
+<p style="font-size: 13px; line-height: 1.8; color: #a1a1aa">slug を変えて PR を更新してから、もう一度公開してください。</p>
+</section></div>
+<div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px"><span class="m" style="font-size: 12px; color: #a1a1aa">iPhone · slug や YAML が正しくないとき</span><section style="border: 1px solid #2a2a2a; padding: 16px 18px; display: flex; flex-direction: column; gap: 14px"><div style="display: flex; align-items: center; gap: 16px"><span class="m" style="width: 24px; height: 24px; background: #fafafa; color: #0a0a0a; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700">2</span><h2 style="font-size: 16px">本番公開</h2></div>
+<div role="alert" style="border: 1px solid #fafafa; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; line-height: 1.8"><p><span class="m" style="color: #ef4444">!</span> 記事の slug か YAML に、使えない内容があります。</p><p>公開は始まっていません。PR は残っています。</p><p class="m" style="font-size: 12px; overflow-wrap: anywhere">Invalid publication slug, date, article file, or frontmatter</p></div>
+<p style="font-size: 13px; line-height: 1.8; color: #a1a1aa">slug か YAML を直して PR を更新してから、もう一度公開してください。</p>
+</section></div>
+</section>
+</div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1262,"height":640}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body></html>

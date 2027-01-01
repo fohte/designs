@@ -1,0 +1,214 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2027-01-02T00:00:00Z"
+  },
+  "title": "tq タスク詳細の狭い幅",
+  "launch": {
+    "view": "canvas",
+    "page": "options"
+  },
+  "designSystems": [
+    {
+      "title": "tq",
+      "namespace": "tq",
+      "artifact": "tq/web/design-system",
+      "version": null,
+      "copiedAt": "2026-11-27T17:48:15Z"
+    },
+    {
+      "title": "@fohte/ui",
+      "namespace": "fohteui",
+      "artifact": "ui/design-system",
+      "version": null,
+      "copiedAt": "2026-11-27T17:48:15Z"
+    }
+  ],
+  "pages": [
+    {
+      "id": "options",
+      "name": "案"
+    },
+    {
+      "id": "parts",
+      "name": "部品"
+    }
+  ],
+  "notes": {},
+  "boards": {
+    "Squeezed1280.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 900,
+      "title": "2 列のまま縮める (1280px)",
+      "page": "options"
+    },
+    "task-detail-width-current.dc.html": {
+      "x": 1360,
+      "y": 0,
+      "w": 1024,
+      "h": 900,
+      "title": "いまのアプリと同じ: 2 列のまま縮める (1024px)",
+      "page": "options"
+    },
+    "Squeezed820.dc.html": {
+      "x": 2464,
+      "y": 0,
+      "w": 820,
+      "h": 900,
+      "title": "2 列のまま縮める (820px)",
+      "page": "options"
+    },
+    "Columns1280.dc.html": {
+      "x": 0,
+      "y": 1020,
+      "w": 1280,
+      "h": 900,
+      "title": "2 列 (1280px)",
+      "page": "options"
+    },
+    "Tabs1024.dc.html": {
+      "x": 1360,
+      "y": 1020,
+      "w": 1024,
+      "h": 900,
+      "title": "タブに切り替える (1024px)",
+      "page": "options"
+    },
+    "Tabs1024Links.dc.html": {
+      "x": 2464,
+      "y": 1020,
+      "w": 1024,
+      "h": 900,
+      "title": "タブに切り替える・links (1024px)",
+      "page": "options"
+    },
+    "Tabs820.dc.html": {
+      "x": 3568,
+      "y": 1020,
+      "w": 820,
+      "h": 900,
+      "title": "タブに切り替える (820px)",
+      "page": "options"
+    },
+    "Tabs820Steps.dc.html": {
+      "x": 4468,
+      "y": 1020,
+      "w": 820,
+      "h": 900,
+      "title": "タブに切り替える・steps (820px)",
+      "page": "options"
+    },
+    "Stack1024.dc.html": {
+      "x": 1360,
+      "y": 2040,
+      "w": 1024,
+      "h": 2200,
+      "title": "1 列に積む (1024px)",
+      "page": "options"
+    },
+    "Stack820.dc.html": {
+      "x": 2464,
+      "y": 2040,
+      "w": 820,
+      "h": 2200,
+      "title": "1 列に積む (820px)",
+      "page": "options"
+    },
+    "Frame.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 900,
+      "title": "Frame",
+      "page": "parts"
+    },
+    "Nav.dc.html": {
+      "x": 1360,
+      "y": 0,
+      "w": 200,
+      "h": 900,
+      "title": "Nav",
+      "page": "parts"
+    },
+    "StatusLine.dc.html": {
+      "x": 1640,
+      "y": 0,
+      "w": 1240,
+      "h": 40,
+      "title": "StatusLine",
+      "page": "parts"
+    },
+    "TaskDetailTitle.dc.html": {
+      "x": 2960,
+      "y": 0,
+      "w": 768,
+      "h": 40,
+      "title": "TaskDetailTitle",
+      "page": "parts"
+    },
+    "TaskDetailBody.dc.html": {
+      "x": 3808,
+      "y": 0,
+      "w": 744,
+      "h": 154,
+      "title": "TaskDetailBody",
+      "page": "parts"
+    },
+    "TaskDetailFields.dc.html": {
+      "x": 4632,
+      "y": 0,
+      "w": 320,
+      "h": 431,
+      "title": "TaskDetailFields",
+      "page": "parts"
+    },
+    "TaskDetailLists.dc.html": {
+      "x": 5032,
+      "y": 0,
+      "w": 320,
+      "h": 741,
+      "title": "TaskDetailLists",
+      "page": "parts"
+    },
+    "TaskDetailMenu.dc.html": {
+      "x": 5432,
+      "y": 0,
+      "w": 176,
+      "h": 225,
+      "title": "TaskDetailMenu",
+      "page": "parts"
+    },
+    "TaskDetailAdd.dc.html": {
+      "x": 5688,
+      "y": 0,
+      "w": 320,
+      "h": 40,
+      "title": "TaskDetailAdd",
+      "page": "parts"
+    }
+  },
+  "order": [
+    "Squeezed1280.dc.html",
+    "task-detail-width-current.dc.html",
+    "Squeezed820.dc.html",
+    "Columns1280.dc.html",
+    "Tabs1024.dc.html",
+    "Tabs1024Links.dc.html",
+    "Tabs820.dc.html",
+    "Tabs820Steps.dc.html",
+    "Stack1024.dc.html",
+    "Stack820.dc.html",
+    "Frame.dc.html",
+    "Nav.dc.html",
+    "StatusLine.dc.html",
+    "TaskDetailTitle.dc.html",
+    "TaskDetailBody.dc.html",
+    "TaskDetailFields.dc.html",
+    "TaskDetailLists.dc.html",
+    "TaskDetailMenu.dc.html",
+    "TaskDetailAdd.dc.html"
+  ]
+}

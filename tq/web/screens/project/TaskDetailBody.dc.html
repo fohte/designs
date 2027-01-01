@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Task description</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="background: #0a0a0a; position: relative; width: 100%; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', sans-serif; font-size: 14px; line-height: 24px">
+<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}"><button type="button" style="min-height: 24px; padding: 0; border: 0; background: transparent; color: #71717a; font: inherit">Add description...</button></sc-if>
+<sc-if value="{{filled}}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0">ログインし直すと、開いていたページではなく常にトップへ飛ばされる。</p>
+<ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; color: #71717a">
+<li><span style="color: #fafafa">再現: 設定ページを開いたままセッションを切らす</span></li>
+<li><span style="color: #fafafa">期待: ログイン後に設定ページへ戻る</span></li>
+<li><span style="color: #fafafa">関連: <a href="#task-118" style="display: inline-flex; align-items: center; gap: 4px; vertical-align: middle; padding: 2px 6px; border: 1px solid #71717a; color: #fafafa; text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 10px; line-height: 14px"><span style="color: #71717a">#118</span><span style="max-width: 192px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">セッション期限を延ばす</span></a></span></li>
+</ul>
+<p style="margin: 0"><code style="padding: 1px 4px; background: #1f1f1f; font-family: 'IBM Plex Mono', monospace; font-size: 13px">returnTo</code> が OAuth のコールバックで落ちていそう。</p>
+</div></sc-if>
+<sc-if value="{{mention}}" hint-placeholder-val="{{ false }}">
+<div style="min-height: 120px; box-sizing: border-box; border: 1px solid #ef4444; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0">ログインし直すと、開いていたページではなく常にトップへ飛ばされる。</p>
+<p style="position: relative; margin: 0">セッション切れの扱いは #セッ<span style="display: inline-block; width: 1px; height: 18px; margin-left: 1px; vertical-align: -3px; background: #fafafa"></span>
+<span role="listbox" aria-label="Task mentions" style="position: absolute; top: 30px; right: {{popRight}}; left: {{popLeft}}; z-index: 5; width: 256px; box-sizing: border-box; display: block; padding: 4px; background: #141414; box-shadow: 0 0 0 1px rgba(250,250,250,0.1), 0 4px 12px rgba(0,0,0,0.5); font-size: 14px; line-height: 20px"><sc-for list="{{found}}" as="f" hint-placeholder-count="3"><span role="option" aria-selected="{{f.on}}" style="display: flex; align-items: center; gap: 8px; padding: 6px 8px; background: {{f.bg}}"><sc-if value="{{f.done}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#c792ea" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M20 6 9 17l-5-5"></path></svg></sc-if><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #71717a">{{f.num}}</span><span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{f.title}}</span></span></sc-for></span></p>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"desc":{"editor":"enum","options":["filled","empty","mention"],"default":"filled"},"form":{"editor":"enum","options":["desktop","phone"],"default":"desktop"},"$preview":{"width":744,"height":154}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const desc = this.props.desc ?? 'filled';
+    const phone = this.props.form === 'phone';
+    return {
+      empty: desc === 'empty', mention: desc === 'mention', filled: desc === 'filled',
+      popLeft: phone ? 'auto' : '180px', popRight: phone ? '0' : 'auto',
+      found: [
+        { num: '#118', title: 'セッション期限を延ばす', on: true, done: false, bg: '#1f1f1f' },
+        { num: '#96', title: 'セッション Cookie を SameSite=Lax にする', on: false, done: true, bg: 'transparent' },
+        { num: '#141', title: 'セッション一覧を設定画面に出す', on: false, done: false, bg: 'transparent' },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

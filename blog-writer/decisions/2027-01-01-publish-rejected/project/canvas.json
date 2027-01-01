@@ -1,0 +1,16 @@
+{
+  "v": 3,
+  "createdOnFiles": { "v": 1, "at": "2027-01-01T00:00:00Z" },
+  "title": "blog-writer 本番公開を始められないとき",
+  "launch": { "view": "canvas", "page": "rejected" },
+  "pages": [
+    { "id": "rejected", "name": "始められないとき" },
+    { "id": "current", "name": "今の画面" }
+  ],
+  "boards": {
+    "split.dc.html": { "x": 0, "y": 0, "w": 1262, "h": 640, "title": "理由ごとに直し方を出す (PC / iPhone)", "page": "rejected" },
+    "one.dc.html": { "x": 1342, "y": 0, "w": 1262, "h": 790, "title": "同じ文にまとめる (PC / iPhone)", "page": "rejected" },
+    "publish-rejected-current.dc.html": { "x": 0, "y": 0, "w": 1100, "h": 1190, "title": "今ある失敗の状態", "page": "current" }
+  },
+  "order": ["split.dc.html", "one.dc.html", "publish-rejected-current.dc.html"]
+}

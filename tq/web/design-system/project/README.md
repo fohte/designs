@@ -6,7 +6,7 @@ tq is a personal task manager drawn as a near-monochrome dark terminal: square c
 
 - Fixed UI text is English and short. Chrome labels are lower case (`tasks`, `subtasks`, `today`); buttons are title or sentence case as the app writes them (`Add Task`, `Delete`).
 - Task titles, descriptions, comments, project and label names come from the user and are often Japanese. Show them as written; never translate or re-case them.
-- Section headings read like Markdown: `## subtasks`, `### checklist`. Field labels in sidebars are `text-2xs` mono in a dim gray tier (`PRIORITY`, `PROJECT`).
+- Section headings are small gray mono labels (`subtasks`, `activity`), and the name of a screen or panel is the same size in `foreground`. Never put `##` or `>` in front of fixed text: those marks belong to Markdown the user wrote. `#` stays on tag names and task numbers, `›` before an input, and `>` in the `> tq` logo. Field labels in sidebars are `text-2xs` mono in a dim gray tier (`PRIORITY`, `PROJECT`).
 - Task numbers are `#` plus the number (`#128`) in mono. Separate metadata with `·`.
 
 ## Color

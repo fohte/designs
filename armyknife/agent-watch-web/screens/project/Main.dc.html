@@ -13,7 +13,7 @@
 body{margin:0}
 </style>
 </helmet>
-<div style="width: 2360px; height: 8000px; box-sizing: border-box; padding: 72px 96px; display: flex; flex-direction: column; gap: 40px; background: #0a0a0a; color: #d4d4d8; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 15px; line-height: 1.7">
+<div style="width: 2480px; height: 8000px; box-sizing: border-box; padding: 72px 96px; display: flex; flex-direction: column; gap: 40px; background: #0a0a0a; color: #d4d4d8; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif; font-size: 15px; line-height: 1.7">
 <header>
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; color: #fafafa"><span style="margin-right: 10px; color: #ef4444">&gt;</span>agent watch</div>
 <h1 style="margin: 12px 0 0; font-size: 32px; font-weight: 700; color: #fafafa">いまの画面の仕様</h1>
@@ -31,7 +31,7 @@ body{margin:0}
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2360,"height":8000}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2480,"height":8000}}'>
 class Component extends DCLogic {
   renderVals() {
     return {
@@ -221,16 +221,18 @@ class Component extends DCLogic {
           '見出しは、今すぐの再起動は Restarted 12 sessions、when idle は 12 sessions restart when idle、Update 8 stopped は Updated 8 stopped sessions です。when idle ですぐに再起動した、手の空いていたセッションは 5 idle sessions already restarted. と添えます。失敗があれば Restarted 10 of 12 sessions のように全体の件数も書き、赤い印で閉じるまで残します。Retry と Details は付けません。実行中の見出しは、順に Restarting all sessions、Scheduling restarts、Updating stopped sessions です。'
         ] },
         { title: '新しいセッション', items: [
-          'ナビの + か c で会話の列 (iPhone は全画面) に、⌘K の New session でダイアログに開きます。最初はディレクトリの検索だけを出し、選ぶと同じ場所がフォームに変わります。⌘K でも + の画面へは移らず、ダイアログの中で始めます。iPhone の ⌘K だけは、ディレクトリを押すと + の画面のフォームに移ります。',
+          'ナビの + か c か ⌘N で会話の列 (iPhone は全画面) に、⌘K の New session でダイアログに開きます。最初はディレクトリの検索だけを出し、選ぶと同じ場所がフォームに変わります。⌘K でも + の画面へは移らず、ダイアログの中で始めます。iPhone の ⌘K だけは、ディレクトリを押すと + の画面のフォームに移ります。',
           '検索は最近使ったディレクトリとリポジトリを並べ、打って絞るか、パスを打ちます。↑↓ で移り、↵ で選びます。使った時刻はどの行も右端に揃え、↵ は行には出さず下のキーの案内だけに出します。このあいだに貼った画像は下端に Added to the first message と出し、フォームの最初のメッセージに入れます。',
-          'フォームは上から Directory、Start from、First message です。Engine、Model、Effort はメッセージの欄の中の下の行に、+ に続けてセレクトボックスで並べ、右端の ↑ で始めます。幅が足りなければ折り返します。Model は選んだ engine のもの、Effort は選んだ Model のものだけを出し、engine を変えてもメッセージと画像は残します。既定の値は atlas-5 (default)、high (default) のように、名前の後ろに (default) を付け、一覧でも選んだあとの欄でも同じ文字にします。Codex と iPhone も同じです。既定の行を選ぶと既定のままにします。既定の Model が一覧にないとき (設定で古いバージョンを指定しているなど) は、その ID に (default) を付けた行を一覧の先頭に 1 つ足します。既定が分からないときは、先頭に Default の行を足し、欄にも Default と出します。Effort を選べない Model では Default だけにします。',
+          'フォームは上から Directory、Start from、First message です。Engine、Model、Effort はメッセージの欄の中の下の行に、+ に続けてセレクトボックスで並べ、その次に Vibe のボタンを置き、右端の ↑ で始めます。幅が足りなければ折り返します。Model は選んだ engine のもの、Effort は選んだ Model のものだけを出し、engine を変えてもメッセージと画像は残します。既定の値は atlas-5 (default)、high (default) のように、名前の後ろに (default) を付け、一覧でも選んだあとの欄でも同じ文字にします。Codex と iPhone も同じです。既定の行を選ぶと既定のままにします。既定の Model が一覧にないとき (設定で古いバージョンを指定しているなど) は、その ID に (default) を付けた行を一覧の先頭に 1 つ足します。既定が分からないときは、先頭に Default の行を足し、欄にも Default と出します。Effort を選べない Model では Default だけにします。',
           'ディレクトリを選んだ直後は、iPhone でもメッセージにフォーカスを移します。メッセージが空でも始められます。メッセージの欄は文に合わせて伸び、画面に収まらなければフォームごとスクロールします。',
           '始めるのは、メッセージでの ↵ と ↑ ボタンだけです。設定を触っても始まりません。⇧↵ / ⌥↵ は改行、iPhone の ↵ も改行です。変換を確定する ↵ では始めません。メッセージの中の矢印は文字の移動だけに使います。/ で Skill の候補が出ているあいだは、↑↓ と ↵ を候補に使います。',
           'Tab / Shift+Tab で見た目の順に移ります。フォーカスはデザインシステムの ring (#a1a1aa、2px、2px 離す) で囲み、一覧で選ばれている値の ✓ と区別します。矢印と Space は、フォーカスのある設定だけを変えます。iPhone の Engine、Model、Effort は端末の選択の画面で選びます。キーの案内は下の 1 行に、今の場所で効くキーだけを出します。iPhone には出しません。',
           'Directory と Start from の Change を押すと、その欄が検索に変わり、候補を下に重ねます。Esc で元の値に戻ります。Start from は New worktree from main、No worktree (既定)、open の PR、ブランチから選び、PR の URL でも絞れます。PR の読み込み中と失敗は PULL REQUESTS の下だけに出し、PR がなければ見出しごと省きます。fork の PR は出しません。選んだブランチの worktree がもうあれば、それを使うと欄の下に書きます。別のセッションが使っているブランチも選べます。一覧には数だけを出し、選んだあとに、ファイルを共有することと、そのセッションの状態と題名のリンクを欄の下に出します。',
           'Model の一覧を読み込んでいるあいだは Model と Effort を Loading… にします。取得できなければ両方を Default にして Model の枠を赤くし、開くと理由と Retry を出します。どちらのときも、既定の Model で始められます。',
+          'Vibe のボタンは押すたびに Vibe off と Vibe on が替わり、on は背景と枠を明るくして稲妻を塗りつぶします。幅は変えません。on で始めると、最初から vibe mode が on です。Directory を決めるたびに、リポジトリが許可しているかを確認します。確認中と許可のないときは灰色の off で、on にできません。確認できなかったときは赤い枠の off です。許可のないときに押すと理由を、確認できなかったときは理由と Retry を、ボタンのすぐ下の小さい枠に、画面からはみ出さない位置で出します。',
+          '同じ枠に、on にしたときは on で何が起きるか、on のまま許可のないリポジトリに変えたときは Turned off vibe mode: … を出します。ほかの場所を押すか、文字を入れ始めると消えます。許可のないリポジトリで off になったあとは、許可のあるリポジトリに戻しても off のままです。許可のあるどうしで変えたときは on のままです。on で確認できなかったときは、Retry で許可が分かれば on に戻します。書きかけを開き直したときは、許可を確認し直してから on に戻し、枠は出しません。',
           '始めたあと、画像の準備が終わるまでは設定も入力も薄くして変えられなくし、欄の下に Preparing attachments… を出します。⌘K では、始まるまで Waiting for session feed… を出します。始められなかったときは入力を残し、欄の下に理由を赤で出します。',
-          '書きかけの入力 (Directory、Start from、Engine、Model、Effort、最初のメッセージ) は、Esc、‹、Cancel、ダイアログの外、別のセッションを開く、再読み込みのどれで閉じても消さず、次に + か c か ⌘K の New session で開くと閉じたときのまま戻します。下書きはブラウザごとに 1 つです。戻したときは欄の下に Restored your draft from 12:03 と Clear を出し、Clear で空の入力と既定の値に戻します。セッションを始めたら下書きを消し、始められなかったときは残します。'
+          '書きかけの入力 (Directory、Start from、Engine、Model、Effort、Vibe、最初のメッセージ) は、Esc、‹、Cancel、ダイアログの外、別のセッションを開く、再読み込みのどれで閉じても消さず、次に + か c か ⌘N か ⌘K の New session で開くと閉じたときのまま戻します。下書きはブラウザごとに 1 つです。戻したときは欄の下に Restored your draft from 12:03 と Clear を出し、Clear で空の入力と既定の値に戻します。セッションを始めたら下書きを消し、始められなかったときは残します。'
         ] },
         { title: '色', items: [
           '黄色は返事待ち、青は実行中、赤は失敗、緑はコマンドの成功です。他の作業や、残った background task と subagent を待つ間は色を付けず、灰色の砂時計で示します。Codex の待機は、返信欄の上の帯だけを灰色の砂時計にします。role のアイコンの色だけは設定のとおりで、状態を表しません。',

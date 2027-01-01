@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><title>NewSessionVibe</title><script src="./support.js"></script></head>
+<body>
+<x-dc>
+<helmet><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap"><style>body{margin:0}</style></helmet>
+<main style="width: 4422px; height: 1840px; box-sizing: border-box; padding: 18px 20px; display: flex; gap: 40px; align-content: flex-start; align-items: flex-start; background: #3a3a3e; color: #e4e4e7; font-family: 'Helvetica Neue', Arial, 'Hiragino Sans', sans-serif; font-size: 14px; line-height: 1.5">
+<div style="flex: none; width: 3132px; display: flex; flex-wrap: wrap; gap: 18px 20px; align-content: flex-start; align-items: flex-start">
+<div style="width: 768px"><div style="margin-bottom: 6px">on にした直後</div><dc-import name="NewSessionForm" form="pc" w="768px" h="640px" focus="none" vibe="on" vibeopen="{{ true }}" hint-size="768px,640px"></dc-import></div>
+<div style="width: 768px"><div style="margin-bottom: 6px">on にしたあと、許可のないリポジトリに変えた</div><dc-import name="NewSessionForm" form="pc" w="768px" h="640px" focus="none" vibe="none" vibelost="{{ true }}" dir="example/dashboard" vibeopen="{{ true }}" hint-size="768px,640px"></dc-import></div>
+<div style="width: 768px"><div style="margin-bottom: 6px">許可のないリポジトリで押した</div><dc-import name="NewSessionForm" form="pc" w="768px" h="640px" focus="vibe" vibe="none" dir="example/dashboard" vibeopen="{{ true }}" hint-size="768px,640px"></dc-import></div>
+<div style="width: 768px"><div style="margin-bottom: 6px">許可を確認している</div><dc-import name="NewSessionForm" form="pc" w="768px" h="640px" focus="message" vibe="check" hint-size="768px,640px"></dc-import></div>
+<div style="width: 768px"><div style="margin-bottom: 6px">確認できなかった · 押すと理由と Retry</div><dc-import name="NewSessionForm" form="pc" w="768px" h="640px" focus="vibe" vibe="fail" vibeopen="{{ true }}" hint-size="768px,640px"></dc-import></div>
+<div style="width: 768px"><div style="margin-bottom: 6px">on のまま閉じて、開き直した</div><dc-import name="NewSessionForm" form="pc" w="768px" h="640px" focus="message" vibe="on" restored="{{ true }}" hint-size="768px,640px"></dc-import></div>
+<div style="width: 678px"><div style="margin-bottom: 6px">⌘K · on にした直後</div><dc-import name="NewSessionForm" form="pc" w="678px" h="640px" place="palette" focus="none" vibe="on" vibeopen="{{ true }}" hint-size="678px,640px"></dc-import></div>
+<div style="width: 678px"><div style="margin-bottom: 6px">⌘K · 許可のないリポジトリで押した</div><dc-import name="NewSessionForm" form="pc" w="678px" h="640px" place="palette" focus="vibe" vibe="none" dir="example/dashboard" vibeopen="{{ true }}" hint-size="678px,640px"></dc-import></div>
+</div>
+<div style="flex: none; width: 1210px; display: flex; flex-wrap: wrap; gap: 18px 20px; align-content: flex-start; align-items: flex-start">
+<div style="width: 390px"><div style="margin-bottom: 6px">on にした直後</div><dc-import name="NewSessionForm" form="phone" w="390px" h="844px" focus="none" vibe="on" vibeopen="{{ true }}" hint-size="390px,844px"></dc-import></div>
+<div style="width: 390px"><div style="margin-bottom: 6px">on にしたあと、許可のないリポジトリに変えた</div><dc-import name="NewSessionForm" form="phone" w="390px" h="844px" focus="none" vibe="none" vibelost="{{ true }}" dir="example/dashboard" vibeopen="{{ true }}" hint-size="390px,844px"></dc-import></div>
+<div style="width: 390px"><div style="margin-bottom: 6px">許可のないリポジトリで押した</div><dc-import name="NewSessionForm" form="phone" w="390px" h="844px" focus="vibe" vibe="none" dir="example/dashboard" vibeopen="{{ true }}" hint-size="390px,844px"></dc-import></div>
+<div style="width: 390px"><div style="margin-bottom: 6px">許可を確認している</div><dc-import name="NewSessionForm" form="phone" w="390px" h="844px" focus="message" vibe="check" hint-size="390px,844px"></dc-import></div>
+<div style="width: 390px"><div style="margin-bottom: 6px">確認できなかった · 押すと理由と Retry</div><dc-import name="NewSessionForm" form="phone" w="390px" h="844px" focus="vibe" vibe="fail" vibeopen="{{ true }}" hint-size="390px,844px"></dc-import></div>
+<div style="width: 390px"><div style="margin-bottom: 6px">on のまま閉じて、開き直した</div><dc-import name="NewSessionForm" form="phone" w="390px" h="844px" focus="message" vibe="on" restored="{{ true }}" hint-size="390px,844px"></dc-import></div>
+</div>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":4422,"height":1840}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body></html>

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Editing title, description, note and comment</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#0a0a0a}
+.ed{outline:none}
+.ed p{margin:0 0 12px}.ed p:last-child{margin-bottom:0}.ed ul{margin:0 0 12px;padding-left:18px}.ed li{padding-bottom:4px}
+.ed code{padding:1px 4px;background:#1f1f1f;font-family:'IBM Plex Mono',monospace;font-size:13px}
+.ed:empty::before{content:attr(data-hint);color:#71717a}
+.mono{font-family:'JetBrains Mono','Hiragino Kaku Gothic ProN',monospace;font-size:12px;line-height:16px}
+.btn{height:28px;padding:0 10px;border:1px solid #3f3f46;background:transparent;color:#fafafa;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;cursor:pointer}
+.btn.on{border-color:#71717a;background:#1f1f1f}
+.quiet{border:0;background:transparent;color:#a1a1aa;cursor:pointer;padding:0;font-family:'JetBrains Mono',monospace;font-size:12px}
+.phone{display:none}
+.page{max-width:768px;padding:20px 40px 80px}
+.pad{padding-left:24px}
+@media (max-width:767px){
+.phone{display:flex}.wide{display:none!important}
+.page{padding:12px 16px 120px}
+.btn{height:36px;padding:0 14px}
+.live{font-size:16px!important}
+.descbox.live{margin:0 -8px 0 -17px!important;padding:16px 7px 16px 16px!important}
+}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', sans-serif; font-size: 14px; line-height: 24px">
+<div style="position: sticky; top: 0; z-index: 20">
+<div style="display: flex; gap: 6px; padding: 6px 8px; overflow-x: auto; background: #e4e4e7"><sc-for list="{{modes}}" as="m" hint-placeholder-count="3"><button type="button" aria-pressed="{{m.on}}" onClick="{{m.pick}}" style="flex: none; height: 32px; padding: 0 12px; border: 1px solid #a1a1aa; background: {{m.bg}}; color: {{m.color}}; font: 500 13px/16px 'Hiragino Kaku Gothic ProN', sans-serif; cursor: pointer">{{m.name}}</button></sc-for></div>
+<div class="phone mono" style="height: 48px; align-items: center; border-bottom: 1px solid #2a2a2a; background: #0a0a0a; color: #a1a1aa">
+<sc-if value="{{barCancel}}" hint-placeholder-val="{{ false }}"><button type="button" class="quiet" onClick="{{cancel}}" style="height: 47px; padding: 0 16px">cancel</button></sc-if>
+<sc-if value="{{barBack}}" hint-placeholder-val="{{ true }}"><span style="width: 40px; display: flex; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></span><span>#128</span></sc-if>
+<span style="flex: 1; text-align: right; padding-right: 12px; color: #71717a">{{topNote}}</span>
+<sc-if value="{{barSave}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn on" onClick="{{save}}" style="margin-right: 12px">{{saveWord}}</button></sc-if>
+<sc-if value="{{barPencil}}" hint-placeholder-val="{{ true }}"><button type="button" class="quiet" aria-label="Edit" onClick="{{pencil}}" style="width: 44px; height: 47px; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497zM15 5l4 4"></path></svg></button><span style="width: 44px; text-align: center">···</span></sc-if>
+</div>
+</div>
+<div class="page">
+<div class="wide mono" style="min-height: 28px; display: flex; align-items: center; gap: 8px; color: #71717a"><span style="flex: 1">tasks / <span style="color: #a1a1aa">#128</span></span><span>{{topNote}}</span>
+<sc-if value="{{barDone}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn on" onClick="{{save}}">done</button></sc-if>
+<sc-if value="{{barPencil}}" hint-placeholder-val="{{ true }}"><button type="button" class="quiet" aria-label="Edit" onClick="{{pencil}}" style="width: 28px; height: 28px; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497zM15 5l4 4"></path></svg></button><span>···</span></sc-if></div>
+
+<div style="display: flex; align-items: flex-start; margin: 10px 0 16px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" stroke-width="2" aria-hidden="true" style="flex: none; margin: 6px 4px 0 0"><circle cx="12" cy="12" r="10"></circle></svg>
+<h1 ref="{{refTitle}}" class="ed" onClick="{{tapTitle}}" onInput="{{typed}}" onKeyDown="{{keyTitle}}" onBlur="{{left}}" style="flex: 1; min-width: 0; margin: 0; font-size: 22px; line-height: 32px; font-weight: 700; overflow-wrap: anywhere; cursor: {{titleCursor}}; box-shadow: {{titleLine}}">ログイン後に元のページへ戻らない</h1>
+</div>
+<div class="pad">
+<div ref="{{refDesc}}" class="ed descbox {{descLive}}" data-hint="Add description..." onInput="{{typed}}" onKeyDown="{{keyDesc}}" onBlur="{{left}}" style="{{descBox}}"><p>ログインし直すと、開いていたページではなく常にトップへ飛ばされる。</p><ul><li>再現: 設定ページを開いたままセッションを切らす</li><li>期待: ログイン後に設定ページへ戻る</li></ul><p><code>returnTo</code> が OAuth のコールバックで落ちていそう。</p></div>
+<sc-if value="{{descButtons}}" hint-placeholder-val="{{ false }}"><div class="wide" style="display: flex; align-items: center; gap: 8px; padding-top: 12px"><span class="mono" style="flex: 1; color: #71717a">⌘↵ save</span><button type="button" class="btn" onClick="{{cancel}}">cancel</button><button type="button" class="btn on" onClick="{{save}}">save</button></div></sc-if>
+</div>
+
+<section style="margin-top: 20px; padding-top: 8px; border-top: 1px solid #1f1f1f"><h3 class="mono" style="min-height: 44px; margin: 0; display: flex; align-items: center; color: #a1a1aa; font-weight: 500">steps</h3>
+<div style="position: relative; display: flex; align-items: flex-start"><span style="flex: none; width: 14px; height: 14px; margin: 5px 9px 0 0; border: 1px solid #71717a"></span><div style="flex: 1; min-width: 0"><div style="font-weight: 700">コールバックで復元する</div>
+<div ref="{{refNote}}" class="ed {{noteLive}}" data-hint="Add details..." onInput="{{typed}}" onKeyDown="{{keyDesc}}" onBlur="{{left}}" style="{{noteBox}}"><p>外部ドメインへのリダイレクトは弾く。</p></div>
+<sc-if value="{{noteSave}}" hint-placeholder-val="{{ false }}"><div style="display: flex; justify-content: flex-end; gap: 8px; padding-top: 8px"><button type="button" class="btn" onClick="{{cancel}}">cancel</button><button type="button" class="btn on" onClick="{{save}}">save</button></div></sc-if>
+<sc-if value="{{noteDone}}" hint-placeholder-val="{{ false }}"><div style="display: flex; justify-content: flex-end; align-items: center; gap: 12px; padding-top: 8px"><span class="mono" style="color: #71717a">{{savedWord}}</span><button type="button" class="btn on" onClick="{{save}}">done</button></div></sc-if>
+</div><button type="button" class="quiet" aria-label="Item actions" onClick="{{menuNote}}" style="width: 36px; height: 30px">···</button>
+<sc-if value="{{noteMenu}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; top: 30px; right: 0; z-index: 5; padding: 4px; background: #141414; box-shadow: 0 0 0 1px rgba(250,250,250,0.1), 0 4px 12px rgba(0,0,0,0.5)"><button type="button" onClick="{{editNote}}" style="min-height: 36px; padding: 0 12px; border: 0; background: #1f1f1f; color: #fafafa; font: inherit; cursor: pointer">edit details</button></div></sc-if></div>
+</section>
+
+<section style="margin-top: 20px; padding-top: 8px; border-top: 1px solid #1f1f1f"><h3 class="mono" style="min-height: 44px; margin: 0; display: flex; align-items: center; color: #a1a1aa; font-weight: 500">activity</h3>
+<div style="position: relative; padding: 6px 0"><div class="mono" style="display: flex; align-items: center; color: #71717a"><span style="flex: 1"><span style="color: #fafafa; font-weight: 700">you</span> 1h ago</span><button type="button" class="quiet" aria-label="Comment actions" onClick="{{menuComment}}" style="width: 36px; height: 30px">···</button></div>
+<div ref="{{refComment}}" class="ed {{commentLive}}" onInput="{{typed}}" onKeyDown="{{keyDesc}}" onBlur="{{left}}" style="{{commentBox}}"><p>ステージングで確認しました。リリース前に E2E を足します。</p></div>
+<sc-if value="{{commentSave}}" hint-placeholder-val="{{ false }}"><div style="display: flex; justify-content: flex-end; gap: 8px; padding-top: 8px"><button type="button" class="btn" onClick="{{cancel}}">cancel</button><button type="button" class="btn on" onClick="{{save}}">save</button></div></sc-if>
+<sc-if value="{{commentDone}}" hint-placeholder-val="{{ false }}"><div style="display: flex; justify-content: flex-end; align-items: center; gap: 12px; padding-top: 8px"><span class="mono" style="color: #71717a">{{savedWord}}</span><button type="button" class="btn on" onClick="{{save}}">done</button></div></sc-if>
+<sc-if value="{{commentMenu}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; top: 36px; right: 0; z-index: 5; padding: 4px; background: #141414; box-shadow: 0 0 0 1px rgba(250,250,250,0.1), 0 4px 12px rgba(0,0,0,0.5)"><button type="button" onClick="{{editComment}}" style="min-height: 36px; padding: 0 12px; border: 0; background: #1f1f1f; color: #fafafa; font: inherit; cursor: pointer">edit</button></div></sc-if></div>
+<sc-for list="{{posted}}" as="c" hint-placeholder-count="0"><div style="padding: 10px 0; border-top: 1px solid #1f1f1f"><div class="mono" style="color: #71717a"><span style="color: #fafafa; font-weight: 700">you</span> just now</div><div style="padding-top: 4px; white-space: pre-wrap">{{c.text}}</div></div></sc-for>
+<div style="margin-top: 12px; border-top: 1px solid #2a2a2a; border-bottom: 1px solid #2a2a2a"><div style="display: flex; padding: 12px 0"><span aria-hidden="true" style="flex: none; width: 24px; color: #ef4444; font-family: 'JetBrains Mono', monospace; font-weight: 700">›</span><div ref="{{refNew}}" class="ed live" role="textbox" aria-label="Comment" data-hint="Add a comment..." onFocus="{{open}}" onInput="{{writing}}" onBlur="{{shut}}" style="flex: 1; min-width: 0; min-height: {{newHeight}}; font-size: 16px; white-space: pre-wrap; cursor: text"></div></div>
+<sc-if value="{{composing}}" hint-placeholder-val="{{ false }}"><div style="display: flex; justify-content: flex-end; padding-bottom: 10px"><button type="button" class="btn on" onPointerDown="{{post}}" style="opacity: {{postFade}}">comment</button></div></sc-if></div>
+</section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1100,"height":900}}'>
+const MODES = [['each', 'いまのまま'], ['save', 'save / cancel'], ['done', 'done で閉じる']];
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { mode: 'save', edit: [], menu: '', saved: '', compose: false, text: false, posted: [] };
+    this.el = {}; this.before = {}; this.refs = {};
+    for (const k of ['title', 'desc', 'note', 'comment', 'new']) this.refs[k] = (el) => { this.el[k] = el; if (el && k === 'new') el.contentEditable = 'true'; };
+  }
+  componentWillUnmount() { clearTimeout(this.timer); }
+  begin(keys, focus) {
+    if (this.state.edit.length) this.end(true);
+    // Editable and focused inside the tap itself, or iOS does not open the keyboard.
+    for (const k of keys) { this.before[k] = [...this.el[k].childNodes].map((n) => n.cloneNode(true)); this.el[k].contentEditable = 'true'; }
+    const el = this.el[focus];
+    el.focus();
+    const range = document.createRange(); range.selectNodeContents(el); range.collapse(false);
+    const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+    this.setState({ edit: keys, menu: '', saved: '' });
+  }
+  end(keep) {
+    const keys = this.state.edit;
+    clearTimeout(this.timer);
+    this.closing = true;
+    for (const k of keys) { if (!keep) this.el[k].replaceChildren(...this.before[k]); this.el[k].contentEditable = 'false'; this.el[k].blur(); }
+    this.closing = false;
+    this.setState({ edit: [], saved: '' });
+  }
+  renderVals() {
+    const { mode, edit, menu, saved, compose, text, posted } = this.state;
+    const on = (k) => edit.includes(k);
+    const main = on('title') || on('desc');
+    const together = mode !== 'each';
+    const box = (k, rest) => (on(k) ? 'margin: 0 -17px; padding: 16px; border: 1px solid #ef4444; min-height: 96px; box-sizing: border-box' : rest);
+    const inner = (k, rest) => (on(k) ? 'margin: 6px 0 0; padding: 10px 12px; border: 1px solid #ef4444; min-height: 72px; box-sizing: border-box' : rest);
+    const keys = (title) => (e) => {
+      if (e.nativeEvent && e.nativeEvent.isComposing) return;
+      if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); this.end(true); }
+      else if (e.key === 'Enter' && title) { e.preventDefault(); if (together) this.el.desc.focus(); else this.end(true); }
+    };
+    return {
+      modes: MODES.map(([id, name]) => ({ name, on: id === mode, bg: id === mode ? '#18181b' : '#fafafa', color: id === mode ? '#fafafa' : '#18181b', pick: () => { if (edit.length) this.end(true); this.setState({ mode: id, menu: '' }); } })),
+      refTitle: this.refs.title, refDesc: this.refs.desc, refNote: this.refs.note, refComment: this.refs.comment, refNew: this.refs.new,
+      pencil: () => (together ? this.begin(['title', 'desc'], 'desc') : this.begin(['desc'], 'desc')),
+      tapTitle: () => { if (!on('title') && !together) this.begin(['title'], 'title'); },
+      typed: () => { if (mode === 'save') return; clearTimeout(this.timer); this.setState({ saved: 'saving…' }); this.timer = setTimeout(() => this.setState({ saved: 'saved' }), 1000); },
+      keyTitle: keys(true), keyDesc: keys(false),
+      left: () => { if (mode === 'each' && edit.length && !this.closing) this.end(true); },
+      save: () => this.end(true), cancel: () => this.end(false), saveWord: mode === 'save' ? 'save' : 'done',
+      barCancel: main && mode === 'save', barBack: !(main && mode === 'save'), barSave: main && together, barDone: main && mode === 'done', barPencil: !(main && together),
+      topNote: main && mode === 'done' ? (saved || 'saves as you type') : '', savedWord: saved || 'saves as you type',
+      titleCursor: together ? 'auto' : 'text', titleLine: on('title') ? 'inset 0 -1px #ef4444' : 'none',
+      descLive: on('desc') ? 'live' : '', noteLive: on('note') ? 'live' : '', commentLive: on('comment') ? 'live' : '',
+      descBox: box('desc', ''), noteBox: inner('note', 'color: #a1a1aa; font-size: 13px; line-height: 20px'), commentBox: inner('comment', ''),
+      descButtons: on('desc') && mode === 'save',
+      noteSave: on('note') && mode === 'save', noteDone: on('note') && mode === 'done', commentSave: on('comment') && mode === 'save', commentDone: on('comment') && mode === 'done',
+      menuNote: () => this.setState({ menu: menu === 'note' ? '' : 'note' }), menuComment: () => this.setState({ menu: menu === 'comment' ? '' : 'comment' }),
+      noteMenu: menu === 'note', commentMenu: menu === 'comment',
+      editNote: () => this.begin(['note'], 'note'), editComment: () => this.begin(['comment'], 'comment'),
+      open: () => this.setState({ compose: true }), writing: (e) => this.setState({ text: e.currentTarget.innerText.trim() !== '' }),
+      shut: () => { if (!this.el.new.innerText.trim()) { this.el.new.replaceChildren(); this.setState({ compose: false }); } },
+      composing: compose, newHeight: compose ? '96px' : '24px', postFade: text ? '1' : '0.5',
+      post: (e) => { e.preventDefault(); const t = this.el.new.innerText.trim(); if (!t) return; this.el.new.replaceChildren(); this.el.new.blur(); this.setState({ posted: [...posted, { text: t }], compose: false, text: false }); },
+      posted,
+    };
+  }
+}
+</script>
+</body>
+</html>

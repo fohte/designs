@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Where row actions live</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#0a0a0a}
+button{cursor:pointer}
+.mono{font-family:'JetBrains Mono','Hiragino Kaku Gothic ProN',monospace;font-size:12px;line-height:16px}
+.plain{border:0;background:transparent;color:inherit;font:inherit;text-align:left;padding:0}
+.btn{height:28px;padding:0 10px;border:1px solid #3f3f46;background:transparent;color:#fafafa;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500}
+.page{max-width:768px;padding:20px 40px 160px}
+.group{display:flex;align-items:flex-start;padding:4px 0;border-top:1px solid #1f1f1f}
+.label{flex:none;box-sizing:border-box;width:120px;padding:5px 12px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px}
+.h{min-height:30px}
+.act{flex:none;min-width:36px;height:30px;padding:0 4px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;color:#71717a;font-family:'JetBrains Mono',monospace;font-size:12px}
+.pop{position:absolute;top:30px;right:0;z-index:30;min-width:184px;box-sizing:border-box;padding:4px;background:#141414;box-shadow:0 0 0 1px rgba(250,250,250,.1),0 4px 12px rgba(0,0,0,.5)}
+.pop.left{top:auto;right:auto;left:0;bottom:auto;margin-top:0;top:100%}
+.pop button{width:100%;min-height:30px;padding:4px 8px;display:flex;align-items:center;gap:8px;border:0;background:transparent;color:#fafafa;font:inherit;font-size:14px;text-align:left;white-space:nowrap}
+.pop button:hover{background:#1f1f1f}
+.veil{position:fixed;inset:0;z-index:20}
+.line{width:100%;height:30px;box-sizing:border-box;padding:0;border:0;border-bottom:1px solid #ef4444;outline:0;background:transparent;color:#fafafa;font:inherit}
+.box{position:fixed;z-index:40;top:120px;left:50%;width:480px;max-width:calc(100vw - 32px);box-sizing:border-box;margin-left:-240px;padding:20px;border:1px solid #2a2a2a;background:#141414}
+@media (max-width:767px){
+.page{padding:12px 16px 200px}
+.label{width:76px}
+.steps{display:block}.steps .label{width:auto;min-height:40px;flex-wrap:nowrap;padding:0}.steps .label>span:first-child{flex:none!important}.steps .label .act{margin:0 0 0 auto!important}
+.h{min-height:40px}.act{height:40px}.btn{height:36px}.line{height:40px;font-size:16px!important}
+.pop,.pop.left{position:fixed;top:auto;left:0;right:0;bottom:0;padding:0 0 24px;border-top:1px solid #2a2a2a;box-shadow:none}
+.pop button{min-height:48px;padding:0 16px;border-bottom:1px solid #1f1f1f}
+.veil.dim{background:rgba(0,0,0,.6)}
+.box{left:16px;margin-left:0}
+}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', sans-serif; font-size: 14px; line-height: 20px">
+<div style="position: sticky; top: 0; z-index: 15; display: flex; gap: 6px; padding: 6px 8px; background: #e4e4e7"><sc-for list="{{modes}}" as="m" hint-placeholder-count="2"><button type="button" aria-pressed="{{m.on}}" onClick="{{m.pick}}" style="flex: none; height: 32px; padding: 0 12px; border: 1px solid #a1a1aa; background: {{m.bg}}; color: {{m.color}}; font: 500 13px/16px 'Hiragino Kaku Gothic ProN', sans-serif">{{m.name}}</button></sc-for></div>
+<sc-if value="{{veil}}" hint-placeholder-val="{{ false }}"><div class="veil dim" onClick="{{close}}"></div></sc-if>
+
+<sc-if value="{{other}}" hint-placeholder-val="{{ false }}"><div class="page"><button type="button" class="act" onClick="{{back}}" style="justify-content: flex-start; padding: 0; color: #a1a1aa">‹ #128 に戻る</button><h1 style="margin: 12px 0 20px; font-size: 22px; line-height: 32px">{{otherTitle}}</h1><sc-for list="{{otherRows}}" as="o" hint-placeholder-count="3"><p style="margin: 0; padding: 10px 0; border-top: 1px solid #1f1f1f">{{o.text}}</p></sc-for></div></sc-if>
+
+<sc-if value="{{task}}" hint-placeholder-val="{{ true }}"><div class="page">
+<h1 style="margin: 8px 0 16px; font-size: 22px; line-height: 32px">ログイン後に元のページへ戻らない</h1>
+
+<div style="position: relative; display: flex; flex-wrap: wrap; align-items: center; min-height: 36px; padding-right: 36px"><span class="mono" style="flex: none; width: 76px; color: #71717a">tags</span>
+<sc-for list="{{tags}}" as="t" hint-placeholder-count="2"><span style="display: inline-flex; align-items: center; margin-right: 12px"><button type="button" class="plain mono h" onClick="{{t.tap}}" style="text-decoration: {{t.line}}; text-underline-offset: 4px; text-decoration-color: #52525b"><span style="color: #ef4444">#</span>{{t.name}}</button><sc-if value="{{tagEdit}}" hint-placeholder-val="{{ false }}"><button type="button" class="act" aria-label="{{t.act}}" onClick="{{t.cut}}" style="min-width: 24px; margin-right: -8px">×</button></sc-if></span></sc-for>
+<sc-if value="{{tagEdit}}" hint-placeholder-val="{{ false }}"><input type="text" class="line mono" aria-label="Tag name" placeholder="{{tagHint}}" onKeyDown="{{addTag}}" style="width: 96px"></sc-if>
+<sc-if value="{{tagPencil}}" hint-placeholder-val="{{ true }}"><button type="button" class="act" aria-label="Edit tags" onClick="{{toggleTags}}" style="position: absolute; top: 0; right: 0; height: 36px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{pencilIcon}}"></path></svg></button></sc-if></div>
+
+<sc-for list="{{sections}}" as="s" hint-placeholder-count="3"><h3 class="mono" style="min-height: 44px; margin: 12px 0 0; display: flex; align-items: center; color: #a1a1aa; font-weight: 500">{{s.name}}</h3>
+<sc-for list="{{s.groups}}" as="g" hint-placeholder-count="3"><div class="group {{s.kind}}">
+<div class="label mono" style="position: relative"><sc-if value="{{g.naming}}" hint-placeholder-val="{{ false }}"><input type="text" class="line mono" aria-label="Checklist name" data-start="{{g.name}}" placeholder="name" ref="{{focus}}" onKeyDown="{{g.key}}" onBlur="{{g.keep}}"></sc-if><sc-if value="{{g.named}}" hint-placeholder-val="{{ true }}"><span style="flex: 1 0 100%; line-height: 20px; overflow-wrap: anywhere; color: #a1a1aa; font-weight: 500">{{g.name}}</span></sc-if><span style="color: #71717a">{{g.count}}</span><sc-if value="{{g.more}}" hint-placeholder-val="{{ false }}"><button type="button" class="act" aria-label="Checklist actions" onClick="{{g.more}}" style="margin: -6px 0">···</button></sc-if>
+<sc-if value="{{g.open}}" hint-placeholder-val="{{ false }}"><div class="pop left" role="menu"><sc-for list="{{g.menu}}" as="i" hint-placeholder-count="3"><button type="button" role="menuitem" onClick="{{i.run}}" style="color: {{i.color}}">{{i.text}}</button></sc-for></div></sc-if></div>
+<div style="flex: 1; min-width: 0"><sc-for list="{{g.rows}}" as="r" hint-placeholder-count="3"><div style="position: relative; display: flex; align-items: flex-start">
+<span aria-hidden="true" class="h" style="flex: none; width: 24px; display: flex; align-items: center; color: {{r.tone}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{r.icon}}"></path></svg></span>
+<div style="flex: 1; min-width: 0"><sc-if value="{{r.naming}}" hint-placeholder-val="{{ false }}"><input type="text" class="line" aria-label="Label" data-start="{{r.title}}" ref="{{focus}}" onKeyDown="{{r.key}}" onBlur="{{r.keep}}"></sc-if><sc-if value="{{r.still}}" hint-placeholder-val="{{ true }}"><button type="button" class="plain h" onClick="{{r.tap}}" style="width: 100%; padding: 5px 0; cursor: {{r.cursor}}; overflow-wrap: anywhere">{{r.title}}</button></sc-if><sc-if value="{{r.meta}}" hint-placeholder-val="{{ false }}"><div class="mono" style="display: flex; flex-wrap: wrap; gap: 0 12px; padding-bottom: 6px; color: #a1a1aa"><sc-for list="{{r.meta}}" as="m" hint-placeholder-count="1"><button type="button" class="plain mono" onClick="{{m.tap}}" style="min-height: 24px; cursor: {{m.cursor}}">{{m.text}}</button></sc-for></div></sc-if>
+<sc-if value="{{r.body}}" hint-placeholder-val="{{ false }}"><div style="margin: 2px 0 8px; padding: 10px 12px; border: 1px solid #2a2a2a; color: #d4d4d8">{{r.body}}<div style="padding-top: 8px"><button type="button" class="btn" onClick="{{r.go}}">Open page</button></div></div></sc-if></div>
+<sc-for list="{{r.acts}}" as="a" hint-placeholder-count="1"><button type="button" class="act" aria-label="{{a.label}}" onClick="{{a.run}}">{{a.text}}</button></sc-for>
+<sc-if value="{{r.open}}" hint-placeholder-val="{{ false }}"><div class="pop" role="menu"><sc-for list="{{r.menu}}" as="i" hint-placeholder-count="3"><button type="button" role="menuitem" onClick="{{i.run}}" style="color: {{i.color}}"><span style="flex: 1">{{i.text}}</span><span>{{i.mark}}</span></button></sc-for></div></sc-if>
+</div></sc-for>
+<sc-if value="{{g.foot}}" hint-placeholder-val="{{ false }}"><div style="position: relative; display: flex; align-items: center"><span class="mono h" style="flex: 1; display: flex; align-items: center; color: #71717a"><span style="width: 24px">+</span>add item</span><sc-if value="{{g.footMore}}" hint-placeholder-val="{{ false }}"><button type="button" class="act" aria-label="Checklist actions" onClick="{{g.footMore}}">···</button></sc-if><sc-if value="{{g.footOpen}}" hint-placeholder-val="{{ false }}"><div class="pop" role="menu"><sc-for list="{{g.menu}}" as="i" hint-placeholder-count="3"><button type="button" role="menuitem" onClick="{{i.run}}" style="color: {{i.color}}">{{i.text}}</button></sc-for></div></sc-if></div></sc-if></div>
+</div></sc-for>
+<sc-if value="{{s.adds}}" hint-placeholder-val="{{ false }}"><div class="mono" style="display: flex; flex-wrap: wrap; gap: 0 20px; align-items: center; min-height: 40px; color: #71717a"><span style="width: 4px">+</span><sc-for list="{{s.adds}}" as="a" hint-placeholder-count="3"><button type="button" class="plain mono h" onClick="{{a.run}}">{{a.text}}</button></sc-for></div></sc-if>
+</sc-for>
+</div></sc-if>
+
+<sc-if value="{{dialog}}" hint-placeholder-val="{{ false }}"><div class="veil" onClick="{{close}}" style="z-index: 35; background: rgba(0,0,0,.6)"></div><div class="box" role="dialog" aria-label="{{dialogTitle}}"><div style="padding-bottom: 12px; font-weight: 700">{{dialogTitle}}</div>
+<sc-if value="{{dialogWait}}" hint-placeholder-val="{{ false }}"><textarea aria-label="Waiting for" data-start="{{waitText}}" ref="{{holdWait}}" style="width: 100%; height: 72px; box-sizing: border-box; padding: 8px; border: 1px solid #3f3f46; outline: 0; background: #0a0a0a; color: #fafafa; font: inherit; font-size: 16px"></textarea><label class="mono" style="display: flex; align-items: center; gap: 12px; padding: 12px 0; color: #a1a1aa">follow up<input type="text" class="line mono" value="Nov 29" readOnly="{{yes}}" style="width: 120px; border-bottom-color: #3f3f46"></label></sc-if>
+<sc-if value="{{dialogTask}}" hint-placeholder-val="{{ false }}"><input type="text" class="line" aria-label="Search tasks" placeholder="Search tasks..." ref="{{focus}}"><sc-for list="{{found}}" as="f" hint-placeholder-count="2"><button type="button" class="plain" onClick="{{f.run}}" style="width: 100%; min-height: 40px; border-bottom: 1px solid #1f1f1f">{{f.text}}</button></sc-for></sc-if>
+<div style="display: flex; justify-content: flex-end; gap: 8px; padding-top: 16px"><button type="button" class="btn" onClick="{{close}}">cancel</button><sc-if value="{{dialogOk}}" hint-placeholder-val="{{ true }}"><button type="button" class="btn" onClick="{{ok}}" style="background: #1f1f1f; border-color: #71717a; color: {{okColor}}">{{okText}}</button></sc-if></div></div></sc-if>
+<sc-if value="{{toast}}" hint-placeholder-val="{{ false }}"><div role="status" class="mono" style="position: fixed; left: 16px; bottom: 16px; z-index: 50; padding: 10px 14px; border: 1px solid #3f3f46; background: #141414">{{toast}}</div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1100,"height":900}}'>
+const MODES = [['menu', '··· に集める'], ['now', 'いまのまま']];
+const I = { box: 'M4 4h16v16H4z', todo: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18', wait: 'M5 22h14M5 2h14M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2', page: 'M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v4a2 2 0 0 0 2 2h4M16 13H8M16 17H8', issue: 'M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20M12 11a1 1 0 1 0 0 2a1 1 0 1 0 0-2', dot: 'M12 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10' };
+const RED = '#ef4444', SOFT = '#a1a1aa', GREEN = '#c3e88d';
+const start = () => ({
+  menu: '', rename: '', dialog: '', target: '', toast: '', view: null, expanded: false, tagEdit: false,
+  lists: [{ id: 'a', name: 'リリース前', items: ['サーバー側の修正', 'E2E テストを追加する'] }, { id: 'b', name: '', items: ['影響範囲を洗い出す', '告知文を書く'] }],
+  links: ['review', 'lib', 'issue', 'memo', 'steps'], wait: 'デザインレビューの返事を待つ', until: 'until closed', notify: { closed: true, comments: true },
+  session: 'リダイレクト修正', subtasks: ['ログイン画面にリダイレクト先を渡す'], tags: ['backend', 'auth'],
+});
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { mode: 'menu', ...start() }; this.focus = (el) => { if (el && document.activeElement !== el) { if (el.dataset.start) el.value = el.dataset.start; el.focus(); el.select(); } }; this.holdWait = (el) => { this.waitEl = el; if (el) el.value = this.state.wait; }; }
+  componentWillUnmount() { clearTimeout(this.timer); }
+  say(toast, rest) { clearTimeout(this.timer); this.setState({ menu: '', dialog: '', toast, ...rest }); this.timer = setTimeout(() => this.setState({ toast: '' }), 1800); }
+  renderVals() {
+    const s = this.state, now = s.mode === 'now';
+    const set = (o) => () => this.setState(o);
+    const item = (text, run, o) => ({ text, run, color: '#fafafa', mark: '', ...o });
+    const del = (id, text) => item(text ?? 'delete…', set({ menu: '', dialog: 'delete', target: id }), { color: RED });
+    const dots = (id) => ({ text: '···', label: 'Actions', run: set({ menu: id }) });
+    const cut = (id) => ({ text: '×', label: 'Remove', run: () => this.say('外しました', { links: s.links.filter((x) => x !== id) }) });
+    const row = (o) => ({ tone: SOFT, meta: null, acts: [], menu: [], body: '', naming: false, still: !o.naming, cursor: o.tap ? 'pointer' : 'default', ...o, tap: o.tap ?? (() => {}), open: s.menu !== '' && s.menu === o.id });
+    const meta = (text, tap) => ({ text, tap: tap ?? (() => {}), cursor: tap ? 'pointer' : 'default' });
+    const typing = (done) => ({ key: (e) => { if (e.key === 'Enter' && !(e.nativeEvent && e.nativeEvent.isComposing)) { e.preventDefault(); e.currentTarget.blur(); } }, keep: (e) => done(e.currentTarget.value.trim()) });
+    const toggle = (k) => () => this.setState({ notify: { ...s.notify, [k]: !s.notify[k] } });
+    const notify = [item('Notify on', () => {}, { color: '#71717a' }), item('closed / merged', toggle('closed'), { mark: s.notify.closed ? '✓' : '' }), item('new comments', toggle('comments'), { mark: s.notify.comments ? '✓' : '' })];
+    const flip = () => this.setState({ until: s.until === 'until closed' ? 'until reply' : 'until closed' });
+    const openPage = (title) => () => this.setState({ menu: '', view: { title, rows: ['ここに page の本文が出ます。', 'スマホの「戻る」でも、タスクの同じ場所に戻ります。'] } });
+    const move = (id, by) => () => { const l = [...s.lists], i = l.findIndex((x) => x.id === id); const [x] = l.splice(i, 1); l.splice(Math.max(0, i + by), 0, x); this.setState({ lists: l, menu: '' }); };
+    const lists = s.lists.map((l, i) => {
+      const id = 'list-' + l.id, naming = s.rename === id, atFoot = now && !l.name;
+      return {
+        name: l.name, naming, named: !naming && l.name !== '', count: atFoot ? '' : '0/' + l.items.length, more: atFoot ? '' : set({ menu: id }), open: s.menu === id && !atFoot,
+        menu: [item(l.name ? 'rename' : 'add name', set({ menu: '', rename: id })), i > 0 ? item('move up', move(l.id, -1)) : item('move down', move(l.id, 1)), del(id)],
+        foot: true, footMore: atFoot ? set({ menu: id }) : '', footOpen: s.menu === id && atFoot,
+        ...typing((name) => this.setState({ rename: '', lists: s.lists.map((x) => (x.id === l.id ? { ...x, name } : x)) })),
+        rows: l.items.map((title, n) => row({ id: id + n, icon: I.box, title })),
+      };
+    });
+    const group = (name, rows) => ({ name, rows, named: true, naming: false, count: '', more: '', open: false, menu: [], foot: false, footMore: '', footOpen: false, key: () => {}, keep: () => {} });
+    const has = (id) => s.links.includes(id);
+    const waiting = [
+      has('review') && row({ id: 'review', icon: I.wait, tone: '#fafafa', title: s.wait, tap: now ? set({ dialog: 'wait' }) : null, meta: [meta('follow up Nov 29', now ? set({ dialog: 'wait' }) : null), meta('resolve', () => this.say('resolve しました', { links: s.links.filter((x) => x !== 'review') }))], acts: now ? [cut('review')] : [dots('review')], menu: [item('edit', set({ menu: '', dialog: 'wait' })), del('review')] }),
+      has('lib') && row({ id: 'lib', icon: I.todo, title: '認証ライブラリを更新する', meta: [meta('#120')], acts: now ? [cut('lib')] : [dots('lib')], menu: [item('remove blocker', () => this.say('blocker を外しました', { links: s.links.filter((x) => x !== 'lib') }))] }),
+      has('issue') && row({ id: 'issue', icon: I.issue, tone: GREEN, title: 'returnTo を保持するオプションがほしい', meta: [meta('auth-lib#45'), meta(s.until + ' ▾', flip)], acts: now ? [{ text: 'notify', label: 'Notify on', run: set({ menu: 'issue' }) }, cut('issue')] : [dots('issue')], menu: now ? notify : [...notify, item('remove blocker', () => this.say('blocker を外しました', { links: s.links.filter((x) => x !== 'issue') }))] }),
+    ].filter(Boolean);
+    const pages = [
+      has('memo') && row({ id: 'memo', icon: I.page, title: '調査メモ', tap: now ? () => this.setState({ expanded: !s.expanded }) : openPage('調査メモ'), body: now && s.expanded ? 'コールバックで state を捨てているのが原因。復元の前にドメインを確かめる。' : '', go: openPage('調査メモ'), acts: [dots('memo')], menu: [item('edit', openPage('調査メモ (編集中)')), del('memo')] }),
+      has('steps') && row({ id: 'steps', icon: I.page, title: 'リリース手順', tap: openPage('リリース手順'), acts: [dots('steps')], menu: [item('edit', openPage('リリース手順 (編集中)')), del('steps')] }),
+    ].filter(Boolean);
+    const session = row({ id: 'session', icon: I.dot, tone: RED, title: s.session || '~/src/web', naming: s.rename === 'session', tap: now ? set({ rename: 'session' }) : null, acts: [{ text: '>_', label: 'Focus session', run: () => this.say('session を開きます') }, ...(now ? [] : [dots('session')])], menu: [item('rename', set({ menu: '', rename: 'session' }))], ...typing((v) => this.setState({ rename: '', session: v })) });
+    const names = { 'list-a': 'このチェックリスト', 'list-b': 'このチェックリスト', review: 'この待ち', memo: '調査メモ', steps: 'リリース手順' };
+    const nope = (text) => ({ text, run: () => this.say('このモックでは開きません') });
+    const close = set({ menu: '', dialog: '' });
+    return {
+      modes: MODES.map(([id, name]) => ({ name, on: id === s.mode, bg: id === s.mode ? '#18181b' : '#fafafa', color: id === s.mode ? '#fafafa' : '#18181b', pick: () => this.setState({ mode: id, menu: '', dialog: '', rename: '', expanded: false, tagEdit: false }) })),
+      focus: this.focus, holdWait: this.holdWait, yes: true, close, veil: s.menu !== '',
+      other: s.view !== null, task: s.view === null, otherTitle: s.view ? s.view.title : '', otherRows: s.view ? s.view.rows.map((text) => ({ text })) : [], back: set({ view: null }),
+      tags: s.tags.map((name) => ({ name, act: 'Remove ' + name, line: now || s.tagEdit ? 'none' : 'underline', tap: now || s.tagEdit ? () => {} : set({ view: { title: 'Tasks  tag:' + name, rows: ['ログイン後に元のページへ戻らない', 'セッション期限を延ばす', '認証ライブラリを更新する'] } }), cut: () => this.setState({ tags: s.tags.filter((t) => t !== name) }) })),
+      tagEdit: now || s.tagEdit, tagHint: now ? '+ add tag' : 'tag name', tagPencil: !now, toggleTags: set({ tagEdit: !s.tagEdit }),
+      addTag: (e) => { const v = e.currentTarget.value.trim(); if (e.key === 'Enter' && v && !(e.nativeEvent && e.nativeEvent.isComposing)) { e.currentTarget.value = ''; this.setState({ tags: [...s.tags, v] }); } },
+      pencilIcon: s.tagEdit ? 'M20 6 9 17l-5-5' : 'M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497zM15 5l4 4',
+      sections: [
+        { name: 'steps', kind: 'steps', groups: [...lists, group('subtasks', s.subtasks.map((title, n) => row({ id: 'sub' + n, icon: I.todo, title, tap: () => this.say('subtask の画面に移ります') })))], adds: [nope('checklist'), nope('subtask'), { text: 'existing task', run: set({ dialog: 'task' }) }] },
+        { name: 'links', kind: '', groups: [waiting.length && group('waiting', waiting), pages.length && group('pages', pages)].filter(Boolean), adds: [nope('page'), nope('issue or PR'), nope('blocker')] },
+        { name: 'activity', kind: '', groups: [group('sessions', [session])], adds: null },
+      ],
+      dialog: s.dialog !== '', dialogWait: s.dialog === 'wait', dialogTask: s.dialog === 'task', dialogOk: s.dialog !== 'task', waitText: s.wait,
+      dialogTitle: s.dialog === 'wait' ? 'Edit wait' : s.dialog === 'task' ? 'Link existing task' : (names[s.target] ?? 'これ') + 'を削除しますか?',
+      okText: s.dialog === 'wait' ? 'save' : 'delete', okColor: s.dialog === 'wait' ? '#fafafa' : RED,
+      ok: () => { if (s.dialog === 'wait') this.say('待ちを保存しました', { wait: this.waitEl.value.trim() || s.wait }); else this.say('削除しました', { lists: s.lists.filter((l) => 'list-' + l.id !== s.target), links: s.links.filter((x) => x !== s.target) }); },
+      found: ['セッション期限を延ばす', 'ログイン履歴を残す'].filter((t) => !s.subtasks.includes(t)).map((text) => ({ text, run: () => this.say('subtask にしました', { subtasks: [...s.subtasks, text] }) })),
+      toast: s.toast,
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -34,16 +34,17 @@ body{margin:0}
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["wait","github-reply"],"default":"wait"},"$preview":{"width":1440,"height":900}}'>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["wait","edit","github-reply"],"default":"wait"},"$preview":{"width":1440,"height":900}}'>
 class Component extends DCLogic {
   renderVals() {
-    const github = (this.props.mode ?? 'wait') === 'github-reply';
+    const github = this.props.mode === 'github-reply';
+    const change = this.props.mode === 'edit';
     return {
       h: 900,
       scroll: 540,
-      title: github ? 'Wait for GitHub reply' : 'Wait for',
-      submit: github ? 'Enable' : 'Add',
-      body: github ? 'レビューコメントへの返信を待つ' : 'デザインレビューの返事',
+      title: github ? 'Wait for GitHub reply' : change ? 'Edit wait' : 'Wait for',
+      submit: github ? 'Enable' : change ? 'Save' : 'Add',
+      body: github ? 'レビューコメントへの返信を待つ' : change ? 'デザインレビューの返事を待つ。ログイン画面の文言も一緒に確認してもらう。' : 'デザインレビューの返事',
     };
   }
 }

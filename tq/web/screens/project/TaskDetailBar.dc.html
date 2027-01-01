@@ -16,15 +16,17 @@ body{margin:0}
 <div style="width: 100%; height: 48px; box-sizing: border-box; display: flex; align-items: center; border-bottom: 1px solid {{line}}; background: #0a0a0a; color: #a1a1aa; font-family: 'JetBrains Mono', 'IBM Plex Mono', monospace; font-size: 12px; line-height: 16px">
 <a href="#" aria-label="Back to tasks" style="flex: none; width: 40px; height: 47px; display: flex; align-items: center; justify-content: center; color: #a1a1aa"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></a>
 <div style="flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 10px"><span style="flex: none">#128</span><sc-if value="{{stuck}}" hint-placeholder-val="{{ false }}"><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', sans-serif; font-size: 14px; line-height: 20px; font-weight: 700">ログイン後に元のページへ戻らない</span></sc-if></div>
-<button type="button" aria-label="Edit title and description" style="flex: none; width: 44px; height: 47px; display: flex; align-items: center; justify-content: center; border: 0; background: transparent; color: #a1a1aa"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497zM15 5l4 4"></path></svg></button>
-<button type="button" aria-label="Task actions" style="flex: none; width: 44px; height: 47px; margin-right: 2px; display: flex; align-items: center; justify-content: center; border: 0; background: transparent; color: #a1a1aa"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"></path></svg></button>
+<sc-if value="{{editing}}" hint-placeholder-val="{{ false }}"><span role="status" style="flex: none; color: #71717a">saved</span><button type="button" style="flex: none; height: 36px; margin: 0 12px; padding: 0 14px; border: 1px solid #71717a; background: #1f1f1f; color: #fafafa; font: inherit; font-weight: 500">done</button></sc-if>
+<sc-if value="{{reading}}" hint-placeholder-val="{{ true }}"><button type="button" aria-label="Edit title and description" style="flex: none; width: 44px; height: 47px; display: flex; align-items: center; justify-content: center; border: 0; background: transparent; color: #a1a1aa"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497zM15 5l4 4"></path></svg></button>
+<button type="button" aria-label="Task actions" style="flex: none; width: 44px; height: 47px; margin-right: 2px; display: flex; align-items: center; justify-content: center; border: 0; background: transparent; color: #a1a1aa"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"></path></svg></button></sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"stuck":{"editor":"boolean","default":false},"$preview":{"width":390,"height":48}}'>
+<script type="text/x-dc" data-dc-script data-props='{"stuck":{"editor":"boolean","default":false},"editing":{"editor":"boolean","default":false},"$preview":{"width":390,"height":48}}'>
 class Component extends DCLogic {
   renderVals() {
     const stuck = this.props.stuck === true || this.props.stuck === 'true';
-    return { stuck, line: stuck ? '#2a2a2a' : 'transparent' };
+    const editing = this.props.editing === true;
+    return { editing, reading: !editing, stuck, line: stuck ? '#2a2a2a' : 'transparent' };
   }
 }
 </script>

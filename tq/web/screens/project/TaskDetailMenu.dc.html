@@ -14,44 +14,60 @@ body{margin:0}
 </style>
 </helmet>
 <div style="background: #141414; width: 100%; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', sans-serif; font-size: 14px; line-height: 20px">
-<sc-if value="{{heading}}" hint-placeholder-val="{{ false }}"><div style="padding: {{headPad}}; border-top: {{rule}}; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 16px; color: #52525b">{{heading}}</div></sc-if>
-<sc-for list="{{items}}" as="i" hint-placeholder-count="3"><button type="button" role="{{i.role}}" aria-checked="{{i.on}}" style="{{i.style}}"><sc-if value="{{i.icon}}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="{{i.icon}}"></path></svg></sc-if><span style="flex: 1">{{i.text}}</span><sc-if value="{{i.on}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M20 6 9 17l-5-5"></path></svg></sc-if></button></sc-for>
+<sc-for list="{{items}}" as="i" hint-placeholder-count="3"><sc-if value="{{i.head}}" hint-placeholder-val="{{ false }}"><div style="{{i.style}}">{{i.text}}</div></sc-if><sc-if value="{{i.act}}" hint-placeholder-val="{{ true }}"><button type="button" role="{{i.role}}" aria-checked="{{i.on}}" style="{{i.style}}"><sc-if value="{{i.icon}}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="{{i.icon}}"></path></svg></sc-if><span style="flex: 1">{{i.text}}</span><sc-if value="{{i.on}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M20 6 9 17l-5-5"></path></svg></sc-if></button></sc-if></sc-for>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"kind":{"editor":"enum","options":["task","item","github"],"default":"item"},"form":{"editor":"enum","options":["desktop","phone"],"default":"desktop"},"$preview":{"width":176,"height":225}}'>
+<script type="text/x-dc" data-dc-script data-props='{"kind":{"editor":"enum","options":["task","item","checklist","unnamed","wait","blocker","github","github-blocker","github-reply","page","session","comment"],"default":"item"},"form":{"editor":"enum","options":["desktop","phone"],"default":"desktop"},"$preview":{"width":176,"height":225}}'>
 const PENCIL = 'M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497zM15 5l4 4';
 const TRASH = 'M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2M10 11v6M14 11v6';
+const CROSS = 'M18 6 6 18M6 6l12 12';
+const EDIT = { text: 'edit', icon: PENCIL };
 const DELETE = { text: 'delete…', icon: TRASH, danger: true };
+const UP = { text: 'move up', icon: 'm5 12 7-7 7 7M12 19V5' };
+const DOWN = { text: 'move down', icon: 'M12 5v14M19 12l-7 7-7-7' };
+// `rule` draws a line above an entry, to part it from the group before.
+const notify = (rule) => [
+  { text: 'Notify on', head: true, rule },
+  { text: 'closed / merged', on: true }, { text: 'reopened', on: false }, { text: 'new comments', on: true }, { text: 'other activity', on: false },
+];
 const MENUS = {
   task: [DELETE],
   item: [
-    { text: 'edit', icon: PENCIL },
+    EDIT,
     { text: 'add subitem', icon: 'M5 12h14M12 5v14' },
     { text: 'link pull request', icon: 'M18 15a3 3 0 1 0 0 6a3 3 0 1 0 0-6M6 3a3 3 0 1 0 0 6a3 3 0 1 0 0-6M13 6h3a2 2 0 0 1 2 2v7M6 9v12' },
     { text: 'promote to subtask', icon: 'M7 7h10v10M7 17 17 7' },
     { text: 'add details', icon: PENCIL },
-    { text: 'move up', icon: 'm5 12 7-7 7 7M12 19V5' },
+    UP,
     { text: 'indent', icon: 'm15 10 5 5-5 5M4 4v7a4 4 0 0 0 4 4h12' },
     DELETE,
   ],
-  github: [
-    { text: 'closed / merged', on: true }, { text: 'reopened', on: false }, { text: 'new comments', on: true }, { text: 'other activity', on: false },
-    { text: 'unlink', icon: 'M18 6 6 18M6 6l12 12', rule: true },
-  ],
+  checklist: [{ text: 'rename', icon: PENCIL }, UP, DOWN, DELETE],
+  unnamed: [{ text: 'add name', icon: PENCIL }, UP, DOWN, DELETE],
+  wait: [EDIT, DELETE],
+  blocker: [{ text: 'remove blocker', icon: CROSS }],
+  github: [...notify(false), { text: 'unlink', icon: CROSS, rule: true }],
+  'github-blocker': [...notify(false), { text: 'remove blocker', icon: CROSS, rule: true }],
+  'github-reply': [EDIT, DELETE, ...notify(true), { text: 'unlink', icon: CROSS, rule: true }],
+  page: [EDIT, DELETE],
+  session: [{ text: 'rename', icon: PENCIL }],
+  comment: [EDIT, DELETE],
 };
 class Component extends DCLogic {
   renderVals() {
     const kind = this.props.kind ?? 'item';
     const phone = this.props.form === 'phone';
     const line = '1px solid #2a2a2a';
+    const first = MENUS[kind].findIndex((i) => !i.head);
+    const above = (i) => (phone ? `; border-top: ${line}` : i.rule ? `; margin-top: 4px; border-top: ${line}` : '');
+    const head = `padding: ${phone ? '12px 14px' : '4px 6px'}; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 16px; color: #52525b`;
     return {
-      heading: kind === 'github' ? 'Notify on' : '', headPad: phone ? '12px 14px' : '4px 6px', rule: phone ? line : '0',
       items: MENUS[kind].map((i, n) => ({
+        head: i.head === true, act: i.head !== true,
         text: i.text, icon: i.icon ?? '', on: i.on === true, role: i.on === undefined ? 'menuitem' : 'menuitemcheckbox',
-        style: 'width: 100%; display: flex; align-items: center; border: 0; font: inherit; text-align: left; white-space: nowrap; color: ' + (i.danger ? '#ef4444' : 'inherit')
-          + (phone ? `; min-height: 44px; gap: 10px; padding: 0 14px; border-top: ${line}; background: transparent`
-            : `; gap: 6px; padding: 4px 6px; background: ${n > 0 ? 'transparent' : i.danger ? 'rgba(239,68,68,0.1)' : '#1f1f1f'}`
-              + (i.rule ? `; margin-top: 4px; border-top: ${line}` : '')),
+        style: i.head ? head + above(i) : 'width: 100%; display: flex; align-items: center; border: 0; font: inherit; text-align: left; white-space: nowrap; color: ' + (i.danger ? '#ef4444' : 'inherit')
+          + (phone ? '; min-height: 44px; gap: 10px; padding: 0 14px; background: transparent'
+            : `; gap: 6px; padding: 4px 6px; background: ${n !== first ? 'transparent' : i.danger ? 'rgba(239,68,68,0.1)' : '#1f1f1f'}`) + above(i),
       })),
     };
   }

@@ -89,9 +89,8 @@ body {
 /* SectionHeading: web/src/components/ui/section-heading.tsx */
 
 .tq-heading { display: inline-flex; align-items: baseline; gap: 8px; font-family: var(--font-mono); }
-.tq-heading__mark { color: var(--primary); font-size: 12px; line-height: 16px; font-weight: 700; }
 .tq-heading__label { font-size: 12px; line-height: 16px; font-weight: 500; }
-.tq-heading--3 .tq-heading__label { font-size: 14px; line-height: 20px; font-weight: 700; }
+.tq-heading--3 .tq-heading__label { line-height: 20px; color: var(--muted-foreground-strong); }
 
 /* ScreenHeaderBar: web/src/components/ui/screen-header-bar.tsx */
 

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Task detail at a given window width</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: {{w}}; height: {{h}}; overflow: hidden; display: flex; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', sans-serif">
+<div style="flex: none; width: 200px"><dc-import name="Nav" view="tasks" h="{{navH}}" hint-size="200px,{{h}}"></dc-import></div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<main style="flex: 1; min-height: 0; overflow: hidden; padding: 0 {{padX}}">
+<div style="margin-top: 20px; display: grid; grid-template-columns: {{cols}}; column-gap: {{gap}}; justify-content: space-between; align-items: start">
+<div style="min-width: 0">
+<div style="min-height: 28px; display: flex; align-items: center; gap: 4px; color: #71717a; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 16px"><nav aria-label="Breadcrumb" style="flex: 1"><a href="#tasks" style="color: inherit; text-decoration: none">tasks</a> / <span style="color: #a1a1aa">#128</span></nav><button type="button" aria-label="Edit title and description" style="width: 28px; height: 28px; padding: 0; display: flex; align-items: center; justify-content: center; border: 0; background: transparent; color: #a1a1aa"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497zM15 5l4 4"></path></svg></button><button type="button" aria-label="Task actions" style="width: 28px; height: 28px; margin-right: -6px; padding: 0; display: flex; align-items: center; justify-content: center; border: 0; background: transparent; color: #a1a1aa"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"></path></svg></button></div>
+<div style="margin: 12px 0 16px -8px"><dc-import name="TaskDetailTitle" form="desktop" hint-size="100%,32px"></dc-import></div>
+<sc-if value="{{tabbed}}" hint-placeholder-val="{{ false }}"><div role="tablist" aria-label="Task" style="margin-bottom: 16px; display: flex; gap: 24px; border-bottom: 1px solid #2a2a2a"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="4"><button type="button" role="tab" aria-selected="{{t.on}}" style="height: 40px; margin-bottom: -1px; padding: 0; border: 0; border-bottom: 2px solid {{t.line}}; background: transparent; color: {{t.color}}; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 16px; white-space: nowrap">{{t.label}}<span style="padding-left: 6px; color: #71717a">{{t.count}}</span></button></sc-for></div></sc-if>
+<sc-if value="{{body}}" hint-placeholder-val="{{ true }}"><div style="padding-left: 24px"><dc-import name="TaskDetailBody" form="desktop" hint-size="100%,172px"></dc-import></div></sc-if>
+<sc-if value="{{inlineFields}}" hint-placeholder-val="{{ false }}"><section style="{{section}}"><sc-if value="{{stacked}}" hint-placeholder-val="{{ false }}"><h3 style="{{heading}}">details</h3></sc-if><div style="padding-left: {{fieldPad}}; max-width: 400px"><dc-import name="TaskDetailFields" form="desktop" hint-size="100%,420px"></dc-import><div style="{{dates}}">opened Nov 2, updated 3h ago</div></div></section></sc-if>
+<sc-if value="{{steps}}" hint-placeholder-val="{{ true }}"><section style="{{first}}"><sc-if value="{{headed}}" hint-placeholder-val="{{ true }}"><h3 style="{{heading}}">steps<span style="{{count}}">3/10</span></h3></sc-if><dc-import name="TaskDetailLists" part="steps" form="desktop" hint-size="100%,560px"></dc-import><dc-import name="TaskDetailAdd" kinds="checklist, subtask" form="desktop" hint-size="100%,36px"></dc-import></section></sc-if>
+<sc-if value="{{inlineLinks}}" hint-placeholder-val="{{ false }}"><section style="{{first}}"><sc-if value="{{headed}}" hint-placeholder-val="{{ true }}"><h3 style="{{heading}}">links<span style="{{count}}">14</span></h3></sc-if><dc-import name="TaskDetailLists" part="links" form="desktop" hint-size="100%,620px"></dc-import><dc-import name="TaskDetailAdd" kinds="page, issue or PR, blocker" form="desktop" hint-size="100%,36px"></dc-import></section></sc-if>
+<sc-if value="{{activity}}" hint-placeholder-val="{{ true }}"><section style="{{first}}"><sc-if value="{{headed}}" hint-placeholder-val="{{ true }}"><h3 style="{{heading}}">activity</h3></sc-if><dc-import name="TaskDetailLists" part="log" form="desktop" hint-size="100%,420px"></dc-import></section></sc-if>
+</div>
+<sc-if value="{{columns}}" hint-placeholder-val="{{ true }}"><aside aria-label="Details" style="min-width: 0; padding-top: 28px">
+<h3 style="{{heading}}">details</h3><dc-import name="TaskDetailFields" form="desktop" hint-size="100%,420px"></dc-import><div style="{{dates}}">opened Nov 2, updated 3h ago</div>
+<section style="{{section}}"><h3 style="{{heading}}">links<span style="{{count}}">14</span></h3><dc-import name="TaskDetailLists" part="links" form="desktop" hint-size="100%,760px"></dc-import><dc-import name="TaskDetailAdd" kinds="page, issue or PR, blocker" form="desktop" hint-size="100%,36px"></dc-import></section>
+</aside></sc-if>
+</div>
+</main>
+<dc-import name="StatusLine" path="/tasks/128" hint-size="100%,24px"></dc-import>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"width":{"editor":"int","default":1280},"height":{"editor":"int","default":900},"layout":{"editor":"enum","options":["columns","squeezed","tabs","stack"],"default":"columns"},"tab":{"editor":"enum","options":["overview","steps","links","activity"],"default":"overview"},"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const layout = this.props.layout ?? 'columns';
+    const tab = this.props.tab ?? 'overview';
+    const h = Number(this.props.height ?? 900);
+    const columns = layout === 'columns' || layout === 'squeezed';
+    const tabbed = layout === 'tabs';
+    const stacked = layout === 'stack';
+    const section = 'margin-top: 20px; padding-top: 8px; border-top: 1px solid #1f1f1f';
+    return {
+      w: Number(this.props.width ?? 1280) + 'px', h: h + 'px', navH: h,
+      columns, tabbed, stacked, headed: !tabbed,
+      padX: layout === 'squeezed' ? '28px' : '40px',
+      cols: layout === 'squeezed' ? 'minmax(0, 1fr) 240px' : columns ? 'minmax(0, 768px) 320px' : 'minmax(0, 768px)',
+      gap: layout === 'squeezed' ? '24px' : '40px',
+      body: !tabbed || tab === 'overview',
+      inlineFields: stacked || (tabbed && tab === 'overview'),
+      steps: !tabbed || tab === 'steps',
+      inlineLinks: stacked || (tabbed && tab === 'links'),
+      activity: !tabbed || tab === 'activity',
+      section, first: tabbed ? '' : section, fieldPad: tabbed ? '24px' : '0',
+      heading: "min-height: 44px; margin: 0; display: flex; align-items: center; gap: 10px; color: #a1a1aa; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 20px; font-weight: 500",
+      count: 'font-weight: 400; color: #71717a',
+      dates: "padding-top: 12px; color: #71717a; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 18px",
+      tabs: [['overview', ''], ['steps', '3/10'], ['links', '14'], ['activity', '2']].map(([label, count]) => ({
+        label, count, on: label === tab, line: label === tab ? '#fafafa' : 'transparent', color: label === tab ? '#fafafa' : '#a1a1aa',
+      })),
+    };
+  }
+}
+</script>
+</body>
+</html>

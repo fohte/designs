@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>1 列に積む (1024px)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1024px; height: 2200px; overflow: hidden; background: #0a0a0a"><dc-import name="Frame" layout="stack" tab="overview" width="{{w}}" height="{{h}}" hint-size="1024px,2200px"></dc-import></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1024,"height":2200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { w: 1024, h: 2200 };
+  }
+}
+</script>
+</body>
+</html>

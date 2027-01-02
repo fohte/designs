@@ -15,16 +15,26 @@ body{margin:0}
 </helmet>
 <div style="background: #0a0a0a; width: 100%; display: flex; flex-direction: column; color: #fafafa; font-family: 'JetBrains Mono', 'IBM Plex Mono', 'Hiragino Kaku Gothic ProN', monospace; font-size: {{fs}}; line-height: 20px">
 <sc-for list="{{rows}}" as="row" hint-placeholder-count="10">
-<div style="min-height: {{rowH}}; display: grid; grid-template-columns: {{row.cols}}; align-items: center">
-<span style="font-size: 12px; line-height: 16px; color: #71717a">{{row.label}}</span>
+<div style="min-height: {{rowH}}; display: grid; grid-template-columns: {{row.cols}}; align-items: {{row.align}}">
+<span style="min-height: {{row.labelH}}; display: flex; align-items: center; font-size: 12px; line-height: 16px; color: #71717a">{{row.label}}</span>
 <div style="position: relative; min-width: 0">
 <sc-if value="{{row.plan}}" hint-placeholder-val="{{ false }}"><span style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px"><span role="group" aria-label="Plan" style="display: flex; padding: 1px; border: 1px solid #2a2a2a; background: #141414; font-size: 12px; line-height: 16px"><button type="button" aria-pressed="{{empty}}" style="{{segNone}}">none</button><button type="button" aria-pressed="{{filled}}" style="{{segToday}}">today</button><button type="button" aria-pressed="false" style="{{segOff}}">this week</button></span><sc-if value="{{filled}}" hint-placeholder-val="{{ true }}"><span style="font-size: 12px; line-height: 16px; color: #a1a1aa">2nd of 5</span></sc-if></span></sc-if>
 <sc-if value="{{row.failed}}" hint-placeholder-val="{{ false }}"><span role="alert" style="display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; color: #a1a1aa; font-size: 12px; line-height: 16px">Could not load project fields.<button type="button" style="min-height: {{rowH}}; padding: 0; border: 0; background: transparent; color: #fafafa; font: inherit; text-decoration: underline; text-underline-offset: 4px">retry</button></span></sc-if>
 <sc-if value="{{row.tags}}" hint-placeholder-val="{{ false }}"><span style="display: flex; align-items: flex-start"><span style="flex: 1; min-width: 0; display: flex; flex-wrap: wrap; gap: 0 14px"><sc-for list="{{tagList}}" as="t" hint-placeholder-count="2"><a href="{{t.href}}" style="min-height: {{rowH}}; display: inline-flex; align-items: center; color: #fafafa; text-decoration: underline; text-decoration-color: #52525b; text-underline-offset: 4px"><span style="color: #ef4444">#</span>{{t.name}}</a></sc-for></span><button type="button" aria-label="Edit tags" style="{{corner}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497zM15 5l4 4"></path></svg></button></span></sc-if>
-<sc-if value="{{row.tagEdit}}" hint-placeholder-val="{{ false }}"><span style="display: flex; align-items: flex-start"><span style="flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px"><sc-for list="{{tagList}}" as="t" hint-placeholder-count="2"><span style="display: inline-flex; align-items: center"><span style="color: #ef4444">#</span>{{t.name}}<button type="button" aria-label="{{t.act}}" style="width: 24px; height: {{rowH}}; margin-right: -8px; padding: 0; display: flex; align-items: center; justify-content: center; border: 0; background: transparent; color: #71717a"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></span></sc-for><input type="text" aria-label="Tag name" placeholder="tag name" style="width: 76px; height: {{rowH}}; box-sizing: border-box; padding: 0; border: 0; border-bottom: 1px solid #71717a; background: transparent; color: #fafafa; font: inherit; outline: none"></span><button type="button" aria-label="Finish editing tags" style="{{corner}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></button></span></sc-if>
-<sc-if value="{{row.input}}" hint-placeholder-val="{{ false }}"><input type="text" aria-label="{{row.inputLabel}}" value="{{row.typed}}" placeholder="{{row.placeholder}}" style="width: 100%; height: {{rowH}}; box-sizing: border-box; padding: 0; border: 0; border-bottom: 1px solid #71717a; background: transparent; color: #fafafa; font: inherit; outline: none"></sc-if>
+<sc-if value="{{row.tagEdit}}" hint-placeholder-val="{{ false }}"><span style="display: flex; align-items: flex-start"><span style="flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px"><sc-for list="{{tagList}}" as="t" hint-placeholder-count="2"><span style="display: inline-flex; align-items: center"><span style="color: #ef4444">#</span>{{t.name}}<button type="button" aria-label="{{t.act}}" style="width: 24px; height: {{rowH}}; margin-right: -8px; padding: 0; display: flex; align-items: center; justify-content: center; border: 0; background: transparent; color: #71717a"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></span></sc-for><input type="text" aria-label="Tag name" placeholder="tag name" style="width: 88px; height: {{rowH}}; box-sizing: border-box; padding: 0; border: 0; border-bottom: 1px solid #71717a; background: transparent; color: #fafafa; font: inherit; font-size: {{typeFs}}; outline: none"></span><button type="button" aria-label="Finish editing tags" style="{{corner}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></button></span></sc-if>
+<sc-if value="{{row.input}}" hint-placeholder-val="{{ false }}"><input type="text" aria-label="{{row.inputLabel}}" value="{{row.typed}}" placeholder="{{row.placeholder}}" style="width: 100%; height: {{rowH}}; box-sizing: border-box; padding: 0; border: 0; border-bottom: 1px solid #71717a; background: transparent; color: #fafafa; font: inherit; font-size: {{typeFs}}; outline: none"></sc-if>
 <sc-if value="{{row.value}}" hint-placeholder-val="{{ true }}"><button type="button" style="width: 100%; min-height: {{rowH}}; padding: 0; display: flex; align-items: center; border: 0; box-shadow: {{row.line}}; background: transparent; color: #fafafa; font: inherit; text-align: left"><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{row.value}}</span></button></sc-if>
+<sc-if value="{{row.template}}" hint-placeholder-val="{{ false }}"><span style="display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px"><span style="min-height: {{rowH}}; display: flex; align-items: center">{{row.template}}</span><a href="#recurring-template" style="min-height: {{linkH}}; display: flex; align-items: center; color: #a1a1aa; font-size: 12px; line-height: 16px; text-decoration: underline; text-decoration-color: #52525b; text-underline-offset: 4px">edit template →</a></span></sc-if>
 <sc-if value="{{row.hasMenu}}" hint-placeholder-val="{{ false }}"><div role="listbox" aria-label="{{row.label}}" style="{{row.menuStyle}}"><sc-for list="{{row.menu}}" as="o" hint-placeholder-count="3"><div role="{{o.role}}" aria-selected="{{o.on}}" style="{{o.style}}"><sc-if value="{{o.ring}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" style="flex: none; color: #71717a"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.5"></circle></svg></sc-if><sc-if value="{{o.mark}}" hint-placeholder-val="{{ false }}"><span style="flex: none; width: 20px; height: 20px; border-radius: 50%; background: {{o.disc}}; color: #0a0a0a; display: grid; place-items: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{o.mark}}"></path></svg></span></sc-if><sc-if value="{{o.num}}" hint-placeholder-val="{{ false }}"><span style="flex: none; color: #52525b">{{o.num}}</span></sc-if><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{o.text}}</span><sc-if value="{{o.hint}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: #52525b">{{o.hint}}</span></sc-if><sc-if value="{{o.on}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M20 6 9 17l-5-5"></path></svg></sc-if></div></sc-for></div></sc-if>
+<sc-if value="{{row.repeat}}" hint-placeholder-val="{{ false }}"><div role="dialog" aria-label="Repeat" style="position: absolute; top: 100%; right: 0; z-index: 5; width: 288px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; padding: 12px; border: 1px solid #2a2a2a; background: #141414; box-shadow: 0 4px 12px rgba(0,0,0,0.5); color: #fafafa">
+<input type="text" aria-label="Repeat shorthand" placeholder="*weekly, *sun, *毎週 ..." style="width: 100%; height: 32px; box-sizing: border-box; padding: 0 4px; border: 0; background: transparent; color: #fafafa; font-family: inherit; font-size: 14px; outline: none">
+<button type="button" aria-label="Repeat type" style="width: 100%; height: 28px; box-sizing: border-box; display: flex; align-items: center; padding: 0 4px; border: 0; background: transparent; color: #fafafa; font-family: inherit; font-size: 14px; text-align: left"><span style="flex: 1">{{rule.name}}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#71717a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+<div style="display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 16px">Every<input type="text" aria-label="Interval" value="1" style="width: 48px; height: 32px; box-sizing: border-box; padding: 0 4px; border: 0; background: transparent; color: #fafafa; font-family: inherit; font-size: 14px; outline: none">{{rule.unit}}<sc-if value="{{rule.monthly}}" hint-placeholder-val="{{ false }}"><span>on day</span><input type="text" inputmode="numeric" aria-label="Day of month" value="15" style="width: 48px; height: 32px; box-sizing: border-box; padding: 0 4px; border: 0; background: transparent; color: #fafafa; font-family: inherit; font-size: 14px; outline: none"></sc-if></div>
+<sc-if value="{{rule.weekly}}" hint-placeholder-val="{{ true }}"><div role="group" aria-label="Days of week" style="display: flex; gap: 4px"><sc-for list="{{days}}" as="d" hint-placeholder-count="7"><button type="button" aria-pressed="{{d.on}}" aria-label="{{d.name}}" style="width: 32px; height: 32px; padding: 0; border: 1px solid {{d.edge}}; background: {{d.bg}}; color: {{d.color}}; font-family: inherit; font-size: 14px; font-weight: 500">{{d.letter}}</button></sc-for></div></sc-if>
+<p style="margin: 0; font-size: 10px; line-height: 14px; color: #71717a">Next: {{rule.next}}</p>
+<button type="button" style="align-self: flex-end; height: 28px; padding: 0 10px; border: 1px solid #71717a; background: #1f1f1f; color: #fafafa; font-family: inherit; font-size: 12px; font-weight: 500">Save</button>
+</div></sc-if>
+<sc-if value="{{row.fail}}" hint-placeholder-val="{{ false }}"><span role="alert" style="display: block; padding: 0 0 8px; color: #ef4444; font-size: 12px; line-height: 16px">{{row.fail}}</span></sc-if>
 </div>
 </div>
 </sc-for>
@@ -32,44 +42,74 @@ body{margin:0}
 <span style="padding: {{blockPad}} 0; color: #71717a">time</span>
 <div><sc-for list="{{times}}" as="t" hint-placeholder-count="2"><div style="display: flex; align-items: center"><span style="flex: 1; min-width: 0; padding: {{blockPad}} 0; display: flex; flex-wrap: wrap; gap: 0 12px"><span>{{t.at}}</span><span style="color: #71717a">{{t.length}}</span></span><button type="button" aria-label="{{t.act}}" style="flex: none; width: 36px; height: {{rowH}}; margin-right: -10px; padding: 0; display: flex; align-items: center; justify-content: center; border: 0; background: transparent; color: #52525b"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2M10 11v6M14 11v6"></path></svg></button></div></sc-for></div>
 </div></sc-if>
-<div style="position: relative; display: flex; flex-wrap: wrap; gap: 0 16px; color: #71717a; font-size: 12px"><span aria-hidden="true" style="min-height: {{rowH}}; display: flex; align-items: center">+</span><sc-for list="{{unset}}" as="u" hint-placeholder-count="1"><button type="button" aria-label="{{u.act}}" style="min-height: {{rowH}}; padding: 0; border: 0; box-shadow: {{u.line}}; background: transparent; color: {{u.color}}; font: inherit">{{u.text}}</button></sc-for>
-<sc-if value="{{openRepeat}}" hint-placeholder-val="{{ false }}"><div role="dialog" aria-label="Repeat" style="position: absolute; {{repeatAt}}; left: 0; z-index: 5; width: 288px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; padding: 12px; border: 1px solid #2a2a2a; background: #141414; box-shadow: 0 4px 12px rgba(0,0,0,0.5); color: #fafafa">
-<input type="text" aria-label="Repeat shorthand" placeholder="*weekly, *sun, *毎週 ..." style="width: 100%; height: 32px; box-sizing: border-box; padding: 0 4px; border: 0; background: transparent; color: #fafafa; font-family: inherit; font-size: 14px; outline: none">
-<button type="button" aria-label="Repeat type" style="width: 100%; height: 28px; box-sizing: border-box; display: flex; align-items: center; padding: 0 4px; border: 0; background: transparent; color: #fafafa; font-family: inherit; font-size: 14px; text-align: left"><span style="flex: 1">Weekly</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#71717a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
-<div style="display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 16px">Every<input type="text" aria-label="Interval" value="1" style="width: 48px; height: 32px; box-sizing: border-box; padding: 0 4px; border: 0; background: transparent; color: #fafafa; font-family: inherit; font-size: 14px; outline: none">week</div>
-<div role="group" aria-label="Days of week" style="display: flex; gap: 4px"><sc-for list="{{days}}" as="d" hint-placeholder-count="7"><button type="button" aria-pressed="{{d.on}}" aria-label="{{d.name}}" style="width: 32px; height: 32px; padding: 0; border: 1px solid {{d.edge}}; background: {{d.bg}}; color: {{d.color}}; font-family: inherit; font-size: 14px; font-weight: 500">{{d.letter}}</button></sc-for></div>
-<p style="margin: 0; font-size: 10px; line-height: 14px; color: #71717a">Next: Nov 30</p>
-<button type="button" style="align-self: flex-end; height: 28px; padding: 0 10px; border: 1px solid #71717a; background: #1f1f1f; color: #fafafa; font-family: inherit; font-size: 12px; font-weight: 500">Save</button>
+<sc-if value="{{unsetShown}}" hint-placeholder-val="{{ true }}"><div style="position: relative; display: flex; flex-wrap: wrap; gap: 0 16px; color: #71717a; font-size: 12px"><span aria-hidden="true" style="min-height: {{rowH}}; display: flex; align-items: center">+</span><sc-for list="{{unset}}" as="u" hint-placeholder-count="1"><button type="button" aria-label="{{u.act}}" style="min-height: {{rowH}}; padding: 0; border: 0; background: transparent; color: #71717a; font: inherit">{{u.text}}</button></sc-for>
+<sc-if value="{{addFail}}" hint-placeholder-val="{{ false }}"><span role="alert" style="flex: 1 0 100%; padding: 0 0 8px; color: #ef4444; line-height: 16px">{{addFail}}</span></sc-if>
 </div></sc-if>
 </div>
-</div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"status":{"editor":"enum","options":["todo","completed","duplicate"],"default":"todo"},"variant":{"editor":"enum","options":["full","empty","failed"],"default":"full"},"open":{"editor":"text","default":""},"form":{"editor":"enum","options":["desktop","phone"],"default":"desktop"},"$preview":{"width":320,"height":463}}'>
+<script type="text/x-dc" data-dc-script data-props='{"status":{"editor":"enum","options":["todo","completed","duplicate"],"default":"todo"},"variant":{"editor":"enum","options":["full","empty","failed"],"default":"full"},"open":{"editor":"text","default":""},"state":{"editor":"enum","options":["none","repeat","repeat-open","repeat-monthly","template","due","due-typed","due-unknown","remind-typed","remind-unknown","parent-empty","parent-searching","parent-none","add-start","add-repeat","add-remind","add-project","add-tags","add-parent","add-field","fail","add-fail"],"default":"none"},"only":{"editor":"text","default":""},"form":{"editor":"enum","options":["desktop","phone"],"default":"desktop"},"$preview":{"width":320,"height":463}}'>
 const SANS = "'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', sans-serif";
 // Two menus: a select whose chosen option sits over its trigger, and the results of a text field drawn under it.
 const select = (menu) => ({ menu, menuStyle: `position: absolute; left: -10px; right: 0; z-index: 5; box-sizing: border-box; padding: 4px; background: #141414; box-shadow: 0 0 0 1px rgba(250,250,250,0.1), 0 4px 12px rgba(0,0,0,0.5); font-family: ${SANS}; font-size: 14px; line-height: 20px` });
 const results = (width, menu) => ({ menu, menuStyle: `position: absolute; top: calc(100% + 4px); right: 0; z-index: 5; width: ${width}; box-sizing: border-box; border: 1px solid #2a2a2a; background: #141414; box-shadow: 0 4px 12px rgba(0,0,0,0.5); font-size: 14px; line-height: 20px` });
 const pick = (text, o) => ({ text, role: 'option', ring: false, mark: '', disc: '', num: '', hint: '', on: false, ...o, style: `min-height: 28px; box-sizing: border-box; display: flex; align-items: center; gap: 6px; padding: 4px 6px${o?.on ? '; background: #1f1f1f' : ''}` });
-const hit = (text, o) => ({ text, role: 'option', ring: false, mark: '', disc: '', num: '', hint: '', on: false, ...o, style: `min-height: 36px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 12px 0 ${o?.child ? 28 : 12}px${o?.lit ? '; background: #1f1f1f' : ''}${o?.rule ? '; border-bottom: 1px solid #2a2a2a' : ''}` });
+const hit = (text, o) => ({ text, role: 'option', ring: false, mark: '', disc: '', num: '', hint: '', on: false, ...o, style: `min-height: 36px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 12px 0 ${o?.child ? 28 : 12}px${o?.lit ? '; background: #1f1f1f' : ''}${o?.rule ? '; border-bottom: 1px solid #2a2a2a' : ''}${o?.role ? '; color: #71717a' : ''}` });
+const note = (text) => hit(text, { role: 'presentation' });
 const closeAs = { ...pick('Close as'), role: 'presentation', style: 'margin: 4px -4px 0; padding: 8px 10px 4px; border-top: 1px solid #2a2a2a; display: flex; font-size: 12px; line-height: 16px; color: #71717a' };
+const WIDE = 'calc(100% + 10px)';
+const NONE = hit('None', { rule: true }), DASH = hit('—', { rule: true });
+const DATES = results(WIDE, [NONE, hit('today', { hint: 'Nov 27', lit: true }), hit('tomorrow', { hint: 'Nov 28' }), hit('next monday', { hint: 'Nov 30' }), hit('next friday', { hint: 'Dec 4' })]);
 const MENUS = {
   status: select([pick('todo', { ring: true, on: true }), closeAs, pick('completed', { disc: '#c792ea', mark: 'M20 6 9 17l-5-5' }), pick('not planned', { disc: '#52525b', mark: 'M18 6 6 18M6 6l12 12' }), pick('duplicate', { disc: '#52525b', mark: 'M5 9h14M5 15h14' })]),
+  start: DATES,
+  due: DATES,
   priority: select([pick('Inbox'), pick('Low'), pick('Normal', { on: true }), pick('High'), pick('Urgent')]),
   project: select([pick('—'), pick('会員サイト改修', { on: true }), pick('社内ツール整備'), pick('ブログ移行')]),
   context: select([pick('work', { on: true }), pick('personal')]),
-  remind: results('calc(100% + 10px)', [hit('None', { rule: true }), hit('in 1 hour', { lit: true }), hit('today 18:00'), hit('tomorrow 09:00'), hit('next monday 09:00')]),
-  parent: results('288px', [hit('—', { rule: true }), hit('ログイン周りの不具合', { num: '#112' }), hit('ログイン画面の文言を見直す', { num: '#96', hint: '← #90', lit: true }), hit('ログイン履歴を残す', { num: '#141' })]),
+  remind: results(WIDE, [NONE, hit('in 1 hour', { lit: true }), hit('today 18:00'), hit('tomorrow 09:00'), hit('next monday 09:00')]),
+  parent: results('288px', [DASH, hit('ログイン周りの不具合', { num: '#112' }), hit('ログイン画面の文言を見直す', { num: '#96', hint: '← #90', lit: true }), hit('ログイン履歴を残す', { num: '#141' })]),
   tags: results('160px; left: 0', [hit('#dev', { lit: true }), hit('#web', { child: true }), hit('#api', { child: true }), hit('#infra')]),
 };
-const INPUTS = { remind: { inputLabel: 'Remind at', typed: '', placeholder: 'in 1h, 明日9時' }, parent: { inputLabel: 'Parent task', typed: 'ログイン', placeholder: 'Search tasks...' } };
+const INPUTS = {
+  start: { inputLabel: 'Start date', typed: '', placeholder: '明日, 12/4' }, due: { inputLabel: 'Due date', typed: '', placeholder: '明日, 12/4' },
+  remind: { inputLabel: 'Remind at', typed: '', placeholder: 'in 1h, 明日9時' }, parent: { inputLabel: 'Parent task', typed: 'ログイン', placeholder: 'Search tasks...' },
+};
+const ORDER = ['status', 'plan', 'start', 'due', 'repeat', 'remind', 'priority', 'project', '工程', 'リリース枠', 'context', 'tags', 'parent'];
+// A row opened from the + line (`add`) is not set yet, so it is drawn in its place with no value.
+const STATES = {
+  repeat: { repeat: 'Weekly · Mon, Wed' },
+  'repeat-open': { repeat: 'Weekly · Mon, Wed', open: 'repeat' },
+  'repeat-monthly': { repeat: 'Monthly · 15th', open: 'repeat' },
+  template: { template: 'Weekly · Mon, Wed' },
+  due: { open: 'due' },
+  'due-typed': { open: 'due', typed: '12/4', menu: [NONE, hit('Dec 4 (Fri)', { lit: true })] },
+  'due-unknown': { open: 'due', typed: 'そのうち', menu: [NONE, note('Unrecognized date')] },
+  'remind-typed': { open: 'remind', typed: '12/4 10:00', menu: [NONE, hit('Dec 4 (Fri) 10:00', { lit: true })] },
+  'remind-unknown': { open: 'remind', typed: 'そのうち', menu: [NONE, note('Unrecognized date')] },
+  'parent-empty': { open: 'parent', typed: '', menu: [DASH, note('Type to search...')] },
+  'parent-searching': { open: 'parent', typed: 'ログイン', menu: [DASH, note('Searching...')] },
+  'parent-none': { open: 'parent', typed: '決済', menu: [DASH, note('No matching tasks')] },
+  'add-start': { open: 'start', add: 'start' },
+  'add-repeat': { open: 'repeat', add: 'repeat' },
+  'add-remind': { open: 'remind', add: 'remind' },
+  'add-project': { open: 'project', add: 'project', menu: [pick('—', { on: true }), pick('会員サイト改修'), pick('社内ツール整備'), pick('ブログ移行')] },
+  'add-tags': { open: 'tags', add: 'tags' },
+  'add-parent': { open: 'parent', add: 'parent', typed: '', menu: [DASH, note('Type to search...')] },
+  'add-field': { open: 'リリース枠', add: 'リリース枠', menu: [pick('—', { on: true }), pick('12 月前半'), pick('12 月後半')] },
+  fail: { fail: 'due' },
+  'add-fail': { addFail: 'Could not set start.' },
+};
+const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 class Component extends DCLogic {
   renderVals() {
     const status = this.props.status ?? 'todo';
     const empty = this.props.variant === 'empty';
     const failed = this.props.variant === 'failed';
     const phone = this.props.form === 'phone';
+    const s = STATES[this.props.state ?? 'none'] ?? {};
     // `open` lists the fields whose menu is drawn open, comma separated.
-    const open = String(this.props.open ?? '').split(',').map((s) => s.trim());
+    const open = [...String(this.props.open ?? '').split(',').map((o) => o.trim()), s.open];
+    const only = this.props.only ? String(this.props.only).split(',').map((o) => o.trim()) : null;
     const seg = (on) => `padding: ${phone ? '7px' : '3px'} 8px; border: 0; font-family: inherit; font-size: 12px; line-height: 16px; font-weight: 500; background: ${on ? '#0a0a0a' : 'transparent'}; color: ${on ? '#fafafa' : '#71717a'}`;
     // Only a select has a chosen option; results keep their own position under the field.
     const over = (menu) => { const at = menu.findIndex((o) => o.on); return at < 0 ? '' : `; top: ${(phone ? 8 : 2) - 4 - 28 * at}px`; };
@@ -77,32 +117,40 @@ class Component extends DCLogic {
     const row = (label, value) => {
       const on = open.includes(label);
       const input = on && label in INPUTS;
+      const listed = on && label !== 'repeat';
+      const menu = (label === s.open && s.menu) || MENUS[label]?.menu || [];
       return {
-        label, failed: false, cols: '76px minmax(0, 1fr)', plan: label === 'plan', tags: label === 'tags' && !on, tagEdit: label === 'tags' && on,
-        value: input ? '' : (value ?? ''), line: line(on), input, inputLabel: '', typed: '', placeholder: '', ...(input ? INPUTS[label] : {}),
-        hasMenu: on, menu: [], menuStyle: '', ...(on ? { ...MENUS[label], menuStyle: MENUS[label].menuStyle + over(MENUS[label].menu) } : {}),
+        align: s.fail === label || (label === 'repeat' && s.template) ? 'start' : 'center', labelH: s.fail === label || (label === 'repeat' && s.template) ? (phone ? '44px' : '32px') : '0', label, failed: false, cols: '76px minmax(0, 1fr)', plan: label === 'plan', tags: label === 'tags' && !on, tagEdit: label === 'tags' && on,
+        value: input || (label === 'repeat' && s.template) ? '' : (value ?? ''), line: line(on), input, inputLabel: '', typed: '', placeholder: '', ...(input ? { ...INPUTS[label], ...(label === s.open && s.typed !== undefined ? { typed: s.typed } : {}) } : {}),
+        hasMenu: listed, menu: [], menuStyle: '', ...(listed ? { menu, menuStyle: (MENUS[label] ?? MENUS.context).menuStyle + over(menu) } : {}),
+        template: label === 'repeat' ? s.template ?? '' : '', repeat: on && label === 'repeat', fail: s.fail === label ? `Could not change ${label}.` : '',
       };
     };
+    const repeat = s.repeat ?? (open.includes('repeat') ? '—' : s.template);
+    const values = {
+      status, plan: '', priority: empty ? 'Inbox' : 'Normal', context: 'work',
+      ...(empty ? {} : { start: 'Nov 27', due: 'Nov 28', remind: 'tomorrow 09:00', project: '会員サイト改修', 工程: 'レビュー', tags: '', parent: '#112 ログイン周りの不具合' }),
+      ...(repeat ? { repeat } : {}), ...(s.add && s.add !== 'repeat' ? { [s.add]: '' } : {}),
+    };
+    const monthly = s.repeat?.startsWith('Monthly') === true;
     return {
-      empty, filled: !empty,
-      fs: phone ? '14px' : '12px', rowH: phone ? '44px' : '32px', blockPad: phone ? '12px' : '6px',
+      addFail: s.addFail ?? '', empty, filled: !empty && !only, unsetShown: !only || only.includes('+'),
+      fs: phone ? '14px' : '12px', typeFs: phone ? '16px' : '12px', rowH: phone ? '44px' : '32px', blockPad: phone ? '12px' : '6px',
       segNone: seg(empty), segToday: seg(!empty), segOff: seg(false),
-      rows: empty ? [row('status', status), row('plan'), row('priority', 'Inbox'), row('context', 'work')] : [
-        row('status', status), row('plan'), row('start', 'Nov 27'), row('due', 'Nov 28'), row('remind', 'tomorrow 09:00'), row('priority', 'Normal'),
-        row('project', '会員サイト改修'), failed ? { ...row('own fields'), label: '', failed: true, cols: '0 minmax(0, 1fr)' } : row('工程', 'レビュー'), row('context', 'work'), row('tags'), row('parent', '#112 ログイン周りの不具合'),
-      ],
-      tagList: ['backend', 'auth'].map((name) => ({ name, href: '#tasks-tag-' + name, act: 'Remove ' + name })),
+      rows: ORDER.filter((label) => label in values && (!only || only.includes(label))).map((label) => (failed && label === '工程' ? { ...row('own fields'), label: '', failed: true, cols: '0 minmax(0, 1fr)' } : row(label, values[label]))),
+      tagList: (s.add === 'tags' ? [] : ['backend', 'auth']).map((name) => ({ name, href: '#tasks-tag-' + name, act: 'Remove ' + name })),
       corner: `flex: none; width: 36px; height: ${phone ? '44px' : '32px'}; margin-right: -10px; padding: 0; display: flex; align-items: center; justify-content: center; border: 0; background: transparent; color: #71717a`,
       times: [
         { at: 'Nov 25 09:00–10:30', length: '1h30m', act: 'Delete time block Nov 25 09:00–10:30' },
         { at: 'Nov 26 14:00–14:45', length: '45m manual', act: 'Delete time block Nov 26 14:00–14:45' },
       ],
-      unset: (empty ? ['start', 'due', 'remind', 'project', 'tags', 'parent', 'repeat'] : failed ? ['repeat'] : ['リリース枠', 'repeat']).map((text) => ({ text, act: 'Set ' + text, line: line(open.includes(text)), color: open.includes(text) ? '#fafafa' : '#71717a' })),
-      openRepeat: open.includes('repeat'), repeatAt: phone ? 'bottom: 100%' : 'top: 100%',
-      days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'].map((name) => {
+      unset: (empty ? ['start', 'due', 'remind', 'project', 'tags', 'parent', 'repeat'] : failed ? ['repeat'] : ['リリース枠', 'repeat']).filter((text) => !(text in values)).map((text) => ({ text, act: 'Set ' + text })),
+      rule: monthly ? { name: 'Monthly', unit: 'month', monthly, weekly: false, next: 'Dec 15' } : { name: 'Weekly', unit: 'week', monthly, weekly: true, next: 'Nov 30' },
+      days: DAYS.map((name) => {
         const on = name === 'Monday' || name === 'Wednesday';
         return { name, letter: name[0], on, edge: on ? '#71717a' : '#2a2a2a', bg: on ? '#1f1f1f' : 'transparent', color: on ? '#fafafa' : '#a1a1aa' };
       }),
+      linkH: phone ? '44px' : '24px',
     };
   }
 }

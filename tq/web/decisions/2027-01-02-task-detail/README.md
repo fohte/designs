@@ -30,7 +30,7 @@
 
 - スマホのタブは overview、steps、links、activity。PC は steps と activity を本文に、属性と links を右に置く。
 - steps はチェックリストと subtask。残りの項目だけを太字にし、子の項目は縦線でつなぐ。スマホでは名前を上に置く。
-- links は waiting、github、pages、blocks、mentions の順で固定し、同じ種類の中は新しい順に並べる。page と関連タスクは 3 件まで出し、残りは `show n more` で開く。
+- links は waiting、github、pages、blocks、mentions の順で固定し、同じ種類の中は新しい順に並べる。page は 3 件まで、関連タスクは blocks と mentions を合わせて 3 件まで出す。残りはそれぞれの最後の `show n more` で開き、同じ場所の `show less` で 3 件に戻す。
 - waiting には待ち、blocker、返事待ちの PR を入れ、名前とタイトルを白い太字にする。
 - activity は先頭に session を置く。
 - 空の種類と空の属性は出さず、追加は `+` の 1 行にまとめる。

@@ -13,13 +13,13 @@
 body{margin:0}
 </style>
 </helmet>
-<div style="width: 1240px; height: 1410px; box-sizing: border-box; overflow: hidden; display: grid; grid-template-columns: 768px 358px; gap: 32px 50px; align-content: start; padding: 32px; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', sans-serif">
+<div style="width: 1240px; height: 1464px; box-sizing: border-box; overflow: hidden; display: grid; grid-template-columns: 768px 358px; gap: 32px 50px; align-content: start; padding: 32px; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', sans-serif">
 <sc-for list="{{names}}" as="n" hint-placeholder-count="6"><section><h2 style="{{label}}">{{n.name}}</h2><dc-import name="TaskDetailLists" part="{{n.part}}" variant="{{n.variant}}" state="{{n.state}}" save="failed" form="{{n.form}}" hint-size="100%,100px"></dc-import></section></sc-for>
 <sc-for list="{{adds}}" as="a" hint-placeholder-count="2"><section><h2 style="{{label}}">{{a.name}}</h2><dc-import name="TaskDetailAdd" fail="Could not add this blocker." form="{{a.form}}" hint-size="100%,60px"></dc-import></section></sc-for>
 <section style="grid-column: 1 / -1"><h2 style="{{label}}">MESSAGE UNDER THE ROW OR THE + LINE</h2><dl style="margin: 0; display: grid; grid-template-columns: 300px minmax(0, 1fr); font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 28px"><sc-for list="{{messages}}" as="m" hint-placeholder-count="16"><dt style="color: #71717a">{{m.act}}</dt><dd style="margin: 0; color: #ef4444">{{m.text}}</dd></sc-for></dl></section>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1240,"height":1410}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1240,"height":1464}}'>
 // A name or title stays open with what was typed; the checklist and session ones are renamed, the item is new.
 const NAMES = [
   ['CHECKLIST NAME', 'steps', 'desktop', 'rename'], ['CHECKLIST NAME · PHONE', 'steps', 'phone', 'rename'],
@@ -44,6 +44,8 @@ const MESSAGES = [
   ['delete… (item)', 'Could not delete this item.'],
   ['move (checklist)', 'Could not save this checklist.'],
   ['delete… (checklist)', 'Could not delete this checklist.'],
+  ['delete… (page)', 'Could not delete this page.'],
+  ['delete… (comment)', 'Could not delete this comment.'],
   ['delete (time)', 'Could not delete this time block.'],
 ];
 class Component extends DCLogic {

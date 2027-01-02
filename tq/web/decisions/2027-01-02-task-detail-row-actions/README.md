@@ -15,7 +15,7 @@
 - タスクの blocker: `remove blocker`。
 - GitHub の blocker: `Notify on` の 4 つと `remove blocker`。`until reply` の待ちが付いていれば、先頭に待ちの `edit` を入れる。待ちをやめるときは、行の `until closed` に切り替える。
 - GitHub のリンク: `Notify on` の 4 つと `unlink`。返事を待っている PR には、待ちの `edit` と `delete…` も入れる。
-- page: `edit` と `delete…`。行を押すと、中で開かずに page の画面へ移る。
+- page: `edit` と `delete…`。行を押すと、中で開かずに page の画面へ移り、読む状態で開く。`edit` でも同じ画面へ移り、Markdown は編集中、HTML は `Source` で開く。
 - チェックリスト: `rename`、`move up`、`move down`、`delete…`。名前がなければ `rename` を `add name` にし、件数の横に `···` を置く。スマホでは、そのために件数の行を足す。
 - session: `rename`。開くボタンは `···` の左に残す。
 - subtask: 行に `···` は付けない。既存のタスクは `+` の行の `existing task` から足す。

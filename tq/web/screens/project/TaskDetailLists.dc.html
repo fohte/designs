@@ -193,7 +193,7 @@ class Component extends DCLogic {
     // Each list is fetched on its own, so one can be missing while the rest is drawn.
     const missing = (name) => (state === 'loading' ? { loading: true } : { broken: `Could not load ${name}.` });
     const waits = state === 'loading' || state === 'failed';
-    const unloaded = (g) => (waits && (g.name === 'pages' || g.name === 'sessions') ? { ...g, rows: [], ...missing(g.name) } : g);
+    const unloaded = (g) => (waits && g.name === 'sessions' ? { ...g, rows: [], ...missing(g.name) } : g);
     if (waits && part === 'steps') source = [{ name: '', rows: [], bare: true, ...missing('steps') }];
     if (waits && part === 'log') source = [...source, { name: '', rows: [], bare: true, ...missing('activity') }];
     return {

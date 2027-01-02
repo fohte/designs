@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Names that were not saved, and messages under a row</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1240px; height: 810px; box-sizing: border-box; overflow: hidden; display: grid; grid-template-columns: 768px 358px; gap: 32px 50px; align-content: start; padding: 32px; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', sans-serif">
+<sc-for list="{{names}}" as="n" hint-placeholder-count="4"><section><h2 style="{{label}}">{{n.name}}</h2><dc-import name="TaskDetailLists" part="{{n.part}}" variant="rename" save="failed" form="{{n.form}}" hint-size="100%,100px"></dc-import></section></sc-for>
+<section style="grid-column: 1 / -1"><h2 style="{{label}}">MESSAGE UNDER THE ROW</h2><dl style="margin: 0; display: grid; grid-template-columns: 300px minmax(0, 1fr); font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 28px"><sc-for list="{{messages}}" as="m" hint-placeholder-count="11"><dt style="color: #71717a">{{m.act}}</dt><dd style="margin: 0; color: #ef4444">{{m.text}}</dd></sc-for></dl></section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1240,"height":810}}'>
+const NAMES = [
+  ['CHECKLIST NAME', 'steps', 'desktop'], ['CHECKLIST NAME · PHONE', 'steps', 'phone'],
+  ['SESSION NAME', 'log', 'desktop'], ['SESSION NAME · PHONE', 'log', 'phone'],
+];
+const MESSAGES = [
+  ['resolve', 'Could not resolve this wait.'],
+  ['acknowledge', 'Could not acknowledge this wait.'],
+  ['until closed / until reply', 'Could not change this wait.'],
+  ['delete… (wait)', 'Could not delete this wait.'],
+  ['remove blocker', 'Could not remove this blocker.'],
+  ['unlink', 'Could not unlink web#198.'],
+  ['notify on', 'Could not change notifications.'],
+  ['check, move (item)', 'Could not save this item.'],
+  ['delete… (item)', 'Could not delete this item.'],
+  ['move (checklist)', 'Could not save this checklist.'],
+  ['delete… (checklist)', 'Could not delete this checklist.'],
+];
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      names: NAMES.map(([name, part, form]) => ({ name, part, form })),
+      messages: MESSAGES.map(([act, text]) => ({ act, text })),
+      label: "margin: 0 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 10px; line-height: 14px; font-weight: 400; letter-spacing: 0.1em; color: #52525b",
+    };
+  }
+}
+</script>
+</body>
+</html>

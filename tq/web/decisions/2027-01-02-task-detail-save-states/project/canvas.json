@@ -1,0 +1,261 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2027-01-02T00:00:00Z"
+  },
+  "title": "tq 保存と操作の失敗",
+  "launch": {
+    "view": "canvas",
+    "page": "options"
+  },
+  "designSystems": [
+    {
+      "title": "tq",
+      "namespace": "tq",
+      "artifact": "tq/web/design-system",
+      "version": null,
+      "copiedAt": "2026-11-27T17:48:15Z"
+    },
+    {
+      "title": "@fohte/ui",
+      "namespace": "fohteui",
+      "artifact": "ui/design-system",
+      "version": null,
+      "copiedAt": "2026-11-27T17:48:15Z"
+    }
+  ],
+  "pages": [
+    {
+      "id": "options",
+      "name": "案"
+    },
+    {
+      "id": "parts",
+      "name": "部品"
+    }
+  ],
+  "notes": {},
+  "boards": {
+    "Place.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "その場に出す (PC)",
+      "page": "options"
+    },
+    "PlacePhone.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "その場に出す (スマホの編集)",
+      "page": "options"
+    },
+    "PlacePhoneLinks.dc.html": {
+      "x": 1990,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "その場に出す (スマホの links)",
+      "page": "options"
+    },
+    "Notice.dc.html": {
+      "x": 0,
+      "y": 1020,
+      "w": 1440,
+      "h": 900,
+      "title": "画面の下の通知に出す (PC)",
+      "page": "options"
+    },
+    "NoticePhone.dc.html": {
+      "x": 1520,
+      "y": 1020,
+      "w": 390,
+      "h": 844,
+      "title": "画面の下の通知に出す (スマホの編集)",
+      "page": "options"
+    },
+    "NoticePhoneLinks.dc.html": {
+      "x": 1990,
+      "y": 1020,
+      "w": 390,
+      "h": 844,
+      "title": "画面の下の通知に出す (スマホの links)",
+      "page": "options"
+    },
+    "task-detail-save-states-current.dc.html": {
+      "x": 0,
+      "y": 2040,
+      "w": 1440,
+      "h": 900,
+      "title": "いまのまま (PC)",
+      "page": "options"
+    },
+    "NowPhone.dc.html": {
+      "x": 1520,
+      "y": 2040,
+      "w": 390,
+      "h": 844,
+      "title": "いまのまま (スマホの編集)",
+      "page": "options"
+    },
+    "NowPhoneLinks.dc.html": {
+      "x": 1990,
+      "y": 2040,
+      "w": 390,
+      "h": 844,
+      "title": "いまのまま (スマホの links)",
+      "page": "options"
+    },
+    "Pin.dc.html": {
+      "x": 0,
+      "y": 3060,
+      "w": 1100,
+      "h": 700,
+      "title": "長い説明での done の置き場所",
+      "page": "options",
+      "is_interactive": true,
+      "expand": "fill"
+    },
+    "TaskDetail.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 1560,
+      "title": "タスク詳細",
+      "page": "parts"
+    },
+    "TaskDetailPhone.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "タスク詳細 (スマホ)",
+      "page": "parts"
+    },
+    "TaskDetailBar.dc.html": {
+      "x": 1990,
+      "y": 0,
+      "w": 390,
+      "h": 48,
+      "title": "上のバー",
+      "page": "parts"
+    },
+    "TaskDetailTitle.dc.html": {
+      "x": 1990,
+      "y": 130,
+      "w": 768,
+      "h": 40,
+      "title": "タイトル",
+      "page": "parts"
+    },
+    "TaskDetailBody.dc.html": {
+      "x": 1990,
+      "y": 250,
+      "w": 744,
+      "h": 154,
+      "title": "説明",
+      "page": "parts"
+    },
+    "TaskDetailFields.dc.html": {
+      "x": 1990,
+      "y": 480,
+      "w": 320,
+      "h": 463,
+      "title": "details",
+      "page": "parts"
+    },
+    "TaskDetailLists.dc.html": {
+      "x": 2390,
+      "y": 480,
+      "w": 320,
+      "h": 741,
+      "title": "一覧の行",
+      "page": "parts"
+    },
+    "TaskDetailMenu.dc.html": {
+      "x": 2790,
+      "y": 480,
+      "w": 176,
+      "h": 225,
+      "title": "メニュー",
+      "page": "parts"
+    },
+    "TaskDetailAdd.dc.html": {
+      "x": 2790,
+      "y": 790,
+      "w": 320,
+      "h": 40,
+      "title": "追加の行",
+      "page": "parts"
+    },
+    "TaskDetailSaveState.dc.html": {
+      "x": 2790,
+      "y": 910,
+      "w": 130,
+      "h": 40,
+      "title": "保存の状態",
+      "page": "parts"
+    },
+    "FailNotice.dc.html": {
+      "x": 2790,
+      "y": 1030,
+      "w": 448,
+      "h": 84,
+      "title": "失敗の通知",
+      "page": "parts"
+    },
+    "Nav.dc.html": {
+      "x": 3320,
+      "y": 0,
+      "w": 200,
+      "h": 900,
+      "title": "Nav",
+      "page": "parts"
+    },
+    "StatusLine.dc.html": {
+      "x": 0,
+      "y": 1620,
+      "w": 1240,
+      "h": 40,
+      "title": "StatusLine",
+      "page": "parts"
+    },
+    "TabBar.dc.html": {
+      "x": 1520,
+      "y": 940,
+      "w": 390,
+      "h": 53,
+      "title": "TabBar",
+      "page": "parts"
+    }
+  },
+  "order": [
+    "Place.dc.html",
+    "PlacePhone.dc.html",
+    "PlacePhoneLinks.dc.html",
+    "Notice.dc.html",
+    "NoticePhone.dc.html",
+    "NoticePhoneLinks.dc.html",
+    "task-detail-save-states-current.dc.html",
+    "NowPhone.dc.html",
+    "NowPhoneLinks.dc.html",
+    "Pin.dc.html",
+    "TaskDetail.dc.html",
+    "TaskDetailPhone.dc.html",
+    "TaskDetailBar.dc.html",
+    "TaskDetailTitle.dc.html",
+    "TaskDetailBody.dc.html",
+    "TaskDetailFields.dc.html",
+    "TaskDetailLists.dc.html",
+    "TaskDetailMenu.dc.html",
+    "TaskDetailAdd.dc.html",
+    "TaskDetailSaveState.dc.html",
+    "FailNotice.dc.html",
+    "Nav.dc.html",
+    "StatusLine.dc.html",
+    "TabBar.dc.html"
+  ]
+}

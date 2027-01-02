@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Task detail</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: {{w}}; height: {{h}}; overflow: hidden; display: flex; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', sans-serif">
+<div style="flex: none; width: 200px"><dc-import name="Nav" view="tasks" h="{{navH}}" hint-size="200px,{{h}}"></dc-import></div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<main style="position: relative; flex: 1; min-height: 0; overflow: hidden; padding: 0 40px">
+<sc-if value="{{pinned}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; top: 0; left: 40px; right: 40px; z-index: 6; display: grid; grid-template-columns: {{cols}}; column-gap: 40px; justify-content: space-between"><div style="height: 48px; box-sizing: border-box; margin: 0 -17px; padding: 0 17px; display: flex; align-items: center; gap: 4px; border-bottom: 1px solid #2a2a2a; background: #0a0a0a; color: #71717a; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 16px"><nav aria-label="Breadcrumb" style="flex: 1"><a href="#tasks" style="color: inherit; text-decoration: none">tasks</a> / <span style="color: #a1a1aa">#128</span></nav><div style="padding-right: 8px"><dc-import name="TaskDetailSaveState" state="{{save}}" form="desktop" hint-size="122px,28px"></dc-import></div><button type="button" style="height: 28px; padding: 0 10px; border: 1px solid #71717a; background: #1f1f1f; color: #fafafa; font: inherit; font-weight: 500">done</button></div></div></sc-if>
+<div style="margin-top: {{shift}}; display: grid; grid-template-columns: {{cols}}; column-gap: 40px; justify-content: space-between; align-items: start">
+<div style="min-width: 0">
+<div style="position: relative; min-height: 28px; display: flex; align-items: center; gap: 4px; color: #71717a; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 16px"><nav aria-label="Breadcrumb" style="flex: 1"><a href="#tasks" style="color: inherit; text-decoration: none">tasks</a> / <span style="color: #a1a1aa">#128</span></nav><sc-if value="{{editing}}" hint-placeholder-val="{{ false }}"><div style="padding-right: 8px"><dc-import name="TaskDetailSaveState" state="{{save}}" form="desktop" hint-size="122px,28px"></dc-import></div><button type="button" style="height: 28px; padding: 0 10px; border: 1px solid #71717a; background: #1f1f1f; color: #fafafa; font: inherit; font-weight: 500">done</button></sc-if><sc-if value="{{reading}}" hint-placeholder-val="{{ true }}"><button type="button" aria-label="Edit title and description" style="width: 28px; height: 28px; padding: 0; display: flex; align-items: center; justify-content: center; border: 0; background: transparent; color: #a1a1aa"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497zM15 5l4 4"></path></svg></button><button type="button" aria-label="Task actions" style="width: 28px; height: 28px; margin-right: -6px; padding: 0; display: flex; align-items: center; justify-content: center; border: 0; background: transparent; color: {{menuColor}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"></path></svg></button></sc-if>
+<sc-if value="{{menuTask}}" hint-placeholder-val="{{ false }}"><div role="menu" aria-label="Task actions" style="position: absolute; top: 30px; right: -6px; z-index: 5; min-width: 128px; box-sizing: border-box; padding: 4px; background: #141414; box-shadow: 0 0 0 1px rgba(250,250,250,0.1), 0 4px 12px rgba(0,0,0,0.5)"><dc-import name="TaskDetailMenu" kind="task" form="desktop" hint-size="100%,28px"></dc-import></div></sc-if></div>
+<div style="margin: 12px 0 16px -8px"><dc-import name="TaskDetailTitle" status="{{status}}" editing="{{editing}}" blank="{{blank}}" form="desktop" hint-size="100%,32px"></dc-import></div>
+<sc-if value="{{tabbed}}" hint-placeholder-val="{{ false }}"><div role="tablist" aria-label="Task" style="margin-bottom: 16px; display: flex; gap: 24px; border-bottom: 1px solid #2a2a2a"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="4"><button type="button" role="tab" aria-selected="{{t.on}}" style="height: 40px; margin-bottom: -1px; padding: 0; border: 0; border-bottom: 2px solid {{t.line}}; background: transparent; color: {{t.color}}; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 16px; white-space: nowrap">{{t.label}}<span style="padding-left: 6px; color: #71717a">{{t.count}}</span></button></sc-for></div></sc-if>
+<sc-if value="{{overview}}" hint-placeholder-val="{{ true }}"><div style="padding-left: 24px"><dc-import name="TaskDetailBody" desc="{{desc}}" form="desktop" hint-size="100%,172px"></dc-import></div>
+<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}"><div style="margin-top: 12px"><dc-import name="TaskDetailAdd" kinds="checklist, subtask, existing task, page, issue or PR, blocker" form="desktop" hint-size="100%,36px"></dc-import></div></sc-if></sc-if>
+<sc-if value="{{tabDetails}}" hint-placeholder-val="{{ false }}"><section style="{{section}}"><div style="padding-left: 24px; max-width: 400px"><dc-import name="TaskDetailFields" status="{{status}}" variant="{{fields}}" open="{{open}}" form="desktop" hint-size="100%,420px"></dc-import><div style="{{dates}}">opened Nov 2 by assistant-a, updated 3h ago</div></div></section></sc-if>
+<sc-if value="{{steps}}" hint-placeholder-val="{{ true }}"><section style="{{part}}"><sc-if value="{{columns}}" hint-placeholder-val="{{ true }}"><h3 style="{{heading}}">steps<span style="{{count}}">3/11</span></h3></sc-if><dc-import name="TaskDetailLists" part="steps" variant="{{variant}}" edit="{{edit}}" save="{{save}}" fail="{{fail}}" menu="{{menuItem}}" form="desktop" hint-size="100%,560px"></dc-import><dc-import name="TaskDetailAdd" kinds="checklist, subtask, existing task" form="desktop" hint-size="100%,36px"></dc-import></section></sc-if>
+<sc-if value="{{tabLinks}}" hint-placeholder-val="{{ false }}"><dc-import name="TaskDetailLists" part="links" variant="{{variant}}" fail="{{fail}}" form="desktop" hint-size="100%,620px"></dc-import><dc-import name="TaskDetailAdd" kinds="page, issue or PR, blocker" form="desktop" hint-size="100%,36px"></dc-import></sc-if>
+<sc-if value="{{activity}}" hint-placeholder-val="{{ true }}"><section style="{{part}}"><sc-if value="{{columns}}" hint-placeholder-val="{{ true }}"><h3 style="{{heading}}">activity</h3></sc-if><dc-import name="TaskDetailLists" part="log" variant="{{variant}}" edit="{{edit}}" save="{{save}}" form="desktop" hint-size="100%,420px"></dc-import></section></sc-if>
+</div>
+<sc-if value="{{columns}}" hint-placeholder-val="{{ true }}"><aside aria-label="Details" style="min-width: 0; padding-top: 28px">
+<h3 style="{{heading}}">details</h3><dc-import name="TaskDetailFields" status="{{status}}" variant="{{fields}}" open="{{open}}" form="desktop" hint-size="100%,420px"></dc-import><div style="{{dates}}">opened Nov 2 by assistant-a, updated 3h ago</div>
+<sc-if value="{{filled}}" hint-placeholder-val="{{ true }}"><section style="{{section}}"><h3 style="{{heading}}">links<span style="{{count}}">{{linkCount}}</span></h3><dc-import name="TaskDetailLists" part="links" variant="{{variant}}" fail="{{fail}}" form="desktop" hint-size="100%,760px"></dc-import><dc-import name="TaskDetailAdd" kinds="page, issue or PR, blocker" form="desktop" hint-size="100%,36px"></dc-import></section></sc-if>
+</aside></sc-if>
+</div>
+</main>
+<dc-import name="StatusLine" path="/tasks/128" hint-size="100%,24px"></dc-import>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["full","completed","duplicate","waiting","empty"],"default":"full"},"desc":{"editor":"enum","options":["filled","empty","long","mention"],"default":"filled"},"edit":{"editor":"enum","options":["none","text","details","comment","compose"],"default":"none"},"save":{"editor":"enum","options":["idle","saving","saved","failed"],"default":"saved"},"blank":{"editor":"boolean","default":false},"fail":{"editor":"enum","options":["none","row","list"],"default":"none"},"menu":{"editor":"enum","options":["none","task","checklist"],"default":"none"},"open":{"editor":"text","default":""},"height":{"editor":"int","default":1560},"scroll":{"editor":"int","default":0},"width":{"editor":"int","default":1440},"tab":{"editor":"enum","options":["overview","steps","links","activity"],"default":"overview"},"$preview":{"width":1440,"height":1560}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const variant = this.props.variant ?? 'full';
+    const empty = variant === 'empty';
+    const menu = this.props.menu ?? 'none';
+    const edit = this.props.edit ?? 'none';
+    const editing = edit === 'text' || this.props.desc === 'mention';
+    const h = Number(this.props.height ?? 1560);
+    const w = Number(this.props.width ?? 1440);
+    // 2 列に要る本文の幅 920px に、Nav の 200px と左右の余白 80px を足した幅
+    const columns = w >= 1200;
+    const tab = this.props.tab ?? 'overview';
+    const counts = empty ? {} : { steps: '3/11', links: variant === 'duplicate' ? '15' : '14', activity: '2' };
+    const section = 'margin-top: 20px; padding-top: 8px; border-top: 1px solid #1f1f1f';
+    return {
+      w: w + 'px', h: h + 'px', navH: h, shift: 20 - Number(this.props.scroll ?? 0) + 'px',
+      variant, empty, filled: !empty, fields: empty ? 'empty' : 'full',
+      status: variant === 'completed' || variant === 'duplicate' ? variant : 'todo',
+      save: this.props.save ?? 'saved', blank: this.props.blank === true, fail: this.props.fail ?? 'none',
+      pinned: editing && Number(this.props.scroll ?? 0) > 20,
+      edit, editing, reading: !editing,
+      desc: empty ? 'empty' : edit === 'text' && this.props.desc !== 'long' ? 'editing' : (this.props.desc ?? 'filled'),
+      linkCount: variant === 'duplicate' ? '15' : '14',
+      menuTask: menu === 'task', menuColor: menu === 'task' ? '#fafafa' : '#a1a1aa',
+      menuItem: menu === 'checklist' ? 'item' : 'none',
+      open: this.props.open ?? '',
+      columns, tabbed: !columns, cols: columns ? 'minmax(0, 768px) 320px' : 'minmax(0, 768px)',
+      overview: columns || tab === 'overview', tabDetails: !columns && tab === 'overview',
+      steps: !empty && (columns || tab === 'steps'), tabLinks: !columns && !empty && tab === 'links', activity: columns || tab === 'activity',
+      tabs: ['overview', 'steps', 'links', 'activity'].map((label) => ({
+        label, count: counts[label] ?? '', on: label === tab, line: label === tab ? '#fafafa' : 'transparent', color: label === tab ? '#fafafa' : '#a1a1aa',
+      })),
+      section, part: columns ? section : '',
+      dates: "padding-top: 12px; color: #71717a; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 18px",
+      heading: "min-height: 44px; margin: 0; display: flex; align-items: center; gap: 10px; color: #a1a1aa; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 20px; font-weight: 500",
+      count: 'font-weight: 400; color: #71717a',
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -23,6 +23,7 @@ body{margin:0}
 <li><span style="color: #fafafa">関連: <a href="#task-118" style="display: inline-flex; align-items: center; gap: 4px; vertical-align: middle; padding: 2px 6px; border: 1px solid #71717a; color: #fafafa; text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 10px; line-height: 14px"><span style="color: #71717a">#118</span><span style="max-width: 192px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">セッション期限を延ばす</span></a></span></li>
 </ul>
 <p style="margin: 0"><code style="padding: 1px 4px; background: #1f1f1f; font-family: 'IBM Plex Mono', monospace; font-size: 13px">returnTo</code> が OAuth のコールバックで落ちていそう。</p>
+<sc-if value="{{long}}" hint-placeholder-val="{{ false }}"><sc-for list="{{rest}}" as="p" hint-placeholder-count="13"><p style="margin: 0; font-weight: {{p.weight}}">{{p.text}}</p></sc-for></sc-if>
 </div></sc-if>
 <sc-if value="{{mention}}" hint-placeholder-val="{{ false }}">
 <div style="{{box}}">
@@ -33,7 +34,19 @@ body{margin:0}
 </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"desc":{"editor":"enum","options":["filled","empty","editing","mention"],"default":"filled"},"form":{"editor":"enum","options":["desktop","phone"],"default":"desktop"},"$preview":{"width":744,"height":154}}'>
+<script type="text/x-dc" data-dc-script data-props='{"desc":{"editor":"enum","options":["filled","empty","editing","long","mention"],"default":"filled"},"form":{"editor":"enum","options":["desktop","phone"],"default":"desktop"},"$preview":{"width":744,"height":154}}'>
+// Long enough to push the breadcrumb row off a 900px window.
+const LONG = [
+  '調べたこと', '未ログインで設定ページを開くと、ログイン画面へ移るときに returnTo を URL に付けている。ここまでは正しく動いている。',
+  'ログイン画面から OAuth の認可へ進むとき、state に入れているのは検証用の値だけで、returnTo は渡していない。戻ってきたときには失われている。',
+  'セッションが切れたまま保存を押した場合は、画面を移らずにログインの小さい窓を出すので、この問題は起きない。',
+  '直し方', 'state に検証用の値と returnTo をまとめて入れ、署名を付ける。コールバックで署名を確かめてから取り出す。',
+  '取り出した値は相対パスだけを許可する。外部ドメインや、// で始まる値が来たらトップへ移す。',
+  '保存先を Cookie にする案もあるが、複数のタブで同時にログインすると、あとから開いたタブの値で上書きされる。',
+  '確かめること', '設定ページ、検索結果、絞り込みの付いた一覧の 3 つから始め、クエリも含めて同じ URL に戻ることを見る。',
+  '別のタブでログインし直したとき、もとのタブの戻り先が変わらないことも見る。',
+  '残っている疑問', '認証ライブラリに returnTo を渡すオプションが入れば、state に自前で入れる処理は要らなくなる。入る時期を聞いている。',
+];
 class Component extends DCLogic {
   renderVals() {
     const desc = this.props.desc ?? 'filled';
@@ -41,7 +54,8 @@ class Component extends DCLogic {
     // The frame sits outside the text column, so the text keeps its left edge when editing starts.
     const frame = '; box-sizing: border-box; min-height: 96px; border: 1px solid #ef4444; ' + (phone ? 'margin: 0 -8px 0 -17px; padding: 16px 7px 16px 16px; font-size: 16px' : 'margin: 0 -17px; padding: 16px');
     return {
-      empty: desc === 'empty', mention: desc === 'mention', filled: desc === 'filled' || desc === 'editing',
+      empty: desc === 'empty', mention: desc === 'mention', filled: desc === 'filled' || desc === 'editing' || desc === 'long',
+      long: desc === 'long', rest: LONG.map((text) => ({ text, weight: text.length < 8 ? '700' : '400' })),
       box: 'display: flex; flex-direction: column; gap: 12px' + (desc === 'filled' ? '' : frame),
       popLeft: phone ? 'auto' : '180px', popRight: phone ? '0' : 'auto',
       found: [

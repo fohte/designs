@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>States of the task fields on a phone</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1560px; height: 2000px; box-sizing: border-box; overflow: hidden; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 40px; align-content: start; padding: 32px 16px; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', sans-serif">
+<sc-for list="{{states}}" as="s" hint-placeholder-count="20"><section style="{{s.style}}"><h2 style="{{label}}">{{s.name}}</h2><dc-import name="TaskDetailFields" variant="{{s.variant}}" state="{{s.state}}" only="{{s.only}}" form="phone" hint-size="100%,160px"></dc-import></section></sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1560,"height":2000}}'>
+const STATES = [
+  ['REPEAT', 'repeat', 'start,due,repeat,remind', 0],
+  ['REPEAT, FROM TEMPLATE', 'template', 'start,due,repeat,remind', 0],
+  ['REPEAT, EDIT', 'repeat-open', 'due,repeat', 250],
+  ['REPEAT, EDIT MONTHLY', 'repeat-monthly', 'due,repeat', 250],
+  ['DUE, TYPED', 'due-typed', 'due', 90],
+  ['DUE, NOT A DATE', 'due-unknown', 'due', 90],
+  ['REMIND, TYPED', 'remind-typed', 'remind', 90],
+  ['REMIND, NOT A DATE', 'remind-unknown', 'remind', 90],
+  ['PARENT, NOTHING TYPED', 'parent-empty', 'parent', 90],
+  ['PARENT, SEARCHING', 'parent-searching', 'parent', 90],
+  ['PARENT, NO MATCH', 'parent-none', 'parent', 90],
+  ['ADD PARENT', 'add-parent', 'status,plan,parent,priority,context,+', 60, 'empty'],
+  ['ADD START', 'add-start', 'status,plan,start,priority,context,+', 60, 'empty'],
+  ['ADD REPEAT', 'add-repeat', 'status,plan,repeat,priority,context,+', 110, 'empty'],
+  ['ADD REMIND', 'add-remind', 'status,plan,remind,priority,context,+', 60, 'empty'],
+  ['ADD PROJECT', 'add-project', 'status,plan,project,priority,context,+', 60, 'empty'],
+  ['ADD TAGS', 'add-tags', 'status,plan,tags,priority,context,+', 110, 'empty'],
+  ['ADD FIELD', 'add-field', 'project,工程,リリース枠,context,+', 60],
+  ['SAVE FAILED', 'fail', 'start,due,remind', 0],
+  ['ADD FAILED', 'add-fail', 'status,plan,priority,context,+', 0, 'empty'],
+];
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      states: STATES.map(([name, state, only, room, variant]) => ({ name, state, only, variant: variant ?? 'full', style: `padding-bottom: ${room}px` })),
+      label: "margin: 0 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 10px; line-height: 14px; font-weight: 400; letter-spacing: 0.1em; color: #52525b",
+    };
+  }
+}
+</script>
+</body>
+</html>

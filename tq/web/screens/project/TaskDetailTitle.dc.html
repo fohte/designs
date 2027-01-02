@@ -18,15 +18,18 @@ body{margin:0}
 <sc-if value="{{isTodo}}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20"></path></svg></sc-if>
 <sc-if value="{{isClosed}}" hint-placeholder-val="{{ false }}"><span style="width: 20px; height: 20px; border-radius: 50%; background: {{disc}}; color: #0a0a0a; display: grid; place-items: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{mark}}"></path></svg></span></sc-if>
 </button>
-<h1 style="margin: 0; font-size: {{fs}}; line-height: {{lh}}; font-weight: 700; text-wrap: pretty; word-break: auto-phrase; overflow-wrap: anywhere; box-shadow: {{line}}">ログイン後に元のページへ戻らない</h1>
+<h1 style="margin: 0; font-size: {{fs}}; line-height: {{lh}}; font-weight: 700; text-wrap: pretty; word-break: auto-phrase; overflow-wrap: anywhere; color: {{ink}}; box-shadow: {{line}}"><sc-if value="{{blank}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="display: inline-block; width: 1px; height: 0.9em; margin-right: -1px; vertical-align: -0.1em; background: #fafafa"></span></sc-if>ログイン後に元のページへ戻らない</h1>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"status":{"editor":"enum","options":["todo","completed","duplicate"],"default":"todo"},"editing":{"editor":"boolean","default":false},"form":{"editor":"enum","options":["desktop","phone"],"default":"desktop"},"$preview":{"width":768,"height":40}}'>
+<script type="text/x-dc" data-dc-script data-props='{"status":{"editor":"enum","options":["todo","completed","duplicate"],"default":"todo"},"editing":{"editor":"boolean","default":false},"blank":{"editor":"boolean","default":false},"form":{"editor":"enum","options":["desktop","phone"],"default":"desktop"},"$preview":{"width":768,"height":40}}'>
 class Component extends DCLogic {
   renderVals() {
     const status = this.props.status ?? 'todo';
     const wide = (this.props.form ?? 'desktop') === 'desktop';
+    // An emptied title shows, as its placeholder, the title it goes back to.
+    const blank = this.props.blank === true;
     return {
+      blank, ink: blank ? '#52525b' : '#fafafa',
       line: this.props.editing === true ? 'inset 0 -1px #ef4444' : 'none',
       isTodo: status === 'todo', isClosed: status !== 'todo',
       act: status === 'todo' ? 'Mark as completed' : 'Mark as todo',

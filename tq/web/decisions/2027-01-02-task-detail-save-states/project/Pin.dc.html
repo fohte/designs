@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Where done stays while a long description scrolls</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0;background:#0a0a0a}
+.ed{outline:none}
+.ed p{margin:0 0 12px}.ed p:last-child{margin-bottom:0}
+.mono{font-family:'JetBrains Mono','Hiragino Kaku Gothic ProN',monospace;font-size:12px;line-height:16px}
+.btn{height:28px;padding:0 10px;border:1px solid #71717a;background:#1f1f1f;color:#fafafa;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;cursor:pointer}
+.page{max-width:768px;padding:0 40px 80px}
+.crumb{min-height:48px;margin:0 -17px;padding:0 17px;display:flex;align-items:center;gap:12px;background:#0a0a0a;color:#71717a}
+@media (max-width:767px){.page{padding:0 16px 120px}.btn{height:36px;padding:0 14px}.crumb{position:sticky!important;top:0;z-index:5;margin:0 -16px;padding:0 12px 0 16px;border-bottom:1px solid #2a2a2a}.desc.on{margin:0 -8px 0 -17px!important;font-size:16px}}
+</style>
+</helmet>
+<div style="height: 100vh; display: flex; flex-direction: column; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', sans-serif; font-size: 14px; line-height: 24px">
+<div style="flex: none; display: flex; gap: 6px; padding: 6px 8px; background: #e4e4e7"><sc-for list="{{modes}}" as="m" hint-placeholder-count="2"><button type="button" aria-pressed="{{m.on}}" onClick="{{m.pick}}" style="flex: none; height: 32px; padding: 0 12px; border: 1px solid #a1a1aa; background: {{m.bg}}; color: {{m.color}}; font: 500 13px/16px 'Hiragino Kaku Gothic ProN', sans-serif; cursor: pointer">{{m.name}}</button></sc-for></div>
+<main ref="{{main}}" onScroll="{{scrolled}}" style="flex: 1; min-height: 0; overflow-y: auto"><div class="page">
+<div class="crumb mono" style="{{crumb}}"><span style="flex: 1">tasks / <span style="color: #a1a1aa">#128</span></span>
+<sc-if value="{{editing}}" hint-placeholder-val="{{ true }}"><span role="status">{{saved}}</span><button type="button" class="btn" onClick="{{done}}">done</button></sc-if>
+<sc-if value="{{reading}}" hint-placeholder-val="{{ false }}"><button type="button" aria-label="Edit" onClick="{{edit}}" style="width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border: 0; background: transparent; color: #a1a1aa; cursor: pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497zM15 5l4 4"></path></svg></button></sc-if></div>
+<h1 style="margin: 4px 0 16px 24px; font-size: 22px; line-height: 32px; font-weight: 700; box-shadow: {{line}}">ログイン後に元のページへ戻らない</h1>
+<div style="padding-left: 24px"><div ref="{{desc}}" class="{{descClass}}" role="textbox" aria-multiline="true" aria-label="Description" onInput="{{typed}}" onKeyDown="{{key}}" style="{{box}}"><sc-for list="{{text}}" as="p" hint-placeholder-count="20"><p>{{p}}</p></sc-for></div></div>
+<section style="margin-top: 20px; border-top: 1px solid #1f1f1f"><h3 class="mono" style="min-height: 44px; margin: 0; display: flex; align-items: center; color: #a1a1aa; font-weight: 500">steps</h3><sc-for list="{{steps}}" as="s" hint-placeholder-count="6"><div style="min-height: 36px; display: flex; align-items: center; gap: 9px; font-weight: 700"><span style="width: 14px; height: 14px; border: 1px solid #71717a"></span>{{s}}</div></sc-for></section>
+</div></main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1100,"height":700}}'>
+const MODES = [['pin', '上に固定する'], ['flow', '流れるままにする']];
+const PARTS = ['ログインし直すと、開いていたページではなく常にトップへ飛ばされる。', '未ログインで設定ページを開くと、ログイン画面へ移るときに returnTo を URL に付けている。ここまでは正しく動いている。', 'ログイン画面から OAuth の認可へ進むとき、state に入れているのは検証用の値だけで、returnTo は渡していない。戻ってきたときには失われている。', 'state に検証用の値と returnTo をまとめて入れ、署名を付ける。コールバックで署名を確かめてから取り出す。', '取り出した値は相対パスだけを許可する。外部ドメインで始まる値が来たらトップへ移す。', '設定ページ、検索結果、絞り込みの付いた一覧の 3 つから始め、クエリも含めて同じ URL に戻ることを見る。'];
+const TEXT = [...PARTS, ...PARTS.slice(1), ...PARTS.slice(1), ...PARTS.slice(1)];
+const STEPS = ['サーバー側の修正', 'E2E テストを追加する', 'Cookie の属性を見直す', 'ステージングで確認する', '影響範囲を洗い出す', '告知文を書く'];
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { mode: 'pin', editing: true, saved: 'saves as you type', moved: false };
+    this.desc = (el) => { this.el = el; if (el) el.contentEditable = String(this.state.editing); };
+    this.main = (el) => { this.view = el; };
+  }
+  componentWillUnmount() { clearTimeout(this.timer); }
+  set(editing) { this.el.contentEditable = String(editing); this.setState({ editing, saved: 'saves as you type' }); }
+  renderVals() {
+    const { mode, editing, saved, moved } = this.state;
+    const pin = mode === 'pin' && editing;
+    return {
+      modes: MODES.map(([id, name]) => ({ name, on: id === mode, bg: id === mode ? '#18181b' : '#fafafa', color: id === mode ? '#fafafa' : '#18181b', pick: () => { this.set(true); this.setState({ mode: id }); } })),
+      main: this.main, desc: this.desc, text: TEXT, steps: STEPS, editing, reading: !editing, saved,
+      scrolled: (e) => { const m = e.currentTarget.scrollTop > 0; if (m !== moved) this.setState({ moved: m }); },
+      crumb: pin ? `position: sticky; top: 0; z-index: 5; box-shadow: ${moved ? '0 1px #2a2a2a' : 'none'}` : '',
+      line: editing ? 'inset 0 -1px #ef4444' : 'none', descClass: editing ? 'ed desc on' : 'ed desc',
+      box: editing ? 'margin: 0 -17px; padding: 16px; border: 1px solid #ef4444' : '',
+      edit: () => { this.set(true); this.el.focus({ preventScroll: true }); }, done: () => this.set(false),
+      key: (e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); this.set(false); } },
+      typed: () => { clearTimeout(this.timer); this.setState({ saved: 'saving…' }); this.timer = setTimeout(() => this.setState({ saved: 'saved' }), 1000); },
+    };
+  }
+}
+</script>
+</body>
+</html>

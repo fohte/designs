@@ -16,12 +16,14 @@ body{margin:0}
 <div style="background: #0a0a0a; width: 100%; display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: start; color: #71717a; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 16px">
 <span aria-hidden="true" style="height: {{h}}; display: flex; align-items: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5v14"></path></svg></span>
 <div style="display: flex; flex-wrap: wrap; gap: 0 20px"><sc-for list="{{kinds}}" as="k" hint-placeholder-count="3"><button type="button" aria-label="{{k.act}}" style="min-height: {{h}}; padding: 0; border: 0; background: transparent; color: inherit; font: inherit">{{k.text}}</button></sc-for></div>
+<sc-if value="{{fail}}" hint-placeholder-val="{{ false }}"><span role="alert" style="grid-column: 2; padding-bottom: 8px; color: #ef4444">{{fail}}</span></sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"kinds":{"editor":"text","default":"page, issue or PR, blocker"},"form":{"editor":"enum","options":["desktop","phone"],"default":"desktop"},"$preview":{"width":320,"height":40}}'>
+<script type="text/x-dc" data-dc-script data-props='{"kinds":{"editor":"text","default":"page, issue or PR, blocker"},"fail":{"editor":"text","default":""},"form":{"editor":"enum","options":["desktop","phone"],"default":"desktop"},"$preview":{"width":320,"height":40}}'>
 class Component extends DCLogic {
   renderVals() {
     return {
+      fail: this.props.fail ?? '',
       h: this.props.form === 'phone' ? '44px' : '36px',
       kinds: (this.props.kinds ?? 'page, issue or PR, blocker').split(', ').map((text) => ({ text, act: 'Add ' + text })),
     };

@@ -24,7 +24,7 @@ body{margin:0}
 <div style="padding: 16px 0 16px 24px"><dc-import name="TaskDetailBody" desc="{{desc}}" form="phone" hint-size="100%,220px"></dc-import></div>
 <div style="margin: 0 -16px; padding: 8px 16px 0 40px; border-top: 1px solid #1f1f1f"><dc-import name="TaskDetailFields" status="{{status}}" variant="{{fields}}" open="{{open}}" state="{{field}}" form="phone" hint-size="100%,600px"></dc-import><div style="padding: 12px 0; color: #71717a; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 16px">opened Nov 2 by assistant-a, updated 3h ago</div></div>
 </sc-if>
-<sc-if value="{{listed}}" hint-placeholder-val="{{ false }}"><div style="padding-top: 16px"><dc-import name="TaskDetailLists" part="{{part}}" variant="{{variant}}" edit="{{edit}}" save="{{save}}" fail="{{fail}}" form="phone" hint-size="100%,760px"></dc-import></div></sc-if>
+<sc-if value="{{listed}}" hint-placeholder-val="{{ false }}"><div style="padding-top: 16px"><dc-import name="TaskDetailLists" part="{{part}}" variant="{{variant}}" edit="{{edit}}" save="{{save}}" fail="{{fail}}" state="{{state}}" form="phone" hint-size="100%,760px"></dc-import></div></sc-if>
 <sc-if value="{{adds}}" hint-placeholder-val="{{ false }}"><div style="margin-top: 8px"><dc-import name="TaskDetailAdd" kinds="{{adds}}" form="phone" hint-size="100%,44px"></dc-import></div></sc-if>
 </div>
 </div>
@@ -35,7 +35,7 @@ body{margin:0}
 <sc-if value="{{sheetOpen}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; z-index: 10; display: flex; flex-direction: column; justify-content: flex-end; background: rgba(0,0,0,0.4)"><div role="menu" aria-label="{{sheetLabel}}" style="border-top: 1px solid #2a2a2a; background: #141414"><div aria-hidden="true" style="width: 32px; height: 2px; margin: 8px auto; background: #3f3f46"></div><dc-import name="TaskDetailMenu" kind="{{sheet}}" form="phone" hint-size="100%,352px"></dc-import></div></div></sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"tab":{"editor":"enum","options":["overview","steps","links","activity"],"default":"overview"},"variant":{"editor":"enum","options":["full","completed","duplicate","waiting","empty"],"default":"full"},"desc":{"editor":"enum","options":["filled","empty","mention"],"default":"filled"},"edit":{"editor":"enum","options":["none","text","details","comment","compose"],"default":"none"},"save":{"editor":"enum","options":["idle","saving","saved","failed"],"default":"saved"},"blank":{"editor":"boolean","default":false},"fail":{"editor":"boolean","default":false},"open":{"editor":"text","default":""},"field":{"editor":"text","default":"none"},"sheet":{"editor":"enum","options":["none","task","item","unnamed","github"],"default":"none"},"height":{"editor":"int","default":844},"scroll":{"editor":"int","default":0},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"tab":{"editor":"enum","options":["overview","steps","links","activity"],"default":"overview"},"variant":{"editor":"enum","options":["full","completed","duplicate","waiting","empty"],"default":"full"},"desc":{"editor":"enum","options":["filled","empty","mention"],"default":"filled"},"edit":{"editor":"enum","options":["none","text","details","comment","compose"],"default":"none"},"state":{"editor":"text","default":"none"},"save":{"editor":"enum","options":["idle","saving","saved","failed"],"default":"saved"},"blank":{"editor":"boolean","default":false},"fail":{"editor":"boolean","default":false},"open":{"editor":"text","default":""},"field":{"editor":"text","default":"none"},"sheet":{"editor":"enum","options":["none","task","item","unnamed","github"],"default":"none"},"height":{"editor":"int","default":844},"scroll":{"editor":"int","default":0},"$preview":{"width":390,"height":844}}'>
 const SHEETS = { task: 'Task actions', item: 'Item actions', unnamed: 'Checklist actions', github: 'Link actions' };
 const ADDS = { steps: 'checklist, subtask, existing task', links: 'page, issue or PR, blocker' };
 class Component extends DCLogic {
@@ -50,14 +50,16 @@ class Component extends DCLogic {
     const empty = variant === 'empty';
     const sheet = this.props.sheet ?? 'none';
     const edit = this.props.edit ?? 'none';
-    const counts = empty ? {} : { steps: '3/11', links: variant === 'duplicate' ? '15' : '14', activity: '2' };
+    // The counts come from the lists, so they wait for them.
+    const loaded = this.props.state !== 'loading' && this.props.state !== 'failed';
+    const counts = empty ? {} : { steps: loaded ? '3/11' : '', links: loaded ? (variant === 'duplicate' ? '15' : '14') : '', activity: loaded ? '2' : '' };
     return {
       h: (this.props.height ?? 844) + 'px', shift: -Number(this.props.scroll ?? 0) + 'px',
       main: (el) => { this.el = el; },
       onScroll: (e) => { const s = e.currentTarget.scrollTop + Number(this.props.scroll ?? 0) > 60; if (s !== this.state.stuck) this.setState({ stuck: s }); },
       stuck, variant, fields: empty ? 'empty' : 'full', field: this.props.field ?? 'none',
       status: variant === 'completed' || variant === 'duplicate' ? variant : 'todo',
-      save: this.props.save ?? 'saved', unsent: this.props.save === 'failed', blank: this.props.blank === true, fail: this.props.fail === true,
+      state: this.props.state ?? 'none', save: this.props.save ?? 'saved', unsent: this.props.save === 'failed', blank: this.props.blank === true, fail: this.props.fail === true,
       edit, editing: edit === 'text' || this.props.desc === 'mention',
       desc: empty ? 'empty' : edit === 'text' ? 'editing' : (this.props.desc ?? 'filled'), open: this.props.open ?? '',
       overview: tab === 'overview', listed: tab !== 'overview', composer: tab === 'activity' && edit !== 'compose', composing: tab === 'activity' && edit === 'compose', part: tab === 'activity' ? 'log' : tab, adds: ADDS[tab] ?? '',

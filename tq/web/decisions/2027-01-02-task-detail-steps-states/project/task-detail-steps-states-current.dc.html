@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>The same states in the app now</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0}
+h2{margin:0 0 12px;font:400 10px/14px 'JetBrains Mono',monospace;letter-spacing:.1em;color:#52525b}
+.m{font-family:'JetBrains Mono',monospace;font-size:12px;line-height:16px}
+.row{min-height:40px;display:flex;align-items:center;gap:8px}
+.box{width:14px;height:14px;border:1px solid #71717a}
+.chev{width:20px;text-align:center;color:#a1a1aa}
+</style>
+</helmet>
+<div style="width: 822px; height: 440px; box-sizing: border-box; overflow: hidden; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 48px; align-content: start; padding: 32px 16px; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', sans-serif; font-size: 14px; line-height: 20px">
+<section><h2>ADD ITEM / EDIT ITEM</h2><div class="row"><span class="chev"></span><span class="box"></span>ステージングで確認する</div><div class="row" style="padding-left: 50px; color: #71717a">Item title</div></section>
+<section><h2>SUBITEMS CLOSED, LOCKED</h2><div class="row"><span class="chev">▸</span><span class="box" style="opacity: 0.5"></span><span style="flex: 1">サーバー側の修正</span><span class="m" style="color: #52525b">1/2</span></div></section>
+<section><h2>NEW CHECKLIST</h2><div class="row" style="justify-content: space-between"><span style="color: #71717a">Checklist name</span><span class="m" style="color: #52525b">0/0</span></div><div class="row m" style="color: #71717a">+ add item</div></section>
+<section><h2>LOADING</h2><div class="row m" style="color: #71717a"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56"></path></svg>loading checklists...</div></section>
+<section><h2>FAILED</h2><div class="row m" style="color: #ef4444">Failed to load checklists.</div></section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":822,"height":440}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

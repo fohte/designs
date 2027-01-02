@@ -1,0 +1,277 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2027-01-02T00:00:00Z"
+  },
+  "title": "tq steps と activity の状態",
+  "launch": {
+    "view": "canvas",
+    "page": "options"
+  },
+  "designSystems": [
+    {
+      "title": "tq",
+      "namespace": "tq",
+      "artifact": "tq/web/design-system",
+      "version": null,
+      "copiedAt": "2026-11-27T17:48:15Z"
+    },
+    {
+      "title": "@fohte/ui",
+      "namespace": "fohteui",
+      "artifact": "ui/design-system",
+      "version": null,
+      "copiedAt": "2026-11-27T17:48:15Z"
+    }
+  ],
+  "pages": [
+    {
+      "id": "options",
+      "name": "案"
+    },
+    {
+      "id": "parts",
+      "name": "部品"
+    }
+  ],
+  "notes": {},
+  "boards": {
+    "Dim.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900,
+      "title": "薄い線にする (PC)",
+      "page": "options"
+    },
+    "DimPhone.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "薄い線にする (スマホ)",
+      "page": "options"
+    },
+    "Icon.dc.html": {
+      "x": 0,
+      "y": 1020,
+      "w": 1440,
+      "h": 900,
+      "title": "PR と subtask は状態の絵に置き換える (PC)",
+      "page": "options"
+    },
+    "IconPhone.dc.html": {
+      "x": 1520,
+      "y": 1020,
+      "w": 390,
+      "h": 844,
+      "title": "PR と subtask は状態の絵に置き換える (スマホ)",
+      "page": "options"
+    },
+    "task-detail-steps-states-current.dc.html": {
+      "x": 0,
+      "y": 2040,
+      "w": 822,
+      "h": 440,
+      "title": "いまのアプリの同じ状態",
+      "page": "options"
+    },
+    "Steps.dc.html": {
+      "x": 0,
+      "y": 2600,
+      "w": 1620,
+      "h": 1300,
+      "title": "追加と編集、開閉 (PC)",
+      "page": "options"
+    },
+    "StepsPhone.dc.html": {
+      "x": 1700,
+      "y": 2600,
+      "w": 822,
+      "h": 1740,
+      "title": "追加と編集、開閉 (スマホ)",
+      "page": "options"
+    },
+    "Failed.dc.html": {
+      "x": 0,
+      "y": 4460,
+      "w": 1440,
+      "h": 900,
+      "title": "読み込めないとき (PC)",
+      "page": "options"
+    },
+    "FailedPhone.dc.html": {
+      "x": 1520,
+      "y": 4460,
+      "w": 390,
+      "h": 844,
+      "title": "読み込めないとき (スマホ)",
+      "page": "options"
+    },
+    "Loading.dc.html": {
+      "x": 0,
+      "y": 5480,
+      "w": 1440,
+      "h": 900,
+      "title": "読み込み中 (PC)",
+      "page": "options"
+    },
+    "LoadingPhone.dc.html": {
+      "x": 1520,
+      "y": 5480,
+      "w": 390,
+      "h": 844,
+      "title": "読み込み中 (スマホ)",
+      "page": "options"
+    },
+    "Old.dc.html": {
+      "x": 0,
+      "y": 6500,
+      "w": 1440,
+      "h": 900,
+      "title": "年の違う日付 (PC)",
+      "page": "options"
+    },
+    "OldPhone.dc.html": {
+      "x": 1520,
+      "y": 6500,
+      "w": 390,
+      "h": 844,
+      "title": "年の違う日付 (スマホ)",
+      "page": "options"
+    },
+    "TaskDetail.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 1560,
+      "title": "タスク詳細",
+      "page": "parts"
+    },
+    "TaskDetailPhone.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "タスク詳細 (スマホ)",
+      "page": "parts"
+    },
+    "TaskDetailBar.dc.html": {
+      "x": 1990,
+      "y": 0,
+      "w": 390,
+      "h": 48,
+      "title": "上のバー",
+      "page": "parts"
+    },
+    "TaskDetailTitle.dc.html": {
+      "x": 1990,
+      "y": 130,
+      "w": 768,
+      "h": 40,
+      "title": "タイトル",
+      "page": "parts"
+    },
+    "TaskDetailBody.dc.html": {
+      "x": 1990,
+      "y": 250,
+      "w": 744,
+      "h": 154,
+      "title": "説明",
+      "page": "parts"
+    },
+    "TaskDetailFields.dc.html": {
+      "x": 1990,
+      "y": 480,
+      "w": 320,
+      "h": 463,
+      "title": "details",
+      "page": "parts"
+    },
+    "TaskDetailLists.dc.html": {
+      "x": 2390,
+      "y": 480,
+      "w": 320,
+      "h": 741,
+      "title": "一覧の行",
+      "page": "parts"
+    },
+    "TaskDetailMenu.dc.html": {
+      "x": 2790,
+      "y": 480,
+      "w": 176,
+      "h": 225,
+      "title": "メニュー",
+      "page": "parts"
+    },
+    "TaskDetailAdd.dc.html": {
+      "x": 2790,
+      "y": 790,
+      "w": 320,
+      "h": 40,
+      "title": "追加の行",
+      "page": "parts"
+    },
+    "TaskDetailSaveState.dc.html": {
+      "x": 2790,
+      "y": 910,
+      "w": 130,
+      "h": 40,
+      "title": "保存の状態",
+      "page": "parts"
+    },
+    "Nav.dc.html": {
+      "x": 3320,
+      "y": 0,
+      "w": 200,
+      "h": 900,
+      "title": "Nav",
+      "page": "parts"
+    },
+    "StatusLine.dc.html": {
+      "x": 0,
+      "y": 1620,
+      "w": 1240,
+      "h": 40,
+      "title": "StatusLine",
+      "page": "parts"
+    },
+    "TabBar.dc.html": {
+      "x": 1520,
+      "y": 940,
+      "w": 390,
+      "h": 53,
+      "title": "TabBar",
+      "page": "parts"
+    }
+  },
+  "order": [
+    "Dim.dc.html",
+    "DimPhone.dc.html",
+    "Icon.dc.html",
+    "IconPhone.dc.html",
+    "task-detail-steps-states-current.dc.html",
+    "Steps.dc.html",
+    "StepsPhone.dc.html",
+    "Failed.dc.html",
+    "FailedPhone.dc.html",
+    "Loading.dc.html",
+    "LoadingPhone.dc.html",
+    "Old.dc.html",
+    "OldPhone.dc.html",
+    "TaskDetail.dc.html",
+    "TaskDetailPhone.dc.html",
+    "TaskDetailBar.dc.html",
+    "TaskDetailTitle.dc.html",
+    "TaskDetailBody.dc.html",
+    "TaskDetailFields.dc.html",
+    "TaskDetailLists.dc.html",
+    "TaskDetailMenu.dc.html",
+    "TaskDetailAdd.dc.html",
+    "TaskDetailSaveState.dc.html",
+    "Nav.dc.html",
+    "StatusLine.dc.html",
+    "TabBar.dc.html"
+  ]
+}

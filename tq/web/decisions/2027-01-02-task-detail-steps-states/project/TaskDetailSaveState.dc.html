@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Save state beside done</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; background: transparent; font-family: 'JetBrains Mono', 'IBM Plex Mono', monospace; font-size: 12px; line-height: 16px; white-space: nowrap">
+<sc-if value="{{calm}}" hint-placeholder-val="{{ true }}"><span role="status" style="color: #71717a">{{text}}</span></sc-if>
+<sc-if value="{{failed}}" hint-placeholder-val="{{ false }}"><span role="alert" style="color: #ef4444">{{text}}</span></sc-if>
+<sc-if value="{{retry}}" hint-placeholder-val="{{ false }}"><button type="button" style="min-height: {{h}}; padding: 0; border: 0; background: transparent; color: #fafafa; font: inherit; text-decoration: underline; text-underline-offset: 4px">retry</button></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["idle","saving","saved","failed","unsent"],"default":"saved"},"form":{"editor":"enum","options":["desktop","phone"],"default":"desktop"},"$preview":{"width":130,"height":40}}'>
+const TEXT = { idle: 'saves as you type', saving: 'saving…', saved: 'saved', failed: 'not saved', unsent: 'not sent' };
+class Component extends DCLogic {
+  renderVals() {
+    const state = this.props.state ?? 'saved';
+    const failed = state === 'failed' || state === 'unsent';
+    // `comment` sends again by itself, so an unsent comment has no retry.
+    return { text: TEXT[state], calm: !failed, failed, retry: state === 'failed', h: this.props.form === 'phone' ? '36px' : '28px' };
+  }
+}
+</script>
+</body>
+</html>

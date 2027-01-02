@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Lists loading, failed and a date from last year on a phone</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 822px; height: 860px; box-sizing: border-box; overflow: hidden; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 48px; align-content: start; padding: 32px 16px; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', sans-serif">
+<sc-for list="{{states}}" as="s" hint-placeholder-count="9"><section><h2 style="{{label}}">{{s.name}}</h2><dc-import name="TaskDetailLists" part="{{s.part}}" state="{{s.state}}" pick="{{s.pick}}" edit="{{s.edit}}" form="phone" hint-size="100%,160px"></dc-import></section></sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":822,"height":860}}'>
+const STATES = [
+  ['STEPS LOADING', 'steps', 'loading', ''],
+  ['STEPS FAILED', 'steps', 'failed', ''],
+  ['PAGES LOADING', 'links', 'loading', '2'],
+  ['PAGES FAILED', 'links', 'failed', '2'],
+  ['SESSIONS LOADING', 'log', 'loading', '0'],
+  ['SESSIONS FAILED', 'log', 'failed', '0'],
+  ['ACTIVITY LOADING', 'log', 'loading', '1'],
+  ['ACTIVITY FAILED', 'log', 'failed', '1'],
+  ['ACTIVITY, LAST YEAR', 'log', 'old', 'none'],
+];
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      states: STATES.map(([name, part, state, pick]) => ({ name, part, state, pick, edit: 'none' })),
+      label: "margin: 0 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 10px; line-height: 14px; font-weight: 400; letter-spacing: 0.1em; color: #52525b",
+    };
+  }
+}
+</script>
+</body>
+</html>

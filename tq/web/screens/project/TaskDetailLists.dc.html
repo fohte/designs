@@ -21,12 +21,12 @@ body{margin:0}
 <sc-for list="{{g.rows}}" as="r" hint-placeholder-count="3">
 <div style="position: relative; display: flex; align-items: flex-start; opacity: {{r.fade}}">
 <sc-for list="{{r.guides}}" as="gd" hint-placeholder-count="0"><span aria-hidden="true" style="flex: none; align-self: stretch; width: {{gd.w}}; margin-left: 8px; border-left: 1px solid #2a2a2a"></span></sc-for>
-<sc-if value="{{r.check}}" hint-placeholder-val="{{ false }}"><button type="button" role="checkbox" aria-checked="{{r.on}}" aria-label="{{r.title}}" style="flex: none; width: 24px; height: {{rowH}}; padding: 0; display: flex; align-items: center; border: 0; background: transparent"><span style="width: 16px; height: 16px; display: flex; align-items: center; justify-content: center; border: 1px solid {{r.edge}}; color: #a1a1aa"><sc-if value="{{r.on}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></sc-if></span></button></sc-if>
+<sc-if value="{{r.check}}" hint-placeholder-val="{{ false }}"><button type="button" role="checkbox" aria-checked="{{r.on}}" aria-disabled="{{r.locked}}" aria-label="{{r.title}}" style="flex: none; width: 24px; height: {{rowH}}; padding: 0; display: flex; align-items: center; border: 0; background: transparent"><span style="width: 16px; height: 16px; display: flex; align-items: center; justify-content: center; border: 1px solid {{r.edge}}; color: #a1a1aa"><sc-if value="{{r.on}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></sc-if></span></button></sc-if>
 <sc-if value="{{r.icon}}" hint-placeholder-val="{{ true }}"><span style="flex: none; width: 24px; height: {{rowH}}; display: flex; align-items: center; color: {{r.tone}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="{{r.fill}}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{r.icon}}"></path></svg></span></sc-if>
 <div style="flex: 1; min-width: 0; padding: {{py}} 0; display: flex; flex-direction: column; gap: 2px">
-<sc-if value="{{r.typing}}" hint-placeholder-val="{{ false }}"><input type="text" aria-label="Session name" value="{{r.title}}" style="width: 100%; height: 24px; margin: -2px 0; box-sizing: border-box; padding: 0; border: 0; border-bottom: 1px solid #ef4444; outline: 0; background: transparent; color: #fafafa; font-family: inherit; font-size: {{typeFs}}"><sc-if value="{{failed}}" hint-placeholder-val="{{ false }}"><div style="padding-top: 2px"><dc-import name="TaskDetailSaveState" state="failed" form="{{form}}" hint-size="100%,28px"></dc-import></div></sc-if></sc-if><sc-if value="{{r.still}}" hint-placeholder-val="{{ true }}"><span style="{{r.titleStyle}}">{{r.title}}</span></sc-if>
+<sc-if value="{{r.typing}}" hint-placeholder-val="{{ false }}"><input type="text" aria-label="{{r.typeLabel}}" placeholder="{{r.hint}}" value="{{r.title}}" style="width: 100%; height: 24px; margin: -2px 0; box-sizing: border-box; padding: 0; border: 0; border-bottom: 1px solid #ef4444; outline: 0; background: transparent; color: #fafafa; font-family: inherit; font-size: {{typeFs}}; font-weight: {{r.weight}}"><sc-if value="{{failed}}" hint-placeholder-val="{{ false }}"><div style="padding-top: 2px"><dc-import name="TaskDetailSaveState" state="failed" form="{{form}}" hint-size="100%,28px"></dc-import></div></sc-if></sc-if><sc-if value="{{r.still}}" hint-placeholder-val="{{ true }}"><span style="{{r.titleStyle}}">{{r.title}}</span></sc-if>
 <sc-if value="{{r.sub}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; line-height: 18px; color: #71717a">{{r.sub}}</span></sc-if>
-<sc-if value="{{r.hasNote}}" hint-placeholder-val="{{ false }}"><div style="font-size: 12px; line-height: 18px; color: #71717a"><sc-for list="{{r.note}}" as="n" hint-placeholder-count="3"><div style="{{n.style}}">{{n.text}}</div></sc-for><button type="button" style="min-height: {{noteH}}; padding: 0; border: 0; background: transparent; color: #a1a1aa; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 16px">show more</button></div></sc-if>
+<sc-if value="{{r.hasNote}}" hint-placeholder-val="{{ false }}"><div style="font-size: 12px; line-height: 18px; color: #71717a"><sc-for list="{{r.note}}" as="n" hint-placeholder-count="3"><div style="{{n.style}}">{{n.text}}</div></sc-for><button type="button" style="min-height: {{noteH}}; padding: 0; border: 0; background: transparent; color: #a1a1aa; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 16px">{{r.noteMore}}</button></div></sc-if>
 <sc-if value="{{r.editing}}" hint-placeholder-val="{{ false }}"><div role="textbox" aria-multiline="true" aria-label="Details" style="{{frame}}"><sc-for list="{{r.draft}}" as="n" hint-placeholder-count="4"><div style="{{n.style}}">{{n.text}}</div></sc-for></div><div style="{{frameFoot}}"><div><dc-import name="TaskDetailSaveState" state="{{save}}" form="{{form}}" hint-size="122px,28px"></dc-import></div><button type="button" style="{{btn}}">done</button></div></sc-if>
 <sc-if value="{{r.hasMeta}}" hint-placeholder-val="{{ false }}"><span style="position: relative; display: flex; flex-wrap: wrap; gap: 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 18px"><sc-for list="{{r.meta}}" as="m" hint-placeholder-count="2"><span style="color: {{m.color}}">{{m.text}}</span></sc-for>
 <sc-if value="{{r.waitMenu}}" hint-placeholder-val="{{ false }}"><span role="listbox" aria-label="Wait mode" style="position: absolute; top: 100%; right: 0; z-index: 5; width: 144px; box-sizing: border-box; display: block; padding: 4px; background: #141414; box-shadow: 0 0 0 1px rgba(250,250,250,0.1), 0 4px 12px rgba(0,0,0,0.5); color: #fafafa; line-height: 16px"><span role="option" aria-selected="true" style="min-height: 28px; box-sizing: border-box; display: flex; align-items: center; gap: 6px; padding: 4px 6px; background: #1f1f1f"><span style="flex: 1">until closed</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span role="option" aria-selected="false" style="min-height: 28px; box-sizing: border-box; display: flex; align-items: center; padding: 4px 6px">until reply</span></span></sc-if></span></sc-if>
@@ -41,6 +41,8 @@ body{margin:0}
 <sc-if value="{{r.hasMenu}}" hint-placeholder-val="{{ false }}"><div role="menu" aria-label="{{r.more}}" style="position: absolute; top: {{rowH}}; right: -6px; z-index: 5; min-width: 176px; box-sizing: border-box; padding: 4px; background: #141414; box-shadow: 0 0 0 1px rgba(250,250,250,0.1), 0 4px 12px rgba(0,0,0,0.5)"><dc-import name="TaskDetailMenu" kind="{{r.menu}}" form="desktop" hint-size="100%,228px"></dc-import></div></sc-if>
 </div>
 </sc-for>
+<sc-if value="{{g.loading}}" hint-placeholder-val="{{ false }}"><p role="status" style="{{loadLine}}; color: #71717a">loading…</p></sc-if>
+<sc-if value="{{g.broken}}" hint-placeholder-val="{{ false }}"><p role="alert" style="{{loadLine}}; color: #a1a1aa">{{g.broken}}<button type="button" style="min-height: {{rowH}}; padding: 0; border: 0; background: transparent; color: #fafafa; font: inherit; text-decoration: underline; text-underline-offset: 4px">retry</button></p></sc-if>
 <sc-if value="{{g.foot}}" hint-placeholder-val="{{ false }}"><button type="button" style="min-height: {{rowH}}; width: 100%; padding: 0; border: 0; background: transparent; color: #71717a; text-align: left; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 16px"><span aria-hidden="true" style="display: inline-block; width: 24px">{{g.plus}}</span>{{g.foot}}</button></sc-if>
 </div>
 </section>
@@ -60,7 +62,7 @@ body{margin:0}
 <sc-if value="{{composing}}" hint-placeholder-val="{{ false }}"><div style="margin-top: 12px; border-top: 1px solid #2a2a2a; border-bottom: 1px solid #2a2a2a"><div style="display: flex; padding: 12px 0; line-height: 24px"><span aria-hidden="true" style="flex: none; width: 24px; color: #ef4444; font-family: 'JetBrains Mono', monospace; font-weight: 700">›</span><div role="textbox" aria-multiline="true" aria-label="Comment" style="flex: 1; min-width: 0; min-height: 96px; font-size: 16px">ステージングの Cookie に Secure が付いていません。リリース前に直します。</div></div><div style="display: flex; justify-content: flex-end; align-items: center; gap: 12px; padding-bottom: 10px"><sc-if value="{{failed}}" hint-placeholder-val="{{ false }}"><div><dc-import name="TaskDetailSaveState" state="unsent" form="{{form}}" hint-size="58px,16px"></dc-import></div></sc-if><button type="button" style="{{btn}}">comment</button></div></div></sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"part":{"editor":"enum","options":["steps","links","log"],"default":"links"},"variant":{"editor":"enum","options":["full","completed","duplicate","waiting","empty","replied","github","rename"],"default":"full"},"edit":{"editor":"enum","options":["none","details","comment","compose"],"default":"none"},"save":{"editor":"enum","options":["idle","saving","saved","failed"],"default":"saved"},"fail":{"editor":"boolean","default":false},"menu":{"editor":"enum","options":["none","item","github","wait"],"default":"none"},"form":{"editor":"enum","options":["desktop","phone"],"default":"desktop"},"$preview":{"width":320,"height":741}}'>
+<script type="text/x-dc" data-dc-script data-props='{"part":{"editor":"enum","options":["steps","links","log"],"default":"links"},"variant":{"editor":"enum","options":["full","completed","duplicate","waiting","empty","replied","github","rename"],"default":"full"},"edit":{"editor":"enum","options":["none","details","comment","compose"],"default":"none"},"state":{"editor":"enum","options":["none","add-item","add-subitem","edit-item","new-checklist","closed","more","loading","failed","old","unsaved-item"],"default":"none"},"pick":{"editor":"text","default":""},"save":{"editor":"enum","options":["idle","saving","saved","failed"],"default":"saved"},"fail":{"editor":"boolean","default":false},"menu":{"editor":"enum","options":["none","item","github","wait"],"default":"none"},"form":{"editor":"enum","options":["desktop","phone"],"default":"desktop"},"$preview":{"width":320,"height":741}}'>
 const I = {
   todo: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18',
   done: 'M20 6 9 17l-5-5',
@@ -147,6 +149,20 @@ const RENAME = {
   steps: [{ ...STEPS[1], name: 'リリース後', typing: true }],
   log: [{ name: 'sessions', rows: [{ ...SESSIONS[0].rows[0], typing: true }] }],
 };
+// An item that follows a PR or a task shows its state, because it cannot be ticked by hand.
+const KIND = { 'web#212': I.pr, '#131': I.todo };
+// What one action turns the steps into. Only one field is open at a time.
+const item = (title, depth, o) => ({ ...check(title, depth, o), typing: true, more: '' });
+const first = (edit) => [{ ...STEPS[0], rows: edit(STEPS[0].rows) }, ...STEPS.slice(1)];
+const STATES = {
+  'add-item': () => first((rows) => [...rows, item('', 0)]),
+  'add-subitem': () => first((rows) => [...rows.slice(0, 4), item('', 1), ...rows.slice(4)]),
+  'edit-item': () => first((rows) => rows.map((r) => (r.opens === 'item' ? { ...r, typing: true } : r))),
+  'new-checklist': () => [...STEPS.slice(0, 2), { name: '', count: '', plus: '+', foot: 'add item', rows: [item('', 0)] }, STEPS[2]],
+  closed: () => first((rows) => [{ ...rows[0], side: '1/2 ▸' }, ...rows.slice(4)]),
+  more: () => STEPS,
+  'unsaved-item': () => [{ ...STEPS[1], rows: [...STEPS[1].rows, item('公開日を知らせる', 0)] }],
+};
 const noteLine = ([text, kind]) => ({ text, style: kind === 'h' ? 'font-weight: 700' : 'display: list-item; margin-left: 16px; list-style: disc' });
 const log = (statusEvent) => [
   { name: 'assistant-a', text: 'created this task', at: 'Nov 2' },
@@ -165,14 +181,23 @@ class Component extends DCLogic {
     const empty = variant === 'empty';
     const rename = variant === 'rename';
     const edit = this.props.edit ?? 'none';
+    const state = this.props.state ?? 'none';
+    const pick = String(this.props.pick ?? '');
     const links = part === 'links';
     // Names go in a left column, except steps on a phone: checklist names are free text and need the full width.
     const column = !(phone && part === 'steps');
     const labelW = phone ? '72px' : links ? '76px' : '120px';
     const rowH = phone ? '40px' : '30px';
     const py = phone ? '10px' : '5px';
-    const source = rename ? RENAME[part] : links ? LINKS[variant] : empty ? [] : part === 'steps' ? STEPS : SESSIONS;
+    let source = rename ? RENAME[part] : links ? LINKS[variant] : empty ? [] : part === 'steps' ? (STATES[state] ? STATES[state]() : STEPS) : SESSIONS;
+    // Each list is fetched on its own, so one can be missing while the rest is drawn.
+    const missing = (name) => (state === 'loading' ? { loading: true } : { broken: `Could not load ${name}.` });
+    const waits = state === 'loading' || state === 'failed';
+    const unloaded = (g) => (waits && (g.name === 'pages' || g.name === 'sessions') ? { ...g, rows: [], ...missing(g.name) } : g);
+    if (waits && part === 'steps') source = [{ name: '', rows: [], bare: true, ...missing('steps') }];
+    if (waits && part === 'log') source = [...source, { name: '', rows: [], bare: true, ...missing('activity') }];
     return {
+      loadLine: `margin: 0; min-height: ${rowH}; display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 16px`,
       // A field under 16px makes iOS zoom in when it is focused.
       typeFs: phone ? '16px' : '14px',
       save: this.props.save ?? 'saved', failed: this.props.save === 'failed', form: phone ? 'phone' : 'desktop',
@@ -180,11 +205,12 @@ class Component extends DCLogic {
       frameFoot: "display: flex; justify-content: flex-end; align-items: center; gap: 12px; padding: 8px 0 6px; color: #71717a; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 16px",
       btn: `height: ${phone ? '36px; padding: 0 14px' : '28px; padding: 0 10px'}; border: 1px solid #71717a; background: #1f1f1f; color: #fafafa; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500`,
       noteH: phone ? '40px' : '24px', rowH, py, labelW, pull: phone ? '-10px' : '-5px',
-      groups: source.map((g, gi) => ({
-        name: g.name, count: g.count ?? '', typing: g.typing === true, still: g.typing !== true && g.name !== '', head: column || g.name !== '' || g.plus !== undefined, bar: g.bar ?? '', foot: g.foot ?? '', plus: g.plus ?? '',
+      groups: source.map(unloaded).filter((_, i) => pick === '' || String(i) === pick).map((g, gi) => ({
+        loading: g.loading === true, broken: g.broken ?? '',
+        name: g.name, count: g.count ?? '', typing: g.typing === true, still: g.typing !== true && g.name !== '', head: g.bare !== true && (column || g.name !== '' || g.plus !== undefined), bar: g.bar ?? '', foot: g.foot ?? '', plus: g.plus ?? '',
         more: g.plus ? 'Checklist actions' : '',
         // Without a name the count is beside the first item, so the button must not make its line taller.
-        moreAt: g.name ? '0 -10px 0 -4px' : column ? '-4px -10px -4px -4px' : '0 -10px 0 auto',
+        moreAt: !g.name && !g.count && column ? '-4px -4px -4px auto' : g.name ? '0 -10px 0 -4px' : column ? '-4px -10px -4px -4px' : '0 -10px 0 auto',
         barStyle: `flex: none; width: ${column ? '40px' : '64px'}; height: 2px; margin-left: ${column ? '0' : 'auto'}; background: #2a2a2a`,
         wrap: `${column ? 'display: flex; align-items: flex-start; ' : ''}padding: 4px 0; border-top: ${gi > 0 ? '1px solid #1f1f1f' : '0'}`,
         headStyle: column ? `flex: none; box-sizing: border-box; width: ${labelW}; padding: ${py} ${links ? 6 : 12}px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px` : 'min-height: 40px; display: flex; align-items: center; gap: 10px',
@@ -198,14 +224,17 @@ class Component extends DCLogic {
           const inline = phone && g.name === 'github';
           const meta = inline ? [] : (r.meta ?? []);
           const opened = r.opens !== undefined && r.opens === this.props.menu;
+          const locked = r.check === true && r.side !== undefined;
+          const more = state === 'more';
           const editing = r.edits !== undefined && r.edits === edit;
           return {
-            title: r.title, typing: r.typing === true, still: r.typing !== true, check: r.check === true, on, edge: on ? '#3f3f46' : MUTED,
-            icon: r.icon ?? '', tone: r.tone ?? SOFT, fill: r.fill ?? 'none',
+            title: r.title, typing: r.typing === true, still: r.typing !== true, typeLabel: r.check ? 'Item title' : 'Session name', hint: r.check ? 'Item title' : '', weight: strong ? '700' : '400',
+            check: r.check === true && !KIND[r.side], locked, on, edge: locked ? '#3f3f46' : on ? '#3f3f46' : MUTED,
+            icon: KIND[r.side] ?? r.icon ?? '', tone: r.tone ?? r.sideColor ?? SOFT, fill: r.fill ?? 'none',
             guides: Array.from({ length: depth }, () => ({ w: '15px' })),
             titleStyle: `color: ${on ? MUTED : strong ? '#fafafa' : '#d4d4d8'}; font-weight: ${strong ? '700' : '400'}; text-decoration: ${on ? 'line-through' : 'none'}; overflow-wrap: anywhere`,
             fade: r.dim ? '0.55' : '1', gap: r.more === '' && r.side !== undefined,
-            hasNote: r.note !== undefined && !editing, note: (r.note ?? []).slice(0, phone ? 2 : 3).map(noteLine), editing, draft: editing ? r.note.map(noteLine) : [],
+            hasNote: r.note !== undefined && !editing, noteMore: more ? 'show less' : 'show more', note: (r.note ?? []).slice(0, more ? 99 : phone ? 2 : 3).map(noteLine), editing, draft: editing ? r.note.map(noteLine) : [],
             sub: r.sub ?? '', meta, hasMeta: meta.length > 0, under: r.button ?? '', failed: this.props.fail === true ? (r.fails ?? '') : '',
             side: inline ? r.meta[0].text : (!phone && r.wide) || (r.side ?? ''), sideColor: r.sideColor ?? MUTED,
             act: r.act ?? '', slot: r.dim === true, more: r.more ?? 'More actions', moreColor: opened && r.opens !== 'wait' ? '#fafafa' : '#52525b',
@@ -213,10 +242,10 @@ class Component extends DCLogic {
           };
         }),
       })),
-      entries: part !== 'log' || empty || rename ? [] : log(variant === 'completed' || variant === 'duplicate' ? 'todo → completed' : 'completed → todo').map((e) => ({
+      entries: part !== 'log' || empty || rename || waits ? [] : log(variant === 'completed' || variant === 'duplicate' ? 'todo → completed' : 'completed → todo').map((e) => ({
         name: e.name, text: e.text, body: e.body ?? '',
         editing: e.body !== undefined && e.name === 'you' && edit === 'comment', still: e.body !== undefined && !(e.name === 'you' && edit === 'comment'), who: e.body ? '#fafafa' : MUTED, weight: e.body ? '700' : '400',
-        at: e.same ? ' ' : e.at,
+        at: e.same ? ' ' : state === 'old' && e.at === 'Nov 2' ? 'Nov 2, 2025' : e.at,
         wrap: `display: flex; padding: ${e.body ? '10px 0' : e.same ? '0 0 6px' : '6px 0'}; border-top: ${e.same ? '0' : '1px solid #1f1f1f'}`,
       })),
       noLog: part === 'log' && empty,

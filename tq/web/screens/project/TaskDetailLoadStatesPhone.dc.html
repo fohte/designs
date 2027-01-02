@@ -13,16 +13,14 @@
 body{margin:0}
 </style>
 </helmet>
-<div style="width: 822px; height: 860px; box-sizing: border-box; overflow: hidden; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 48px; align-content: start; padding: 32px 16px; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', sans-serif">
+<div style="width: 822px; height: 750px; box-sizing: border-box; overflow: hidden; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 48px; align-content: start; padding: 32px 16px; background: #0a0a0a; color: #fafafa; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', sans-serif">
 <sc-for list="{{states}}" as="s" hint-placeholder-count="9"><section><h2 style="{{label}}">{{s.name}}</h2><dc-import name="TaskDetailLists" part="{{s.part}}" state="{{s.state}}" pick="{{s.pick}}" edit="{{s.edit}}" form="phone" hint-size="100%,160px"></dc-import></section></sc-for>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":822,"height":860}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":822,"height":750}}'>
 const STATES = [
   ['STEPS LOADING', 'steps', 'loading', ''],
   ['STEPS FAILED', 'steps', 'failed', ''],
-  ['PAGES LOADING', 'links', 'loading', '2'],
-  ['PAGES FAILED', 'links', 'failed', '2'],
   ['SESSIONS LOADING', 'log', 'loading', '0'],
   ['SESSIONS FAILED', 'log', 'failed', '0'],
   ['ACTIVITY LOADING', 'log', 'loading', '1'],

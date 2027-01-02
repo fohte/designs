@@ -50,9 +50,7 @@ class Component extends DCLogic {
     const empty = variant === 'empty';
     const sheet = this.props.sheet ?? 'none';
     const edit = this.props.edit ?? 'none';
-    // The counts come from the lists, so they wait for them.
-    const loaded = this.props.state !== 'loading' && this.props.state !== 'failed';
-    const counts = empty ? {} : { steps: loaded ? '3/11' : '', links: loaded ? (variant === 'duplicate' ? '15' : '14') : '', activity: loaded ? '2' : '' };
+    const counts = empty ? {} : { steps: '3/11', links: variant === 'duplicate' ? '15' : '14', activity: '2' };
     return {
       h: (this.props.height ?? 844) + 'px', shift: -Number(this.props.scroll ?? 0) + 'px',
       main: (el) => { this.el = el; },

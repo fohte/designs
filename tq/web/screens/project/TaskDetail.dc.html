@@ -54,9 +54,7 @@ class Component extends DCLogic {
     // 2 列に要る本文の幅 920px に、Nav の 200px と左右の余白 80px を足した幅
     const columns = w >= 1200;
     const tab = this.props.tab ?? 'overview';
-    // The counts come from the lists, so they wait for them.
-    const loaded = this.props.state !== 'loading' && this.props.state !== 'failed';
-    const counts = empty ? {} : { steps: loaded ? '3/11' : '', links: loaded ? (variant === 'duplicate' ? '15' : '14') : '', activity: loaded ? '2' : '' };
+    const counts = empty ? {} : { steps: '3/11', links: variant === 'duplicate' ? '15' : '14', activity: '2' };
     const section = 'margin-top: 20px; padding-top: 8px; border-top: 1px solid #1f1f1f';
     return {
       w: w + 'px', h: h + 'px', navH: h, shift: 20 - Number(this.props.scroll ?? 0) + 'px',
@@ -68,8 +66,8 @@ class Component extends DCLogic {
       stuck: Number(this.props.scroll ?? 0) > 60,
       edit, editing, reading: !editing,
       desc: empty ? 'empty' : edit === 'text' && this.props.desc !== 'long' ? 'editing' : (this.props.desc ?? 'filled'),
-      stepCount: loaded ? '3/11' : '',
-      linkCount: !loaded ? '' : variant === 'duplicate' ? '15' : '14',
+      stepCount: '3/11',
+      linkCount: variant === 'duplicate' ? '15' : '14',
       menuTask: menu === 'task', menuColor: menu === 'task' ? '#fafafa' : '#a1a1aa',
       menuItem: menu === 'checklist' ? 'item' : 'none',
       open: this.props.open ?? '',
